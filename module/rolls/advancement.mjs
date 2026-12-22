@@ -1,4 +1,4 @@
-import {ADVANCEMENT_DIE} from "../config/rules.mjs";
+import {ADVANCEMENT_DIE, SKILL_MAX} from "../config/rules.mjs";
 
 const {renderTemplate} = foundry.applications.handlebars;
 
@@ -20,14 +20,14 @@ export async function rollAdvancement(actor) {
     await roll.evaluate();
     rolls.push(roll);
     const from = skill.system.level;
-    const to = from + roll.total;
-    rows.push({name: skill.name, from, to, gain: roll.total});
+    const to = Math.min(SKILL_MAX, from + roll.total);
+    rows.push({name: skill.name, from, to, gain: to - from, rolled: roll.total, capped: to < from + roll.total});
     updates.push({_id: skill.id, "system.level": to, "system.marked": false});
   }
   await actor.updateEmbeddedDocuments("Item", updates);
 
   const content = await renderTemplate("systems/alien-sun/templates/chat/advancement-card.hbs", {
-    actorName: actor.name, die: ADVANCEMENT_DIE, rows
+    actorName: actor.name, die: ADVANCEMENT_DIE, max: SKILL_MAX, rows
   });
   return ChatMessage.create(ChatMessage.applyMode({
     speaker: ChatMessage.getSpeaker({actor}), rolls, content, sound: CONFIG.sounds.dice

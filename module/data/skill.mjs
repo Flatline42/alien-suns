@@ -1,4 +1,4 @@
-import {ATTRIBUTES, SKILL_CATEGORIES} from "../config/rules.mjs";
+import {ATTRIBUTES, SKILL_CATEGORIES, SKILL_MAX} from "../config/rules.mjs";
 
 const {NumberField, StringField, BooleanField, HTMLField} = foundry.data.fields;
 
@@ -11,7 +11,7 @@ export default class SkillData extends foundry.abstract.TypeDataModel {
     return {
       category: new StringField({required: true, blank: false, choices: SKILL_CATEGORIES, initial: "physical"}),
       attribute: new StringField({required: true, blank: false, choices: Object.keys(ATTRIBUTES), initial: "str"}),
-      level: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0}),
+      level: new NumberField({required: true, nullable: false, integer: true, min: 0, max: SKILL_MAX, initial: 0}),
       combat: new BooleanField({initial: false}),
       /** Marked for improvement (usually because it was failed). Cleared when improvements are rolled. */
       marked: new BooleanField({initial: false}),

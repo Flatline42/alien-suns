@@ -126,3 +126,4 @@
 .alien-sun.roll-card .improvements { list-style: none; margin: 6px 0 0; padding: 0; }
 .alien-sun.roll-card .improvements li { display: flex; justify-content: space-between; padding: 2px 4px; background: var(--as-panel-dark); margin-bottom: 2px; font-size: 12px; }
 .alien-sun.roll-card .improvements strong { color: var(--as-gold); }
+.alien-sun.roll-card .marked-note { text-align: center; font-size: 11px; color: var(--as-gold); margin-top: 3px; }

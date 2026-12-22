@@ -12,6 +12,7 @@
   </div>
 
   <div class="outcome">{{resultLabel}}</div>
+  {{#if marked}}<div class="marked-note"><i class="fa-solid fa-arrow-up"></i> {{localize "ALIENSUN.Advance.AutoMarked" label=label}}</div>{{/if}}
   {{#if fumble}}<div class="fumble">{{fumbleLabel}}</div>{{/if}}
 
   <details class="breakdown">

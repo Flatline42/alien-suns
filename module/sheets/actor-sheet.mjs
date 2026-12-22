@@ -1,4 +1,4 @@
-import {ATTRIBUTE_GROUPS, ATTRIBUTES} from "../config/rules.mjs";
+import {ATTRIBUTE_GROUPS, ATTRIBUTES, SKILL_MAX} from "../config/rules.mjs";
 import {skillRating} from "../rolls/engine.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
@@ -83,7 +83,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       input.addEventListener("change", async event => {
         event.stopPropagation();
         const item = this.document.items.get(input.dataset.skillLevel);
-        const level = Math.max(0, Math.trunc(Number(input.value) || 0));
+        const level = Math.max(0, Math.min(SKILL_MAX, Math.trunc(Number(input.value) || 0)));
         await item?.update({"system.level": level});
       });
     });

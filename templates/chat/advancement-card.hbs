@@ -6,7 +6,7 @@
   </header>
   <ul class="improvements">
     {{#each rows}}
-    <li><span class="skill-name">{{name}}</span><span class="change">{{from}}% &rarr; <strong>{{to}}%</strong> <em>(+{{gain}})</em></span></li>
+    <li><span class="skill-name">{{name}}</span><span class="change">{{from}}% &rarr; <strong>{{to}}%</strong> <em>(+{{gain}}{{#if capped}}, capped at {{../max}}{{/if}})</em></span></li>
     {{/each}}
   </ul>
 </div>

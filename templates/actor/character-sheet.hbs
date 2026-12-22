@@ -111,7 +111,7 @@
               <td class="name"><a data-action="rollSkill" data-tooltip="ALIENSUN.Roll.ClickToRoll">{{skill.name}}</a></td>
               <td class="mod">{{skill.attribute}}</td>
               <td class="dm">{{skill.dmLabel}}</td>
-              <td class="level"><input type="number" data-skill-level="{{skill.id}}" value="{{skill.level}}" min="0"></td>
+              <td class="level"><input type="number" data-skill-level="{{skill.id}}" value="{{skill.level}}" min="0" max="100"></td>
               <td class="rating">{{skill.rating}}</td>
               <td class="row-actions">
                 {{#if group.deleteMode}}<input type="checkbox" data-delete-select="{{skill.id}}" data-tooltip="ALIENSUN.Skill.SelectToDelete">

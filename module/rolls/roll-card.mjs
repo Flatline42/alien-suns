@@ -37,12 +37,12 @@ function cardContext(data, applied = {}) {
 /**
  * Post the roll result as a chat message with apply buttons.
  */
-export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spendDetail}) {
+export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spendDetail, marked = false}) {
   const data = {
     actorUuid: actor.uuid, actorName: actor.name, label, attributeKey, isSkill, difficulty, spendDetail,
     attributeLabel: game.i18n.localize(`ALIENSUN.AttributeAbbr.${attributeKey}`),
     difficultyLabel: game.i18n.localize(`ALIENSUN.Difficulty.${difficulty}`),
-    result, target, roll: roll.total
+    result, target, roll: roll.total, marked
   };
   const content = await renderTemplate("systems/alien-sun/templates/chat/roll-card.hbs", cardContext(data));
   const chatData = ChatMessage.applyMode({

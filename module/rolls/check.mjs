@@ -1,4 +1,4 @@
-import {ATTRIBUTES} from "../config/rules.mjs";
+import {ATTRIBUTES, SKILL_MAX} from "../config/rules.mjs";
 import {difficultyMod, resolveRoll, targetNumber} from "./engine.mjs";
 import {promptRollDialog} from "./roll-dialog.mjs";
 import {postRollCard} from "./roll-card.mjs";
@@ -44,8 +44,12 @@ export async function performCheck(actor, {attributeKey, skill} = {}) {
   await roll.evaluate();
   const result = resolveRoll(target.total, roll.total);
 
+  // A failed skill check marks the skill for improvement. Placeholder rule, pending the rules author.
+  const marked = isSkill && !result.success && !skill.system.marked && skill.system.level < SKILL_MAX;
+  if ( marked ) await skill.update({"system.marked": true});
+
   await postRollCard({
-    actor, roll, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty, spendDetail: choice.spend
+    actor, roll, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty, spendDetail: choice.spend, marked
   });
   return {roll, result, target};
 }

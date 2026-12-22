@@ -103,6 +103,9 @@ export const STRESS_TIERS = [
  */
 export const ADVANCEMENT_DIE = "1d4";
 
+/** Highest a skill can go. Confirmed by the rules author. */
+export const SKILL_MAX = 100;
+
 /** Skill categories (sheet columns). */
 export const SKILL_CATEGORIES = ["physical", "mental", "social", "awareness"];
 

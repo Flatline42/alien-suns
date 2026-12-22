@@ -202,7 +202,8 @@
       "Hint": "Tick the arrow box on a skill (usually after failing it). Each marked skill improves when you roll.",
       "MarkHint": "Mark for improvement",
       "Title": "Skill Improvement",
-      "Die": "Each marked skill gains {die}%"
+      "Die": "Each marked skill gains {die}%",
+      "AutoMarked": "{label} marked for improvement."
     }
   }
 }
