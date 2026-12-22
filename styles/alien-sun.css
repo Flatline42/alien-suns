@@ -116,8 +116,6 @@
 .advancement-bar { display: flex; align-items: center; gap: 10px; background: var(--as-panel); border: 1px solid #444; padding: 4px 8px; }
 .advancement-bar button { width: auto; flex: 0 0 auto; }
 .advancement-bar .hint { font: 11px var(--as-mono); color: #aaa; }
-.column th.mark, .column td.mark { width: 22px; text-align: center; padding: 0; }
-.column td.mark input, .column td.row-actions input[type="checkbox"] { width: 14px; height: 14px; margin: 0; }
 .column tr.skill.marked td { background: #efe3a8; }
 .column h2 .header-actions { display: flex; gap: 10px; }
 .column h2 .delete-mode-toggle { font-size: 13px; color: #888; cursor: pointer; }
@@ -127,3 +125,22 @@
 .alien-sun.roll-card .improvements li { display: flex; justify-content: space-between; padding: 2px 4px; background: var(--as-panel-dark); margin-bottom: 2px; font-size: 12px; }
 .alien-sun.roll-card .improvements strong { color: var(--as-gold); }
 .alien-sun.roll-card .marked-note { text-align: center; font-size: 11px; color: var(--as-gold); margin-top: 3px; }
+
+/* ---------- Skills table spacing ---------- */
+.column section.skills table { table-layout: fixed; }
+.column section.skills th, .column section.skills td { overflow: hidden; }
+.column section.skills th:nth-child(1), .column section.skills td:nth-child(1) { width: 34px; text-align: center; padding: 0; }
+.column section.skills th:nth-child(3), .column section.skills td:nth-child(3) { width: 44px; text-align: center; }
+.column section.skills th:nth-child(4), .column section.skills td:nth-child(4) { width: 34px; text-align: center; }
+.column section.skills th:nth-child(5), .column section.skills td:nth-child(5) { width: 50px; text-align: center; }
+.column section.skills th:nth-child(6), .column section.skills td:nth-child(6) { width: 84px; }
+.column section.skills th:nth-child(7), .column section.skills td:nth-child(7) { width: 34px; text-align: center; padding: 0; }
+.column section.skills th:nth-child(2) { padding-left: 6px; }
+.column section.skills td.name { padding-left: 6px; line-height: 1.15; }
+.column section.skills td.rating { font-size: 9px; letter-spacing: -.02em; }
+.column section.skills td input[type="checkbox"] {
+  width: 16px; height: 16px; min-width: 16px; max-width: 16px; margin: 0 auto; padding: 0; display: block; flex: none;
+}
+.column section.skills td.row-actions a { margin: 0; }
+.column section.skills tbody tr { height: 30px; }
+.column section.skills td { height: 30px; }

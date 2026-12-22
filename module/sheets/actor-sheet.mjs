@@ -10,7 +10,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     classes: ["alien-sun", "actor-sheet"],
-    position: {width: 1120, height: 860},
+    position: {width: 1260, height: 860},
     window: {resizable: true},
     form: {submitOnChange: true},
     actions: {
