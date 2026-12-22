@@ -13,6 +13,8 @@ export default class SkillData extends foundry.abstract.TypeDataModel {
       attribute: new StringField({required: true, blank: false, choices: Object.keys(ATTRIBUTES), initial: "str"}),
       level: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0}),
       combat: new BooleanField({initial: false}),
+      /** Marked for improvement (usually because it was failed). Cleared when improvements are rolled. */
+      marked: new BooleanField({initial: false}),
       description: new HTMLField()
     };
   }

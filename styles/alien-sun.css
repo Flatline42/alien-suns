@@ -111,3 +111,18 @@
 .alien-sun.roll-card .breakdown li { display: flex; justify-content: space-between; }
 .alien-sun.roll-card .apply { margin-top: 6px; }
 .alien-sun.roll-card .apply button { width: 100%; }
+
+/* ---------- Skill improvement and delete mode ---------- */
+.advancement-bar { display: flex; align-items: center; gap: 10px; background: var(--as-panel); border: 1px solid #444; padding: 4px 8px; }
+.advancement-bar button { width: auto; flex: 0 0 auto; }
+.advancement-bar .hint { font: 11px var(--as-mono); color: #aaa; }
+.column th.mark, .column td.mark { width: 22px; text-align: center; padding: 0; }
+.column td.mark input, .column td.row-actions input[type="checkbox"] { width: 14px; height: 14px; margin: 0; }
+.column tr.skill.marked td { background: #efe3a8; }
+.column h2 .header-actions { display: flex; gap: 10px; }
+.column h2 .delete-mode-toggle { font-size: 13px; color: #888; cursor: pointer; }
+.column h2 .delete-mode-toggle:hover, .column h2 .delete-mode-toggle.active { color: #d44; }
+.column .confirm-delete { margin: 4px; width: calc(100% - 8px); background: var(--as-red); color: #fff; border: 0; }
+.alien-sun.roll-card .improvements { list-style: none; margin: 6px 0 0; padding: 0; }
+.alien-sun.roll-card .improvements li { display: flex; justify-content: space-between; padding: 2px 4px; background: var(--as-panel-dark); margin-bottom: 2px; font-size: 12px; }
+.alien-sun.roll-card .improvements strong { color: var(--as-gold); }

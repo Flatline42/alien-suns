@@ -18,9 +18,14 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       rollSkill: AlienSunActorSheet.#onRollSkill,
       addSkill: AlienSunActorSheet.#onAddSkill,
       editSkill: AlienSunActorSheet.#onEditSkill,
-      deleteSkill: AlienSunActorSheet.#onDeleteSkill
+      toggleDeleteMode: AlienSunActorSheet.#onToggleDeleteMode,
+      confirmDelete: AlienSunActorSheet.#onConfirmDelete,
+      rollAdvancement: AlienSunActorSheet.#onRollAdvancement
     }
   };
+
+  /** Skill categories (columns) currently in delete mode. View state only, not saved. */
+  #deleteMode = new Set();
 
   /** @inheritDoc */
   static PARTS = {
@@ -51,6 +56,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
           changed: a.active !== a.value
         };
       }),
+      deleteMode: this.#deleteMode.has(group),
       skills: skills.filter(s => s.system.category === group).map(s => {
         const dm = system.attributes[s.system.attribute]?.dm ?? 0;
         return {
@@ -58,11 +64,13 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
           attribute: ATTRIBUTES[s.system.attribute]?.abbr ?? "?",
           dm, dmLabel: dm > 0 ? `+${dm}` : `${dm}`,
           level: s.system.level,
+          marked: s.system.marked,
           target: s.system.level + dm,
           rating: game.i18n.localize(`ALIENSUN.Rating.${skillRating(s.system.level)}`)
         };
       })
     }));
+    context.markedCount = skills.filter(s => s.system.marked).length;
     context.stressLabel = game.i18n.localize(`ALIENSUN.StressTier.${system.stressTier.key}`);
     return context;
   }
@@ -70,13 +78,19 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** @inheritDoc */
   async _onRender(context, options) {
     await super._onRender(context, options);
-    // Skill levels are embedded Item data, so they are saved individually rather than with the actor form.
+    // Skill level and the improvement mark are embedded Item data, so they are saved individually.
     this.element.querySelectorAll("input[data-skill-level]").forEach(input => {
       input.addEventListener("change", async event => {
         event.stopPropagation();
         const item = this.document.items.get(input.dataset.skillLevel);
         const level = Math.max(0, Math.trunc(Number(input.value) || 0));
         await item?.update({"system.level": level});
+      });
+    });
+    this.element.querySelectorAll("input[data-skill-mark]").forEach(input => {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        await this.document.items.get(input.dataset.skillMark)?.update({"system.marked": input.checked});
       });
     });
   }
@@ -110,13 +124,32 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     this.document.items.get(target.closest("[data-item-id]").dataset.itemId)?.sheet.render({force: true});
   }
 
-  static async #onDeleteSkill(event, target) {
-    const item = this.document.items.get(target.closest("[data-item-id]").dataset.itemId);
-    if ( !item ) return;
+  /** Show or hide the delete checkboxes for one column. */
+  static #onToggleDeleteMode(event, target) {
+    const category = target.dataset.category;
+    if ( this.#deleteMode.has(category) ) this.#deleteMode.delete(category);
+    else this.#deleteMode.add(category);
+    return this.render();
+  }
+
+  /** Delete every ticked skill in a column, after one confirmation. */
+  static async #onConfirmDelete(event, target) {
+    const category = target.dataset.category;
+    const ids = Array.from(this.element.querySelectorAll(`[data-delete-category="${category}"] input[data-delete-select]:checked`))
+      .map(input => input.dataset.deleteSelect);
+    if ( !ids.length ) return ui.notifications.warn(game.i18n.localize("ALIENSUN.Skill.NoneSelected"));
+    const names = ids.map(id => this.document.items.get(id)?.name).filter(Boolean);
     const confirmed = await foundry.applications.api.DialogV2.confirm({
-      window: {title: game.i18n.format("DOCUMENT.Delete", {type: game.i18n.localize("TYPES.Item.skill")})},
-      content: `<p>${game.i18n.format("ALIENSUN.Skill.ConfirmDelete", {name: item.name})}</p>`
+      window: {title: game.i18n.localize("ALIENSUN.Skill.DeleteTitle")},
+      content: `<p>${game.i18n.format("ALIENSUN.Skill.ConfirmDeleteMany", {count: names.length})}</p><ul>${names.map(n => `<li>${foundry.utils.escapeHTML(n)}</li>`).join("")}</ul>`
     });
-    if ( confirmed ) await item.delete();
+    if ( !confirmed ) return;
+    this.#deleteMode.delete(category);
+    await this.document.deleteEmbeddedDocuments("Item", ids);
+  }
+
+  /** Roll improvement for all marked skills. */
+  static #onRollAdvancement() {
+    return this.document.rollSkillAdvancement();
   }
 }

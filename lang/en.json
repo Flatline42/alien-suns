@@ -160,14 +160,18 @@
       "New": "New Skill",
       "Add": "Add skill",
       "Edit": "Edit skill",
-      "Delete": "Delete skill",
-      "ConfirmDelete": "Delete the skill \"{name}\"?",
       "Name": "Name",
       "Category": "Category",
       "Attribute": "Linked attribute",
       "Combat": "Combat skill",
       "CombatHint": "Conviction may be spent on Social skills and on combat skills.",
-      "Description": "Description"
+      "Description": "Description",
+      "DeleteMode": "Delete skills",
+      "DeleteSelected": "Delete selected",
+      "SelectToDelete": "Select for deletion",
+      "NoneSelected": "No skills selected.",
+      "DeleteTitle": "Delete skills",
+      "ConfirmDeleteMany": "Delete {count} skill(s)? This cannot be undone."
     },
     "Roll": {
       "Title": "Roll: {label}",
@@ -192,6 +196,13 @@
       "StressDone": "Stress {delta} applied",
       "StressApplied": "{name}: stress {delta} (now {value}, {tier}).",
       "NotOwner": "Only the character's owner can apply this."
+    },
+    "Advance": {
+      "Button": "Roll improvements ({count} marked)",
+      "Hint": "Tick the arrow box on a skill (usually after failing it). Each marked skill improves when you roll.",
+      "MarkHint": "Mark for improvement",
+      "Title": "Skill Improvement",
+      "Die": "Each marked skill gains {die}%"
     }
   }
 }

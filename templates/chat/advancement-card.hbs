@@ -1,0 +1,12 @@
+<div class="alien-sun roll-card advancement">
+  <header>
+    <span class="who">{{actorName}}</span>
+    <h3>{{localize "ALIENSUN.Advance.Title"}}</h3>
+    <span class="diff">{{localize "ALIENSUN.Advance.Die" die=die}}</span>
+  </header>
+  <ul class="improvements">
+    {{#each rows}}
+    <li><span class="skill-name">{{name}}</span><span class="change">{{from}}% &rarr; <strong>{{to}}%</strong> <em>(+{{gain}})</em></span></li>
+    {{/each}}
+  </ul>
+</div>

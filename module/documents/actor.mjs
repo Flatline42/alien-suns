@@ -1,5 +1,6 @@
 import {STARTER_SKILLS} from "../config/rules.mjs";
 import {performCheck} from "../rolls/check.mjs";
+import {rollAdvancement} from "../rolls/advancement.mjs";
 
 /** The Alien Suns Actor document. */
 export default class AlienSunActor extends Actor {
@@ -32,6 +33,11 @@ export default class AlienSunActor extends Actor {
    */
   rollSkill(skill) {
     return performCheck(this, {skill});
+  }
+
+  /** Roll improvement for every skill marked for advancement, then clear the marks. */
+  rollSkillAdvancement() {
+    return rollAdvancement(this);
   }
 
   /**

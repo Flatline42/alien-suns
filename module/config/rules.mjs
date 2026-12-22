@@ -97,6 +97,12 @@ export const STRESS_TIERS = [
   {key: "cat5", max: Infinity, dice: 4}
 ];
 
+/**
+ * Skill advancement. Skills marked for improvement (usually after a failed use) each gain this die in percent
+ * when the player rolls improvements. PLACEHOLDER: the rules author has yet to confirm the exact procedure.
+ */
+export const ADVANCEMENT_DIE = "1d4";
+
 /** Skill categories (sheet columns). */
 export const SKILL_CATEGORIES = ["physical", "mental", "social", "awareness"];
 

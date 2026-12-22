@@ -57,6 +57,14 @@
     </div>
   </section>
 
+  {{!-- Skill improvement --}}
+  <section class="advancement-bar">
+    <button type="button" data-action="rollAdvancement" {{#unless markedCount}}disabled{{/unless}}>
+      <i class="fa-solid fa-dice-d20"></i> {{localize "ALIENSUN.Advance.Button" count=markedCount}}
+    </button>
+    <span class="hint">{{localize "ALIENSUN.Advance.Hint"}}</span>
+  </section>
+
   {{!-- Four columns: each group has its stats, then its skills --}}
   <div class="columns">
     {{#each groups as |group|}}
@@ -85,30 +93,37 @@
         </table>
       </section>
 
-      <section class="skills">
+      <section class="skills {{#if group.deleteMode}}delete-mode{{/if}}" data-delete-category="{{group.key}}">
         <h2>{{group.label}} {{localize "ALIENSUN.Header.Skills"}}
-          <a class="add-skill" data-action="addSkill" data-category="{{group.key}}" data-tooltip="ALIENSUN.Skill.Add"><i class="fa-solid fa-plus"></i></a>
+          <span class="header-actions">
+            <a class="add-skill" data-action="addSkill" data-category="{{group.key}}" data-tooltip="ALIENSUN.Skill.Add"><i class="fa-solid fa-plus"></i></a>
+            <a class="delete-mode-toggle {{#if group.deleteMode}}active{{/if}}" data-action="toggleDeleteMode" data-category="{{group.key}}" data-tooltip="ALIENSUN.Skill.DeleteMode"><i class="fa-solid fa-trash"></i></a>
+          </span>
         </h2>
         <table>
           <thead>
-            <tr><th>{{localize "ALIENSUN.Col.Skill"}}</th><th>{{localize "ALIENSUN.Col.Mod"}}</th><th>{{localize "ALIENSUN.Col.DM"}}</th><th>{{localize "ALIENSUN.Col.Level"}}</th><th>{{localize "ALIENSUN.Col.Rating"}}</th><th></th></tr>
+            <tr><th class="mark" data-tooltip="ALIENSUN.Advance.MarkHint"><i class="fa-solid fa-arrow-up"></i></th><th>{{localize "ALIENSUN.Col.Skill"}}</th><th>{{localize "ALIENSUN.Col.Mod"}}</th><th>{{localize "ALIENSUN.Col.DM"}}</th><th>{{localize "ALIENSUN.Col.Level"}}</th><th>{{localize "ALIENSUN.Col.Rating"}}</th><th></th></tr>
           </thead>
           <tbody>
             {{#each group.skills as |skill|}}
-            <tr class="skill" data-item-id="{{skill.id}}">
+            <tr class="skill {{#if skill.marked}}marked{{/if}}" data-item-id="{{skill.id}}">
+              <td class="mark"><input type="checkbox" data-skill-mark="{{skill.id}}" {{checked skill.marked}} data-tooltip="ALIENSUN.Advance.MarkHint"></td>
               <td class="name"><a data-action="rollSkill" data-tooltip="ALIENSUN.Roll.ClickToRoll">{{skill.name}}</a></td>
               <td class="mod">{{skill.attribute}}</td>
               <td class="dm">{{skill.dmLabel}}</td>
               <td class="level"><input type="number" data-skill-level="{{skill.id}}" value="{{skill.level}}" min="0"></td>
               <td class="rating">{{skill.rating}}</td>
               <td class="row-actions">
-                <a data-action="editSkill" data-tooltip="ALIENSUN.Skill.Edit"><i class="fa-solid fa-pen-to-square"></i></a>
-                <a data-action="deleteSkill" data-tooltip="ALIENSUN.Skill.Delete"><i class="fa-solid fa-trash"></i></a>
+                {{#if group.deleteMode}}<input type="checkbox" data-delete-select="{{skill.id}}" data-tooltip="ALIENSUN.Skill.SelectToDelete">
+                {{else}}<a data-action="editSkill" data-tooltip="ALIENSUN.Skill.Edit"><i class="fa-solid fa-pen-to-square"></i></a>{{/if}}
               </td>
             </tr>
             {{/each}}
           </tbody>
         </table>
+        {{#if group.deleteMode}}
+        <button type="button" class="confirm-delete" data-action="confirmDelete" data-category="{{group.key}}"><i class="fa-solid fa-trash"></i> {{localize "ALIENSUN.Skill.DeleteSelected"}}</button>
+        {{/if}}
       </section>
 
     </div>
