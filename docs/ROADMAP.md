@@ -132,13 +132,13 @@ Rules source of truth: `PLAYER CHARGEN.md` (the rulebook draft). The character s
 ## Proposed repository layout
 
 ```
-alien-sun/
+alien-suns/
   system.json
   README.md  LICENSE  CHANGELOG.md  .gitignore
   .github/workflows/release.yml
   docs/            ROADMAP.md, rules reference, design notes
   module/
-    alien-sun.mjs  entry point and hooks
+    alien-suns.mjs  entry point and hooks
     config/        rules tables as data
     data/          actor and item data models
     rolls/         roll engine and chat cards

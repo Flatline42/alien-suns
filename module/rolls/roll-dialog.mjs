@@ -10,7 +10,7 @@ const {FormDataExtended} = foundry.applications.ux;
  * @returns {Promise<{difficulty: string, modifiers: number, spend: Record<string, number>}|null>}
  */
 export async function promptRollDialog(ctx) {
-  const content = await renderTemplate("systems/alien-sun/templates/dialog/roll-dialog.hbs", {
+  const content = await renderTemplate("systems/alien-suns/templates/dialog/roll-dialog.hbs", {
     ...ctx,
     difficulties: DIFFICULTIES.map(d => ({
       key: d.key, mod: d.mod,
@@ -46,7 +46,7 @@ export async function promptRollDialog(ctx) {
 
   return DialogV2.wait({
     window: {title: game.i18n.format("ALIENSUN.Roll.Title", {label: ctx.label}), icon: "fa-solid fa-dice-d20"},
-    classes: ["alien-sun", "roll-dialog"],
+    classes: ["alien-suns", "roll-dialog"],
     position: {width: 420},
     content,
     rejectClose: false,

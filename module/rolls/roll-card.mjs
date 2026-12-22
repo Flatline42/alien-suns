@@ -1,7 +1,7 @@
 import {stressTier} from "./engine.mjs";
 
 const {renderTemplate} = foundry.applications.handlebars;
-const FLAG = "alien-sun";
+const FLAG = "alien-suns";
 
 /** Build the template context for a roll card from stored flag data. */
 function cardContext(data, applied = {}) {
@@ -44,7 +44,7 @@ export async function postRollCard({actor, roll, result, target, label, attribut
     difficultyLabel: game.i18n.localize(`ALIENSUN.Difficulty.${difficulty}`),
     result, target, roll: roll.total, marked
   };
-  const content = await renderTemplate("systems/alien-sun/templates/chat/roll-card.hbs", cardContext(data));
+  const content = await renderTemplate("systems/alien-suns/templates/chat/roll-card.hbs", cardContext(data));
   const chatData = ChatMessage.applyMode({
     speaker: ChatMessage.getSpeaker({actor}),
     rolls: [roll],
@@ -59,7 +59,7 @@ export async function postRollCard({actor, roll, result, target, label, attribut
 async function refreshCard(message) {
   const flags = message.getFlag(FLAG, "card");
   const applied = message.getFlag(FLAG, "applied") ?? {};
-  const content = await renderTemplate("systems/alien-sun/templates/chat/roll-card.hbs", cardContext(flags, applied));
+  const content = await renderTemplate("systems/alien-suns/templates/chat/roll-card.hbs", cardContext(flags, applied));
   return message.update({content});
 }
 

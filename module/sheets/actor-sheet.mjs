@@ -9,7 +9,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
 
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
-    classes: ["alien-sun", "actor-sheet"],
+    classes: ["alien-suns", "actor-sheet"],
     position: {width: 1310, height: 850},
     window: {resizable: true},
     form: {submitOnChange: true},
@@ -29,7 +29,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
 
   /** @inheritDoc */
   static PARTS = {
-    sheet: {template: "systems/alien-sun/templates/actor/character-sheet.hbs", scrollable: [".sheet-body"]}
+    sheet: {template: "systems/alien-suns/templates/actor/character-sheet.hbs", scrollable: [".sheet-body"]}
   };
 
   /** @inheritDoc */

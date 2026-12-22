@@ -1,6 +1,6 @@
 /* Alien Suns: layout and colors follow the character sheet spreadsheet. Tune with the designer. */
 
-.alien-sun {
+.alien-suns {
   --as-ink: #1d1d1d;
   --as-panel: #2f2f2f;
   --as-panel-dark: #232323;
@@ -16,13 +16,13 @@
 }
 
 /* ---------- Actor sheet ---------- */
-.alien-sun.actor-sheet .window-content { background: var(--as-panel-dark); color: var(--as-ink); padding: 8px; overflow: auto; }
-.alien-sun.actor-sheet .sheet-body { display: flex; flex-direction: column; gap: 8px; }
-.alien-sun input[type="text"], .alien-sun input[type="number"], .alien-sun select {
+.alien-suns.actor-sheet .window-content { background: var(--as-panel-dark); color: var(--as-ink); padding: 8px; overflow: auto; }
+.alien-suns.actor-sheet .sheet-body { display: flex; flex-direction: column; gap: 8px; }
+.alien-suns input[type="text"], .alien-suns input[type="number"], .alien-suns select {
   background: var(--as-paper); color: var(--as-ink); border: 1px solid var(--as-paper-dark); border-radius: 0; font-family: var(--as-mono);
 }
-.alien-sun .tiny { font: 11px var(--as-mono); color: #aaa; text-transform: uppercase; letter-spacing: .08em; }
-.alien-sun .muted { color: #888; }
+.alien-suns .tiny { font: 11px var(--as-mono); color: #aaa; text-transform: uppercase; letter-spacing: .08em; }
+.alien-suns .muted { color: #888; }
 
 .sheet-header { display: grid; grid-template-columns: 130px 1fr 1.4fr 170px; gap: 10px; align-items: start; background: var(--as-panel); padding: 8px; border: 1px solid #444; }
 .sheet-header .portrait { width: 130px; height: 130px; object-fit: cover; border: 2px solid #111; cursor: pointer; }
@@ -80,39 +80,39 @@
 .column .spent { color: var(--as-red); }
 
 /* ---------- Skill sheet ---------- */
-.alien-sun.item-sheet .skill-sheet { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
-.alien-sun.item-sheet .field { display: flex; flex-direction: column; }
-.alien-sun.item-sheet .hint { font-size: 11px; opacity: .7; margin: 2px 0 0; }
+.alien-suns.item-sheet .skill-sheet { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.alien-suns.item-sheet .field { display: flex; flex-direction: column; }
+.alien-suns.item-sheet .hint { font-size: 11px; opacity: .7; margin: 2px 0 0; }
 
 /* ---------- Roll dialog ---------- */
-.alien-sun.roll-dialog .roll-title { text-align: center; margin: 0 0 8px; font-size: 16px; border: 0; }
-.alien-sun .roll-form .rows { display: flex; flex-direction: column; gap: 2px; }
-.alien-sun .roll-form .row { display: flex; justify-content: space-between; align-items: center; padding: 3px 8px; background: rgba(110, 31, 26, .25); }
-.alien-sun .roll-form .row:nth-child(even) { background: rgba(255, 255, 255, .06); }
-.alien-sun .roll-form .row .v { font-weight: bold; }
-.alien-sun .roll-form .row.input input, .alien-sun .roll-form .row.input select { width: 170px; text-align: right; }
-.alien-sun .roll-form .row.total { margin-top: 8px; background: var(--as-red); color: #fff; font-size: 16px; font-weight: bold; }
-.alien-sun .roll-form .hint { font-size: 11px; opacity: .7; margin: 6px 0 0; }
+.alien-suns.roll-dialog .roll-title { text-align: center; margin: 0 0 8px; font-size: 16px; border: 0; }
+.alien-suns .roll-form .rows { display: flex; flex-direction: column; gap: 2px; }
+.alien-suns .roll-form .row { display: flex; justify-content: space-between; align-items: center; padding: 3px 8px; background: rgba(110, 31, 26, .25); }
+.alien-suns .roll-form .row:nth-child(even) { background: rgba(255, 255, 255, .06); }
+.alien-suns .roll-form .row .v { font-weight: bold; }
+.alien-suns .roll-form .row.input input, .alien-suns .roll-form .row.input select { width: 170px; text-align: right; }
+.alien-suns .roll-form .row.total { margin-top: 8px; background: var(--as-red); color: #fff; font-size: 16px; font-weight: bold; }
+.alien-suns .roll-form .hint { font-size: 11px; opacity: .7; margin: 6px 0 0; }
 
 /* ---------- Chat card ---------- */
-.alien-sun.roll-card { font-family: var(--as-mono); border: 1px solid #444; background: var(--as-panel); color: #ddd; padding: 6px; }
-.alien-sun.roll-card header { display: flex; flex-direction: column; align-items: center; }
-.alien-sun.roll-card .who { font-size: 11px; opacity: .7; }
-.alien-sun.roll-card h3 { margin: 0; border: 0; font-size: 16px; color: #fff; }
-.alien-sun.roll-card .attr, .alien-sun.roll-card .diff { font-size: 11px; opacity: .75; }
-.alien-sun.roll-card .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0; }
-.alien-sun.roll-card .box { background: var(--as-panel-dark); text-align: center; padding: 2px; }
-.alien-sun.roll-card .cap { display: block; font-size: 10px; text-transform: uppercase; color: var(--as-gold); }
-.alien-sun.roll-card .big { font-size: 26px; font-weight: bold; color: #fff; }
-.alien-sun.roll-card .outcome { text-align: center; padding: 4px; font-weight: bold; background: #1f4d2b; color: #fff; }
-.alien-sun.roll-card.failure .outcome { background: var(--as-red); }
-.alien-sun.roll-card.critical .outcome { outline: 2px solid var(--as-gold); }
-.alien-sun.roll-card .fumble { text-align: center; color: #fff; background: #000; padding: 3px; margin-top: 3px; font-weight: bold; }
-.alien-sun.roll-card .breakdown { margin-top: 4px; font-size: 11px; }
-.alien-sun.roll-card .breakdown ul { list-style: none; margin: 2px 0 0; padding: 0; }
-.alien-sun.roll-card .breakdown li { display: flex; justify-content: space-between; }
-.alien-sun.roll-card .apply { margin-top: 6px; }
-.alien-sun.roll-card .apply button { width: 100%; }
+.alien-suns.roll-card { font-family: var(--as-mono); border: 1px solid #444; background: var(--as-panel); color: #ddd; padding: 6px; }
+.alien-suns.roll-card header { display: flex; flex-direction: column; align-items: center; }
+.alien-suns.roll-card .who { font-size: 11px; opacity: .7; }
+.alien-suns.roll-card h3 { margin: 0; border: 0; font-size: 16px; color: #fff; }
+.alien-suns.roll-card .attr, .alien-suns.roll-card .diff { font-size: 11px; opacity: .75; }
+.alien-suns.roll-card .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0; }
+.alien-suns.roll-card .box { background: var(--as-panel-dark); text-align: center; padding: 2px; }
+.alien-suns.roll-card .cap { display: block; font-size: 10px; text-transform: uppercase; color: var(--as-gold); }
+.alien-suns.roll-card .big { font-size: 26px; font-weight: bold; color: #fff; }
+.alien-suns.roll-card .outcome { text-align: center; padding: 4px; font-weight: bold; background: #1f4d2b; color: #fff; }
+.alien-suns.roll-card.failure .outcome { background: var(--as-red); }
+.alien-suns.roll-card.critical .outcome { outline: 2px solid var(--as-gold); }
+.alien-suns.roll-card .fumble { text-align: center; color: #fff; background: #000; padding: 3px; margin-top: 3px; font-weight: bold; }
+.alien-suns.roll-card .breakdown { margin-top: 4px; font-size: 11px; }
+.alien-suns.roll-card .breakdown ul { list-style: none; margin: 2px 0 0; padding: 0; }
+.alien-suns.roll-card .breakdown li { display: flex; justify-content: space-between; }
+.alien-suns.roll-card .apply { margin-top: 6px; }
+.alien-suns.roll-card .apply button { width: 100%; }
 
 /* ---------- Skill improvement and delete mode ---------- */
 .advancement-bar { display: flex; align-items: center; gap: 10px; background: var(--as-panel); border: 1px solid #444; padding: 4px 8px; }
@@ -123,10 +123,10 @@
 .column h2 .delete-mode-toggle { font-size: 13px; color: #888; cursor: pointer; }
 .column h2 .delete-mode-toggle:hover, .column h2 .delete-mode-toggle.active { color: #d44; }
 .column .confirm-delete { margin: 4px; width: calc(100% - 8px); background: var(--as-red); color: #fff; border: 0; }
-.alien-sun.roll-card .improvements { list-style: none; margin: 6px 0 0; padding: 0; }
-.alien-sun.roll-card .improvements li { display: flex; justify-content: space-between; padding: 2px 4px; background: var(--as-panel-dark); margin-bottom: 2px; font-size: 12px; }
-.alien-sun.roll-card .improvements strong { color: var(--as-gold); }
-.alien-sun.roll-card .marked-note { text-align: center; font-size: 11px; color: var(--as-gold); margin-top: 3px; }
+.alien-suns.roll-card .improvements { list-style: none; margin: 6px 0 0; padding: 0; }
+.alien-suns.roll-card .improvements li { display: flex; justify-content: space-between; padding: 2px 4px; background: var(--as-panel-dark); margin-bottom: 2px; font-size: 12px; }
+.alien-suns.roll-card .improvements strong { color: var(--as-gold); }
+.alien-suns.roll-card .marked-note { text-align: center; font-size: 11px; color: var(--as-gold); margin-top: 3px; }
 
 /* ---------- Skills table spacing ----------
    Small columns shrink to their content; the name column takes whatever width is left. */

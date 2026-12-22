@@ -8,14 +8,14 @@ export default class SkillSheet extends HandlebarsApplicationMixin(ItemSheetV2) 
 
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
-    classes: ["alien-sun", "item-sheet"],
+    classes: ["alien-suns", "item-sheet"],
     position: {width: 420, height: "auto"},
     form: {submitOnChange: true}
   };
 
   /** @inheritDoc */
   static PARTS = {
-    sheet: {template: "systems/alien-sun/templates/item/skill-sheet.hbs"}
+    sheet: {template: "systems/alien-suns/templates/item/skill-sheet.hbs"}
   };
 
   /** @inheritDoc */

@@ -26,7 +26,7 @@ export async function rollAdvancement(actor) {
   }
   await actor.updateEmbeddedDocuments("Item", updates);
 
-  const content = await renderTemplate("systems/alien-sun/templates/chat/advancement-card.hbs", {
+  const content = await renderTemplate("systems/alien-suns/templates/chat/advancement-card.hbs", {
     actorName: actor.name, die: ADVANCEMENT_DIE, max: SKILL_MAX, rows
   });
   return ChatMessage.create(ChatMessage.applyMode({

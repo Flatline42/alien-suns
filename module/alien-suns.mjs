@@ -18,16 +18,16 @@ Hooks.once("init", () => {
   CONFIG.Actor.dataModels = {character: CharacterData, npc: CharacterData};
   CONFIG.Item.dataModels = {skill: SkillData};
 
-  DocumentSheetConfig.registerSheet(Actor, "alien-sun", AlienSunActorSheet, {
+  DocumentSheetConfig.registerSheet(Actor, "alien-suns", AlienSunActorSheet, {
     types: ["character", "npc"], makeDefault: true, label: "ALIENSUN.Sheet.Character"
   });
-  DocumentSheetConfig.registerSheet(Item, "alien-sun", SkillSheet, {
+  DocumentSheetConfig.registerSheet(Item, "alien-suns", SkillSheet, {
     types: ["skill"], makeDefault: true, label: "ALIENSUN.Sheet.Skill"
   });
 
   foundry.applications.handlebars.loadTemplates([
-    "systems/alien-sun/templates/chat/roll-card.hbs",
-    "systems/alien-sun/templates/dialog/roll-dialog.hbs"
+    "systems/alien-suns/templates/chat/roll-card.hbs",
+    "systems/alien-suns/templates/dialog/roll-dialog.hbs"
   ]);
 });
 
