@@ -46,12 +46,12 @@
   {{!-- Talent and stress modifier --}}
   <section class="talent-row">
     <div class="talent">
-      <h3>{{localize "ALIENSUN.Header.Talent"}}</h3>
+      <h3><img class="group-icon" src="systems/alien-sun/assets/icons/talent.png" alt=""><span>{{localize "ALIENSUN.Header.Talent"}}</span></h3>
       <input type="text" name="system.talent.name" value="{{system.talent.name}}" placeholder="{{localize 'ALIENSUN.Header.Talent'}}">
       <input type="text" name="system.talent.notes" value="{{system.talent.notes}}" placeholder="{{localize 'ALIENSUN.Header.Notes'}}">
     </div>
     <div class="modifier">
-      <h3>{{localize "ALIENSUN.Header.StressModifier"}}</h3>
+      <h3><img class="group-icon" src="systems/alien-sun/assets/icons/stress-modifier.png" alt=""><span>{{localize "ALIENSUN.Header.StressModifier"}}</span></h3>
       <input type="text" name="system.stressModifier.name" value="{{system.stressModifier.name}}" placeholder="{{localize 'ALIENSUN.Header.StressModifier'}}">
       <input type="text" name="system.stressModifier.notes" value="{{system.stressModifier.notes}}" placeholder="{{localize 'ALIENSUN.Header.Notes'}}">
     </div>
@@ -71,7 +71,7 @@
     <div class="column {{group.key}}">
 
       <section class="stats">
-        <h2>{{group.label}} {{localize "ALIENSUN.Header.Stats"}}</h2>
+        <h2><img class="group-icon" src="systems/alien-sun/assets/icons/group-{{group.key}}.png" alt=""><span>{{group.label}} {{localize "ALIENSUN.Header.Stats"}}</span></h2>
         <table>
           <thead>
             <tr><th>{{localize "ALIENSUN.Col.Stat"}}</th><th>{{localize "ALIENSUN.Col.Roll"}}</th><th>{{localize "ALIENSUN.Col.Active"}}</th><th>{{localize "ALIENSUN.Col.DM"}}</th><th>{{localize "ALIENSUN.Col.Descriptor"}}</th></tr>
@@ -94,7 +94,7 @@
       </section>
 
       <section class="skills {{#if group.deleteMode}}delete-mode{{/if}}" data-delete-category="{{group.key}}">
-        <h2>{{group.label}} {{localize "ALIENSUN.Header.Skills"}}
+        <h2><img class="group-icon" src="systems/alien-sun/assets/icons/group-{{group.key}}.png" alt=""><span class="title">{{group.label}} {{localize "ALIENSUN.Header.Skills"}}</span>
           <span class="header-actions">
             <a class="add-skill" data-action="addSkill" data-category="{{group.key}}" data-tooltip="ALIENSUN.Skill.Add"><i class="fa-solid fa-plus"></i></a>
             <a class="delete-mode-toggle {{#if group.deleteMode}}active{{/if}}" data-action="toggleDeleteMode" data-category="{{group.key}}" data-tooltip="ALIENSUN.Skill.DeleteMode"><i class="fa-solid fa-trash"></i></a>

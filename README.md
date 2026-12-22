@@ -19,3 +19,6 @@ Layout: `module/config` (rules tables as data), `module/rolls` (roll engine, dia
 
 ## Install
 A manifest URL will be published with the first GitHub release.
+
+## Credits
+Icons in `assets/icons/` are the work of the game's designer.
