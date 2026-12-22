@@ -1,1 +1,197 @@
-{ "ALIENSUN": {} }
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "NPC"
+    },
+    "Item": {
+      "skill": "Skill"
+    }
+  },
+  "ALIENSUN": {
+    "Sheet": {
+      "Character": "Alien Suns Character Sheet",
+      "Skill": "Alien Suns Skill Sheet"
+    },
+    "Attribute": {
+      "str": "Strength",
+      "sta": "Stamina / Health",
+      "dex": "Dexterity",
+      "agil": "Agility",
+      "bld": "Physical Build",
+      "int": "Intellect",
+      "rec": "Recall",
+      "ged": "General Education",
+      "intu": "Intuition",
+      "conv": "Conviction",
+      "emp": "Empathy",
+      "risk": "Risk Profile",
+      "comp": "Composure",
+      "lks": "Looks",
+      "soc": "Social Background",
+      "opt": "Optical",
+      "aud": "Audio",
+      "st": "Smell / Taste",
+      "tact": "Tactile",
+      "aware": "Awareness"
+    },
+    "AttributeAbbr": {
+      "str": "STR",
+      "sta": "STA",
+      "dex": "DEX",
+      "agil": "AGIL",
+      "bld": "BLD",
+      "int": "INT",
+      "rec": "REC",
+      "ged": "GED",
+      "intu": "INTU",
+      "conv": "CONV",
+      "emp": "EMP",
+      "risk": "RISK",
+      "comp": "COMP",
+      "lks": "LKS",
+      "soc": "SOC",
+      "opt": "OPT",
+      "aud": "AUD",
+      "st": "S/T",
+      "tact": "TACT",
+      "aware": "AWARE"
+    },
+    "Group": {
+      "physical": "Physical",
+      "mental": "Mental",
+      "social": "Social",
+      "awareness": "Awareness"
+    },
+    "Difficulty": {
+      "obvious": "Obvious",
+      "simple": "Simple",
+      "easy": "Easy",
+      "routine": "Routine",
+      "difficult": "Difficult",
+      "challenging": "Challenging",
+      "hard": "Hard",
+      "impossible": "Impossible",
+      "hopeless": "Hopeless",
+      "dismal": "Dismal",
+      "desperate": "Desperate",
+      "despairing": "Despairing"
+    },
+    "Result": {
+      "criticalSuccess": "Critical Success / Critical Hit (x2 damage)",
+      "legendarySuccess": "Legendary Success / Exact Hit (x1.50 damage)",
+      "incredibleSuccess": "Incredible Success / Precise Hit (x1.25 damage)",
+      "greatSuccess": "Great Success / Direct Hit (100% damage)",
+      "goodSuccess": "Good Success / Solid Hit (75% damage)",
+      "success": "Success / Hit (50% damage)",
+      "acceptableSuccess": "Acceptable Success / Nick (25% damage)",
+      "marginalSuccess": "Marginal Success / Graze (10% damage)",
+      "softFail": "Soft Fail",
+      "nearMiss": "Near Miss",
+      "marginalFailure": "Marginal Failure",
+      "acceptableFailure": "Acceptable Failure",
+      "failure": "Failure",
+      "badFailure": "Bad Failure",
+      "epicFailure": "Epic Failure",
+      "legendaryFailure": "Legendary Failure",
+      "criticalFailure": "Critical Failure"
+    },
+    "Fumble": {
+      "required": "FUMBLE: a fumble roll is required.",
+      "maybe": "This result may require a fumble roll."
+    },
+    "StressTier": {
+      "cat1": "CAT-1: 0 dice",
+      "cat2": "CAT-2: 1 die",
+      "cat3": "CAT-3: 2 dice",
+      "cat4": "CAT-4: 3 dice",
+      "cat5": "CAT-5: 4 dice / Breaking Point"
+    },
+    "Rating": {
+      "unqualified": "Unqualified",
+      "greenhorn": "Greenhorn",
+      "novice": "Novice",
+      "trainee": "Trainee",
+      "apprentice": "Apprentice",
+      "qualified": "Qualified",
+      "certified": "Certified",
+      "specialist": "Specialist",
+      "veteran": "Veteran",
+      "expert": "Expert",
+      "authority": "Authority"
+    },
+    "Header": {
+      "Subject": "Subject",
+      "Alias": "Rank, alias or nickname",
+      "Dossier": "Dossier",
+      "Talent": "Talent",
+      "StressModifier": "Stress Modifier",
+      "Notes": "Notes",
+      "Stats": "Stats",
+      "Skills": "Skills"
+    },
+    "Bio": {
+      "vocation": "Vocation",
+      "homeworld": "Homeworld",
+      "ethnicity": "Ethnicity",
+      "eyes": "Eyes",
+      "height": "Height",
+      "weight": "Weight",
+      "hairColor": "Hair color",
+      "hairStyle": "Hair style"
+    },
+    "Track": {
+      "Stress": "Stress",
+      "Heat": "Heat",
+      "Fame": "Fame"
+    },
+    "Col": {
+      "Stat": "Stat",
+      "Roll": "Roll",
+      "Active": "Active",
+      "DM": "DM",
+      "Descriptor": "Descriptor",
+      "Skill": "Skill",
+      "Mod": "Mod",
+      "Level": "Level",
+      "Rating": "Rating"
+    },
+    "Skill": {
+      "New": "New Skill",
+      "Add": "Add skill",
+      "Edit": "Edit skill",
+      "Delete": "Delete skill",
+      "ConfirmDelete": "Delete the skill \"{name}\"?",
+      "Name": "Name",
+      "Category": "Category",
+      "Attribute": "Linked attribute",
+      "Combat": "Combat skill",
+      "CombatHint": "Conviction may be spent on Social skills and on combat skills.",
+      "Description": "Description"
+    },
+    "Roll": {
+      "Title": "Roll: {label}",
+      "RollingFor": "Rolling for '{label}', {name}!",
+      "Roll": "Roll",
+      "Skill": "Skill",
+      "Attribute": "Attribute",
+      "AttributeValue": "attribute {value}",
+      "DM": "DM",
+      "Difficulty": "Difficulty",
+      "Mods": "Additional mods",
+      "Spent": "Spent",
+      "Pain": "Pain",
+      "Target": "Target #",
+      "Result": "Roll",
+      "Margin": "Margin",
+      "Breakdown": "Target breakdown",
+      "ClickToRoll": "Click to roll",
+      "Spend": "Spend {label}",
+      "SpendHint": "Each point spent adds +1 to the target and stays depleted until restored by XP, whatever the result.",
+      "ApplyStress": "Apply stress {delta}",
+      "StressDone": "Stress {delta} applied",
+      "StressApplied": "{name}: stress {delta} (now {value}, {tier}).",
+      "NotOwner": "Only the character's owner can apply this."
+    }
+  }
+}

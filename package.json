@@ -1,0 +1,11 @@
+{
+  "name": "alien-sun",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Alien Suns RPG system for Foundry VTT v14",
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "node --test tests/"
+  }
+}

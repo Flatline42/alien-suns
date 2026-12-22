@@ -1,0 +1,30 @@
+<div class="alien-sun roll-card {{#if success}}success{{else}}failure{{/if}} {{#if critical}}critical{{/if}}">
+  <header>
+    <span class="who">{{actorName}}</span>
+    <h3>{{label}} <span class="attr">({{attributeLabel}})</span></h3>
+    <span class="diff">{{difficultyLabel}}</span>
+  </header>
+
+  <div class="numbers">
+    <div class="box"><span class="cap">{{localize "ALIENSUN.Roll.Target"}}</span><span class="big">{{target.total}}</span></div>
+    <div class="box"><span class="cap">{{localize "ALIENSUN.Roll.Result"}}</span><span class="big">{{roll}}</span></div>
+    <div class="box"><span class="cap">{{localize "ALIENSUN.Roll.Margin"}}</span><span class="big">{{margin}}</span></div>
+  </div>
+
+  <div class="outcome">{{resultLabel}}</div>
+  {{#if fumble}}<div class="fumble">{{fumbleLabel}}</div>{{/if}}
+
+  <details class="breakdown">
+    <summary>{{localize "ALIENSUN.Roll.Breakdown"}}</summary>
+    <ul>{{#each targetParts}}<li><span>{{label}}</span><span>{{#if (gt value 0)}}+{{/if}}{{value}}</span></li>{{/each}}</ul>
+  </details>
+
+  {{#if stress}}
+  <div class="apply">
+    <button type="button" data-action="applyStress" {{#if stress.applied}}disabled{{/if}}>
+      <i class="fa-solid fa-brain"></i>
+      {{#if stress.applied}}{{localize "ALIENSUN.Roll.StressDone" delta=stress.label}}{{else}}{{localize "ALIENSUN.Roll.ApplyStress" delta=stress.label}}{{/if}}
+    </button>
+  </div>
+  {{/if}}
+</div>

@@ -1,1 +1,113 @@
-/* Alien Sun styles */
+/* Alien Suns: layout and colors follow the character sheet spreadsheet. Tune with the designer. */
+
+.alien-sun {
+  --as-ink: #1d1d1d;
+  --as-panel: #2f2f2f;
+  --as-panel-dark: #232323;
+  --as-paper: #e4e0d2;
+  --as-paper-dark: #cfcab8;
+  --as-red: #6e1f1a;
+  --as-gold: #c9a84c;
+  --as-physical: #c89a4a;
+  --as-mental: #5f8f9c;
+  --as-social: #b48a98;
+  --as-awareness: #8c8c3c;
+  --as-mono: "Courier New", Courier, monospace;
+}
+
+/* ---------- Actor sheet ---------- */
+.alien-sun.actor-sheet .window-content { background: var(--as-panel-dark); color: var(--as-ink); padding: 8px; overflow: auto; }
+.alien-sun.actor-sheet .sheet-body { display: flex; flex-direction: column; gap: 8px; }
+.alien-sun input[type="text"], .alien-sun input[type="number"], .alien-sun select {
+  background: var(--as-paper); color: var(--as-ink); border: 1px solid var(--as-paper-dark); border-radius: 0; font-family: var(--as-mono);
+}
+.alien-sun .tiny { font: 11px var(--as-mono); color: #aaa; text-transform: uppercase; letter-spacing: .08em; }
+.alien-sun .muted { color: #888; }
+
+.sheet-header { display: grid; grid-template-columns: 130px 1fr 1.4fr 170px; gap: 10px; align-items: start; background: var(--as-panel); padding: 8px; border: 1px solid #444; }
+.sheet-header .portrait { width: 130px; height: 130px; object-fit: cover; border: 2px solid #111; cursor: pointer; }
+.sheet-header .identity { display: flex; flex-direction: column; gap: 3px; }
+.sheet-header .identity .name { font-size: 24px; font-weight: bold; height: 38px; font-family: var(--as-mono); }
+.dossier { background: var(--as-paper); padding: 4px 6px; }
+.dossier-title { background: #111; color: #fff; text-align: center; font-size: 20px; letter-spacing: .1em; margin: -4px -6px 4px; }
+.dossier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
+.dossier-grid label { display: grid; grid-template-columns: 90px 1fr; align-items: center; font: 11px var(--as-mono); text-transform: uppercase; }
+.dossier-grid input { height: 22px; }
+
+.tracks { display: flex; flex-direction: column; gap: 3px; }
+.track { display: grid; grid-template-columns: 54px 1fr; align-items: center; background: #3b3b3b; color: #fff; font: 12px var(--as-mono); text-transform: uppercase; }
+.track label { padding: 0 4px; background: #4a3a1c; color: var(--as-gold); height: 100%; display: flex; align-items: center; }
+.track input { height: 24px; }
+.track .track-label, .track .track-value { grid-column: 1 / -1; padding: 1px 6px; background: #1a1a1a; font-size: 11px; }
+.track.stress .track-label { color: var(--as-gold); }
+.track.stress.cat-cat3, .track.stress.cat-cat4 { outline: 1px solid #b4781e; }
+.track.stress.cat-cat5 { outline: 1px solid #c33; }
+.track.pain label { background: var(--as-red); color: #fff; }
+
+.talent-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.talent-row > div { background: var(--as-panel); border: 1px solid #444; padding: 4px 8px; display: grid; grid-template-columns: 130px 1fr; gap: 2px 6px; align-items: center; }
+.talent-row h3 { grid-row: span 2; margin: 0; color: #fff; font-size: 20px; letter-spacing: .05em; border: 0; }
+.talent-row .talent h3 { border-left: 6px solid #2c4f9e; padding-left: 6px; }
+.talent-row .modifier h3 { border-left: 6px solid var(--as-gold); padding-left: 6px; }
+
+.columns { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: start; }
+.column { --accent: #888; display: flex; flex-direction: column; gap: 8px; }
+.column.physical { --accent: var(--as-physical); }
+.column.mental { --accent: var(--as-mental); }
+.column.social { --accent: var(--as-social); }
+.column.awareness { --accent: var(--as-awareness); }
+
+.column section { background: var(--as-panel); border: 1px solid #444; }
+.column h2 { margin: 0; padding: 4px 8px; color: #fff; font-size: 17px; letter-spacing: .05em; text-transform: uppercase; border: 0; border-left: 6px solid var(--accent); display: flex; justify-content: space-between; align-items: center; }
+.column h2 .add-skill { font-size: 13px; color: var(--accent); cursor: pointer; }
+.column table { width: 100%; border-collapse: collapse; font: 12px var(--as-mono); }
+.column th { background: var(--accent); color: #111; text-align: left; padding: 2px 4px; font-size: 10px; text-transform: uppercase; }
+.column td { background: var(--as-paper); border-bottom: 1px solid var(--as-paper-dark); padding: 0 4px; height: 24px; }
+.column td input { width: 100%; height: 22px; padding: 0 2px; border: 0; background: transparent; text-align: center; }
+.column td.abbr a, .column td.name a { font-weight: bold; color: var(--as-ink); cursor: pointer; }
+.column td.abbr a:hover, .column td.name a:hover { color: var(--as-red); text-shadow: none; }
+.column tr.derived td { background: var(--as-paper-dark); font-style: italic; }
+.column td.active { text-align: center; font-weight: bold; }
+.column td.active.changed { color: var(--as-red); }
+.column td.dm, .column td.mod, .column td.level { text-align: center; }
+.column td.level { width: 44px; }
+.column td.rating { font-size: 10px; text-transform: uppercase; }
+.column td.row-actions { width: 38px; text-align: right; white-space: nowrap; }
+.column td.row-actions a { color: #777; margin-left: 4px; cursor: pointer; }
+.column td.row-actions a:hover { color: var(--as-red); }
+.column .spent { color: var(--as-red); }
+
+/* ---------- Skill sheet ---------- */
+.alien-sun.item-sheet .skill-sheet { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.alien-sun.item-sheet .field { display: flex; flex-direction: column; }
+.alien-sun.item-sheet .hint { font-size: 11px; opacity: .7; margin: 2px 0 0; }
+
+/* ---------- Roll dialog ---------- */
+.alien-sun.roll-dialog .roll-title { text-align: center; margin: 0 0 8px; font-size: 16px; border: 0; }
+.alien-sun .roll-form .rows { display: flex; flex-direction: column; gap: 2px; }
+.alien-sun .roll-form .row { display: flex; justify-content: space-between; align-items: center; padding: 3px 8px; background: rgba(110, 31, 26, .25); }
+.alien-sun .roll-form .row:nth-child(even) { background: rgba(255, 255, 255, .06); }
+.alien-sun .roll-form .row .v { font-weight: bold; }
+.alien-sun .roll-form .row.input input, .alien-sun .roll-form .row.input select { width: 170px; text-align: right; }
+.alien-sun .roll-form .row.total { margin-top: 8px; background: var(--as-red); color: #fff; font-size: 16px; font-weight: bold; }
+.alien-sun .roll-form .hint { font-size: 11px; opacity: .7; margin: 6px 0 0; }
+
+/* ---------- Chat card ---------- */
+.alien-sun.roll-card { font-family: var(--as-mono); border: 1px solid #444; background: var(--as-panel); color: #ddd; padding: 6px; }
+.alien-sun.roll-card header { display: flex; flex-direction: column; align-items: center; }
+.alien-sun.roll-card .who { font-size: 11px; opacity: .7; }
+.alien-sun.roll-card h3 { margin: 0; border: 0; font-size: 16px; color: #fff; }
+.alien-sun.roll-card .attr, .alien-sun.roll-card .diff { font-size: 11px; opacity: .75; }
+.alien-sun.roll-card .numbers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin: 6px 0; }
+.alien-sun.roll-card .box { background: var(--as-panel-dark); text-align: center; padding: 2px; }
+.alien-sun.roll-card .cap { display: block; font-size: 10px; text-transform: uppercase; color: var(--as-gold); }
+.alien-sun.roll-card .big { font-size: 26px; font-weight: bold; color: #fff; }
+.alien-sun.roll-card .outcome { text-align: center; padding: 4px; font-weight: bold; background: #1f4d2b; color: #fff; }
+.alien-sun.roll-card.failure .outcome { background: var(--as-red); }
+.alien-sun.roll-card.critical .outcome { outline: 2px solid var(--as-gold); }
+.alien-sun.roll-card .fumble { text-align: center; color: #fff; background: #000; padding: 3px; margin-top: 3px; font-weight: bold; }
+.alien-sun.roll-card .breakdown { margin-top: 4px; font-size: 11px; }
+.alien-sun.roll-card .breakdown ul { list-style: none; margin: 2px 0 0; padding: 0; }
+.alien-sun.roll-card .breakdown li { display: flex; justify-content: space-between; }
+.alien-sun.roll-card .apply { margin-top: 6px; }
+.alien-sun.roll-card .apply button { width: 100%; }

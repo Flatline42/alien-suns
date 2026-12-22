@@ -1,17 +1,41 @@
 {
   "id": "alien-sun",
   "title": "Alien Sun",
-  "description": "Custom RPG system for Alien Sun.",
+  "description": "Alien Suns: a custom sci-fi RPG system. Percentile skill checks, attribute DMs, stress and injuries.",
   "version": "0.0.1",
-  "compatibility": { "minimum": "14", "verified": "14" },
-  "authors": [{ "name": "flatline42" }],
-  "esmodules": ["module/alien-sun.mjs"],
-  "styles": ["styles/alien-sun.css"],
-  "languages": [{ "lang": "en", "name": "English", "path": "lang/en.json" }],
-  "documentTypes": {
-    "Actor": { "character": {}, "npc": {} },
-    "Item": { "item": {} }
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
   },
-  "grid": { "distance": 5, "units": "ft" },
-  "primaryTokenAttribute": "health"
+  "authors": [
+    {
+      "name": "flatline42"
+    }
+  ],
+  "esmodules": [
+    "module/alien-sun.mjs"
+  ],
+  "styles": [
+    "styles/alien-sun.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {},
+      "npc": {}
+    },
+    "Item": {
+      "skill": {}
+    }
+  },
+  "grid": {
+    "distance": 5,
+    "units": "ft"
+  }
 }

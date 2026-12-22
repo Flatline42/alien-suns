@@ -1,0 +1,118 @@
+<div class="sheet-body">
+
+  {{!-- Top bar: identity and the status tracks --}}
+  <header class="sheet-header">
+    <img class="portrait" src="{{document.img}}" data-edit="img" data-action="editImage" alt="{{document.name}}">
+    <div class="identity">
+      <label class="tiny">{{localize "ALIENSUN.Header.Subject"}}</label>
+      <input class="name" type="text" name="name" value="{{document.name}}" placeholder="{{localize 'ALIENSUN.Header.Subject'}}">
+      <label class="tiny">{{localize "ALIENSUN.Header.Alias"}}</label>
+      <input type="text" name="system.bio.alias" value="{{system.bio.alias}}">
+    </div>
+    <div class="dossier">
+      <div class="dossier-title">{{localize "ALIENSUN.Header.Dossier"}}</div>
+      <div class="dossier-grid">
+        <label>{{localize "ALIENSUN.Bio.vocation"}}<input type="text" name="system.bio.vocation" value="{{system.bio.vocation}}"></label>
+        <label>{{localize "ALIENSUN.Bio.height"}}<input type="text" name="system.bio.height" value="{{system.bio.height}}"></label>
+        <label>{{localize "ALIENSUN.Bio.homeworld"}}<input type="text" name="system.bio.homeworld" value="{{system.bio.homeworld}}"></label>
+        <label>{{localize "ALIENSUN.Bio.weight"}}<input type="text" name="system.bio.weight" value="{{system.bio.weight}}"></label>
+        <label>{{localize "ALIENSUN.Bio.ethnicity"}}<input type="text" name="system.bio.ethnicity" value="{{system.bio.ethnicity}}"></label>
+        <label>{{localize "ALIENSUN.Bio.hairColor"}}<input type="text" name="system.bio.hairColor" value="{{system.bio.hairColor}}"></label>
+        <label>{{localize "ALIENSUN.Bio.eyes"}}<input type="text" name="system.bio.eyes" value="{{system.bio.eyes}}"></label>
+        <label>{{localize "ALIENSUN.Bio.hairStyle"}}<input type="text" name="system.bio.hairStyle" value="{{system.bio.hairStyle}}"></label>
+      </div>
+    </div>
+    <div class="tracks">
+      <div class="track stress cat-{{system.stressTier.key}}">
+        <label>{{localize "ALIENSUN.Track.Stress"}}</label>
+        <input type="number" name="system.stress.value" value="{{system.stress.value}}" min="0">
+        <span class="track-label">{{stressLabel}}</span>
+      </div>
+      <div class="track">
+        <label>{{localize "ALIENSUN.Track.Heat"}}</label>
+        <input type="number" name="system.heat" value="{{system.heat}}" min="0">
+      </div>
+      <div class="track">
+        <label>{{localize "ALIENSUN.Track.Fame"}}</label>
+        <input type="number" name="system.fame" value="{{system.fame}}">
+      </div>
+      <div class="track pain">
+        <label>{{localize "ALIENSUN.Roll.Pain"}}</label>
+        <span class="track-value">{{system.pain}}</span>
+      </div>
+    </div>
+  </header>
+
+  {{!-- Talent and stress modifier --}}
+  <section class="talent-row">
+    <div class="talent">
+      <h3>{{localize "ALIENSUN.Header.Talent"}}</h3>
+      <input type="text" name="system.talent.name" value="{{system.talent.name}}" placeholder="{{localize 'ALIENSUN.Header.Talent'}}">
+      <input type="text" name="system.talent.notes" value="{{system.talent.notes}}" placeholder="{{localize 'ALIENSUN.Header.Notes'}}">
+    </div>
+    <div class="modifier">
+      <h3>{{localize "ALIENSUN.Header.StressModifier"}}</h3>
+      <input type="text" name="system.stressModifier.name" value="{{system.stressModifier.name}}" placeholder="{{localize 'ALIENSUN.Header.StressModifier'}}">
+      <input type="text" name="system.stressModifier.notes" value="{{system.stressModifier.notes}}" placeholder="{{localize 'ALIENSUN.Header.Notes'}}">
+    </div>
+  </section>
+
+  {{!-- Four columns: each group has its stats, then its skills --}}
+  <div class="columns">
+    {{#each groups as |group|}}
+    <div class="column {{group.key}}">
+
+      <section class="stats">
+        <h2>{{group.label}} {{localize "ALIENSUN.Header.Stats"}}</h2>
+        <table>
+          <thead>
+            <tr><th>{{localize "ALIENSUN.Col.Stat"}}</th><th>{{localize "ALIENSUN.Col.Roll"}}</th><th>{{localize "ALIENSUN.Col.Active"}}</th><th>{{localize "ALIENSUN.Col.DM"}}</th><th>{{localize "ALIENSUN.Col.Descriptor"}}</th></tr>
+          </thead>
+          <tbody>
+            {{#each group.attributes as |attr|}}
+            <tr class="attribute {{#if attr.derived}}derived{{/if}}">
+              <td class="abbr"><a data-action="rollAttribute" data-attribute="{{attr.key}}" data-tooltip="ALIENSUN.Roll.ClickToRoll">{{attr.abbr}}</a></td>
+              <td class="value">
+                {{#if attr.derived}}<span class="muted">&mdash;</span>
+                {{else}}<input type="number" name="system.attributes.{{attr.key}}.value" value="{{attr.value}}" min="0">{{/if}}
+              </td>
+              <td class="active {{#if attr.changed}}changed{{/if}}">{{attr.active}}</td>
+              <td class="dm">{{attr.dmLabel}}</td>
+              <td class="descriptor">{{attr.label}}{{#if attr.spendable}}{{#if attr.spent}} <span class="spent" data-tooltip="ALIENSUN.Roll.Spent">(&minus;{{attr.spent}})</span>{{/if}}{{/if}}</td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </section>
+
+      <section class="skills">
+        <h2>{{group.label}} {{localize "ALIENSUN.Header.Skills"}}
+          <a class="add-skill" data-action="addSkill" data-category="{{group.key}}" data-tooltip="ALIENSUN.Skill.Add"><i class="fa-solid fa-plus"></i></a>
+        </h2>
+        <table>
+          <thead>
+            <tr><th>{{localize "ALIENSUN.Col.Skill"}}</th><th>{{localize "ALIENSUN.Col.Mod"}}</th><th>{{localize "ALIENSUN.Col.DM"}}</th><th>{{localize "ALIENSUN.Col.Level"}}</th><th>{{localize "ALIENSUN.Col.Rating"}}</th><th></th></tr>
+          </thead>
+          <tbody>
+            {{#each group.skills as |skill|}}
+            <tr class="skill" data-item-id="{{skill.id}}">
+              <td class="name"><a data-action="rollSkill" data-tooltip="ALIENSUN.Roll.ClickToRoll">{{skill.name}}</a></td>
+              <td class="mod">{{skill.attribute}}</td>
+              <td class="dm">{{skill.dmLabel}}</td>
+              <td class="level"><input type="number" data-skill-level="{{skill.id}}" value="{{skill.level}}" min="0"></td>
+              <td class="rating">{{skill.rating}}</td>
+              <td class="row-actions">
+                <a data-action="editSkill" data-tooltip="ALIENSUN.Skill.Edit"><i class="fa-solid fa-pen-to-square"></i></a>
+                <a data-action="deleteSkill" data-tooltip="ALIENSUN.Skill.Delete"><i class="fa-solid fa-trash"></i></a>
+              </td>
+            </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </section>
+
+    </div>
+    {{/each}}
+  </div>
+
+</div>
