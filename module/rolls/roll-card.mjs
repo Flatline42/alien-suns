@@ -2,49 +2,70 @@ import {stressTier} from "./engine.mjs";
 
 const {renderTemplate} = foundry.applications.handlebars;
 const FLAG = "alien-suns";
+const TEMPLATE = "systems/alien-suns/templates/chat/roll-card.hbs";
+
+const signed = n => (n > 0 ? `+${n}` : `${n}`);
+const t = key => game.i18n.localize(key);
 
 /** Build the template context for a roll card from stored flag data. */
 function cardContext(data, applied = {}) {
-  const {result, target, roll} = data;
-  const stressApplied = !!applied.stress;
+  const {result, target} = data;
+  const parts = [];
+  if ( target.mode === "opposed" ) {
+    parts.push({label: t("ALIENSUN.Roll.OpposedBase"), value: target.opposedBase});
+    parts.push({label: t(data.isSkill ? "ALIENSUN.Roll.Skill" : "ALIENSUN.Roll.Attribute"), value: target.base});
+    parts.push({label: t("ALIENSUN.Roll.Opposing"), value: -target.opposing});
+  } else {
+    parts.push({label: t(data.isSkill ? "ALIENSUN.Roll.Skill" : "ALIENSUN.Roll.Attribute"), value: target.base, always: true});
+    parts.push({label: t("ALIENSUN.Roll.DM"), value: target.dm});
+    parts.push({label: t("ALIENSUN.Roll.Difficulty"), value: target.difficulty});
+  }
+  parts.push({label: t("ALIENSUN.Roll.Mods"), value: target.modifiers});
+  parts.push({label: t("ALIENSUN.Roll.Spent"), value: target.spend});
+  parts.push({label: t("ALIENSUN.Roll.Pain"), value: -target.pain});
+
+  const brk = result.break;
+  let breakText = "";
+  if ( brk.automatic ) breakText = t("ALIENSUN.Break.Automatic");
+  else if ( brk.byStress ) breakText = game.i18n.format("ALIENSUN.Break.ByStress", {value: Math.max(...brk.dice)});
+  if ( brk.forcesFailure ) breakText += ` ${t("ALIENSUN.Break.Fails")}`;
+
   return {
     ...data,
-    resultLabel: game.i18n.localize(`ALIENSUN.Result.${result.key}`),
+    resultLabel: t(`ALIENSUN.Result.${result.key}`),
     success: result.success,
     critical: !!result.critical,
-    fumble: result.fumble,
-    fumbleLabel: result.fumble ? game.i18n.localize(`ALIENSUN.Fumble.${result.fumble}`) : "",
-    margin: `${result.margin > 0 ? "+" : ""}${result.margin}`,
-    roll,
-    target,
-    targetParts: [
-      {label: game.i18n.localize(data.isSkill ? "ALIENSUN.Roll.Skill" : "ALIENSUN.Roll.Attribute"), value: target.base},
-      {label: game.i18n.localize("ALIENSUN.Roll.DM"), value: target.dm},
-      {label: game.i18n.localize("ALIENSUN.Roll.Difficulty"), value: target.difficulty},
-      {label: game.i18n.localize("ALIENSUN.Roll.Mods"), value: target.modifiers},
-      {label: game.i18n.localize("ALIENSUN.Roll.Spent"), value: target.spend},
-      {label: game.i18n.localize("ALIENSUN.Roll.Pain"), value: -target.pain}
-    ].filter(p => p.value !== 0 || p.label === game.i18n.localize(data.isSkill ? "ALIENSUN.Roll.Skill" : "ALIENSUN.Roll.Attribute")),
+    margin: signed(result.margin),
+    modeLabel: target.mode === "opposed" ? t("ALIENSUN.Roll.ModeOpposed") : data.difficultyLabel,
+    targetParts: parts.filter(p => p.always || p.value !== 0),
+    d100: result.d100,
+    finalRoll: result.roll,
+    hasStressDice: result.stressDice.length > 0,
+    stressDiceText: result.stressDice.join(" + "),
+    stressSum: result.stressSum,
+    break: brk.triggered ? {text: breakText.trim(), automatic: brk.automatic} : null,
+    spent: data.spent ? {abbr: data.attributeAbbr, points: data.spent, before: data.attributeBefore, after: data.attributeBefore - data.spent} : null,
     stress: result.stress ? {
       delta: result.stress,
-      label: `${result.stress > 0 ? "+" : ""}${result.stress}`,
+      label: signed(result.stress),
       gain: result.stress > 0,
-      applied: stressApplied
+      applied: !!applied.stress
     } : null
   };
 }
 
-/**
- * Post the roll result as a chat message with apply buttons.
- */
-export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spendDetail, marked = false}) {
+/** Post the roll result as a chat message with apply buttons. */
+export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, attributeBefore, marked = false}) {
   const data = {
-    actorUuid: actor.uuid, actorName: actor.name, label, attributeKey, isSkill, difficulty, spendDetail,
-    attributeLabel: game.i18n.localize(`ALIENSUN.AttributeAbbr.${attributeKey}`),
-    difficultyLabel: game.i18n.localize(`ALIENSUN.Difficulty.${difficulty}`),
-    result, target, roll: roll.total, marked
+    actorUuid: actor.uuid, actorName: actor.name, label, attributeKey, isSkill, difficulty, marked,
+    attributeLabel: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
+    attributeAbbr: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
+    attributeBefore,
+    difficultyLabel: t(`ALIENSUN.Difficulty.${difficulty}`),
+    spent: target.spend,
+    result, target
   };
-  const content = await renderTemplate("systems/alien-suns/templates/chat/roll-card.hbs", cardContext(data));
+  const content = await renderTemplate(TEMPLATE, cardContext(data));
   const chatData = ChatMessage.applyMode({
     speaker: ChatMessage.getSpeaker({actor}),
     rolls: [roll],
@@ -57,9 +78,9 @@ export async function postRollCard({actor, roll, result, target, label, attribut
 
 /** Re-render a card's content after a button has been used. */
 async function refreshCard(message) {
-  const flags = message.getFlag(FLAG, "card");
+  const data = message.getFlag(FLAG, "card");
   const applied = message.getFlag(FLAG, "applied") ?? {};
-  const content = await renderTemplate("systems/alien-suns/templates/chat/roll-card.hbs", cardContext(flags, applied));
+  const content = await renderTemplate(TEMPLATE, cardContext(data, applied));
   return message.update({content});
 }
 
@@ -69,14 +90,12 @@ async function onApplyStress(message, button) {
   const applied = message.getFlag(FLAG, "applied") ?? {};
   if ( applied.stress ) return;
   const actor = await fromUuid(data.actorUuid);
-  if ( !actor?.isOwner ) {
-    return ui.notifications.warn(game.i18n.localize("ALIENSUN.Roll.NotOwner"));
-  }
+  if ( !actor?.isOwner ) return ui.notifications.warn(t("ALIENSUN.Roll.NotOwner"));
   button.disabled = true;
-  const value = await actor.applyStress(data.result.stress);
   const delta = data.result.stress;
+  const value = await actor.applyStress(delta);
   ui.notifications.info(game.i18n.format("ALIENSUN.Roll.StressApplied", {
-    name: actor.name, delta: `${delta > 0 ? "+" : ""}${delta}`, value, tier: stressTier(value).key
+    name: actor.name, delta: signed(delta), value, tier: stressTier(value).key
   }));
   // The author or a GM can update the message. If neither, the actor update above still stands.
   if ( message.canUserModify(game.user, "update") ) {

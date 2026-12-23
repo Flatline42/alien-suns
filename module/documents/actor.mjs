@@ -1,6 +1,7 @@
 import {STARTER_SKILLS} from "../config/rules.mjs";
 import {performCheck} from "../rolls/check.mjs";
-import {rollAdvancement} from "../rolls/advancement.mjs";
+import {rollAdvancement, rollRecovery} from "../rolls/advancement.mjs";
+import {STORED_ATTRIBUTES} from "../config/rules.mjs";
 
 /** The Alien Suns Actor document. */
 export default class AlienSunActor extends Actor {
@@ -40,6 +41,16 @@ export default class AlienSunActor extends Actor {
     return rollAdvancement(this);
   }
 
+  /** Roll recovery for every depleted attribute. */
+  rollAttributeRecovery() {
+    return rollRecovery(this);
+  }
+
+  /** Keys of attributes with depleted points. */
+  get depletedAttributes() {
+    return STORED_ATTRIBUTES.filter(k => this.system.attributes[k].spent > 0);
+  }
+
   /**
    * Add (or, with a negative number, remove) stress. Stress cannot go below zero.
    * @param {number} delta
@@ -52,7 +63,7 @@ export default class AlienSunActor extends Actor {
   }
 
   /**
-   * Spend points of a spendable attribute (Intuition, Conviction). Spent points stay depleted until restored by XP.
+   * Spend points of an attribute as a bonus to a roll. Spent points stay depleted until recovered.
    * @param {string} key
    * @param {number} points
    */

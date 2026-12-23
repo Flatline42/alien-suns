@@ -1,6 +1,7 @@
 /**
- * Alien Suns rules tables. Pure data and functions: no Foundry globals, so it can be unit-tested in Node.
- * Source of truth: the rulebook ("PLAYER CHARGEN.md"). Where the spreadsheet differs, the rulebook wins.
+ * Alien Suns rules tables. Pure data: no Foundry globals, so it can be unit-tested in Node.
+ * Source of truth for rolls: "Actions.pdf" (Alien Suns Preliminary Rule Book, "How Actions Work" and "Action Rules").
+ * Anything marked ASSUMPTION is a gap in that document, awaiting the rules author.
  */
 
 /** Attribute groups, in sheet order. */
@@ -21,8 +22,8 @@ export const ATTRIBUTES = {
   int: {abbr: "INT", group: "mental"},
   rec: {abbr: "REC", group: "mental"},
   ged: {abbr: "GED", group: "mental"},
-  intu: {abbr: "INTU", group: "mental", spendable: true},
-  conv: {abbr: "CONV", group: "mental", spendable: true},
+  intu: {abbr: "INTU", group: "mental"},
+  conv: {abbr: "CONV", group: "mental"},
   emp: {abbr: "EMP", group: "social"},
   risk: {abbr: "RISK", group: "social"},
   comp: {abbr: "COMP", group: "social"},
@@ -38,72 +39,80 @@ export const ATTRIBUTES = {
 /** Rolled (stored) attributes, i.e. everything that is not derived. */
 export const STORED_ATTRIBUTES = Object.keys(ATTRIBUTES).filter(k => !ATTRIBUTES[k].derived);
 
-/** Difficulty levels. Rulebook: "Determining Difficulty". */
+/** Difficulty levels. "Difficulty Levels" table. */
 export const DIFFICULTIES = [
-  {key: "obvious", mod: 15},
-  {key: "simple", mod: 10},
-  {key: "easy", mod: 5},
+  {key: "obvious", mod: 30},
+  {key: "simple", mod: 20},
+  {key: "easy", mod: 10},
   {key: "routine", mod: 0},
   {key: "difficult", mod: -10},
-  {key: "challenging", mod: -15},
-  {key: "hard", mod: -20},
-  {key: "impossible", mod: -25},
-  {key: "hopeless", mod: -30},
-  {key: "dismal", mod: -35},
-  {key: "desperate", mod: -40},
-  {key: "despairing", mod: -50}
+  {key: "challenging", mod: -20},
+  {key: "hard", mod: -30},
+  {key: "impossible", mod: -40},
+  {key: "hopeless", mod: -50},
+  {key: "dismal", mod: -60},
+  {key: "desperate", mod: -70},
+  {key: "hailMary", mod: -80}
 ];
 
 export const DEFAULT_DIFFICULTY = "routine";
 
+/** Opposed rolls: target number = OPPOSED_BASE + (your skill - their skill). No difficulty applies. */
+export const OPPOSED_BASE = 50;
+
 /**
- * Result tiers, ordered from best to worst. Rulebook: "Making the Roll".
+ * Result tiers, ordered from best to worst. "Roll Results" table.
  * Margin = target - roll. `min` is the lowest margin that falls in the tier.
  * `stress` is applied to the character (negative reduces stress).
- *
- * ASSUMPTIONS awaiting rules-author confirmation:
- *  - Margin 0-1 is not in the rulebook table. Treated as Marginal Success (a roll equal to the target succeeds).
- *  - Stress relief on good rolls (-1/-2/-3) is taken from the spreadsheet; the rulebook only lists stress gains.
+ * Damage by result is not part of this rule set; combat is a separate section.
  */
 export const RESULT_TIERS = [
-  {key: "legendarySuccess", min: 200, success: true, stress: -2, damage: "x1.50"},
-  {key: "incredibleSuccess", min: 41, success: true, stress: -2, damage: "x1.25"},
-  {key: "greatSuccess", min: 31, success: true, stress: -1, damage: "100%"},
-  {key: "goodSuccess", min: 21, success: true, stress: 0, damage: "75%"},
-  {key: "success", min: 11, success: true, stress: 0, damage: "50%"},
-  {key: "acceptableSuccess", min: 6, success: true, stress: 0, damage: "25%"},
-  {key: "marginalSuccess", min: 0, success: true, stress: 0, damage: "10%"},
-  {key: "softFail", min: -2, success: false, stress: 0},
-  {key: "nearMiss", min: -4, success: false, stress: 0},
-  {key: "marginalFailure", min: -9, success: false, stress: 0},
-  {key: "acceptableFailure", min: -19, success: false, stress: 0},
-  {key: "failure", min: -29, success: false, stress: 0},
-  {key: "badFailure", min: -39, success: false, stress: 1},
-  {key: "epicFailure", min: -199, success: false, stress: 2},
-  {key: "legendaryFailure", min: -Infinity, success: false, stress: 3, fumble: "maybe"}
+  {key: "legendarySuccess", min: 61, success: true, stress: -4},
+  {key: "greatSuccess", min: 41, success: true, stress: -3},
+  {key: "goodSuccess", min: 31, success: true, stress: -2},
+  {key: "success", min: 21, success: true, stress: -1},
+  {key: "acceptable", min: 11, success: true, stress: 0},
+  {key: "marginal", min: 6, success: true, stress: 0},
+  {key: "pyrrhicVictory", min: 0, success: true, stress: 0},
+  {key: "close", min: -2, success: false, stress: 0},
+  {key: "marginalFailure", min: -4, success: false, stress: 0},
+  {key: "acceptableFailure", min: -9, success: false, stress: 0},
+  {key: "failure", min: -19, success: false, stress: 0},
+  {key: "badFailure", min: -29, success: false, stress: 1},
+  {key: "epicFailure", min: -39, success: false, stress: 2},
+  {key: "legendaryFailure", min: -59, success: false, stress: 3},
+  {key: "catastrophicFailure", min: -Infinity, success: false, stress: 4}
 ];
 
-/** Natural 01 and natural 100 override the margin. */
-export const CRITICAL_SUCCESS = {key: "criticalSuccess", success: true, stress: -3, damage: "x2", critical: true};
-/** Stress for a natural 100 is not defined by the rulebook; fumble is flagged instead. */
-export const CRITICAL_FAILURE = {key: "criticalFailure", success: false, stress: 0, critical: true, fumble: "required"};
-
-/** Stress tiers. ASSUMPTION: thresholds from the spreadsheet; the rulebook says "10+ adds a die". Pending. */
-export const STRESS_TIERS = [
-  {key: "cat1", max: 10, dice: 0},
-  {key: "cat2", max: 30, dice: 1},
-  {key: "cat3", max: 50, dice: 2},
-  {key: "cat4", max: 80, dice: 3},
-  {key: "cat5", max: Infinity, dice: 4}
-];
+/** A natural 01 (the D100 alone, before any modifiers) always succeeds. */
+export const CRITICAL_SUCCESS = {key: "criticalSuccess", success: true, stress: -5, critical: true};
+/** A natural 100 always fails and is an automatic Break. */
+export const CRITICAL_FAILURE = {key: "criticalFailure", success: false, stress: 0, critical: true};
+/** The result when a stress Break forces the roll to fail. */
+export const BROKEN_FAILURE = {key: "brokenFailure", success: false, stress: 0};
 
 /**
- * Skill advancement. Skills marked for improvement (usually after a failed use) each gain this die in percent
- * when the player rolls improvements. PLACEHOLDER: the rules author has yet to confirm the exact procedure.
+ * Stress categories: how many stress dice are rolled, and which die faces cause a Break.
+ * Stress dice are D10s subtracted from the D100.
+ * A stress die showing `breakMin` or higher triggers a Break; if `failsOnBreak`, the roll also fails.
+ * ASSUMPTION: the stress thresholds (max) are the spreadsheet's. The rulebook does not give them yet.
  */
-export const ADVANCEMENT_DIE = "1d4";
+export const STRESS_TIERS = [
+  {key: "cat1", max: 10, dice: 0, breakMin: null, failsOnBreak: false},
+  {key: "cat2", max: 30, dice: 1, breakMin: 10, failsOnBreak: false},
+  {key: "cat3", max: 50, dice: 2, breakMin: 9, failsOnBreak: true},
+  {key: "cat4", max: 80, dice: 3, breakMin: 8, failsOnBreak: true},
+  {key: "cat5", max: Infinity, dice: 4, breakMin: 7, failsOnBreak: true}
+];
 
-/** Highest a skill can go. Confirmed by the rules author. */
+/** "Spending Attributes": points per roll, at 1 point per +1 DM. */
+export const SPEND_MAX_PER_ROLL = 10;
+
+/** Dice for "Getting Better". Skills add the INT DM; attribute recovery does not. */
+export const ADVANCEMENT_DIE = "1d4";
+export const RECOVERY_DIE = "1d4";
+
+/** Highest a skill can go. */
 export const SKILL_MAX = 100;
 
 /** Skill categories (sheet columns). */

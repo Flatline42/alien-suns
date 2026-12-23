@@ -20,7 +20,8 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       editSkill: AlienSunActorSheet.#onEditSkill,
       toggleDeleteMode: AlienSunActorSheet.#onToggleDeleteMode,
       confirmDelete: AlienSunActorSheet.#onConfirmDelete,
-      rollAdvancement: AlienSunActorSheet.#onRollAdvancement
+      rollAdvancement: AlienSunActorSheet.#onRollAdvancement,
+      rollRecovery: AlienSunActorSheet.#onRollRecovery
     }
   };
 
@@ -50,7 +51,6 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
           abbr: ATTRIBUTES[key].abbr,
           label: game.i18n.localize(`ALIENSUN.Attribute.${key}`),
           derived: !!ATTRIBUTES[key].derived,
-          spendable: !!ATTRIBUTES[key].spendable,
           value: a.value, mod: a.mod, spent: a.spent ?? 0, active: a.active, dm: a.dm,
           dmLabel: a.dm > 0 ? `+${a.dm}` : `${a.dm}`,
           changed: a.active !== a.value
@@ -71,6 +71,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       })
     }));
     context.markedCount = skills.filter(s => s.system.marked).length;
+    context.depletedCount = actor.depletedAttributes.length;
     context.stressLabel = game.i18n.localize(`ALIENSUN.StressTier.${system.stressTier.key}`);
     return context;
   }
@@ -151,5 +152,10 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** Roll improvement for all marked skills. */
   static #onRollAdvancement() {
     return this.document.rollSkillAdvancement();
+  }
+
+  /** Roll recovery for all depleted attributes. */
+  static #onRollRecovery() {
+    return this.document.rollAttributeRecovery();
   }
 }

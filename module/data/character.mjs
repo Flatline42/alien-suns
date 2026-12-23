@@ -5,8 +5,8 @@ const {SchemaField, NumberField, StringField, HTMLField} = foundry.data.fields;
 
 /**
  * Data model shared by Character and NPC actors.
- * Stored attributes hold the rolled `value`, an ongoing `mod` (injuries, augments) and, for the two spendable
- * attributes, `spent` points that stay depleted until XP restores them.
+ * Stored attributes hold the rolled `value`, an ongoing `mod` (injuries, augments) and `spent` points that stay
+ * depleted until recovered.
  * Derived attributes (Build, Awareness) and all DMs are computed in prepareDerivedData.
  */
 export default class CharacterData extends foundry.abstract.TypeDataModel {
@@ -16,14 +16,12 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     const attributes = {};
     for ( const key of STORED_ATTRIBUTES ) {
-      const fields = {
+      attributes[key] = new SchemaField({
         value: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 50}),
-        mod: new NumberField({required: true, nullable: false, integer: true, initial: 0})
-      };
-      if ( ATTRIBUTES[key].spendable ) {
-        fields.spent = new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0});
-      }
-      attributes[key] = new SchemaField(fields);
+        mod: new NumberField({required: true, nullable: false, integer: true, initial: 0}),
+        // Points spent as a "Hail Mary" DM. Depleted until recovered. Any attribute can be spent.
+        spent: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
+      });
     }
     return {
       attributes: new SchemaField(attributes),
@@ -46,7 +44,7 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     const attrs = this.attributes;
     for ( const key of STORED_ATTRIBUTES ) {
       const a = attrs[key];
-      a.active = Math.max(0, a.value + a.mod - (a.spent ?? 0));
+      a.active = Math.max(0, a.value + a.mod - a.spent);
     }
     // Rulebook: Build = (STR + STA) - AGIL. Awareness = average of Optical, Audio, Smell/Taste and Tactile.
     attrs.bld = {derived: true, active: Math.max(0, attrs.str.active + attrs.sta.active - attrs.agil.active)};

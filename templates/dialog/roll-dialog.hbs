@@ -1,28 +1,48 @@
 <form class="roll-form">
   <h3 class="roll-title">{{localize "ALIENSUN.Roll.RollingFor" label=label name=actor.name}}</h3>
 
+  <div class="mode-toggle">
+    <label><input type="radio" name="mode" value="difficulty" checked> {{localize "ALIENSUN.Roll.ModeDifficulty"}}</label>
+    <label><input type="radio" name="mode" value="opposed"> {{localize "ALIENSUN.Roll.ModeOpposed"}}</label>
+  </div>
+
   <div class="rows">
     <div class="row"><span>{{#if isSkill}}{{localize "ALIENSUN.Roll.Skill"}}{{else}}{{localize "ALIENSUN.Roll.Attribute"}}{{/if}}</span><span class="v">{{base}}</span></div>
-    <div class="row"><span>{{localize "ALIENSUN.Roll.DM"}} ({{localize "ALIENSUN.Roll.AttributeValue" value=attributeValue}})</span><span class="v">{{#if (gt dm 0)}}+{{/if}}{{dm}}</span></div>
+    <div class="row" data-mode="difficulty"><span>{{localize "ALIENSUN.Roll.DM"}} ({{attributeAbbr}} {{attributeActive}})</span><span class="v">{{dmLabel}}</span></div>
     <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">&minus;{{pain}}</span></div>
 
-    <div class="row input">
+    <div class="row input" data-mode="difficulty">
       <label for="difficulty">{{localize "ALIENSUN.Roll.Difficulty"}}</label>
       <select id="difficulty" name="difficulty">
         {{#each difficulties}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
       </select>
     </div>
+    <div class="row input" data-mode="opposed" hidden>
+      <label for="opposing">{{localize "ALIENSUN.Roll.Opposing"}}</label>
+      <input id="opposing" type="number" name="opposing" value="0" min="0" step="1">
+    </div>
+    <p class="hint" data-mode="opposed" hidden>{{localize "ALIENSUN.Roll.OpposedHint"}}</p>
+
     <div class="row input">
       <label for="modifiers">{{localize "ALIENSUN.Roll.Mods"}}</label>
       <input id="modifiers" type="text" name="modifiers" placeholder="e.g. 5, -2" autocomplete="off">
     </div>
 
-    {{#each spendRows}}
-    <div class="row input">
-      <label for="spend-{{key}}">{{localize "ALIENSUN.Roll.Spend" label=label}} <span class="muted">(0&ndash;{{max}})</span></label>
-      <input id="spend-{{key}}" type="number" name="spend.{{key}}" value="0" min="0" max="{{max}}" step="1">
+    {{#if canSpend}}
+    <div class="row input spend">
+      <label for="spend">{{localize "ALIENSUN.Roll.Spend" abbr=attributeAbbr}} <span class="muted">(0&ndash;{{spendMax}})</span></label>
+      <input id="spend" type="number" name="spend" value="0" min="0" max="{{spendMax}}" step="1">
     </div>
-    {{/each}}
+    <p class="spend-preview" data-spend-preview></p>
+    {{/if}}
+
+    {{#if hasStressDice}}
+    <div class="row stress-info">
+      <span>{{localize "ALIENSUN.Roll.StressDice" tier=stressTierLabel}}</span>
+      <span class="v">&minus;{{stressDice}}d10</span>
+    </div>
+    <p class="hint">{{localize "ALIENSUN.Roll.StressBreak" min=stressBreakMin}}{{#if stressFails}} {{localize "ALIENSUN.Roll.StressBreakFails"}}{{/if}}</p>
+    {{/if}}
   </div>
 
   <div class="row total"><span>{{localize "ALIENSUN.Roll.Target"}}</span><span class="v" data-target>{{base}}</span></div>

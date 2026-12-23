@@ -2,18 +2,25 @@
   <header>
     <span class="who">{{actorName}}</span>
     <h3>{{label}} <span class="attr">({{attributeLabel}})</span></h3>
-    <span class="diff">{{difficultyLabel}}</span>
+    <span class="diff">{{modeLabel}}</span>
   </header>
 
   <div class="numbers">
     <div class="box"><span class="cap">{{localize "ALIENSUN.Roll.Target"}}</span><span class="big">{{target.total}}</span></div>
-    <div class="box"><span class="cap">{{localize "ALIENSUN.Roll.Result"}}</span><span class="big">{{roll}}</span></div>
+    <div class="box"><span class="cap">{{localize "ALIENSUN.Roll.Result"}}</span><span class="big">{{finalRoll}}</span></div>
     <div class="box"><span class="cap">{{localize "ALIENSUN.Roll.Margin"}}</span><span class="big">{{margin}}</span></div>
   </div>
 
+  {{#if hasStressDice}}
+  <div class="stress-dice">
+    <i class="fa-solid fa-brain"></i> {{localize "ALIENSUN.Roll.StressDiceResult" d100=d100 dice=stressDiceText sum=stressSum}}
+  </div>
+  {{/if}}
+
   <div class="outcome">{{resultLabel}}</div>
+  {{#if break}}<div class="break {{#if break.automatic}}automatic{{/if}}"><i class="fa-solid fa-triangle-exclamation"></i> {{break.text}} {{localize "ALIENSUN.Break.Table"}}</div>{{/if}}
   {{#if marked}}<div class="marked-note"><i class="fa-solid fa-arrow-up"></i> {{localize "ALIENSUN.Advance.AutoMarked" label=label}}</div>{{/if}}
-  {{#if fumble}}<div class="fumble">{{fumbleLabel}}</div>{{/if}}
+  {{#if spent}}<div class="spent-note"><i class="fa-solid fa-heart-crack"></i> {{localize "ALIENSUN.Roll.SpentNote" abbr=spent.abbr points=spent.points before=spent.before after=spent.after}}</div>{{/if}}
 
   <details class="breakdown">
     <summary>{{localize "ALIENSUN.Roll.Breakdown"}}</summary>

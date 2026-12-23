@@ -62,6 +62,9 @@
     <button type="button" data-action="rollAdvancement" {{#unless markedCount}}disabled{{/unless}}>
       <i class="fa-solid fa-dice-d20"></i> {{localize "ALIENSUN.Advance.Button" count=markedCount}}
     </button>
+    <button type="button" data-action="rollRecovery" {{#unless depletedCount}}disabled{{/unless}}>
+      <i class="fa-solid fa-heart-pulse"></i> {{localize "ALIENSUN.Advance.RecoverButton" count=depletedCount}}
+    </button>
     <span class="hint">{{localize "ALIENSUN.Advance.Hint"}}</span>
   </section>
 
@@ -86,7 +89,7 @@
               </td>
               <td class="active {{#if attr.changed}}changed{{/if}}">{{attr.active}}</td>
               <td class="dm">{{attr.dmLabel}}</td>
-              <td class="descriptor">{{attr.label}}{{#if attr.spendable}}{{#if attr.spent}} <span class="spent" data-tooltip="ALIENSUN.Roll.Spent">(&minus;{{attr.spent}})</span>{{/if}}{{/if}}</td>
+              <td class="descriptor">{{attr.label}}{{#if attr.spent}} <span class="spent" data-tooltip="ALIENSUN.Roll.Depleted">(&minus;{{attr.spent}})</span>{{/if}}</td>
             </tr>
             {{/each}}
           </tbody>

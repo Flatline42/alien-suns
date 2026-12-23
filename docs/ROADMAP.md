@@ -2,7 +2,7 @@
 
 Status: **planning** (system skeleton only, no gameplay code yet)
 Target platform: Foundry VTT v14
-Rules source of truth: `PLAYER CHARGEN.md` (the rulebook draft). The character sheet spreadsheet (`AS CharSheet V0.6A WIP.xlsx`) is a reference for layout and the calculator only. Where the two disagree, the rulebook wins until the author says otherwise.
+Rules source of truth: `Actions.pdf` (Preliminary Rule Book, "How Actions Work" and "Action Rules") for rolls, and `PLAYER CHARGEN.md` for character generation. Where the two disagree, `Actions.pdf` wins. The character sheet spreadsheet is a reference for layout only.
 
 ---
 
@@ -20,32 +20,38 @@ Rules source of truth: `PLAYER CHARGEN.md` (the rulebook draft). The character s
 
 | Topic | Decision |
 |---|---|
-| Rules authority | Rulebook over spreadsheet (spreadsheet is a layout and calculator reference) |
-| Build | `(STR + STA) - AGIL` |
-| Difficulty scale | Rulebook table, Obvious +15 down to Despairing -50, chosen from a dropdown. No situational-modifier checklist for now. |
-| Result tiers | Rulebook "Making the Roll" table |
-| Quality and Condition DMs | Rulebook tables (steps of 10, -50 to +50) |
-| Roll | Real Foundry `1d100`, roll at or under the target. Natural 01 is a critical success. Natural 100 is a critical failure, flagged for a fumble (fumble table plugs in later). No "roll criticals" toggle. |
-| Target number | base + attribute DM + difficulty + modifiers + Intuition/Conviction spend - pain |
-| Intuition / Conviction | Spent in the roll dialog before the roll, 1 point = +1 to target, no cap per roll. Spend is lost even on a failed roll. Depletes current value until XP restores it. Max stays fixed. Conviction only for Social and relevant Combat skills. |
-| Pain | Subtracts from the target number. Pain is 0 until injuries exist (Phase 3). |
+| Roll | Real Foundry `1d100`, roll at or under the target. A natural 01 (the D100 alone) always succeeds. A natural 100 always fails and is an automatic Break. |
+| Target number (difficulty roll) | skill level + attribute DM + difficulty + modifiers + spent points - pain. For an attribute check the attribute's score replaces the skill level. |
+| Target number (opposed roll) | 50 + your skill - their skill, + modifiers + spent points - pain. No attribute DM and no difficulty. Chosen from a toggle in the roll dialog. |
+| Difficulty scale | Obvious +30 down to Hail Mary -80 (12 levels), chosen from a dropdown. No situational-modifier checklist for now. |
+| Attribute DMs | "Attribute DMs" table in `Actions.pdf` (100 is +11, 116-120 is +15, over 120 is +20). |
+| Result tiers | "Roll Results" table: margin 0-5 is Pyrrhic Victory up to Legendary Success at 61+, and Catastrophic Failure at -60 or worse. Successes reduce stress (-1 to -5), failures add it (+1 to +4). |
+| Stress dice | D10s subtracted from the D100: CAT-2 1 die (Break on a 10), CAT-3 2 dice (9-10), CAT-4 3 dice (8-10), CAT-5 4 dice (7-10). From CAT-3 a Break also fails the roll. Natural 01 / 100 are judged on the D100 alone. |
+| Stress thresholds | CAT-1 up to 10, CAT-2 to 30, CAT-3 to 50, CAT-4 to 80, CAT-5 above that. From the spreadsheet; not in the rulebook yet. |
+| Spending attributes | Skill rolls only. The skill's linked attribute is spent: 1 point for +1, up to 10 per roll, before the roll. It stays depleted until recovered. The dialog shows the attribute before and after. |
+| Attribute recovery | Roll 1D4 against the depleted amount. A roll above it restores the attribute and adds the whole roll. |
+| Skill improvement | A failed skill check marks the skill automatically. Rolling improvements adds 1D4 + INT DM (never below 0), cap 100, and clears the mark. |
+| Pain | Still applies to rolls (subtracts from the target). 0 until injuries exist (Phase 3). The math is not yet written. |
 | Roll UI | Clicking any skill or attribute opens a roll dialog (modelled on Cyberpunk Red). A chat card shows the result. |
-| Chat card buttons | Apply buttons on the card. Stress goes to the rolling character, and is live in the first pass. Damage (targeted token, else a picker; possibly GM-only) and Pain come with their phases. Good rolls reduce stress. |
+| Chat card buttons | Apply buttons on the card. Stress goes to the rolling character, and is live in the first pass. Damage and Pain come with their phases. |
 | Skills | Closed list, modelled as owned Items (attribute link, level). The full list is pending from the author, so the spreadsheet's skills are a proof of concept. |
-| Framework | ApplicationV2 for every window, `TypeDataModel` for data, no legacy patterns. Future-proof choices are called out as we make them. |
-| Look and feel | Close to the spreadsheet (colors, layout, artist's icons). Tune later with the designer. |
-| Scope of first pass | Character sheet and skill checks only. No equipment. |
-| Repository | Separate git repo rooted at the system folder |
+| Framework | ApplicationV2 for every window, `TypeDataModel` for data, no legacy patterns. |
+| Look and feel | Close to the spreadsheet (colors, layout, the designer's icons). Tune later with the designer. |
+| Scope of first pass | Character sheet and skill checks only. No equipment. Damage and combat rules are a separate section, not yet written. |
+| Repository | Separate git repo rooted at the system folder. System id `alien-suns`. |
 
 ## Open questions (waiting on the rules author)
 
-- Result tiers: the rulebook table and the firearm-hit table use different tier names and multipliers. Which is canonical for damage?
-- Does stress of 10+ add a penalty die to every roll (rulebook), or do the CAT tiers at 10/30/50/80/100 apply (spreadsheet)?
-- Do injuries reduce the affected attribute permanently, or only location HP?
-- Stress reduction on good rolls: exact amounts (spreadsheet has -1 to -3). Not in the rulebook yet.
+- Break Reaction table (Chapter 8). A stress Break and a Critical Failure currently just flag the card.
+- Does a natural 01 still succeed when a stress Break would otherwise fail the roll? (Built: yes.)
+- Is "spend at any time" really before the roll only? (Built: before the roll.)
+- Can the INT DM improvement ever be below 1? (Built: never below 0.)
+- Is attribute recovery 1D4 with no INT DM? (Built: yes.)
+- Do injuries lower attributes or only location HP?
+- How does pain reduce a roll, exactly?
+- Stress category thresholds (spreadsheet values in use).
 - Full skill list, with each skill's linked attribute.
-- Initiative: implement the Freeze/Flee/Fight table in Foundry's combat tracker?
-- Who may apply damage: targeted token, picker, GM-only?
+- Damage, combat, initiative and weapons rules. Weapons are measured in mm, with 1mm being about 1 point of damage (`message.txt`).
 
 ---
 

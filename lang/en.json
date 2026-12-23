@@ -75,37 +75,34 @@
       "hopeless": "Hopeless",
       "dismal": "Dismal",
       "desperate": "Desperate",
-      "despairing": "Despairing"
+      "hailMary": "Hail Mary"
     },
     "Result": {
-      "criticalSuccess": "Critical Success / Critical Hit (x2 damage)",
-      "legendarySuccess": "Legendary Success / Exact Hit (x1.50 damage)",
-      "incredibleSuccess": "Incredible Success / Precise Hit (x1.25 damage)",
-      "greatSuccess": "Great Success / Direct Hit (100% damage)",
-      "goodSuccess": "Good Success / Solid Hit (75% damage)",
-      "success": "Success / Hit (50% damage)",
-      "acceptableSuccess": "Acceptable Success / Nick (25% damage)",
-      "marginalSuccess": "Marginal Success / Graze (10% damage)",
-      "softFail": "Soft Fail",
-      "nearMiss": "Near Miss",
+      "criticalSuccess": "Critical Success",
+      "legendarySuccess": "Legendary Success",
+      "greatSuccess": "Great Success",
+      "goodSuccess": "Good Success",
+      "success": "Success",
+      "acceptable": "Acceptable",
+      "marginal": "Marginal",
+      "pyrrhicVictory": "Pyrrhic Victory",
+      "close": "Close",
       "marginalFailure": "Marginal Failure",
       "acceptableFailure": "Acceptable Failure",
       "failure": "Failure",
       "badFailure": "Bad Failure",
       "epicFailure": "Epic Failure",
       "legendaryFailure": "Legendary Failure",
-      "criticalFailure": "Critical Failure"
-    },
-    "Fumble": {
-      "required": "FUMBLE: a fumble roll is required.",
-      "maybe": "This result may require a fumble roll."
+      "catastrophicFailure": "Catastrophic Failure",
+      "criticalFailure": "Critical Failure",
+      "brokenFailure": "Broken: the roll fails"
     },
     "StressTier": {
-      "cat1": "CAT-1: 0 dice",
-      "cat2": "CAT-2: 1 die",
-      "cat3": "CAT-3: 2 dice",
-      "cat4": "CAT-4: 3 dice",
-      "cat5": "CAT-5: 4 dice / Breaking Point"
+      "cat1": "CAT-1: no stress dice",
+      "cat2": "CAT-2: 1 stress die",
+      "cat3": "CAT-3: 2 stress dice",
+      "cat4": "CAT-4: 3 stress dice",
+      "cat5": "CAT-5: 4 stress dice"
     },
     "Rating": {
       "unqualified": "Unqualified",
@@ -190,20 +187,47 @@
       "Margin": "Margin",
       "Breakdown": "Target breakdown",
       "ClickToRoll": "Click to roll",
-      "Spend": "Spend {label}",
-      "SpendHint": "Each point spent adds +1 to the target and stays depleted until restored by XP, whatever the result.",
+      "Spend": "Spend {abbr} (Hail Mary)",
+      "SpendHint": "Each point spent is +1 to the target, up to 10 per roll. It permanently depletes the attribute until you recover it, whatever the result.",
       "ApplyStress": "Apply stress {delta}",
       "StressDone": "Stress {delta} applied",
       "StressApplied": "{name}: stress {delta} (now {value}, {tier}).",
-      "NotOwner": "Only the character's owner can apply this."
+      "NotOwner": "Only the character's owner can apply this.",
+      "ModeDifficulty": "Difficulty",
+      "ModeOpposed": "Opposed",
+      "Opposing": "Opposing skill",
+      "OpposedBase": "Opposed base",
+      "OpposedHint": "Target = 50 + your skill - their skill. No attribute DM or difficulty applies.",
+      "SpendNone": "{abbr} stays at {active}.",
+      "SpendPreview": "{abbr} {before} → {after} (DM {dmBefore} → {dmAfter} afterwards). Depleted until recovered.",
+      "SpentNote": "Spent {points} {abbr}: {before} → {after}",
+      "Depleted": "Depleted until recovered",
+      "StressDice": "Stress dice ({tier})",
+      "StressBreak": "A stress die showing {min} or higher causes a Break.",
+      "StressBreakFails": "The roll also fails.",
+      "StressDiceResult": "d100 {d100} − stress dice ({dice} = {sum})"
     },
     "Advance": {
       "Button": "Roll improvements ({count} marked)",
-      "Hint": "Tick the arrow box on a skill (usually after failing it). Each marked skill improves when you roll.",
+      "Hint": "Failed skills are marked automatically. Roll improvements at the intervals the GM sets.",
       "MarkHint": "Mark for improvement",
       "Title": "Skill Improvement",
       "Die": "Each marked skill gains {die}%",
-      "AutoMarked": "{label} marked for improvement."
+      "AutoMarked": "{label} marked for improvement.",
+      "Rule": "Each marked skill gains {die} {dm} (INT DM), to a maximum of 100",
+      "RollDetail": "rolled {die}, INT DM {dm}",
+      "RecoverButton": "Recover attributes ({count} depleted)",
+      "RecoveryTitle": "Attribute Recovery",
+      "RecoveryRule": "Each depleted attribute recovers {die}. A roll above the depleted amount restores it and adds the whole roll.",
+      "RecoveryRoll": "rolled {die}",
+      "Depleted": "{n} depleted",
+      "Restored": "restored"
+    },
+    "Break": {
+      "Automatic": "BREAK! A natural 100 is an automatic Break.",
+      "ByStress": "BREAK! A stress die showed {value}.",
+      "Fails": "The roll fails.",
+      "Table": "Roll on the Break Reaction table (not yet implemented)."
     }
   }
 }

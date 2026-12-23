@@ -143,3 +143,21 @@
 }
 .column section.skills td.row-actions a { margin: 0; }
 .column section.skills td { height: 30px; }
+
+/* ---------- Roll dialog: modes, spend preview, stress ---------- */
+.alien-suns .roll-form [hidden] { display: none !important; }
+.alien-suns .roll-form .mode-toggle { display: flex; gap: 4px; margin-bottom: 6px; }
+.alien-suns .roll-form .mode-toggle label { flex: 1; text-align: center; padding: 4px; background: rgba(255, 255, 255, .08); cursor: pointer; border: 1px solid #555; }
+.alien-suns .roll-form .mode-toggle label:has(input:checked) { background: var(--as-red); color: #fff; border-color: var(--as-red); }
+.alien-suns .roll-form .mode-toggle input { display: none; }
+.alien-suns .roll-form .spend-preview { margin: 2px 0 4px; padding: 2px 8px; font: 12px var(--as-mono); opacity: .8; }
+.alien-suns .roll-form .spend-preview.depleting { color: #e66; opacity: 1; }
+.alien-suns .roll-form .row.stress-info { background: rgba(201, 168, 76, .2); }
+
+/* ---------- Roll card: stress dice, break, spend ---------- */
+.alien-suns.roll-card .stress-dice { text-align: center; font-size: 11px; margin-bottom: 4px; color: var(--as-gold); }
+.alien-suns.roll-card .break { margin-top: 3px; padding: 4px; text-align: center; font-size: 12px; font-weight: bold; background: #3a0d0d; color: #fff; border: 1px solid #c33; }
+.alien-suns.roll-card .break.automatic { background: #000; }
+.alien-suns.roll-card .spent-note { text-align: center; font-size: 11px; color: #e66; margin-top: 3px; }
+.alien-suns.roll-card .improvements small { display: block; opacity: .65; font-size: 10px; }
+.advancement-bar { flex-wrap: wrap; }

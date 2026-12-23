@@ -1,57 +1,57 @@
-import {ATTRIBUTES, SKILL_MAX} from "../config/rules.mjs";
+import {ATTRIBUTES, SKILL_MAX, SPEND_MAX_PER_ROLL} from "../config/rules.mjs";
 import {difficultyMod, resolveRoll, targetNumber} from "./engine.mjs";
 import {promptRollDialog} from "./roll-dialog.mjs";
 import {postRollCard} from "./roll-card.mjs";
 
 /**
- * Run a full check for an actor: prompt for options, spend points, roll 1d100, post the chat card.
+ * Run a full check for an actor: prompt for options, spend points, roll the D100 (plus any stress dice),
+ * resolve it and post the chat card.
  * @param {Actor} actor
  * @param {object} options
  * @param {string} [options.attributeKey]  Attribute check.
- * @param {Item} [options.skill]           Skill check (the linked attribute supplies the DM).
+ * @param {Item} [options.skill]           Skill check. The skill's linked attribute supplies the DM and is the
+ *                                         attribute that can be spent.
  */
 export async function performCheck(actor, {attributeKey, skill} = {}) {
   const isSkill = !!skill;
   const key = isSkill ? skill.system.attribute : attributeKey;
   const attr = actor.system.attributes[key];
-  const dm = attr.dm;
-  // Attribute check: the attribute itself is the base. Skill check: the skill level is the base.
+  const tier = actor.system.stressTier;
+  // Attribute check: the attribute's score takes the place of the skill level.
   const base = isSkill ? skill.system.level : attr.active;
   const label = isSkill ? skill.name : game.i18n.localize(`ALIENSUN.Attribute.${key}`);
 
-  // Intuition may be spent on skill rolls. Conviction only on Social or combat skills.
-  const spendable = {};
-  if ( isSkill ) {
-    spendable.intu = actor.system.attributes.intu.active;
-    if ( skill.system.category === "social" || skill.system.combat ) spendable.conv = actor.system.attributes.conv.active;
-  }
-
   const choice = await promptRollDialog({
-    actor, label, attributeKey: key, base, dm, pain: actor.pain, spendable, isSkill,
-    skillLevel: isSkill ? skill.system.level : null, attributeValue: attr.active
+    actor, label, attributeKey: key, attributeAbbr: ATTRIBUTES[key].abbr, base, dm: attr.dm, pain: actor.pain,
+    isSkill, attributeActive: attr.active, spendMax: isSkill ? Math.min(SPEND_MAX_PER_ROLL, attr.active) : 0,
+    stressDice: tier.dice, stressBreakMin: tier.breakMin, stressFails: tier.failsOnBreak,
+    stressTierLabel: game.i18n.localize(`ALIENSUN.StressTier.${tier.key}`)
   });
   if ( !choice ) return null;
 
-  const spend = Object.values(choice.spend).reduce((a, b) => a + b, 0);
+  const spend = isSkill ? choice.spend : 0;
   const target = targetNumber({
-    base, dm, difficulty: difficultyMod(choice.difficulty), modifiers: choice.modifiers, spend, pain: actor.pain
+    mode: choice.mode, base, dm: attr.dm, difficulty: difficultyMod(choice.difficulty), opposing: choice.opposing,
+    modifiers: choice.modifiers, spend, pain: actor.pain
   });
 
-  // Spent points are depleted before the roll and stay depleted, whatever the result.
-  for ( const [k, points] of Object.entries(choice.spend) ) await actor.spendAttribute(k, points);
+  // The Hail Mary points come off the attribute before the roll and stay depleted whatever the result.
+  if ( spend ) await actor.spendAttribute(key, spend);
 
-  const roll = new Roll("1d100");
+  // Stress dice are D10s subtracted from the D100: "1d100 - 2d10". The natural result is the D100 alone.
+  const roll = new Roll(tier.dice ? `1d100 - ${tier.dice}d10` : "1d100");
   await roll.evaluate();
-  const result = resolveRoll(target.total, roll.total);
+  const d100 = roll.dice[0].total;
+  const stressDice = tier.dice ? roll.dice[1].results.map(r => r.result) : [];
+  const result = resolveRoll(target.total, d100, {stressDice, tier});
 
-  // A failed skill check marks the skill for improvement. Placeholder rule, pending the rules author.
+  // A failed skill check marks the skill for improvement ("Getting Better").
   const marked = isSkill && !result.success && !skill.system.marked && skill.system.level < SKILL_MAX;
   if ( marked ) await skill.update({"system.marked": true});
 
   await postRollCard({
-    actor, roll, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty, spendDetail: choice.spend, marked
+    actor, roll, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty,
+    attributeBefore: attr.active, marked
   });
   return {roll, result, target};
 }
-
-export {ATTRIBUTES};
