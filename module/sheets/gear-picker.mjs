@@ -131,7 +131,7 @@ export async function pickGear() {
           .filter(tr => tr.querySelector("input").checked).map(tr => all[Number(tr.dataset.index)])
       },
       {action: "blank", label: "ALIENSUN.Gear.AddCustom", icon: "fa-solid fa-pen", callback: () => "blank"},
-      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => null}
+      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
   });
 }

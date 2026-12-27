@@ -94,7 +94,7 @@ export async function promptAttackDialog(ctx) {
     },
     buttons: [
       {action: "roll", label: "ALIENSUN.Attack.Roll", icon: "fa-solid fa-crosshairs", default: true, callback: (event, button) => read(button.form)},
-      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => null}
+      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
   });
 }

@@ -346,7 +346,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
             return {location: form.location.value, amount: Math.max(0, Math.trunc(Number(form.amount.value) || 0)), armor: form.armor.checked};
           }
         },
-        {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => null}
+        {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
       ]
     });
     if ( hit?.amount ) await this.document.takeHit(hit.location, hit.amount, {armor: hit.armor});

@@ -98,7 +98,7 @@ export async function pickSkills({owned = new Set(), group = ""} = {}) {
           .filter(tr => tr.querySelector("input").checked).map(tr => list[Number(tr.dataset.index)])
       },
       {action: "blank", label: "ALIENSUN.Skill.AddCustom", icon: "fa-solid fa-pen", callback: () => "blank"},
-      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => null}
+      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
   });
 }

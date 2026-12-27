@@ -84,7 +84,7 @@ export async function promptRollDialog(ctx) {
         action: "roll", label: "ALIENSUN.Roll.Roll", icon: "fa-solid fa-dice-d20", default: true,
         callback: (event, button) => read(button.form)
       },
-      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => null}
+      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
   });
 }
