@@ -65,7 +65,7 @@ export async function pickGear() {
   return DialogV2.wait({
     window: {title: t("ALIENSUN.Gear.Add"), icon: "fa-solid fa-plus", resizable: true},
     classes: ["alien-suns", "gear-picker-dialog"],
-    position: {width: 860, height: 680},
+    position: {width: 860, height: "auto"},
     content,
     rejectClose: false,
     render: (event, dialog) => {
