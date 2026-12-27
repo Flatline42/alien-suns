@@ -11,6 +11,7 @@ import {careerContext, dm} from "./career.mjs";
 import {lifeEvent} from "./life-events.mjs";
 import {createGear} from "./starting-gear.mjs";
 import {normalize, nameKey} from "./skill-names.mjs";
+import {rollTogether, tableOfList, tableOfNamed} from "./prompts.mjs";
 
 /** What the first term gives for each skill of the Assignment: the four main skills, then the other six. */
 export const START = {all: [50, 40], colonials: [45, 35], peacekeepers: [45, 35], enforcement: [45, 35], recon: [55, 45], criminals: [35, 30], streets: [35, 30]};
@@ -39,7 +40,7 @@ export function oddsFor(ch, ctx, name) {
 /** A skill that came from a failed roll is learned the hard way: a D4 of progress. */
 export function learn(skill, ctx, line) {
   if ( skill.no || ctx.failGain === false ) return;
-  const gained = ctx.d(4);
+  const gained = ctx.d(4, `Learned from the failed roll: ${skillName(skill)}`);
   skill.v = Math.min(100, skill.v + gained);
   line.push(`Learned the hard way: ${skillName(skill)} +${gained}`);
 }
@@ -47,7 +48,7 @@ export function learn(skill, ctx, line) {
 /** A skill from a table row: a skill, a bonus to apply, or "Additional roll" (pick an Assignment skill). */
 export function tableSkill(ch, ctx, text, line) {
   if ( !text ) return;
-  if ( /Additional roll/i.test(text) ) return tableSkill(ch, ctx, ctx.choose(ctx.assign.skills.filter(Boolean)), line);
+  if ( /Additional roll/i.test(text) ) return tableSkill(ch, ctx, ctx.choose(ctx.assign.skills.filter(Boolean), "Additional roll: choose an Assignment skill"), line);
   if ( /^[+-]\d/.test(text) ) { line.push(...applyEffect(ch, text, ctx)); return; }
   const gained = gainSkill(ch, text, ctx, {focus: /Local Expert/i.test(text) ? ctx.home : undefined, env: ctx.S.env});
   if ( gained ) line.push(gained);
@@ -71,7 +72,8 @@ export function applyResult(ch, ctx, lines, src) {
   };
   for ( let i = 0; i < lines.length; i++ ) {
     if ( /^(Choose or )?Roll 1D10:?$/i.test(lines[i].trim()) ) {
-      const rolled = ctx.d(10);
+      const table = lines.slice(i + 1).map(x => /^(\d+)(?:-(\d+))?:\s*(.*)$/.exec(normalize(x))).filter(Boolean).map(g => [Number(g[1]), Number(g[2] || g[1]), g[3]]);
+      const rolled = ctx.d(10, "What this result does to you: roll 1D10", {table});
       let on = null;
       for ( i++; i < lines.length; i++ ) {
         const g = /^(\d+)(?:-(\d+))?:\s*(.*)$/.exec(normalize(lines[i]));
@@ -110,8 +112,12 @@ function firstTermSkills(ch, ctx, line) {
 function laterTermSkills(ch, ctx, line, o) {
   const {S, career, assign, d, choose} = ctx;
   const tables = career.personal.filter((p, i) => i < 3 || ch.attr.Intellect >= 70);
-  const table = o.col != null && tables[o.col] ? tables[o.col] : choose(tables);
-  const rolls = [d(10), d(10), d(10)];
+  const table = o.col != null && tables[o.col] ? tables[o.col] : choose(tables, "Choose a skill table", x => x.name);
+  const rolls = rollTogether(d, [
+    {sides: 10, label: `${table.name} table`, info: {table: tableOfList(table.rows.map(x => x || "Nothing"))}},
+    {sides: 10, label: `${assign.name} table, 1 of 2`, info: {table: tableOfList(assign.skills.map(x => x || "Nothing"))}},
+    {sides: 10, label: `${assign.name} table, 2 of 2`, info: {table: tableOfList(assign.skills.map(x => x || "Nothing"))}}
+  ], "What you learn this term");
   line.push(`${table.name} table:`);
   tableSkill(ch, ctx, table.rows[rolls[0] - 1] || table.rows.find(Boolean), line);
   for ( let i = 1; i < 3; i++ ) tableSkill(ch, ctx, assign.skills[rolls[i] - 1], line);
@@ -126,7 +132,9 @@ function laterTermSkills(ch, ctx, line, o) {
 function chooseDeployment(ctx) {
   const {career, S, subx, d} = ctx;
   const mod = subx?.deploy || 0;
-  const roll = Math.max(1, Math.min(10, d(10) + mod));
+  const shown = rows => rows.map(x => [x.lo, Math.min(x.hi, 99), (x.name || x.ref || "") + (x.dm != null && !career.oldStyle && x.name ? ` (${x.dm >= 0 ? "+" : ""}${x.dm})` : "")]);
+  const first = career.deployGroups ? career.deployGroups[S.group && career.deployGroups[S.group] ? S.group : Object.keys(career.deployGroups)[0]] : career.deploy;
+  const roll = Math.max(1, Math.min(10, d(10, "Contract Deployment: what you were sent to do", {table: shown(first), mod}) + mod));
   const groups = career.deployGroups;
   if ( !groups ) return rowFor(career.deploy, roll);
   const names = Object.keys(groups);
@@ -134,7 +142,7 @@ function chooseDeployment(ctx) {
   let found = rowFor(groups[group], roll);
   if ( found.ref ) {
     group = names.find(x => nameKey(x).startsWith(nameKey(found.ref))) || names[0];
-    found = rowFor(groups[group].filter(x => x.name), d(10));
+    found = rowFor(groups[group].filter(x => x.name), d(10, `Contract Deployment, second roll: ${group}`, {table: shown(groups[group].filter(x => x.name))}));
   }
   return found;
 }
@@ -175,7 +183,7 @@ export function runTerm(ch, ctx, o = {}) {
   entry.story = deployment.desc || "";
   if ( career.oldStyle ) {
     line.push(`Contract Deployment: ${deployment.name}`);
-    const rolled = here.d(10), row = rowFor(deployment.res.rows, rolled);
+    const rolled = here.d(10, `Term Result: how the ${deployment.name} deployment went`, {table: deployment.res.rows.map(x => [x.lo, x.hi, (x.lines || []).join(" ")])}), row = rowFor(deployment.res.rows, rolled);
     const done = applyResult(ch, here, row.lines || [], career.name);
     line.push(`Term Result: rolled ${rolled}`);
     entry.story = (entry.story ? `${entry.story} ` : "") + done.story;
@@ -188,7 +196,10 @@ export function runTerm(ch, ctx, o = {}) {
     ranked();
     best ||= ranked()[0] || {skill: {n: "none", v: 10, no: 1}, tn: 10};
     const target = best.tn + deployment.dm + (here.subx?.roll || 0);
-    const rolled = here.d(100);
+    const rung = id => (career.results.find(x => x.id === id) || {name: id}).name;
+    const ladder = [[1, 1, rung("cs")], [2, target - 35, rung("gs")], [Math.max(2, target - 34), target - 15, rung("s")], [Math.max(2, target - 14), Math.min(99, target + 14), rung("av")],
+      [Math.max(2, target + 15), Math.min(99, target + 34), rung("af")], [Math.max(2, target + 35), 99, rung("bf")], [100, 100, rung("cf")]].filter(x => x[0] <= x[1]);
+    const rolled = here.d(100, `Term Result: how the ${deployment.name} deployment went, using ${skillName(best.skill)}`, {table: ladder, check: {tn: target}});
     const result = career.results.find(x => x.id === rungFor(target, rolled)) || career.results[0];
     line.push(`Term Result, ${skillName(best.skill)}: Target ${target}, rolled ${rolled}: ${result.name}`);
     if ( target - rolled < 0 && rolled !== 1 ) learn(best.skill, here, line);

@@ -10,7 +10,11 @@ import {rankBonus} from "./benefits.mjs";
 import {attributeDM} from "../rolls/engine.mjs";
 import {MILITARY, dm, attr} from "./career.mjs";
 import {oddsFor, learn} from "./term.mjs";
+import {rollTogether} from "./prompts.mjs";
 import {alive} from "./life-events.mjs";
+
+/** A roll under a Target Number: a 1 always works, a 100 never does. */
+export const successTable = tn => [[1, 1, "Success"], [2, Math.min(99, tn), "Success"], [Math.max(2, tn + 1), 99, "Failure"], [100, 100, "Failure"]].filter(x => x[0] <= x[1]);
 
 const skillName = s => `${s.n}${s.f ? ` (${s.f})` : ""}`;
 
@@ -26,7 +30,7 @@ export function advance(ch, ctx, S, line, o = {}) {
   if ( officer > 0 && S.ladder === 0 && S.rank >= 4 && o.ocs !== false ) {
     const g = ch.attr["General Education"], tn = g + dm(ch, "General Education") - 30 + S.advMod;
     if ( tn >= 35 ) {
-      const r = d(100);
+      const r = d(100, "Officer Candidate School, in place of Advancement: General Education", {check: {tn}, table: successTable(tn)});
       S.advMod = 0;
       line.push(`Officer Candidate School: Target ${tn}, rolled ${r}: ${r <= tn ? "commissioned" : "not accepted"}`);
       if ( r <= tn ) {
@@ -41,11 +45,11 @@ export function advance(ch, ctx, S, line, o = {}) {
   }
   if ( S.rank >= top ) { line.push("Already at the top Rank"); return; }
   const list = ctx.assign.adv || ctx.assign.skills.slice(0, 4);
-  const pick = d(10);
+  const pick = d(10, `Advancement skill: 1-3 ${list[0]}, 4-6 ${list[1]}, 7-8 ${list[2]}, 9-10 ${list[3]}`, {table: [[1, 3, list[0]], [4, 6, list[1]], [7, 8, list[2]], [9, 10, list[3]]]});
   const name = list[pick <= 3 ? 0 : pick <= 6 ? 1 : pick <= 8 ? 2 : 3];
   const odds = oddsFor(ch, ctx, name);
   if ( !odds ) { line.push(`Advancement skill not recognized: ${name}`); return; }
-  const mod = c.advDm[S.rank - 1] || 0, tn = odds.tn + mod + S.advMod, r = d(100);
+  const mod = c.advDm[S.rank - 1] || 0, tn = odds.tn + mod + S.advMod, r = d(100, `Advancement to Rank ${S.rank + 1}, using ${skillName(odds.skill)}`, {check: {tn}, table: successTable(tn)});
   const ok = r === 1 || (r !== 100 && r <= tn);
   S.advMod = 0;
   line.push(`Advancement: ${skillName(odds.skill)}, Target ${tn}, rolled ${r}: ${ok ? "success" : "failure"}`);
@@ -66,10 +70,16 @@ export function years(ch, n, line, ctx) {
   const A = ch.attr;
   const body = build(ch, ctx.buildFormula), bodyTarget = body + attributeDM(body);
   const mind = Math.round((A.Intellect + A.Recall + A["General Education"] + A.Intuition + A.Empathy) / 5), mindTarget = mind + attributeDM(mind);
-  const [bodyRoll, mindRoll] = [d(100), d(100)];
+  const [bodyRoll, mindRoll] = rollTogether(d, [
+    {sides: 100, label: "Aging, body: Build", info: {check: {tn: bodyTarget}, table: successTable(bodyTarget)}},
+    {sides: 100, label: "Aging, mind: average of Intellect, Recall, General Education, Intuition and Empathy", info: {check: {tn: mindTarget}, table: successTable(mindTarget)}}
+  ], `Aging Check, age ${ch.age}`);
   // A failed check costs one of four attributes, by a D10, and a D10 of points.
   const loss = names => {
-    const [which, amount] = [d(10), d(10)];
+    const [which, amount] = rollTogether(d, [
+      {sides: 10, label: "Which Attribute", info: {table: [[1, 3, names[0]], [4, 5, names[1]], [6, 7, names[2]], [8, 10, names[3]]]}},
+      {sides: 10, label: "How much is lost"}
+    ], "The Aging Check failed");
     const a = which <= 3 ? names[0] : which <= 5 ? names[1] : which <= 7 ? names[2] : names[3], was = A[a];
     A[a] = Math.max(1, was - amount);
     line.push(`Aging: ${a} ${was} to ${A[a]}`);
@@ -83,8 +93,8 @@ export function leftBehind(ch, S, line, ctx) {
   const {d, choose} = ctx;
   const people = alive(ch.people).filter(p => /^(Contact|Ally)$/.test(p.kind) && !(p.from || "").startsWith(S.name));
   if ( !people.length ) return;
-  if ( d(10) > 3 ) { line.push("Left Behind: everyone is still there"); return; }
-  const x = choose(people);
+  if ( d(10, "Left Behind: who is still there after the run", {table: [[1, 3, "You lose one Contact or Ally from outside this career"], [4, 10, "Everyone is still there"]]}) > 3 ) { line.push("Left Behind: everyone is still there"); return; }
+  const x = choose(people, "Left Behind: choose the Contact or Ally you lose", p => `${p.kind}: ${[p.npc && p.npc.name || p.known && p.known.name, p.type, p.rel, p.note].filter(Boolean).join(", ") || p.from}`);
   ch.people.splice(ch.people.indexOf(x), 1);
   const who = [x.npc && x.npc.name || x.known && x.known.name, x.type, x.rel, x.note].filter(Boolean).join(", ") || x.from;
   line.push(`Left Behind: you lost touch with your ${x.kind} (${who})`);
@@ -98,7 +108,7 @@ export function leftBehind(ch, S, line, ctx) {
 export function closeTerm(ch, S, line, ctx, away) {
   const {d} = ctx;
   const bonds = away ? alive(ch.bonds) : alive(ch.bonds).length ? [alive(ch.bonds).reduce((a, b) => b.score > a.score ? b : a)] : [];
-  const falls = bonds.map(() => d(6));
+  const falls = rollTogether(d, bonds.map(b => ({sides: 6, label: `Time apart: how far the Bond with ${b.name} falls`})), "The term is over");
   // The effect reader is given only what it needs: this is no longer part of the career's own rules.
   const plain = {d, choose: ctx.choose, resolve: ctx.resolve, stressors: ctx.stressors, talents: ctx.talents};
   for ( const b of bonds ) {

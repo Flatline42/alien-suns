@@ -15,6 +15,8 @@ import {applyResult, tableSkill, oddsFor, learn} from "./term.mjs";
 import {advance, years, closeTerm} from "./term-end.mjs";
 import {lifeEvent, alive} from "./life-events.mjs";
 import {musterOut} from "./muster.mjs";
+import {rollTogether, tableOfList, tableOfNamed} from "./prompts.mjs";
+import {successTable} from "./term-end.mjs";
 
 const rowFor = (rows, roll) => rows.find(r => roll >= r.lo && roll <= r.hi) ?? rows.at(-1);
 const thousands = n => n.toLocaleString("en-US");
@@ -40,7 +42,7 @@ const STAGE_YEARS = [0, 4, 2, 4, 2, 2];
 function startStudies(ch, ctx, line) {
   const {d} = ctx;
   const social = dm(ch, "Social Background");
-  const funding = FUNDING[clamp(d(10) + social, 0, 15)];
+  const funding = FUNDING[clamp(d(10, "Funding, with the Social Background DM", {table: FUNDING.map((x, i) => [i, i, x]), mod: social}) + social, 0, 15)];
   line.push(`Funding: ${funding}`);
   if ( /Heavy/.test(funding) ) {
     const v = rollText("1D10x1000", d);
@@ -48,7 +50,7 @@ function startStudies(ch, ctx, line) {
     line.push(`Debt +${thousands(v)}cr`);
   }
   if ( /Modest/.test(funding) ) {
-    const v = d(6) * 1000;
+    const v = d(6, "Modest Debt, 1D6 x1,000cr") * 1000;
     ch.debt += v;
     line.push(`Debt +${thousands(v)}cr`);
   }
@@ -65,7 +67,10 @@ function startStudies(ch, ctx, line) {
     if ( y ) gained.push(y.replace(/ \d+% to/, ""));
   }
   line.push(`Major skills: ${gained.join(", ")}`);
-  const [quality, condition] = [d(10), d(10)].map(x => clamp(x + social, 0, 15));
+  const [quality, condition] = rollTogether(d, [
+    {sides: 10, label: "Quality, with the Social Background DM", info: {table: HANDHELD_QUALITY.map((x, i) => [i, i, x]), mod: social}},
+    {sides: 10, label: "Condition, with the Social Background DM", info: {table: HANDHELD_CONDITION.map((x, i) => [i, i, x]), mod: social}}
+  ], "Your handheld").map(x => clamp(x + social, 0, 15));
   for ( const text of ["Small Backpack (Standard, New)", "Digital Survival Guide (Standard, New)", `Handheld (${HANDHELD_QUALITY[quality]}, ${HANDHELD_CONDITION[condition]})`] ) {
     line.push(`Gear: ${ctx.gear.addItem(ch, text, {})}`);
   }
@@ -90,19 +95,23 @@ export function studyTerm(ch, ctx) {
   if ( stage === 3 ) S.rank = 7;
 
   if ( stage === 1 ) startStudies(ch, here, line);
-  else if ( years_ === 2 ) tableSkill(ch, here, here.assign.skills[d(10) - 1], line);
+  else if ( years_ === 2 ) tableSkill(ch, here, here.assign.skills[d(10, `${here.assign.name} table`, {table: tableOfList(here.assign.skills.map(x => x || "Nothing"))}) - 1], line);
   else {
-    const table = choose(career.personal);
-    const rolls = [d(10), d(10), d(10)];
+    const table = choose(career.personal, "Choose a skill table", x => x.name);
+    const rolls = rollTogether(d, [
+      {sides: 10, label: `${table.name} table`, info: {table: tableOfList(table.rows.map(x => x || "Nothing"))}},
+      {sides: 10, label: `${here.assign.name} table, 1 of 2`, info: {table: tableOfList(here.assign.skills.map(x => x || "Nothing"))}},
+      {sides: 10, label: `${here.assign.name} table, 2 of 2`, info: {table: tableOfList(here.assign.skills.map(x => x || "Nothing"))}}
+    ], "What you learn this year");
     tableSkill(ch, here, table.rows[rolls[0] - 1], line);
     for ( let i = 1; i < 3; i++ ) tableSkill(ch, here, here.assign.skills[rolls[i] - 1], line);
   }
   giveTalent(ch, "UNIVERSITY", "university", line, here);
   Object.assign(here, {adv: true, merits: S.merits, demerits: S.demerits});
 
-  const event = rowFor(career.deploy, d(10));
+  const event = rowFor(career.deploy, d(10, "Term event", {table: tableOfNamed(career.deploy)}));
   line.push(`Term event: ${event.name}`);
-  const rolled = d(10);
+  const rolled = d(10, `Term Result: ${event.name}`, {table: event.res.rows.map(x => [x.lo, x.hi, (x.lines || []).join(" ")])});
   const done = applyResult(ch, here, rowFor(event.res.rows, rolled).lines, "University");
   line.push(`Term Result: rolled ${rolled}`, ...done.out);
   entry.story = done.story;
@@ -117,9 +126,9 @@ export function studyTerm(ch, ctx) {
   if ( !here.expelled ) {
     const list = here.assign.adv || here.assign.skills;
     for ( let k = 0; k < 2 && !passed; k++ ) {
-      const pick = d(10);
+      const pick = d(10, `Examination skill: 1-3 ${list[0]}, 4-6 ${list[1]}, 7-8 ${list[2]}, 9-10 ${list[3]}`, {table: [[1, 3, list[0]], [4, 6, list[1]], [7, 8, list[2]], [9, 10, list[3]]]});
       const odds = oddsFor(ch, here, list[pick <= 3 ? 0 : pick <= 6 ? 1 : pick <= 8 ? 2 : 3]);
-      const tn = odds.tn + (career.advDm[Math.min(9, S.rank - 1)] || 0) + (here.advMod || 0) + k * 10, x = d(100);
+      const tn = odds.tn + (career.advDm[Math.min(9, S.rank - 1)] || 0) + (here.advMod || 0) + k * 10, x = d(100, `Examination${k ? ", repeated year" : ""}, using ${skillName(odds.skill)}`, {check: {tn}, table: successTable(tn)});
       passed = x === 1 || (x !== 100 && x <= tn);
       line.push(`Examination${k ? " (repeated year)" : ""}: ${skillName(odds.skill)}, Target ${tn}, rolled ${x}: ${passed ? "passed" : "failed"}`);
       if ( passed ) {
@@ -154,7 +163,7 @@ export function admit(ch, ctx) {
   const S = ch.career;
   if ( S.stopped || (S.stage || 0) >= 5 ) return false;
   if ( S.honors ) return true;
-  const g = ch.attr["General Education"], tn = g + dm(ch, "General Education") - 20, r = ctx.d(100), ok = r <= tn;
+  const g = ch.attr["General Education"], tn = g + dm(ch, "General Education") - 20, r = ctx.d(100, "Graduate admission: General Education", {check: {tn}, table: successTable(tn)}), ok = r <= tn;
   ch.history.push({t: "Graduate admission", age: ch.age, lines: [`General Education: Target ${tn}, rolled ${r}: ${ok ? "admitted" : "refused"}`]});
   if ( !ok ) S.stopped = 1;
   return ok;
@@ -172,14 +181,18 @@ export function enterPrison(ch, ctx, mod = 0) {
   const back = ch.career, career = ctx.careers.incarceration, social = ch.attr["Social Background"];
   const help = social >= 70 || alive(ch.people).some(p => /legal/i.test(p.type) && p.kind !== "Enemy") ? 1 : 0;
   const sm = mod - Math.floor(ch.heat / 25) + help;
-  const rolls = [d(10), d(10), d(10)];
+  const rolls = rollTogether(d, [
+    {sides: 10, label: "Sentence, with Heat and legal help", info: {mod: sm, table: YEARS.map((x, i) => [i + 1, i + 1, `${x} year${x > 1 ? "s" : ""}`])}},
+    {sides: 10, label: "Facility", info: {table: [[1, 2, "Penal Labor Colony"], [3, 4, "Prison Hulk"], [5, 7, "Colonial Prison"], [8, 9, "Coalition Penitentiary"], [10, 10, "Work Farm"]]}},
+    {sides: 10, label: "Assignment", info: {table: tableOfNamed(career.assign)}}
+  ], "Sentencing");
   const sentence = YEARS[clamp(rolls[0] + sm, 1, 10) - 1], f = rolls[1];
   // [facility, the skill it teaches, parole modifier, severity modifier]
   const facility = f <= 2 ? ["Penal Labor Colony", "Vacc Suit", 0, 1] : f <= 4 ? ["Prison Hulk", "Zero G Adaptation", -1, 0] : f <= 7 ? ["Colonial Prison", "Bribery", 0, 0]
     : f <= 9 ? ["Coalition Penitentiary", "Body Language", 0, 0] : ["Work Farm", "Agriculture (Colonial)", 1, 0];
   ch.heat = Math.floor(ch.heat / 2);
   let assignment = rowFor(career.assign, rolls[2]);
-  while ( f >= 8 && f <= 9 && /Hustler/.test(assignment.name) ) assignment = rowFor(career.assign, d(10));
+  while ( f >= 8 && f <= 9 && /Hustler/.test(assignment.name) ) assignment = rowFor(career.assign, d(10, "Assignment again. Hustler is not available at this facility", {table: tableOfNamed(career.assign)}));
   ch.career = {
     id: "incarceration", name: "Incarceration", assign: assignment.name, sub: facility[0], ladder: 0, rank: 1, terms: 0, full: 0, years: 0, served: 0,
     sentence, merits: 0, demerits: 0, advMod: 0, from: ch.age, parole: facility[2], sevMod: facility[3], back, env: ch.origin.env
@@ -207,15 +220,17 @@ export function serveStretch(ch, ctx) {
 
   // A long stretch earns a roll on a skill table of choice as well as the Assignment's.
   const tables = career.personal.filter((p, i) => i < 3 || ch.attr.Intellect >= 70);
-  const table = stretchYears >= 3 ? choose(tables) : null;
-  const rolls = Array.from({length: table ? 3 : 1}, () => d(10));
+  const table = stretchYears >= 3 ? choose(tables, "Choose a skill table", x => x.name) : null;
+  const asks = (table ? [{sides: 10, label: `${table.name} table`, info: {table: tableOfList(table.rows.map(x => x || "Nothing"))}}] : [])
+    .concat(Array.from({length: table ? 2 : 1}, (x, i) => ({sides: 10, label: `${here.assign.name} table${table ? `, ${i + 1} of 2` : ""}`, info: {table: tableOfList(here.assign.skills.map(x => x || "Nothing"))}})));
+  const rolls = rollTogether(d, asks, "What you learn this stretch");
   if ( table ) tableSkill(ch, here, table.rows[rolls.shift() - 1], line);
   for ( const roll of rolls ) tableSkill(ch, here, here.assign.skills[roll - 1], line);
 
   Object.assign(here, {adv: true, payOn: 0, merits: S.merits, demerits: S.demerits, sentence: 0, advMod: S.advMod});
-  const event = rowFor(career.deploy, d(10));
+  const event = rowFor(career.deploy, d(10, "Stretch event", {table: tableOfNamed(career.deploy)}));
   line.push(`Stretch event: ${event.name}`);
-  const rolled = d(10);
+  const rolled = d(10, `Result: ${event.name}`, {table: event.res.rows.map(x => [x.lo, x.hi, (x.lines || []).join(" ")])});
   const done = applyResult(ch, here, rowFor(event.res.rows, rolled).lines, "Incarceration");
   line.push(`Result: rolled ${rolled}`, ...done.out);
   entry.story = done.story;
@@ -236,7 +251,7 @@ export function serveStretch(ch, ctx) {
     line.push("Sentence served: released");
   } else if ( S.served * 2 >= S.sentence ) {
     // Half the sentence served: a parole roll, helped by the record.
-    const roll = d(10), total = roll + S.merits - S.demerits + (S.parole || 0);
+    const roll = d(10, "Parole, with your record", {mod: S.merits - S.demerits + (S.parole || 0), table: [[-99, 7, "Refused"], [8, 99, "Paroled"]]}), total = roll + S.merits - S.demerits + (S.parole || 0);
     line.push(`Parole: ${total}: ${total >= 8 ? "paroled" : "refused"}`);
     if ( total >= 8 ) {
       S.out = 1;
@@ -262,7 +277,7 @@ export function gettingOut(ch, ctx) {
     return true;
   }
   const record = clamp(S.merits - S.demerits, -3, 3) + (/Hikikomori/i.test(S.assign) ? -3 : /Trustafarian|Socialite/i.test(S.assign) ? 3 : 0) + (S.outMod || 0);
-  const total = ctx.d(10) + record;
+  const total = ctx.d(10, "Getting Out, with your record", {mod: record, table: [[-99, 9, "You stay"], [10, 99, "Stroke of Luck"]]}) + record;
   S.outMod = 0;
   const ok = total >= 10;
   last.push(`Getting Out: ${total}: ${ok ? "a Stroke of Luck" : "you stay"}`);

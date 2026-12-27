@@ -17,7 +17,7 @@ export const HALF_SIBLING_NOTE = "A parent's child from an earlier relationship.
  */
 export function createNames(pools, d) {
   const lists = pools.map(p => ({re: new RegExp(p.pattern, p.flags), male: p.male, female: p.female, either: p.either, family: p.family}));
-  const some = list => list[d(list.length) - 1];
+  const some = list => list[d(list.length, "", {auto: true}) - 1];
 
   /** The name list for a background; a background with none of its own gets a random list. */
   const pool = background => lists.find(p => p.re.test(background || "")) ?? some(lists);
@@ -55,7 +55,7 @@ export function createNames(pools, d) {
     const like = /^like|foster|\bstep|other parent/i.test(w);
     const female = !like && /\b(?:mother|sister|aunt|grandmother|wife|daughter)\b/i.test(w);
     const male = !like && /\b(?:father|brother|uncle|grandfather|husband|son)\b/i.test(w);
-    const die = d(10);
+    const die = d(10, "", {auto: true});
     const gender = female && !male ? "Female" : male && !female ? "Male" : known.gender || (die <= 4 ? "Male" : die <= 6 ? "Androgynous" : "Female");
     const half = /^half-/i.test(w);
     const blood = !like && !half && /\b(?:mother|father|parent|brother|sister|sibling|son|daughter|grand\w+)\b/i.test(w);
@@ -67,7 +67,7 @@ export function createNames(pools, d) {
     }
     const background = known.eth || (blood || near ? character.kin : some(backgrounds));
     const given = person(gender, background).split(" ")[0];
-    const name = own.family && (blood || (near && d(2) === 1)) ? `${given} ${own.family}` : person(gender, background);
+    const name = own.family && (blood || (near && d(2, "", {auto: true}) === 1)) ? `${given} ${own.family}` : person(gender, background);
     const by = (m, f, n) => /^m/i.test(gender) ? m : /^f/i.test(gender) ? f : n;
     const rel = /^mother or father$/i.test(w) ? by("Father", "Mother", "Parent")
       : /^a brother or sister$/i.test(w) ? by("Brother", "Sister", "Sibling")

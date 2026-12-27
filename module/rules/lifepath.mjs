@@ -40,9 +40,9 @@ export function serveTerm(ch, ctx, o = {}) {
  */
 export function joinCareer(ch, ctx, p = {}, o = {}) {
   const {d} = ctx;
-  const some = list => list[d(list.length) - 1];
+  const some = list => list[d(list.length, "", {auto: true}) - 1];
   const open = except => CAREER_POOL.filter(x => x !== except && !requirement(ch, x) && !ch.careers.some(y => y.id === x));
-  let id = p.id || (ch.belter && !ch.careers.some(x => x.id !== "university") && d(10) <= 6 ? "belters" : some(open()));
+  let id = p.id || (ch.belter && !ch.careers.some(x => x.id !== "university") && d(10, "", {auto: true}) <= 6 ? "belters" : some(open()));
   let ok = false;
   const guarantee = p.id ? p.guarantee !== false : false;
   if ( ch.sponsor && !p.id && !ch.sponsorDone ) {
@@ -62,7 +62,7 @@ export function joinCareer(ch, ctx, p = {}, o = {}) {
     enterCareer(ch, "streets", ctx, {});
   }
 
-  const terms = p.terms || 1 + Math.min(4, Math.floor(d(100) / 28));
+  const terms = p.terms || 1 + Math.min(4, Math.floor(d(100, "", {auto: true}) / 28));
   for ( let i = 0; i < terms && ch.career; i++ ) {
     if ( ch.career.id === "streets" ) {
       serveTerm(ch, ctx, o);
@@ -92,11 +92,11 @@ export function finish(ch) {
 export function livePath(ch, ctx, o = {}) {
   const {d} = ctx;
   const plan = o.careers && o.careers.length ? o.careers.slice() : [{id: ""}];
-  if ( o.university || (o.university !== false && d(100) <= (ch.attr["General Education"] >= 60 ? 45 : 15)) ) {
+  if ( o.university || (o.university !== false && d(100, "", {auto: true}) <= (ch.attr["General Education"] >= 60 ? 45 : 15)) ) {
     ch.age = 18;
     if ( enterCareer(ch, "university", ctx, {guarantee: o.university === true}) ) {
       ch.adult = 1;
-      const years = o.studies || (d(10) <= 7 ? 1 : 2);
+      const years = o.studies || (d(10, "", {auto: true}) <= 7 ? 1 : 2);
       for ( let i = 0; i < years && ch.career && ch.career.id === "university"; i++ ) {
         if ( i && !admit(ch, ctx) ) break;
         serveTerm(ch, ctx, o);

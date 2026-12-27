@@ -10,6 +10,7 @@ import {normalize} from "./skill-names.mjs";
 import {gainSkill} from "./chargen.mjs";
 import {applyEffect, rollText} from "./effects.mjs";
 import {backgroundsOf, createNames, HALF_SIBLING_NOTE} from "./names.mjs";
+import {rollTogether, tableOfRows} from "./prompts.mjs";
 
 /** The table names in data/reference/life.json. */
 const REGION = "roll|region|what it was like|settlement dm";
@@ -37,6 +38,12 @@ export const rows = (life, name, index = 0) => life[name][index].r.map(r => {
   const [lo, hi] = range(r[0]) ?? [0, 0];
   return {lo, hi, c: r.slice(1)};
 });
+
+/** Roll a D10 against a life table, with the table shown to the player; returns the row. */
+const rollRow = (d, life, name, label, index = 0, info = {}) => {
+  const list = rows(life, name, index);
+  return rowFor(list, d(10, label, {table: tableOfRows(list), ...info}));
+};
 
 /** The row a roll falls in (the last one if none does). */
 export const rowFor = (table, roll) => table.find(r => roll >= r.lo && roll <= r.hi) ?? table.at(-1);
@@ -104,7 +111,13 @@ export function rollBond(character, family, ctx, names, life, given = {}) {
   }, []);
   const find = roll => (table.find(row => roll >= row[0] && roll <= row[1]) ?? table[0])[2];
 
-  const rolls = [given.who ? null : d(10), given.where ? null : d(10), given.st ? null : d(10)];
+  const whereRows = rows(life, WHERE), standingRows = rows(life, STANDING);
+  const asked = [];
+  if ( !given.who ) asked.push({sides: 10, label: "Who they are", info: {table: table.map(r => [r[0], r[1], r[2]])}});
+  if ( !given.where ) asked.push({sides: 10, label: "Where they are now", info: {table: tableOfRows(whereRows)}});
+  if ( !given.st ) asked.push({sides: 10, label: "How things stand", info: {table: tableOfRows(standingRows)}});
+  const got = rollTogether(d, asked, given.heading || "Bond").reverse();
+  const rolls = [given.who ? null : got.pop(), given.where ? null : got.pop(), given.st ? null : got.pop()];
   let who = given.who || find(rolls[0]);
   const where = given.where || rowFor(rows(life, WHERE), rolls[1]).c[0];
   const standing = given.st || rowFor(rows(life, STANDING), rolls[2]).c;
@@ -147,8 +160,13 @@ export function rollOrigins(character, lines, ctx, life, pools = null) {
 
   // Region, Settlement and World are rolled together. The Region sets a modifier for the Settlement.
   const regions = rows(life, REGION), settlements = rows(life, SETTLEMENT), worlds = rows(life, WORLD);
-  const dice = [d(10)];
-  if ( !station ) dice.push(d(10), d(10));
+  const shiftOf = roll => parseInt(normalize(rowFor(regions, roll).c[2])) || 0;
+  const items = [{sides: 10, label: "Home Region", info: {table: tableOfRows(regions)}}];
+  if ( !station ) {
+    items.push({sides: 10, label: "Home Settlement, with the Region DM", info: {table: tableOfRows(settlements), mod: totals => totals[0] ? shiftOf(totals[0]) : 0}});
+    items.push({sides: 10, label: "Home World", info: {table: tableOfRows(worlds)}});
+  }
+  const dice = rollTogether(d, items, "Where you are from");
   const region = rowFor(regions, dice[0]).c;
   const shift = parseInt(normalize(region[2])) || 0;
   const clamp = n => Math.max(1, Math.min(10, n + shift));
@@ -157,7 +175,9 @@ export function rollOrigins(character, lines, ctx, life, pools = null) {
 
   let settlementRoll = station ? 3 : clamp(dice[1]);
   // A station is not where a planet-born character grew up: roll again.
-  while ( !station && settlementRoll === 3 ) settlementRoll = clamp(d(10));
+  while ( !station && settlementRoll === 3 ) {
+    settlementRoll = clamp(d(10, `Home Settlement again. That was a station, and a ${origin.type} is from a planet or moon`, {table: tableOfRows(settlements), mod: shift}));
+  }
   const settlement = rowFor(settlements, settlementRoll).c;
   const world = rowFor(worlds, station ? 1 : dice[2]).c;
   origin.settlement = settlement[0];
@@ -171,13 +191,13 @@ export function rollOrigins(character, lines, ctx, life, pools = null) {
   if ( character.belter ) { gainSkill(character, "Vacc Suit", ctx); gainSkill(character, "Zero G Adaptation", ctx); }
 
   // Who raised the character, and how many Bonds that gives.
-  const raised = rowFor(rows(life, RAISED), d(10)).c;
+  const raised = rollRow(d, life, RAISED, "Who raised you").c;
   origin.raised = raised[0];
   const familyBonds = Number(raised[1]);
   lines.push(`Raised by: ${raised[0]} Family Bonds: ${familyBonds}`);
 
   // How the family fared.
-  const fortune = rowFor(rows(life, FORTUNES), d(10)).c;
+  const fortune = rollRow(d, life, FORTUNES, "Family fortunes").c;
   lines.push(`Family Standing: ${fortune[0]}. ${fortune[1]}`);
   if ( !/^None/.test(fortune[2]) ) {
     const effect = fortune[2].replace(/Gain one Corporate Contact you.*$/, "Gain one Corporate Contact: the account manager.");
@@ -186,11 +206,15 @@ export function rollOrigins(character, lines, ctx, life, pools = null) {
 
   // The parents, if the character was raised with family bonds.
   if ( familyBonds ) {
-    if ( d(10) <= 4 ) {
-      const happened = rowFor(rows(life, PARENTS, 0), d(10)).c[0];
+    if ( d(10, "Parents: 1-4 something happened, 5-10 alive as far as you know") <= 4 ) {
+      const happened = rollRow(d, life, PARENTS, "What happened to your parents", 0).c[0];
       lines.push(`Parents: ${happened}`);
       if ( DEAD.test(happened) ) {
-        const who = d(10), age = d(10) + 5;
+        const [who, years] = rollTogether(d, [
+          {sides: 10, label: "Which parent it was", info: {table: [[1, 3, "Your mother"], [4, 6, "Your father"], [7, 10, "Both of them"]]}},
+          {sides: 10, label: "Your age when it happened", info: {mod: 5}}
+        ], "What happened to your parents");
+        const age = years + 5;
         origin.parents = {who: who <= 3 ? ["Mother"] : who <= 6 ? ["Father"] : ["Mother", "Father"], age, how: happened};
         lines.push(`${WHICH_PARENT.find(x => who <= x[0])[1]}, when you were ${age}`);
       }
@@ -198,13 +222,13 @@ export function rollOrigins(character, lines, ctx, life, pools = null) {
   }
 
   // Childhood.
-  const childhood = rowFor(rows(life, CHILDHOOD), d(10)).c;
+  const childhood = rollRow(d, life, CHILDHOOD, "Childhood").c;
   lines.push(`Childhood: ${childhood[0]}`);
   const childhoodSkill = gainSkill(character, childhood[1], ctx);
   if ( childhoodSkill ) lines.push(childhoodSkill);
 
   // Siblings.
-  const siblingsText = rowFor(rows(life, SIBLINGS), d(10)).c[0];
+  const siblingsText = rollRow(d, life, SIBLINGS, "Siblings").c[0];
   const count = /1D6/.test(siblingsText) ? rollText("1D6+2", d) : ({None: 0, One: 1, Two: 2, Three: 3})[siblingsText.replace(".", "")] || 0;
   origin.siblings = [];
   if ( !count ) lines.push("Siblings: none");
@@ -212,7 +236,10 @@ export function rollOrigins(character, lines, ctx, life, pools = null) {
     lines.push(`Siblings: ${count}`);
     // Each sibling is older or younger, and feels some way about the character.
     const rolls = [];
-    for ( let i = 0; i < count; i++ ) rolls.push(d(10), d(10));
+    const feelings = FEELINGS.map(([hi, text], i) => [i ? FEELINGS[i - 1][0] + 1 : 1, hi, text]);
+    const items = [];
+    for ( let i = 1; i <= count; i++ ) items.push({sides: 10, label: `Sibling ${i}: age`, info: {table: [[1, 5, "older"], [6, 10, "younger"]]}}, {sides: 10, label: `Sibling ${i}: feelings`, info: {table: feelings}});
+    rolls.push(...rollTogether(d, items, "Your siblings"));
     for ( let i = 0; i < count; i++ ) {
       const text = `${rolls[2 * i] <= 5 ? "older" : "younger"}, ${FEELINGS.find(x => rolls[2 * i + 1] <= x[0])[1]}`;
       origin.siblings.push(text);
@@ -225,6 +252,6 @@ export function rollOrigins(character, lines, ctx, life, pools = null) {
   lines.push(`Starting Bonds: ${bonds}`);
   if ( pools ) {
     const names = createNames(pools, d);
-    for ( let i = 0; i < bonds; i++ ) lines.push(rollBond(character, i < familyBonds, ctx, names, life));
+    for ( let i = 0; i < bonds; i++ ) lines.push(rollBond(character, i < familyBonds, ctx, names, life, {heading: `Bond ${i + 1} of ${bonds}, ${i < familyBonds ? "Family Bond" : "Other Bond"}`}));
   } else if ( bonds ) (character.todo ??= []).push({from: "Origins", text: `Roll ${bonds} starting Bonds (${Math.min(bonds, familyBonds)} from family).`});
 }

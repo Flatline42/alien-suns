@@ -11,6 +11,7 @@ import {applyEffect} from "./effects.mjs";
 import {applyBenefit} from "./benefits.mjs";
 import {applyResult} from "./term.mjs";
 import {createGear} from "./starting-gear.mjs";
+import {rollTogether} from "./prompts.mjs";
 
 const rowFor = (rows, roll) => rows.find(r => roll >= r.lo && roll <= r.hi) ?? rows.at(-1);
 const plus = n => `${n > 0 ? "+" : ""}${n}`;
@@ -38,7 +39,7 @@ export function musterOut(ch, ctx, o = {}) {
   const rankBonus = S.id === "incarceration" ? 0 : (S.rank <= 3 ? 0 : S.rank <= 6 ? 1 : 2) + officer;
   const record = Math.max(-3, Math.min(3, S.merits - S.demerits));
   const own = (S.id === "criminals" && here.subx && here.subx.out) || 0;
-  const rolled = S.fired ? 0 : d(10);
+  const rolled = S.fired ? 0 : d(10, `${S.id === "criminals" ? "Getting Out" : "Employer Satisfaction"}, with your Rank and record`, {table: career.satisfy.map(x => [x.lo, Math.min(x.hi, 99), x.name]), mod: rankBonus + record + own});
   const total = S.fired ? 2 : rolled === 1 ? 1 : Math.max(1, rolled + rankBonus + record + own);
   const row = rowFor(career.satisfy, Math.min(total, 98));
 
@@ -57,10 +58,11 @@ export function musterOut(ch, ctx, o = {}) {
   const tier = career.tiers ? career.tiers[Math.min(career.tiers.length - 1, career.satisfy.indexOf(row))] : null;
   const table = tier || career.muster;
   const cashOk = table && table.some(r => /\d/.test(r.cash));
-  const rolls = Array.from({length: table ? S.terms : 0}, () => d(tier ? 10 : die));
+  const items = Array.from({length: table ? S.terms : 0}, (x, i) => ({sides: tier ? 10 : die, label: `Benefit ${i + 1} of ${S.terms}`, info: {table: table.map(r => [r.lo, r.hi, `${r.item}${cashOk && /\d/.test(r.cash) ? `, or ${r.cash}` : ""}`])}}));
+  const rolls = rollTogether(d, items, "Mustering Out benefits, one for each term");
   for ( const roll of rolls ) {
     const benefit = rowFor(table, roll);
-    const cash = cashOk && S.id !== "university" && (o.take === "cash" || o.take !== "material" && choose(["Cash", "Material Benefit"]) === "Cash");
+    const cash = cashOk && S.id !== "university" && (o.take === "cash" || o.take !== "material" && choose(["Cash", "Material Benefit"], `Benefit ${roll}: ${/\d/.test(benefit.cash) ? benefit.cash : "nothing"} in cash, or ${benefit.item}`) === "Cash");
     if ( cash ) {
       if ( /\d/.test(benefit.cash) ) line.push(`Benefit ${roll}, cash: ${applyEffect(ch, `+${benefit.cash}`, here, career.name).join("; ")}`);
       else line.push(`Benefit ${roll}: nothing`);

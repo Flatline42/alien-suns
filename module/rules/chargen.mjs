@@ -7,6 +7,7 @@
  * through the same door as an imported character.
  */
 import {createSkillResolver, nameKey, SURVIVAL_ENVIRONMENTS} from "./skill-names.mjs";
+import {rollTogether} from "./tape.mjs";
 
 /** The attributes in the order their dice are rolled. */
 export const ATTRIBUTE_ORDER = [
@@ -61,7 +62,8 @@ export function blankCharacter(name = "") {
 
 /** What the generator needs to know: the skill list, the aliases, the armor list and the traits table. */
 export function context(tables, d) {
-  const choose = list => list[d(list.length) - 1];
+  // A choice is a die of as many sides as there are options; the wizard shows the options for the player to pick from.
+  const choose = (list, label = "", describe = x => typeof x === "string" ? x : x?.name ?? x?.n ?? String(x)) => list[d(list.length, label, {options: list.map(describe)}) - 1];
   return {...tables, d, choose, resolve: createSkillResolver(tables.skills, tables.aliases, choose)};
 }
 
@@ -149,11 +151,15 @@ export function rollStart({name, origin, rerollOnes = true}, tables, d) {
   character.belter = origin === "Belter";
 
   const sides = attributeSides(origin);
+  // Each attribute is three dice, added and multiplied by three. When the player rolls, all of them are asked for on one
+  // screen (and a die that shows 1 is not allowed, if ones are rolled again).
+  const attributeLabel = (name, i) => `${name}${sides[i] === 10 ? "" : ` 3D${sides[i]}`}`;
+  const together = d.together ? d.together(ATTRIBUTE_ORDER.flatMap((name, i) => [0, 1, 2].map(() => ({sides: sides[i], label: attributeLabel(name, i), info: {min: rerollOnes ? 2 : 1, x3: 1}})))) : null;
   ATTRIBUTE_ORDER.forEach((attributeName, i) => {
     let total = 0;
     for ( let n = 0; n < 3; n++ ) {
-      let die = d(sides[i]);
-      while ( rerollOnes && die === 1 ) die = d(sides[i]);
+      let die = together ? together[i * 3 + n] : d(sides[i]);
+      while ( rerollOnes && die === 1 ) die = d(sides[i], `${attributeName}: a 1 is rolled again`);
       total += die;
     }
     character.attr[attributeName] = total * 3;
@@ -161,15 +167,15 @@ export function rollStart({name, origin, rerollOnes = true}, tables, d) {
   character.age = 16;
 
   const shortest = ORIGINS[origin].height;
-  let extra = 0;
-  for ( let n = 0; n < 5; n++ ) extra += d(10);
-  character.height = shortest + extra;
+  const heights = rollTogether(d, Array.from({length: 5}, () => ({sides: 10, label: "Height in cm", info: {mod: shortest}})), "Height");
+  character.height = shortest + heights.reduce((a, b) => a + b, 0);
 
   basics(character, ctx);
 
   // Three different Traits: a repeat is rolled again.
-  const rolls = TRAIT_ORDER.map(() => d(100));
-  for ( let i = 1; i < 3; i++ ) while ( rolls.indexOf(rolls[i]) < i ) rolls[i] = d(100);
+  const traitTable = tables.traits.map((t, i) => [i + 1, i + 1, `${t[0]}. ${t[1]}`]);
+  const rolls = rollTogether(d, TRAIT_ORDER.map(order => ({sides: 100, label: `${order} Trait`, info: {table: traitTable}})), "Personality Traits");
+  for ( let i = 1; i < 3; i++ ) while ( rolls.indexOf(rolls[i]) < i ) rolls[i] = d(100, `${TRAIT_ORDER[i]} Trait again: you already have ${tables.traits[rolls[i] - 1][0]}`, {table: traitTable});
   const traits = rolls.map(roll => tables.traits[roll - 1]);
   character.traits = traits.map(([n, text, effect]) => ({n, t: `${text} ${effect}`}));
 

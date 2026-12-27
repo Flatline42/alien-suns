@@ -17,7 +17,7 @@ const tables = {
 
 /** A whole life, from scratch, with the dice it is handed. */
 const life = d => {
-  const ch = generateCharacter({name: "Mara Quispe", origin: "Colonist"}, tables, d);
+  const ch = generateCharacter({name: "Mara Quispe", origin: "Downweller", rerollOnes: false}, tables, d);
   livePath(ch, {...context(tables, d), careers, talents: tables.talents, stressors: tables.stressors}, {careers: [{id: "navy", terms: 2}]});
   // Item and character ids are random, so they are left out.
   return JSON.parse(JSON.stringify(ch, (key, value) => key === "id" ? undefined : value));
@@ -55,10 +55,48 @@ test("a life run one die at a time from a tape equals the same life rolled in on
     for ( ;; ) {
       result = run(tape, life);
       if ( result.done ) break;
-      enter(tape, result.need, pull(result.need.sides));
+      // A group is entered all at once, in order.
+      enter(tape, result.need, result.need.group ? result.need.group.map(item => pull(item.sides)) : pull(result.need.sides));
       asked++;
     }
-    assert.ok(asked > 100, `only ${asked} dice asked for`);
+    assert.ok(asked > 20, `only ${asked} prompts`);
     assert.deepEqual(result.value, direct, `life ${n}`);
   }
+});
+
+test("dice that belong together are asked for as a group, and entered all at once", async () => {
+  const {rollTogether} = await import("../module/rules/tape.mjs");
+  const tape = createTape();
+  const script = d => rollTogether(d, [{sides: 10, label: "a"}, {sides: 10, label: "b"}, {sides: 100, label: "c"}]).join(",");
+  let r = run(tape, script);
+  assert.equal(r.need.group.length, 3);
+  assert.equal(r.need.index, 0);
+  enter(tape, r.need, [1, 2, 99]);
+  r = run(tape, script);
+  assert.equal(r.value, "1,2,99");
+  // Without a tape, the same call just rolls one die after another.
+  let n = 0;
+  assert.deepEqual(rollTogether(() => ++n, [{sides: 10}, {sides: 10}]), [1, 2]);
+});
+
+test("every die a life asks the player for says what it is for", () => {
+  const rand = rng(4242);
+  const roll = sides => Math.floor(rand() * sides) + 1;
+  const plan = [{id: "marines", terms: 2}, {id: "criminals", terms: 1}];
+  const script = d => {
+    const ch = generateCharacter({name: "", origin: ""}, tables, d);
+    livePath(ch, {...context(tables, d), careers, talents: tables.talents, stressors: tables.stressors}, {careers: plan, university: true});
+    return ch;
+  };
+  const tape = createTape();
+  let prompts = 0;
+  for ( ;; ) {
+    const result = run(tape, script, {auto: roll});
+    if ( result.done ) break;
+    prompts++;
+    const items = result.need.group ?? [result.need];
+    for ( const item of items ) assert.ok(item.label || item.info?.options, `a die with no label (d${item.sides})`);
+    enter(tape, result.need, result.need.group ? result.need.group.map(item => roll(item.sides)) : roll(result.need.sides));
+  }
+  assert.ok(prompts > 50, `only ${prompts} prompts`);
 });

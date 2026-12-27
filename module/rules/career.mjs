@@ -97,7 +97,7 @@ export function chooseAssignment(ch, career, want, ctx) {
     && (/Trustafarian/i.test(a.name) && ch.attr["Social Background"] < 70 || /Socialite/i.test(a.name) && ch.attr["Social Background"] < 80)));
   if ( career.id === "streets" ) open = open.filter(a => a.lo && a.lo <= 10);
   const ranged = open.filter(a => a.lo && a.lo <= 10);
-  return ranged.length === career.assign.length ? rowFor(ranged, d(10)) : choose(open);
+  return ranged.length === career.assign.length ? rowFor(ranged, d(10, "Your Assignment", {table: ranged.map(a => [a.lo, Math.min(a.hi, 99), a.name])})) : choose(open, `${career.name}: choose an Assignment`, x => x.name);
 }
 
 /** Mark the character hardened to a kind of stress, once. */
@@ -240,7 +240,7 @@ export function enterCareer(ch, id, ctx, o = {}) {
 
   // The type (an operator, a cartel...) comes first. Only Corporate picks its Assignment before Recruitment.
   const sub = career.subs
-    ? (o.sub != null && career.subs[o.sub] ? career.subs[o.sub] : id === "smugglers" ? choose(career.subs) : rowFor(career.subs, d(10)))
+    ? (o.sub != null && career.subs[o.sub] ? career.subs[o.sub] : id === "smugglers" ? choose(career.subs, `${career.name}: choose a type`, x => x.name) : rowFor(career.subs, d(10, `${career.name}: what kind of ${id === "criminals" ? "organization" : "outfit"}`, {table: career.subs.map(x => [x.lo, Math.min(x.hi, 99), x.name])})))
     : null;
   let assignment = back ? career.assign.find(a => a.name === back.assign) : id === "corporate" ? chooseAssignment(ch, career, o.assign, ctx) : null;
   const track = o.track || (id === "navy" ? (ch.attr.Intellect >= 65 && !college(ch) ? "officer" : "enlisted") : college(ch) ? "upper" : "lower");
@@ -251,7 +251,7 @@ export function enterCareer(ch, id, ctx, o = {}) {
       odds = [];
       line.push("Hired by your sponsor, with no Recruitment roll");
     }
-    const rolls = odds.map(() => d(100));
+    const rolls = odds.map(x => d(100, `Recruitment: ${x.a}`, {check: {tn: x.tn}, table: [[1, 1, "Success"], [2, Math.min(99, x.tn), "Success"], [Math.max(2, x.tn + 1), 99, "Failure"], [100, 100, "Failure"]].filter(r => r[0] <= r[1])}));
     odds.forEach((x, i) => {
       const r = rolls[i], hit = r === 1 || (r !== 100 && r <= x.tn);
       line.push(`Recruitment: ${x.a} ${attr(ch, x.a)}, Target ${x.tn}, rolled ${r}: ${hit ? "success" : "failure"}${o.guarantee && !hit ? " (entry set by you)" : ""}`);
@@ -303,7 +303,7 @@ export function enterCareer(ch, id, ctx, o = {}) {
 
   if ( id === "navy" && track === "officer" && !back && !college(ch) ) {
     ch.age += 4;
-    const graduation = d(10) + dm(ch, "Intellect");
+    const graduation = d(10, "Naval Academy graduation, with the Intellect DM", {mod: dm(ch, "Intellect")}) + dm(ch, "Intellect");
     line.push(`Naval Academy, four years. Graduation ${graduation}`);
     if ( graduation <= 1 ) {
       S.ladder = 0;
@@ -358,14 +358,14 @@ export function enterCareer(ch, id, ctx, o = {}) {
   else if ( id === "belters" ) harden(ch, "Isolation");
   else if ( id === "recon" ) {
     harden(ch, "Alien");
-    for ( const group of ["Violence", "Helplessness", "Isolation", "Attrition"] ) harden(ch, `${group}: ${choose(triggersOf(group)).n}`);
-  } else if ( id === "corporate" ) harden(ch, `Attrition: ${choose(["Relentless Pressure to Perform", "Contempt"])}`);
+    for ( const group of ["Violence", "Helplessness", "Isolation", "Attrition"] ) harden(ch, `${group}: ${choose(triggersOf(group), `Hardened to ${group}: choose one`, x => x.n).n}`);
+  } else if ( id === "corporate" ) harden(ch, `Attrition: ${choose(["Relentless Pressure to Perform", "Contempt"], "Hardened to Attrition: choose one")}`);
   else if ( id === "academics" ) harden(ch, "Helplessness: Overruled");
-  else if ( id === "intelligence" ) harden(ch, `Violence: ${choose(["Inflicting Harm", "Witnessing Death", "Gore"])}`);
+  else if ( id === "intelligence" ) harden(ch, `Violence: ${choose(["Inflicting Harm", "Witnessing Death", "Gore"], "Hardened to Violence: choose one")}`);
 
   if ( id !== "incarceration" ) giveTalent(ch, id === "belters" ? (ch.belter ? "BELTERS NATIVE" : "BELTERS CORPORATE") : TALENT_KEYS[id], id, line, ctx);
   if ( id === "planetary" ) {
-    S.dayWork = choose(["Dock Worker", "Mechanical", "Agriculture (Colonial)", "Repair", "Merchant"]);
+    S.dayWork = choose(["Dock Worker", "Mechanical", "Agriculture (Colonial)", "Repair", "Merchant"], "Day Work: choose a trade");
     line.push(`Day Work: ${gainSkill(ch, S.dayWork, ctx)}`);
   }
 

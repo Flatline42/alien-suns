@@ -17,7 +17,8 @@ export function generateCharacter(p, tables, d) {
   const names = createNames(tables.names, d);
   const own = p.name ? null : names.anyone(backgroundsOf(tables.life));
   const keys = Object.keys(ORIGINS);
-  const origin = ORIGINS[p.origin] ? p.origin : keys[d(keys.length) - 1];
+  const origin = ORIGINS[p.origin] ? p.origin
+    : keys[d(keys.length, "Origin", {options: keys.map(k => `${k} (${ORIGINS[k].text.split(". ")[0]})`)}) - 1];
   const {character, ctx, history, gained} = rollStart({...p, name: p.name || own.name, origin}, tables, d);
   if ( own ) character.kin = own.eth;
   // The Traits' skills are rolled first but written last, after the life story.
