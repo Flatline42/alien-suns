@@ -268,3 +268,8 @@
 .alien-suns .picker > * { flex: 0 0 auto; margin: 0; }
 .alien-suns .picker > .table-wrap { flex: 1 1 0; }
 .alien-suns .picker .only-group { display: flex; align-items: center; gap: 6px; height: auto; }
+
+/* Attack dialog: long choices need room */
+.alien-suns .attack-form .row.input select, .alien-suns .attack-form .row.input input { width: 300px; }
+.alien-suns .attack-form .row.input input[type="number"] { width: 120px; }
+.alien-suns .attack-form .row.input label { flex: 1; }

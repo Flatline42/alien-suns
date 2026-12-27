@@ -83,7 +83,7 @@ export async function promptAttackDialog(ctx) {
   return DialogV2.wait({
     window: {title: game.i18n.format("ALIENSUN.Attack.Title", {weapon: ctx.weaponName, name: ctx.actor.name}), icon: "fa-solid fa-crosshairs"},
     classes: ["alien-suns", "roll-dialog"],
-    position: {width: 460},
+    position: {width: 540},
     content,
     rejectClose: false,
     render: (event, dialog) => {

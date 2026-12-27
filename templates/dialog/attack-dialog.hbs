@@ -9,7 +9,7 @@
       </select>
     </div>
     <div class="row"><span>{{localize "ALIENSUN.Roll.DM"}} (<span data-skill-attribute></span>)</span><span class="v" data-skill-dm></span></div>
-    <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">&minus;{{pain}}</span></div>
+    <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">{{#if pain}}&minus;{{pain}}{{else}}0{{/if}}</span></div>
 
     {{#if gun}}
     <div class="row input">

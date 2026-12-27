@@ -9,7 +9,7 @@
   <div class="rows">
     <div class="row"><span>{{#if isSkill}}{{localize "ALIENSUN.Roll.Skill"}}{{else}}{{localize "ALIENSUN.Roll.Attribute"}}{{/if}}</span><span class="v">{{base}}</span></div>
     <div class="row"><span>{{localize "ALIENSUN.Roll.DM"}} ({{attributeAbbr}} {{attributeActive}})</span><span class="v">{{dmLabel}}</span></div>
-    <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">&minus;{{pain}}</span></div>
+    <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">{{#if pain}}&minus;{{pain}}{{else}}0{{/if}}</span></div>
 
     <div class="row input" data-mode="difficulty">
       <label for="difficulty">{{localize "ALIENSUN.Roll.Difficulty"}}</label>
