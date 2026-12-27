@@ -107,7 +107,7 @@ function harden(ch, trigger) {
 }
 
 /** The career's Talent: a new one at 25% with its Industry Perk, or +10% to one the character already has. */
-function giveTalent(ch, key, careerId, line, ctx) {
+export function giveTalent(ch, key, careerId, line, ctx) {
   const talent = ctx.talents[key];
   if ( !talent ) return;
   const has = ch.talents.find(t => t.n === talent.n);

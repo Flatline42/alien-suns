@@ -28,7 +28,7 @@ function mainSkills(ctx, assign) {
 }
 
 /** The Target Number a skill gives: the skill's level (10% if the character has not got it) plus its attribute's DM. */
-function oddsFor(ch, ctx, name) {
+export function oddsFor(ch, ctx, name) {
   const found = ctx.resolve(name);
   if ( !found?.skill ) return null;
   const known = ch.skills.find(s => s.n === found.skill.n);
@@ -37,7 +37,7 @@ function oddsFor(ch, ctx, name) {
 }
 
 /** A skill that came from a failed roll is learned the hard way: a D4 of progress. */
-function learn(skill, ctx, line) {
+export function learn(skill, ctx, line) {
   if ( skill.no || ctx.failGain === false ) return;
   const gained = ctx.d(4);
   skill.v = Math.min(100, skill.v + gained);
