@@ -1,5 +1,5 @@
 /**
- * Differential tests for the start of a career term (skills, Contract Deployment, result) against the web companion app
+* Differential tests for a career term up to its life event (skills, Contract Deployment, result, life event) against the web companion app
  * with the same dice. The app's term goes on to a life event, Advancement and aging, which are not ported yet, so only
  * the history lines before "Life event:" are compared, with the deployment, result and story. A case where the
  * effect reader leaves a line for the player (it goes on the todo list) is left out; the app does it.
@@ -38,7 +38,7 @@ const OWN_TERMS = ["incarceration", "university"];
 describe("a career term matches the app", options, () => {
   test("skills, deployment and result, with the same dice", () => {
     const ids = Object.keys(careers).filter(id => !OWN_TERMS.includes(id)), origins = Object.keys(ORIGINS);
-    const seen = {first: 0, later: 0, left: 0, careers: new Set(), groups: 0, old: 0, learned: 0, results: new Set()};
+    const seen = {first: 0, later: 0, left: 0, careers: new Set(), groups: 0, old: 0, learned: 0, results: new Set(), events: new Set()};
     for ( let n = 0; n < 1500; n++ ) {
       const rand = rng(190000 + n);
       const id = ids[n % ids.length];
@@ -60,15 +60,21 @@ describe("a career term matches the app", options, () => {
         app.Gen.term(expected);
         const done = runTerm(made, ctx);
         if ( made.todo.length > before ) { seen.left++; continue; }
+        seen.events.add(plain(done.entry.life).slice(0, 12));
 
         const their = plain(expected.history.at(-1)), mine = made.history.at(-1);
-        const cut = their.lines.findIndex(l => /^Life event: /.test(l));
-        assert.ok(cut >= 0, `no life event line in the app's term, ${where}`);
+        // The app goes on to Advancement, aging and closing the term; the lines are compared as far as ours go.
+        const cut = mine.lines.length;
+        assert.ok(their.lines.some(l => /^Life event: /.test(l)), `no life event line in the app's term, ${where}`);
         assert.equal(mine.t, their.t, `title, ${where}`);
         assert.deepEqual(mine.lines, their.lines.slice(0, cut), `lines, ${where}`);
         assert.equal(mine.dep, their.dep, `deployment, ${where}`);
         assert.equal(mine.story, their.story, `story, ${where}`);
         assert.equal(mine.result, their.result, `result, ${where}`);
+        assert.equal(mine.life, their.life, `life event, ${where}`);
+        // People, unless Advancement went on to promote the character (a rank can bring people of its own) or a long run
+        // left someone behind. Bonds are not compared: closing the term lowers their scores.
+        if ( !their.lines.slice(cut).some(l => /Promoted|Demoted|Left Behind/.test(l)) ) assert.deepEqual(plain(made.people), plain(expected.people), `people, ${where}`);
         assert.equal(made.career.terms, expected.career.terms, `terms, ${where}`);
         assert.ok(done, where);
 
@@ -80,7 +86,7 @@ describe("a career term matches the app", options, () => {
         if ( mine.result ) seen.results.add(mine.result);
       } finally { app.Engine.seed(); }
     }
-    if ( process.env.SHOW_COVERAGE ) console.log({...seen, careers: [...seen.careers].sort().join(","), results: [...seen.results].join("|")});
+    if ( process.env.SHOW_COVERAGE ) console.log({...seen, careers: [...seen.careers].sort().join(","), results: [...seen.results].join("|"), events: [...seen.events].join("|")});
     assert.ok(seen.first > 100 && seen.later > 100, JSON.stringify({...seen, careers: seen.careers.size, results: seen.results.size}));
     assert.ok(seen.learned > 20, `learned: ${seen.learned}`);
   });

@@ -1,13 +1,14 @@
 /**
- * One term of a career, as far as its results: the skills learned, the Contract Deployment and what it did to the
- * character. A port of the first part of the app's `Gen.term`. The life event, Advancement, aging and closing the term
- * come after (they are separate steps in later files); `runTerm` stops before them and hands back what they need.
+ * One term of a career, as far as its results: the skills learned, the Contract Deployment, what it did to the
+ * character and the life event. A port of the first part of the app's `Gen.term`. The life event, Advancement, aging and closing the term
+ * come after (they are separate steps in later files); `runTerm` stops after the life event and hands back what they need.
  *
  * A character is in the app's file shape. The term is written to `character.history` as it goes.
  */
 import {gainSkill, bestAttribute} from "./chargen.mjs";
 import {applyEffect} from "./effects.mjs";
 import {careerContext, dm} from "./career.mjs";
+import {lifeEvent} from "./life-events.mjs";
 import {createGear} from "./starting-gear.mjs";
 import {normalize, nameKey} from "./skill-names.mjs";
 
@@ -159,6 +160,7 @@ export function runTerm(ch, ctx, o = {}) {
   const gear = ctx.gear ?? createGear({weapons: ctx.weapons, armor: ctx.armor, items: ctx.items, cards: ctx.cards}, ctx.d);
   const here = careerContext(ch, S, {...ctx, gear});
   const line = [];
+  here.where = `${career.name}, term ${S.terms + 1}`;
   const entry = {t: `${career.name}, term ${S.terms + 1}: ${S.assign}`, age: `${ch.age}-${ch.age + career.termYears}`, lines: line};
   ch.history.push(entry);
   S.terms++;
@@ -195,5 +197,13 @@ export function runTerm(ch, ctx, o = {}) {
     entry.result = result.name;
     line.push(...done.out);
   }
+
+  // The life event. Pay is worth its usual amount during it.
+  const pay = here.pay;
+  here.pay = 1;
+  const event = lifeEvent(ch, here);
+  here.pay = pay;
+  entry.life = event.shift();
+  line.push(`Life event: ${entry.life}`, ...event);
   return {entry, ctx: here, line, deployment};
 }

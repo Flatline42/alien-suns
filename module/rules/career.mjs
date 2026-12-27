@@ -16,6 +16,7 @@ import {applyEffect} from "./effects.mjs";
 import {createGear} from "./starting-gear.mjs";
 import {rankBonus} from "./benefits.mjs";
 import {nameKey} from "./skill-names.mjs";
+import {lifeEvent} from "./life-events.mjs";
 
 /** Careers whose recruits are adults at 18 at the youngest. */
 export const MILITARY = ["intelligence", "marines", "navy", "peacekeepers", "recon"];
@@ -189,6 +190,8 @@ export function careerContext(ch, S, base) {
       if ( !ch.perks.some(p => p.text === line) ) ch.perks.push({text: line});
     }
   };
+  // A result can ask for a Setback or an Ally by name.
+  ctx.lifeEvent = which => lifeEvent(ch, ctx, which);
   /** Move up (or down, with a negative number) the rank table. A type that tops out at a rank hands the character on to the next type up. */
   ctx.promote = n => {
     const ladder = career.ranks[S.ladder];

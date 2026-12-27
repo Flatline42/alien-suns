@@ -33,13 +33,13 @@ function range(text) {
 }
 
 /** The rows of a life table: `{lo, hi, c: [the other cells]}`. */
-const rows = (life, name, index = 0) => life[name][index].r.map(r => {
+export const rows = (life, name, index = 0) => life[name][index].r.map(r => {
   const [lo, hi] = range(r[0]) ?? [0, 0];
   return {lo, hi, c: r.slice(1)};
 });
 
 /** The row a roll falls in (the last one if none does). */
-const rowFor = (table, roll) => table.find(r => roll >= r.lo && roll <= r.hi) ?? table.at(-1);
+export const rowFor = (table, roll) => table.find(r => roll >= r.lo && roll <= r.hi) ?? table.at(-1);
 
 const signed = n => (n >= 0 ? "+" : "") + n;
 
@@ -86,9 +86,10 @@ function parentFor(character) {
 
 /**
  * Roll one starting Bond: who they are, where they are now and where things stand, then a name and a relationship.
- * Adds to `character.bonds`; returns the line for the history.
+ * Adds to `character.bonds`; returns the line for the history. A `given` `who`, `where` or `st` (standing, as the
+ * table row) is used instead of a roll.
  */
-function rollBond(character, family, ctx, names, life) {
+export function rollBond(character, family, ctx, names, life, given = {}) {
   const {d} = ctx;
   const backgrounds = backgroundsOf(life);
   // The Family Bond and Other Bond columns of one table: who they are, with equal neighbours joined.
@@ -103,12 +104,12 @@ function rollBond(character, family, ctx, names, life) {
   }, []);
   const find = roll => (table.find(row => roll >= row[0] && roll <= row[1]) ?? table[0])[2];
 
-  const rolls = [d(10), d(10), d(10)];
-  let who = find(rolls[0]);
-  const where = rowFor(rows(life, WHERE), rolls[1]).c[0];
-  const standing = rowFor(rows(life, STANDING), rolls[2]).c;
+  const rolls = [given.who ? null : d(10), given.where ? null : d(10), given.st ? null : d(10)];
+  let who = given.who || find(rolls[0]);
+  const where = given.where || rowFor(rows(life, WHERE), rolls[1]).c[0];
+  const standing = given.st || rowFor(rows(life, STANDING), rolls[2]).c;
   const raw = who;
-  if ( /mother or father|other parent/i.test(who) ) who = parentFor(character);
+  if ( !given.who && /mother or father|other parent/i.test(who) ) who = parentFor(character);
 
   const empathy = character.attr.Empathy;
   const score = Math.min(empathy, Math.max(1, Math.floor(empathy / 2) + (parseInt(normalize(standing[2] || "0")) || 0)));
