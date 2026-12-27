@@ -250,7 +250,7 @@
     "Chargen": {
       "Button": "New character",
       "Title": "New character",
-      "Hint": "Rolls a new character's attributes, height and Personality Traits, with the skills everyone starts with. You can roll again before keeping it. Careers and life events come later.",
+      "Hint": "Rolls a new character's attributes, height, Personality Traits, home and family, with the skills everyone starts with. You can roll again before keeping it. Starting Bonds, careers and life events come later.",
       "Name": "Name",
       "NamePlaceholder": "Leave empty for a random name",
       "Origin": "Origin",
@@ -260,6 +260,7 @@
       "Keep": "Keep",
       "Again": "Roll again",
       "Traits": "Personality Traits",
+      "Life": "Home and family",
       "Skills": "Skills",
       "Made": "{name} was made."
     },

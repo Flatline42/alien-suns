@@ -2,7 +2,8 @@ import {rerollOnes} from "../config/settings.mjs";
 import {FAMILY_NAMES, GIVEN_NAMES} from "../config/names.mjs";
 import {loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
 import {convertAppCharacter} from "../import/app-character.mjs";
-import {ATTRIBUTE_ORDER, ORIGINS, originLabel, startCharacter} from "../rules/chargen.mjs";
+import {ATTRIBUTE_ORDER, ORIGINS, originLabel} from "../rules/chargen.mjs";
+import {generateCharacter} from "../rules/generate.mjs";
 
 const {DialogV2} = foundry.applications.api;
 const {renderTemplate} = foundry.applications.handlebars;
@@ -46,7 +47,8 @@ async function askKeep(draft) {
   }));
   const content = await renderTemplate("systems/alien-suns/templates/dialog/chargen-preview.hbs", {
     name: draft.name, origin: draft.origin.type, groups, height: draft.height, traits: draft.traits,
-    skills: draft.skills.map(s => `${s.n}${s.f ? ` (${s.f})` : ""} ${s.v}%`), lines: draft.history[0].lines
+    skills: draft.skills.map(s => `${s.n}${s.f ? ` (${s.f})` : ""} ${s.v}%`), life: draft.history[0].lines.filter(l => /^(Home|Raised|Family|Parents|Childhood|Siblings?|Sibling \d|Starting)/.test(l)),
+    lines: draft.history[0].lines
   });
   return DialogV2.wait({
     window: {title: f("ALIENSUN.Chargen.Rolled", {name: draft.name}), icon: "fa-solid fa-user-plus"},
@@ -69,15 +71,15 @@ async function askKeep(draft) {
 export async function newCharacterWizard() {
   const start = await askStart();
   if ( !start ) return null;
-  const [skills, aliases, armor, traits] = await Promise.all([loadSkills(), loadSkillAliases(), loadReference("armor"), loadReference("traits")]);
-  const tables = {skills, aliases, armor, traits};
+  const [skills, aliases, armor, traits, life] = await Promise.all([loadSkills(), loadSkillAliases(), loadReference("armor"), loadReference("traits"), loadReference("life")]);
+  const tables = {skills, aliases, armor, traits, life};
   const name = start.name || randomName();
 
   // With a random Origin, each roll again may bring a different one.
   const origins = Object.keys(ORIGINS);
   let draft;
   for ( ;; ) {
-    draft = startCharacter({name, origin: start.origin || origins[foundryDie(origins.length) - 1], rerollOnes: rerollOnes()}, tables, foundryDie);
+    draft = generateCharacter({name, origin: start.origin || origins[foundryDie(origins.length) - 1], rerollOnes: rerollOnes()}, tables, foundryDie);
     const answer = await askKeep(draft);
     if ( answer === "keep" ) break;
     if ( answer !== "again" ) return null;

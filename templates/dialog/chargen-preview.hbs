@@ -9,6 +9,8 @@
   </div>
   <h4>{{localize "ALIENSUN.Chargen.Traits"}}</h4>
   <ul>{{#each traits}}<li><b>{{n}}</b> <span class="muted">{{t}}</span></li>{{/each}}</ul>
+  <h4>{{localize "ALIENSUN.Chargen.Life"}}</h4>
+  <ul>{{#each life}}<li>{{this}}</li>{{/each}}</ul>
   <h4>{{localize "ALIENSUN.Chargen.Skills"}}</h4>
   <p>{{#each skills}}{{this}}{{#unless @last}}; {{/unless}}{{/each}}</p>
 </div>

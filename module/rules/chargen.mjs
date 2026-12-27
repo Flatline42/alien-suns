@@ -55,12 +55,12 @@ export function blankCharacter(name = "") {
     v: 1, name, attr: Object.fromEntries(ATTRIBUTE_ORDER.map(a => [a, 50])), skills: [], talents: [], items: [], ammo: {},
     spent: Object.fromEntries(ATTRIBUTE_ORDER.map(a => [a, 0])), regained: Object.fromEntries(ATTRIBUTE_ORDER.map(a => [a, 0])),
     traits: TRAIT_ORDER.map(() => ({n: "", t: ""})), origin: {}, history: [], age: 18, height: 0, stress: 0, heat: 0, fame: 0,
-    conditions: [], addictions: [], hardened: [], bonds: [], people: [], assets: [], careers: []
+    conditions: [], addictions: [], hardened: [], bonds: [], people: [], assets: [], careers: [], todo: [], cash: 0, debt: 0
   };
 }
 
 /** What the generator needs to know: the skill list, the aliases, the armor list and the traits table. */
-function context(tables, d) {
+export function context(tables, d) {
   const choose = list => list[d(list.length) - 1];
   return {...tables, d, choose, resolve: createSkillResolver(tables.skills, tables.aliases, choose)};
 }
@@ -132,6 +132,8 @@ function basics(character, ctx) {
 /**
  * Roll a new character's start: attributes, height, Personality Traits, the skills everyone has and what the Traits
  * give. Each attribute is three dice (D10 unless the Origin says otherwise) added and multiplied by three.
+ * Returns the character with the history lines the Traits' skills are still to be added to (`gained`), because the
+ * life story that follows is written in between.
  * @param {object} p
  * @param {string} p.name
  * @param {string} p.origin          A key of ORIGINS.
@@ -139,7 +141,7 @@ function basics(character, ctx) {
  * @param {object} tables            `{skills, aliases, armor, traits}`: the lists in data/.
  * @param {function(number): number} d  One die.
  */
-export function startCharacter({name, origin, rerollOnes = true}, tables, d) {
+export function rollStart({name, origin, rerollOnes = true}, tables, d) {
   const ctx = context(tables, d);
   const character = blankCharacter(name);
   character.origin.type = origin;
@@ -189,6 +191,14 @@ export function startCharacter({name, origin, rerollOnes = true}, tables, d) {
       gained.push(`${bonus[2]} ${bonus[1]}`);
     }
   }
-  character.history.push({t: "Origins", age: "0-16", lines: [...lines, ...gained.filter(Boolean)]});
+  const history = {t: "Origins", age: "0-16", lines};
+  character.history.push(history);
+  return {character, ctx, history, gained: gained.filter(Boolean)};
+}
+
+/** The start of a character with no life story yet: attributes, height, Traits and starting skills. */
+export function startCharacter(options, tables, d) {
+  const {character, history, gained} = rollStart(options, tables, d);
+  history.lines.push(...gained);
   return character;
 }

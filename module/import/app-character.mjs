@@ -95,11 +95,14 @@ function summary(app) {
   const section = (title, lines) => { if ( lines.length ) parts.push(`<h3>${escape(title)}</h3><ul>${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>`); };
   const origin = object(app.origin);
   section("Origin", [origin.type && `${origin.type}, ${[origin.settlement, origin.region].filter(Boolean).join(", ")}`, origin.world, origin.env, origin.raised].filter(Boolean));
+  section("Family", [origin.siblings && `Siblings: ${list(origin.siblings).length ? list(origin.siblings).join("; ") : "none"}`,
+    origin.parents && `A parent was lost when you were ${origin.parents.age}: ${origin.parents.how}`].filter(Boolean));
   section("Personality Traits", list(app.traits).filter(t => t?.n).map(t => `${t.n}: ${t.t ?? ""}`));
   section("Careers", list(app.careers).map(c => `${c.name}${c.assign ? ` (${c.assign})` : ""}: ${c.terms ?? "?"} terms, ${c.years ?? "?"} years, rank ${c.rank ?? "?"}${c.title ? ` ${c.title}` : ""}${c.left ? `, left ${c.left}` : ""}`));
   section("Bonds", list(app.bonds).map(b => `${b.name}, ${b.who ?? ""}${b.standing ? ` (${b.standing}, ${b.score ?? "?"})` : ""}`));
-  section("Contacts, Allies and Enemies", list(app.people).map(p => `${p.kind ?? "Contact"}: ${p.npc?.name ?? p.name ?? "?"}${p.type ? `, ${p.type}` : ""}${p.npc?.job ? `, ${p.npc.job}` : ""}`));
+  section("Contacts, Allies and Enemies", list(app.people).map(p => `${p.kind ?? "Contact"}: ${p.npc?.name ?? p.name ?? (text(p.type) || "unnamed")}${p.npc?.name && p.type ? `, ${p.type}` : ""}${p.npc?.job ? `, ${p.npc.job}` : ""}${p.note ? ` (${p.note})` : ""}`));
   section("Assets", list(app.assets).map(a => a.n).filter(Boolean));
+  section("To resolve by hand", list(app.todo).map(t => `${t.text}${t.from ? ` (${t.from})` : ""}`));
   section("Perks", list(app.perks).map(p => p.text).filter(Boolean));
   section("Injuries", list(app.injuries).map(text));
   if ( list(app.history).length ) {
