@@ -422,7 +422,12 @@
       "New": "New item",
       "ArmorRating": "Armor",
       "BulkWorn": "Bulk worn",
-      "AmmoReserve": "Rounds in reserve"
+      "AmmoReserve": "Rounds in reserve",
+      "Details": "Details",
+      "MassShort": "kg",
+      "NoMatch": "Nothing matches.",
+      "Chosen": "{n} chosen.",
+      "PickHint": "Click rows to choose several. Click a heading to sort. Hover for the description."
     },
     "Attack": {
       "Attack": "Attack",

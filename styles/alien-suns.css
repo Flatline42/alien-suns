@@ -245,3 +245,24 @@
 .alien-suns.roll-card .attack-note, .alien-suns.roll-card .dmg-how, .alien-suns.roll-card .dmg-armor { font-size: 11px; opacity: .85; }
 .alien-suns.roll-card .damage.miss { opacity: .7; }
 .alien-suns.take-hit .field { display: flex; flex-direction: column; margin-bottom: 4px; }
+
+/* ---- Gear catalogue ---- */
+.gear-picker-dialog .window-content { overflow: hidden; }
+.gear-picker { display: flex; flex-direction: column; gap: 6px; height: 100%; min-height: 0; }
+.gear-picker .filters { display: grid; grid-template-columns: 1fr 200px; gap: 6px; }
+.gear-picker .table-wrap { flex: 1; min-height: 0; overflow-y: auto; border: 1px solid #555; }
+.gear-picker table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.gear-picker th { position: sticky; top: 0; background: var(--as-panel, #222); color: #ddd; text-align: left; padding: 4px 8px; font: 11px var(--as-mono); text-transform: uppercase; z-index: 1; }
+.gear-picker th[data-sort] { cursor: pointer; }
+.gear-picker th[data-sort]:hover { color: #fff; text-decoration: underline; }
+.gear-picker td { padding: 3px 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.gear-picker td.name { font-weight: bold; }
+.gear-picker td.details { font: 11px var(--as-mono); opacity: .85; }
+.gear-picker .num { text-align: right; white-space: nowrap; }
+.gear-picker .pick { width: 24px; text-align: center; }
+.gear-picker tbody tr { cursor: pointer; }
+.gear-picker tbody tr:hover { background: rgba(255, 255, 255, .08); }
+.gear-picker tbody tr.chosen { background: rgba(160, 50, 40, .35); }
+.gear-picker tr[hidden] { display: none; }
+.gear-picker .none { padding: 12px; text-align: center; opacity: .7; }
+.gear-picker .hint { margin: 0; font-size: 11px; opacity: .75; }
