@@ -47,7 +47,8 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       exchangeMoney: AlienSunActorSheet.#onExchange,
       addPerson: AlienSunActorSheet.#onAddPerson,
       editPerson: AlienSunActorSheet.#onEditPerson,
-      deletePerson: AlienSunActorSheet.#onDeletePerson
+      deletePerson: AlienSunActorSheet.#onDeletePerson,
+      continueBuilding: AlienSunActorSheet.#onContinueBuilding
     }
   };
 
@@ -59,10 +60,22 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     sheet: {template: "systems/alien-suns/templates/actor/character-sheet.hbs", scrollable: [".sheet-body"]}
   };
 
+  /** A character still being built in the step-by-step builder cannot be edited by hand. */
+  get isEditable() {
+    return super.isEditable && !this.document.getFlag("alien-suns", "building");
+  }
+
+  /** Open the builder to carry on with this character. */
+  static async #onContinueBuilding() {
+    const builder = (await import("../chargen/builder.mjs")).default;
+    return builder.resume(this.document);
+  }
+
   /** @inheritDoc */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     const actor = this.document;
+    context.building = !!actor.getFlag("alien-suns", "building");
     const system = actor.system;
     const skills = actor.items.filter(i => i.type === "skill").sort((a, b) => a.name.localeCompare(b.name));
 

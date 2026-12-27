@@ -1,4 +1,5 @@
-<div class="sheet-body">
+<div class="sheet-body{{#if building}} building{{/if}}">
+  {{#if building}}<div class="building-banner">{{localize "ALIENSUN.Builder.Building"}} <button type="button" data-action="continueBuilding">{{localize "ALIENSUN.Builder.Continue_building"}}</button></div>{{/if}}
 
   {{!-- Top bar: identity and the status tracks --}}
   <header class="sheet-header">

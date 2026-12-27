@@ -24,7 +24,7 @@ const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
 export const STEPS = {
   /** Roll the Attributes, Traits and origins of a new character. `args`: `{name, origin, rerollOnes}`. */
   new(ch, args, ctx, tables) {
-    const made = generateCharacter({name: args.name, origin: args.origin, rerollOnes: args.rerollOnes}, tables, ctx.d);
+    const made = generateCharacter({name: args.name, origin: args.origin, rerollOnes: args.rerollOnes, onStart: ctx.onStart}, tables, ctx.d);
     finish(made);
     return {ch: made, msg: ""};
   },
@@ -85,10 +85,17 @@ export const STEPS = {
  * @param {object} args
  * @param {object} tables     The lists in data/.
  * @param {object} [o]        `{fill, auto, stopAfter}` as for `run` in tape.mjs.
- * @returns {{done: true, value: {ch: object, msg: string, play?: boolean}}|{need: object}}
+ * @returns {{done: true, value: {ch: object, msg: string, play?: boolean}}|{need: object, partial: object|null}}  A step that
+ *   stops for a die also gives the character as far as it got (`partial`), to show what the rolls so far have done.
  */
 export function runStep(tape, kind, character, args, tables, o = {}) {
-  const result = run(tape, d => STEPS[kind](character && copy(character), args, lifeContext(tables, d), tables), o);
-  return result.done ? {done: true, value: result.value, used: result.used} : {need: result.need, used: result.used};
+  let partial = null;
+  const result = run(tape, d => {
+    partial = character && copy(character);
+    const ctx = lifeContext(tables, d);
+    ctx.onStart = started => { partial = started; };
+    return STEPS[kind](partial, args, ctx, tables);
+  }, o);
+  return result.done ? {done: true, value: result.value, used: result.used} : {need: result.need, partial, used: result.used};
 }
 export {ORIGINS};

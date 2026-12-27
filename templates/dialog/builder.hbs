@@ -1,0 +1,109 @@
+<div class="builder-body">
+  {{#if message}}<p class="builder-message">{{message}}</p>{{/if}}
+
+  {{#if (eq mode "start")}}
+  <section class="builder-card">
+    <h2>{{localize "ALIENSUN.Builder.StartHeading"}}</h2>
+    <p class="hint">{{localize "ALIENSUN.Builder.StartHint"}}</p>
+    <div class="form-group"><label>{{localize "ALIENSUN.Chargen.Name"}}</label><input type="text" name="name" value="{{start.name}}" placeholder="{{localize 'ALIENSUN.Chargen.NamePlaceholder'}}"></div>
+    <div class="form-group"><label>{{localize "ALIENSUN.Chargen.Origin"}}</label>
+      <select name="origin">{{#each origins}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></div>
+    <button type="button" data-action="begin" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-dice"></i> {{localize "ALIENSUN.Builder.RollStart"}}</button>
+  </section>
+  {{/if}}
+
+  {{#if (eq mode "prompt")}}
+  <section class="builder-card prompt">
+    <h2>{{heading}}</h2>
+    {{#if choice}}
+      <div class="builder-options">
+        {{#each options}}<button type="button" data-action="pick" data-index="{{index}}" {{#if ../busy}}disabled{{/if}}>{{label}}</button>{{/each}}
+      </div>
+    {{else}}
+      {{#each rows}}
+      <div class="prompt-row">
+        <div class="prompt-head"><strong>{{label}}</strong> <span class="hint">D{{sides}} ({{range}})</span></div>
+        <div class="prompt-dice">
+          {{#each dice}}<input class="die" type="text" inputmode="numeric" maxlength="3" data-row="{{../index}}" data-die="{{j}}" value="{{value}}">{{/each}}
+          <button type="button" class="die-button" data-action="rollRow" data-row="{{index}}" title="{{title}}" {{#if ../busy}}disabled{{/if}}><i class="fa-solid {{icon}}"></i></button>
+          <span class="reading" data-reading="{{index}}">{{#if result}}{{result}}{{#if text}}: {{text}}{{/if}}{{/if}}</span>
+        </div>
+        {{#if table}}
+        <table class="roll-table" data-table="{{index}}">
+          {{#each table}}<tr class="{{#if hit}}hit{{/if}}"><td class="range">{{range}}</td><td>{{text}}</td></tr>{{/each}}
+        </table>
+        {{/if}}
+      </div>
+      {{/each}}
+      <div class="builder-buttons">
+        <button type="button" data-action="enterRolls" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-check"></i> {{localize "ALIENSUN.Builder.Enter"}}</button>
+        <button type="button" data-action="rollAll" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-dice"></i> {{localize "ALIENSUN.Builder.RollForMe"}}</button>
+      </div>
+    {{/if}}
+    <div class="builder-buttons secondary">
+      {{#if canBack}}<button type="button" data-action="backOne" {{#if busy}}disabled{{/if}}>{{localize "ALIENSUN.Builder.BackOne"}}</button>{{/if}}
+      <button type="button" data-action="rollRest" {{#if busy}}disabled{{/if}}>{{localize "ALIENSUN.Builder.RollRest"}}</button>
+      <button type="button" data-action="discard" {{#if busy}}disabled{{/if}}>{{localize "ALIENSUN.Builder.Discard"}}</button>
+    </div>
+  </section>
+  {{#if so_far.length}}
+  <section class="builder-card so-far">
+    <h3>{{localize "ALIENSUN.Builder.SoFar"}}</h3>
+    {{#each so_far}}<h4>{{title}}</h4><ul>{{#each lines}}<li class="{{#if fresh}}fresh{{/if}}">{{text}}</li>{{/each}}</ul>{{/each}}
+  </section>
+  {{/if}}
+  {{/if}}
+
+  {{#if (eq mode "career")}}
+  <section class="builder-card">
+    <h2>{{name}}{{#if age}} <span class="hint">{{localize "ALIENSUN.Builder.Age"}} {{age}}</span>{{/if}}</h2>
+
+    {{#if inCareer}}
+      <p><strong>{{careerName}}</strong>{{#if assign}}, {{assign}}{{/if}}{{#if sub}} ({{sub}}){{/if}}. {{terms}} {{localize "ALIENSUN.Builder.Terms"}}{{#if rank}}. {{rank}}{{/if}}.</p>
+      {{#unless moving}}
+      <div class="builder-picks">
+        {{#if showSkill}}<label>{{localize "ALIENSUN.Builder.DeploymentSkill"}}<select name="skill">{{#each skills}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+        {{#if showColumn}}<label>{{localize "ALIENSUN.Builder.SkillTable"}}<select name="col">{{#each columns}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+        {{#if showTake}}<label>{{localize "ALIENSUN.Builder.MusterTake"}}<select name="take">{{#each takes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+      </div>
+      <div class="builder-buttons">
+        {{#unless halted}}<button type="button" data-action="serveTerm" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-forward"></i> {{termLabel}}</button>{{/unless}}
+        {{#if canLeave}}<button type="button" data-action="musterOut" {{#if busy}}disabled{{/if}}>{{outLabel}}</button>{{/if}}
+        {{#if canLeave}}<button type="button" data-action="another" {{#if busy}}disabled{{/if}}>{{localize "ALIENSUN.Builder.AnotherCareer"}}</button>{{/if}}
+        <button type="button" data-action="beginPlay" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-flag-checkered"></i> {{localize "ALIENSUN.Builder.BeginPlay"}}</button>
+      </div>
+      {{/unless}}
+    {{/if}}
+
+    {{#if over}}
+      <div class="builder-buttons">
+        <button type="button" data-action="another" {{#if busy}}disabled{{/if}}>{{again}}</button>
+        <button type="button" data-action="beginPlay" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-flag-checkered"></i> {{localize "ALIENSUN.Builder.BeginPlay"}}</button>
+      </div>
+    {{/if}}
+
+    {{#if chooser}}
+    <div class="builder-chooser">
+      <label>{{localize "ALIENSUN.Builder.Career"}}<select name="id">{{#each careers}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
+      {{#if assigns}}<label>{{localize "ALIENSUN.Builder.Assignment"}}<select name="assign">{{#each assigns}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+      {{#if subs}}<label>{{localize "ALIENSUN.Builder.Type"}}<select name="sub">{{#each subs}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+      {{#if why}}<p class="warn">{{why}}</p>{{/if}}
+      {{#if target}}<p class="hint">{{target}}</p>{{/if}}
+      <label class="checkbox"><input type="checkbox" name="guarantee" {{#if guarantee}}checked{{/if}}> {{localize "ALIENSUN.Builder.Guarantee"}}</label>
+      <div class="builder-buttons">
+        <button type="button" data-action="{{#if inCareer}}another{{else}}attempt{{/if}}" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-dice"></i> {{localize "ALIENSUN.Builder.Attempt"}}</button>
+        {{#if canGoBack}}<button type="button" data-action="goBack">{{localize "ALIENSUN.Builder.Cancel"}}</button>{{/if}}
+        {{#if fresh}}<button type="button" data-action="rerollStart" {{#if busy}}disabled{{/if}}>{{localize "ALIENSUN.Builder.RollAgain"}}</button>{{/if}}
+        {{#unless inCareer}}<button type="button" data-action="beginPlay" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-flag-checkered"></i> {{localize "ALIENSUN.Builder.BeginPlay"}}</button>{{/unless}}
+      </div>
+    </div>
+    {{/if}}
+    {{#if canUndo}}<button type="button" class="undo" data-action="undoStep" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-rotate-left"></i> {{localize "ALIENSUN.Builder.Undo"}}</button>{{/if}}
+  </section>
+
+  <section class="builder-card so-far">
+    <h3>{{localize "ALIENSUN.Builder.Life"}}</h3>
+    {{#each history}}<h4>{{title}}{{#if rank}} <span class="hint">{{rank}}</span>{{/if}}</h4><ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/each}}
+  </section>
+  {{/if}}
+</div>

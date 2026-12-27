@@ -47,6 +47,7 @@ async function askStart(careers) {
           university: form.university.value === "yes" ? true : form.university.value === "no" ? false : undefined
         };
       }},
+      {action: "steps", label: "ALIENSUN.Chargen.Step", icon: "fa-solid fa-shoe-prints", callback: () => "steps"},
       {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
   });
@@ -71,6 +72,7 @@ async function askKeep(draft) {
     buttons: [
       {action: "keep", label: "ALIENSUN.Chargen.Keep", icon: "fa-solid fa-check", default: true, callback: () => "keep"},
       {action: "again", label: "ALIENSUN.Chargen.Again", icon: "fa-solid fa-dice", callback: () => "again"},
+      {action: "steps", label: "ALIENSUN.Chargen.Step", icon: "fa-solid fa-shoe-prints", callback: () => "steps"},
       {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
   });
@@ -85,6 +87,7 @@ export async function newCharacterWizard() {
   const careers = await loadCareers();
   const start = await askStart(careers);
   if ( !start ) return null;
+  if ( start === "steps" ) return (await import("./builder.mjs")).default.open();
   const [skills, aliases, armor, traits, life, names, weapons, items, addictions, conditions, talents, stressors] = await Promise.all([
     loadSkills(), loadSkillAliases(), ...["armor", "traits", "life"].map(loadReference), loadNames(),
     ...["weapons", "items", "addictions", "conditions", "talents", "stressors"].map(loadReference)

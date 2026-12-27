@@ -144,11 +144,13 @@ function basics(character, ctx) {
  * @param {object} tables            `{skills, aliases, armor, traits}`: the lists in data/.
  * @param {function(number): number} d  One die.
  */
-export function rollStart({name, origin, rerollOnes = true}, tables, d) {
+export function rollStart({name, origin, rerollOnes = true, onStart = null}, tables, d) {
   const ctx = context(tables, d);
   const character = blankCharacter(name);
   character.origin.type = origin;
   character.belter = origin === "Belter";
+  // The wizard shows the character as it is filled in, so it is handed over as soon as there is one.
+  if ( onStart ) onStart(character);
 
   const sides = attributeSides(origin);
   // Each attribute is three dice, added and multiplied by three. When the player rolls, all of them are asked for on one
