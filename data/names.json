@@ -1,0 +1,453 @@
+[
+ {
+  "pattern": "north american",
+  "flags": "i",
+  "male": [
+   "Caleb",
+   "Dylan",
+   "Ethan",
+   "Garrett",
+   "Lucas",
+   "Mason",
+   "Owen",
+   "Wyatt"
+  ],
+  "female": [
+   "Abigail",
+   "Brooke",
+   "Claire",
+   "Hannah",
+   "Lauren",
+   "Megan",
+   "Paige",
+   "Tessa"
+  ],
+  "either": [
+   "Avery",
+   "Casey",
+   "Jordan",
+   "Morgan",
+   "Quinn",
+   "Riley"
+  ],
+  "family": [
+   "Bennett",
+   "Calloway",
+   "Decker",
+   "Fletcher",
+   "Grayson",
+   "Harlan",
+   "Mercer",
+   "Pruitt",
+   "Sawyer",
+   "Tucker",
+   "Walsh",
+   "Whitaker"
+  ]
+ },
+ {
+  "pattern": "black american",
+  "flags": "i",
+  "male": [
+   "Andre",
+   "Darius",
+   "Isaiah",
+   "Jamal",
+   "Marcus",
+   "Terrence",
+   "Tyrone",
+   "Xavier"
+  ],
+  "female": [
+   "Aaliyah",
+   "Denise",
+   "Ebony",
+   "Imani",
+   "Keisha",
+   "Latoya",
+   "Monique",
+   "Tamika"
+  ],
+  "either": [
+   "Jalen",
+   "Kendall",
+   "Micah",
+   "Reese",
+   "Skyler"
+  ],
+  "family": [
+   "Banks",
+   "Booker",
+   "Coleman",
+   "Dixon",
+   "Freeman",
+   "Gaines",
+   "Hayes",
+   "Jefferson",
+   "Mosley",
+   "Randolph",
+   "Tillman",
+   "Washington"
+  ]
+ },
+ {
+  "pattern": "central \\/ south american",
+  "flags": "i",
+  "male": [
+   "Alejandro",
+   "Diego",
+   "Esteban",
+   "Joaquin",
+   "Mateo",
+   "Rafael",
+   "Tadeo",
+   "Thiago"
+  ],
+  "female": [
+   "Beatriz",
+   "Camila",
+   "Ines",
+   "Lucia",
+   "Marisol",
+   "Paloma",
+   "Valeria",
+   "Ximena"
+  ],
+  "either": [
+   "Ariel",
+   "Cruz",
+   "Guadalupe",
+   "Noel",
+   "Reyes"
+  ],
+  "family": [
+   "Almeida",
+   "Castellanos",
+   "Costa",
+   "Ferreira",
+   "Galvan",
+   "Ibarra",
+   "Lopez",
+   "Oliveira",
+   "Quispe",
+   "Rojas",
+   "Silva",
+   "Vargas"
+  ]
+ },
+ {
+  "pattern": "northern african",
+  "flags": "i",
+  "male": [
+   "Anwar",
+   "Hassan",
+   "Ismail",
+   "Karim",
+   "Omar",
+   "Samir",
+   "Tariq",
+   "Youssef"
+  ],
+  "female": [
+   "Amina",
+   "Farida",
+   "Leila",
+   "Nadia",
+   "Salma",
+   "Samira",
+   "Yasmin",
+   "Zahra"
+  ],
+  "either": [
+   "Ihsan",
+   "Noor",
+   "Nour",
+   "Rida",
+   "Sabah"
+  ],
+  "family": [
+   "Amrani",
+   "Benali",
+   "Bouzid",
+   "Farouk",
+   "Haddad",
+   "Khalil",
+   "Mansour",
+   "Naceri",
+   "Rahmani",
+   "Saidi",
+   "Tazi",
+   "Ziani"
+  ]
+ },
+ {
+  "pattern": "central \\/ southern african",
+  "flags": "i",
+  "male": [
+   "Chidi",
+   "Emeka",
+   "Kofi",
+   "Kwame",
+   "Sipho",
+   "Tendai",
+   "Themba",
+   "Tunde"
+  ],
+  "female": [
+   "Amara",
+   "Ayanda",
+   "Chiamaka",
+   "Lindiwe",
+   "Nomsa",
+   "Thandi",
+   "Yaa",
+   "Zanele"
+  ],
+  "either": [
+   "Desta",
+   "Kagiso",
+   "Lerato",
+   "Tafadzwa",
+   "Zuri"
+  ],
+  "family": [
+   "Abara",
+   "Adeyemi",
+   "Banda",
+   "Danso",
+   "Dlamini",
+   "Mbeki",
+   "Mensah",
+   "Moyo",
+   "Nkosi",
+   "Obi",
+   "Okafor",
+   "Osei"
+  ]
+ },
+ {
+  "pattern": "japanese",
+  "flags": "i",
+  "male": [
+   "Daichi",
+   "Dae-jung",
+   "Hiroto",
+   "Kenji",
+   "Min-jun",
+   "Sang-woo",
+   "Takumi",
+   "Tetsuo"
+  ],
+  "female": [
+   "Aiko",
+   "Hana",
+   "Ji-woo",
+   "Keiko",
+   "Mei",
+   "Seo-yeon",
+   "Sumi",
+   "Yumi"
+  ],
+  "either": [
+   "Akira",
+   "Haru",
+   "Jin",
+   "Ren",
+   "Sora"
+  ],
+  "family": [
+   "Cho",
+   "Goto",
+   "Han",
+   "Kim",
+   "Mori",
+   "Nakamura",
+   "Park",
+   "Sato",
+   "Takeda",
+   "Ueda",
+   "Watanabe",
+   "Yoon"
+  ]
+ },
+ {
+  "pattern": "pacific",
+  "flags": "i",
+  "male": [
+   "Keoni",
+   "Koa",
+   "Manaia",
+   "Mikaere",
+   "Sione",
+   "Tama",
+   "Tavita",
+   "Wiremu"
+  ],
+  "female": [
+   "Anahera",
+   "Kalani",
+   "Lani",
+   "Leilani",
+   "Marama",
+   "Moana",
+   "Sina",
+   "Talia"
+  ],
+  "either": [
+   "Ariki",
+   "Kai",
+   "Kiri",
+   "Sefa",
+   "Tui"
+  ],
+  "family": [
+   "Faleolo",
+   "Havili",
+   "Kahale",
+   "Kealoha",
+   "Ngata",
+   "Parata",
+   "Sefo",
+   "Taufa",
+   "Tamatea",
+   "Tuala",
+   "Vaea",
+   "Waititi"
+  ]
+ },
+ {
+  "pattern": "chinese",
+  "flags": "i",
+  "male": [
+   "Bao",
+   "Cheng",
+   "Duc",
+   "Haoran",
+   "Jian",
+   "Minh",
+   "Somchai",
+   "Wayan"
+  ],
+  "female": [
+   "Dewi",
+   "Fang",
+   "Lan",
+   "Lihua",
+   "Linh",
+   "Mei-Ling",
+   "Siti",
+   "Xiu"
+  ],
+  "either": [
+   "An",
+   "Jun",
+   "Kim",
+   "Wei",
+   "Yu"
+  ],
+  "family": [
+   "Chen",
+   "Huang",
+   "Lim",
+   "Lin",
+   "Liu",
+   "Ng",
+   "Nguyen",
+   "Pham",
+   "Santoso",
+   "Tan",
+   "Tran",
+   "Zhao"
+  ]
+ },
+ {
+  "pattern": "slavic|central european",
+  "flags": "i",
+  "male": [
+   "Bogdan",
+   "Dmitri",
+   "Ivan",
+   "Marek",
+   "Milan",
+   "Nikolai",
+   "Pavel",
+   "Tomas"
+  ],
+  "female": [
+   "Irina",
+   "Ivana",
+   "Katya",
+   "Mirela",
+   "Oksana",
+   "Petra",
+   "Wanda",
+   "Zofia"
+  ],
+  "either": [
+   "Misha",
+   "Nikita",
+   "Sasha",
+   "Valya",
+   "Zhenya"
+  ],
+  "family": [
+   "Dvorak",
+   "Horvat",
+   "Ivanov",
+   "Kovac",
+   "Kowalski",
+   "Markovic",
+   "Morozov",
+   "Novak",
+   "Nowak",
+   "Petrov",
+   "Volkov",
+   "Zielinski"
+  ]
+ },
+ {
+  "pattern": "english|french|european",
+  "flags": "i",
+  "male": [
+   "Antoine",
+   "Callum",
+   "Etienne",
+   "Felix",
+   "Graham",
+   "Julien",
+   "Lucien",
+   "Simon"
+  ],
+  "female": [
+   "Amelie",
+   "Claudette",
+   "Esther",
+   "Gwen",
+   "Margaux",
+   "Ruth",
+   "Simone",
+   "Sylvie"
+  ],
+  "either": [
+   "Alex",
+   "Camille",
+   "Charlie",
+   "Dominique",
+   "Robin"
+  ],
+  "family": [
+   "Aldridge",
+   "Beaumont",
+   "Dubois",
+   "Fraser",
+   "Hale",
+   "Hughes",
+   "Laurent",
+   "Marchand",
+   "Moreau",
+   "Renard",
+   "Turner",
+   "Wallace"
+  ]
+ }
+]

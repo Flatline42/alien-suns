@@ -1,6 +1,5 @@
 import {rerollOnes} from "../config/settings.mjs";
-import {FAMILY_NAMES, GIVEN_NAMES} from "../config/names.mjs";
-import {loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
+import {loadNames, loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
 import {convertAppCharacter} from "../import/app-character.mjs";
 import {ATTRIBUTE_ORDER, ORIGINS, originLabel} from "../rules/chargen.mjs";
 import {generateCharacter} from "../rules/generate.mjs";
@@ -14,9 +13,6 @@ const f = (key, data) => game.i18n.format(key, data);
 
 /** One die from Foundry's random number generator. */
 const foundryDie = sides => Math.floor(CONFIG.Dice.randomUniform() * sides) + 1;
-
-/** A random name, for when none is typed. */
-const randomName = () => `${GIVEN_NAMES[foundryDie(GIVEN_NAMES.length) - 1]} ${FAMILY_NAMES[foundryDie(FAMILY_NAMES.length) - 1]}`;
 
 /** Ask for a name and an Origin. Resolves with `{name, origin}`, or null when cancelled. */
 async function askStart() {
@@ -47,7 +43,7 @@ async function askKeep(draft) {
   }));
   const content = await renderTemplate("systems/alien-suns/templates/dialog/chargen-preview.hbs", {
     name: draft.name, origin: draft.origin.type, groups, height: draft.height, traits: draft.traits,
-    skills: draft.skills.map(s => `${s.n}${s.f ? ` (${s.f})` : ""} ${s.v}%`), life: draft.history[0].lines.filter(l => /^(Home|Raised|Family|Parents|Childhood|Siblings?|Sibling \d|Starting)/.test(l)),
+    skills: draft.skills.map(s => `${s.n}${s.f ? ` (${s.f})` : ""} ${s.v}%`), life: draft.history[0].lines.filter(l => /^(Home|Raised|Family|Parents|Childhood|Siblings?|Sibling \d|Starting|Bond:)/.test(l)),
     lines: draft.history[0].lines
   });
   return DialogV2.wait({
@@ -71,15 +67,13 @@ async function askKeep(draft) {
 export async function newCharacterWizard() {
   const start = await askStart();
   if ( !start ) return null;
-  const [skills, aliases, armor, traits, life] = await Promise.all([loadSkills(), loadSkillAliases(), loadReference("armor"), loadReference("traits"), loadReference("life")]);
-  const tables = {skills, aliases, armor, traits, life};
-  const name = start.name || randomName();
+  const [skills, aliases, armor, traits, life, names] = await Promise.all([loadSkills(), loadSkillAliases(), loadReference("armor"), loadReference("traits"), loadReference("life"), loadNames()]);
+  const tables = {skills, aliases, armor, traits, life, names};
 
-  // With a random Origin, each roll again may bring a different one.
-  const origins = Object.keys(ORIGINS);
+  // With no name or Origin chosen, each roll again may bring different ones.
   let draft;
   for ( ;; ) {
-    draft = generateCharacter({name, origin: start.origin || origins[foundryDie(origins.length) - 1], rerollOnes: rerollOnes()}, tables, foundryDie);
+    draft = generateCharacter({name: start.name, origin: start.origin, rerollOnes: rerollOnes()}, tables, foundryDie);
     const answer = await askKeep(draft);
     if ( answer === "keep" ) break;
     if ( answer !== "again" ) return null;

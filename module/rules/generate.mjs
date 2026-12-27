@@ -1,20 +1,27 @@
 /**
- * Character generation as far as it goes: the start (attributes, height, Traits, starting skills) and the origins
- * (home, family, childhood). Careers and life events come later.
+ * Character generation as far as it goes: the name and Origin, the start (attributes, height, Traits, starting
+ * skills) and the origins (home, family, childhood, starting Bonds). Careers and life events come later.
  */
-import {rollStart} from "./chargen.mjs";
+import {ORIGINS, rollStart} from "./chargen.mjs";
+import {backgroundsOf, createNames} from "./names.mjs";
 import {rollOrigins} from "./origins.mjs";
 
 /**
- * @param {object} p  `{name, origin, rerollOnes}` as for rollStart().
- * @param {object} tables  `{skills, aliases, armor, traits, life}`: the lists in data/.
+ * @param {object} p  `{name, origin, rerollOnes}`. With no name, one is made up (with the background it fits); with no
+ *   Origin, one is picked.
+ * @param {object} tables  `{skills, aliases, armor, traits, life, names}`: the lists in data/.
  * @param {function(number): number} d  One die.
  * @returns {object} The character, in the app's shape.
  */
 export function generateCharacter(p, tables, d) {
-  const {character, ctx, history, gained} = rollStart(p, tables, d);
+  const names = createNames(tables.names, d);
+  const own = p.name ? null : names.anyone(backgroundsOf(tables.life));
+  const keys = Object.keys(ORIGINS);
+  const origin = ORIGINS[p.origin] ? p.origin : keys[d(keys.length) - 1];
+  const {character, ctx, history, gained} = rollStart({...p, name: p.name || own.name, origin}, tables, d);
+  if ( own ) character.kin = own.eth;
   // The Traits' skills are rolled first but written last, after the life story.
-  rollOrigins(character, history.lines, ctx, tables.life);
+  rollOrigins(character, history.lines, ctx, tables.life, tables.names);
   history.lines.push(...gained);
   return character;
 }

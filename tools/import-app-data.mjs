@@ -59,12 +59,22 @@ if ( !aliasLine ) throw new Error("The app's layout has changed: could not find 
 const aliases = vm.runInNewContext(`(${aliasLine.match(/ALIAS = (\{.*?\});/)[1]})`);
 write("skill-aliases.json", aliases);
 
+// The app's name lists, by the background a name fits: [pattern, male, female, either, family] -> an object each.
+const poolStart = html.indexOf("  const P = [\n    [/");
+const poolEnd = html.indexOf("\n  ].map(([re, m, f, e, l])", poolStart);
+if ( poolStart < 0 || poolEnd < 0 ) throw new Error("The app's layout has changed: could not find its name lists.");
+const pools = vm.runInNewContext(html.slice(poolStart + "  const P = ".length, poolEnd + 4)).map(([re, male, female, either, family]) => ({
+  pattern: re.source, flags: re.flags, male: male.split(","), female: female.split(","), either: either.split(","), family: family.split(",")
+}));
+write("names.json", pools);
+
 write("source.json", {
   file: path.basename(path.dirname(source)) + "/" + path.basename(source),
   sha256: crypto.createHash("sha256").update(html).digest("hex"),
   counts: {
     skills: skills.length,
     aliases: Object.keys(aliases).length,
+    namePools: pools.length,
     careers: Object.keys(careers).length,
     tables: Object.fromEntries(Object.entries(tables).map(([k, v]) => [k, Array.isArray(v) ? v.length : Object.keys(v).length]))
   }

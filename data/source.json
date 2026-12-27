@@ -4,6 +4,7 @@
  "counts": {
   "skills": 222,
   "aliases": 61,
+  "namePools": 10,
   "careers": 22,
   "tables": {
    "talents": 23,

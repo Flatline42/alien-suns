@@ -4,12 +4,12 @@
  * Pure functions, no Foundry globals; dice come from `d(sides)`. Compared with the web companion app in
  * tests/origins.oracle.test.mjs.
  *
- * Not done yet: rolling the starting Bonds themselves (they need people with names, ages and standing). The number
- * of Bonds is worked out and left on the character's `todo` list.
+ * The starting Bonds are rolled when the name lists are given; without them the number is left on the `todo` list.
  */
 import {normalize} from "./skill-names.mjs";
 import {gainSkill} from "./chargen.mjs";
 import {applyEffect, rollText} from "./effects.mjs";
+import {backgroundsOf, createNames, HALF_SIBLING_NOTE} from "./names.mjs";
 
 /** The table names in data/reference/life.json. */
 const REGION = "roll|region|what it was like|settlement dm";
@@ -56,6 +56,81 @@ export function startingBonds(empathy, familyBonds) {
   return Math.min(Math.floor(empathy / 10), familyBonds + other);
 }
 
+const FAMILY_BOND = "roll|family bond|roll|other bond";
+const WHERE = "roll|where";
+const STANDING = "roll|standing|what it means|bond score dm";
+
+/** Starting Bonds are rolled for someone of 16 to 18: a result that needs an older person becomes a friend or relative. */
+const YOUNGER = [
+  [/husband, wife/i, "A cousin"], [/son or daughter/i, "A godparent, or an old friend of the family"], [/partner or former partner/i, "A best friend"],
+  [/worked or served/i, "A friend from school or your first job"], [/teacher or mentor/i, "A teacher, coach or mentor"]
+];
+const forYoung = who => (YOUNGER.find(x => x[0].test(who)) ?? [0, who])[1];
+
+/** A parent who died is still a Bond: they are marked as lost, when the character was the age the parents were lost. */
+function mourn(character, bond) {
+  const parents = character.origin.parents;
+  if ( !parents || bond.gone || !(parents.who.includes(bond.who) || (bond.who === "Parent" && parents.who.length > 1)) ) return "";
+  bond.gone = {state: "Deceased", term: "Childhood", age: parents.age, slept: 0, how: parents.how};
+  return `Deceased, when you were ${parents.age}`;
+}
+
+/** The second parent is the other one, a third is a step-parent, and after that an aunt or uncle, so no result needs a reroll. */
+function parentFor(character) {
+  const parents = character.bonds.filter(b => /mother or father|other parent/i.test(b.raw || ""));
+  const one = parents.find(b => /^(mother|father|parent)$/i.test(b.who));
+  if ( !parents.length ) return "Mother or father";
+  if ( parents.length === 1 ) return one.who === "Mother" ? "Father" : one.who === "Father" ? "Mother" : "Mother or father";
+  return parents.length === 2 ? "A step-parent" : "An aunt or uncle";
+}
+
+/**
+ * Roll one starting Bond: who they are, where they are now and where things stand, then a name and a relationship.
+ * Adds to `character.bonds`; returns the line for the history.
+ */
+function rollBond(character, family, ctx, names, life) {
+  const {d} = ctx;
+  const backgrounds = backgroundsOf(life);
+  // The Family Bond and Other Bond columns of one table: who they are, with equal neighbours joined.
+  const table = life[FAMILY_BOND][0].r.map(r => {
+    const [lo, hi] = range(family ? r[0] : r[2]) ?? [0, 0];
+    return [lo, hi, forYoung(family ? r[1] : r[3])];
+  }).reduce((list, row) => {
+    const last = list.at(-1);
+    if ( last && last[2] === row[2] && last[1] + 1 === row[0] ) last[1] = row[1];
+    else list.push(row);
+    return list;
+  }, []);
+  const find = roll => (table.find(row => roll >= row[0] && roll <= row[1]) ?? table[0])[2];
+
+  const rolls = [d(10), d(10), d(10)];
+  let who = find(rolls[0]);
+  const where = rowFor(rows(life, WHERE), rolls[1]).c[0];
+  const standing = rowFor(rows(life, STANDING), rolls[2]).c;
+  const raw = who;
+  if ( /mother or father|other parent/i.test(who) ) who = parentFor(character);
+
+  const empathy = character.attr.Empathy;
+  const score = Math.min(empathy, Math.max(1, Math.floor(empathy / 2) + (parseInt(normalize(standing[2] || "0")) || 0)));
+  const siblings = character.origin.siblings;
+  // A brother or sister beyond the siblings the character has is a half-sibling.
+  const half = /brother or sister/i.test(who) && siblings
+    && character.bonds.filter(b => /brother or sister/i.test(b.raw) && !b.half).length >= siblings.length;
+  const make = () => names.relative(character, half ? "Half-sibling" : who, backgrounds);
+  const taken = character.bonds.map(b => b.name);
+  let person = make();
+  for ( let i = 0; i < 20 && taken.includes(person.name); i++ ) person = make();
+
+  const note = half ? HALF_SIBLING_NOTE : "";
+  const bond = {
+    name: person.name, who: person.rel, raw, note, ...(half ? {half: 1} : {}),
+    known: {name: person.name, gender: person.gender, eth: person.eth}, where, standing: standing[0], score
+  };
+  character.bonds.push(bond);
+  const mourned = mourn(character, bond);
+  return `Bond: ${bond.name}, ${bond.who[0].toLowerCase()}${bond.who.slice(1)}. ${note ? `${note} ` : ""}${mourned || where.replace(/\.$/, "")}. ${standing[0]}, Score ${score}`;
+}
+
 /**
  * Roll the home, family and childhood, and add what they bring to the character and the history.
  * @param {object} character   From rollStart().
@@ -63,7 +138,7 @@ export function startingBonds(empathy, familyBonds) {
  * @param {object} ctx         From context() in chargen.mjs.
  * @param {object} life        data/reference/life.json.
  */
-export function rollOrigins(character, lines, ctx, life) {
+export function rollOrigins(character, lines, ctx, life, pools = null) {
   const {d} = ctx;
   const origin = character.origin;
   // Belters and Stationers grew up in a station or belt habitat; the Region is all they roll.
@@ -147,5 +222,8 @@ export function rollOrigins(character, lines, ctx, life) {
   // Starting Bonds.
   const bonds = startingBonds(character.attr.Empathy, familyBonds);
   lines.push(`Starting Bonds: ${bonds}`);
-  if ( bonds ) (character.todo ??= []).push({from: "Origins", text: `Roll ${bonds} starting Bonds (${Math.min(bonds, familyBonds)} from family).`});
+  if ( pools ) {
+    const names = createNames(pools, d);
+    for ( let i = 0; i < bonds; i++ ) lines.push(rollBond(character, i < familyBonds, ctx, names, life));
+  } else if ( bonds ) (character.todo ??= []).push({from: "Origins", text: `Roll ${bonds} starting Bonds (${Math.min(bonds, familyBonds)} from family).`});
 }

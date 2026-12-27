@@ -2,9 +2,6 @@
  * Differential tests for where a character comes from (home, family, childhood, siblings) and for reading the lines
  * of a table result, against the web companion app with the same dice. They skip themselves when the app is not on
  * this machine.
- *
- * The app goes on to roll the starting Bonds, which are not ported yet, so everything is compared up to the line that
- * says how many Bonds there are.
  */
 import {test, describe} from "node:test";
 import assert from "node:assert/strict";
@@ -19,7 +16,7 @@ const plain = value => JSON.parse(JSON.stringify(value));
 const app = appPath ? loadApp() : null;
 const options = {skip: app ? false : "the web companion app is not on this machine"};
 const read = name => JSON.parse(fs.readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
-const tables = {skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"), life: read("reference/life")};
+const tables = {skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"), life: read("reference/life"), names: read("names")};
 
 function dice(seed) {
   const rand = rng(seed), numbers = [];
@@ -40,12 +37,7 @@ describe("origins match the app", options, () => {
       try { expected = app.Gen.create({name: "Test Person", origin}); } finally { app.Engine.seed(); }
       const made = generateCharacter({name: "Test Person", origin}, tables, ours);
 
-      // The app's lines up to "Starting Bonds", then the Bond lines it adds (not ported), then the Traits' skills.
-      const mine = made.history[0].lines, theirsLines = expected.history[0].lines;
-      const upTo = lines => lines.findIndex(l => /^Starting Bonds: /.test(l));
-      const gained = mine.length - upTo(mine) - 1;
-      assert.deepEqual(mine.slice(0, upTo(mine) + 1), plain(theirsLines.slice(0, upTo(theirsLines) + 1)), `history, case ${n}`);
-      assert.deepEqual(gained ? mine.slice(-gained) : [], plain(gained ? theirsLines.slice(-gained) : []), `Trait skills, case ${n}`);
+      assert.deepEqual(made.history[0].lines, plain(expected.history[0].lines), `history, case ${n}`);
 
       // If a line could not be read (here or in the app), the rest is up to the player; skip the details.
       assert.equal(made.todo.some(t => t.from !== "Origins"), expected.todo.length > 0, `unread lines, case ${n}`);
