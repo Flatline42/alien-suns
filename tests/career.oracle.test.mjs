@@ -2,9 +2,9 @@
  * Differential tests for entering a career (Recruitment, Assignment, starting Rank, automatic skills, hardening and
  * Talent) against the web companion app with the same dice. They skip themselves when the app is not on this machine.
  *
- * The app's gear parser is not ported yet, so the app is told there is no gear to find (`findRef` and `addItem` return
- * nothing). What is compared is everything else: the career record, skills, Talents, hardening, age, stress, fame,
- * credits and the history lines. The bonuses of the starting rank are taken out of the app's careers for the test.
+ * Compared: the career record, skills, Talents, hardening, gear (items and ammunition, apart from the description text),
+ * age, stress, fame, credits and the history lines. A case where the starting rank's bonus has a line the effect reader
+ * cannot read yet is left out (it goes on the character's todo list; the app does it).
  */
 import {test, describe} from "node:test";
 import assert from "node:assert/strict";
@@ -23,7 +23,8 @@ const careers = Object.fromEntries(fs.readdirSync(new URL("../data/careers/", im
   .map(f => [f.replace(/\.json$/, ""), read(`careers/${f.replace(/\.json$/, "")}`)]));
 const tables = {
   skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"),
-  life: read("reference/life"), names: read("names"), careers, talents: read("reference/talents"), stressors: read("reference/stressors")
+  life: read("reference/life"), names: read("names"), careers, weapons: read("reference/weapons"), items: read("reference/items"),
+  cards: Object.values(careers).flatMap(c => c.cards || []), talents: read("reference/talents"), stressors: read("reference/stressors")
 };
 
 function dice(seed) {
@@ -36,14 +37,7 @@ const feedApp = theirs => app.Engine.seed(() => theirs(1e9) / 1e9 - 0.5 / 1e9);
 describe("entering a career matches the app", options, () => {
   test("recruitment, assignment, rank, automatic skills, hardening and Talent, with the same dice", () => {
     const ids = Object.keys(careers), origins = Object.keys(ORIGINS);
-    app.Effects.findRef = () => null;
-    app.Effects.addItem = () => null;
-    // The bonuses of the starting rank are not ported yet: take them out of the app's careers.
-    for ( const career of Object.values(app.careers) ) for ( const ladder of career.ranks ) {
-      ladder.auto = "";
-      for ( const row of ladder.rows ) row.bonus = ["N/A"];
-    }
-    const seen = {accepted: 0, refused: 0, careers: new Set(), talents: 0, hardened: 0, college: 0, prior: 0};
+    const seen = {accepted: 0, refused: 0, careers: new Set(), talents: 0, hardened: 0, gear: 0, guns: 0, armor: 0, cards: 0, uses: 0, unread: 0, bonus: 0, college: 0, prior: 0};
     for ( let n = 0; n < 1200; n++ ) {
       const rand = rng(90000 + n);
       const id = ids[n % ids.length];
@@ -66,6 +60,8 @@ describe("entering a career matches the app", options, () => {
         assert.equal(result.ours, result.theirs, `accepted, case ${n} (${id})`);
 
         const where = `case ${n} (${id})`;
+        // A rank bonus the effect reader cannot read yet is left to the player; the app does it. Those cases cannot match.
+        if ( made.todo.some(t => /, Rank \d+$/.test(t.from)) ) { seen.unread++; continue; }
         const entry = made.history.at(-1), their = plain(expected.history.at(-1));
         assert.equal(entry.t, their.t, `history title, ${where}`);
         assert.equal(entry.age, their.age, `history age, ${where}`);
@@ -73,18 +69,30 @@ describe("entering a career matches the app", options, () => {
         assert.deepEqual(plain(made.career ?? null), plain(expected.career ?? null), `career record, ${where}`);
         assert.deepEqual(plain(made.skills), plain(expected.skills), `skills, ${where}`);
         assert.deepEqual(plain(made.talents), plain(expected.talents), `talents, ${where}`);
+        // The app marks issued gear so that it can take it back at Mustering Out, which was a bug there: we keep it.
+        const strip = items => plain(items).map(({id, d, issued, ...rest}) => rest);
+        assert.deepEqual(strip(made.items), strip(expected.items), `items, ${where}`);
+        assert.deepEqual(plain(made.ammo), plain(expected.ammo), `ammunition, ${where}`);
         assert.deepEqual(plain(made.hardened), plain(expected.hardened), `hardened, ${where}`);
         for ( const key of ["age", "stress", "fame", "heat", "cash", "debt", "adult", "outTried", "recruitMod"] ) assert.equal(made[key], expected[key], `${key}, ${where}`);
         assert.deepEqual(made.attr, plain(expected.attr), `attributes, ${where}`);
 
+        if ( made.career && made.career.rank > 1 ) seen.bonus++;
         seen[result.ours ? "accepted" : "refused"]++;
         if ( result.ours ) seen.careers.add(id);
+        if ( made.items.length > 2 ) seen.gear++;
+        if ( Object.keys(made.ammo).length ) seen.guns++;
+        if ( made.items.some(i => i.armor && i.worn && i.armor.cl !== "I") ) seen.armor++;
+        if ( made.items.some(i => !i.armor && !i.w && i.mech) ) seen.cards++;
+        if ( made.items.some(i => i.max) ) seen.uses++;
         if ( made.talents.length ) seen.talents++;
         if ( made.hardened.length ) seen.hardened++;
         if ( made.degree ) seen.college++;
         if ( made.careers.length ) seen.prior++;
       } finally { app.Engine.seed(); }
     }
+    if ( process.env.SHOW_COVERAGE ) console.log({...seen, careers: [...seen.careers].sort().join(",")});
+    for ( const k of ["gear", "guns", "armor", "cards", "uses"] ) assert.ok(seen[k] > 20, `the test never reached enough "${k}" (${seen[k]})`);
     assert.ok(seen.accepted > 300 && seen.refused > 30, JSON.stringify({...seen, careers: seen.careers.size}));
     assert.ok(seen.careers.size >= ids.length - 2, `careers entered: ${seen.careers.size} of ${ids.length}`);
   });

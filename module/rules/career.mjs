@@ -6,13 +6,16 @@
  * A character is in the app's file shape. Entering writes `character.career` (the career being served), adds a
  * history entry, and returns whether the character was accepted.
  *
- * Not ported yet, and left on the character's `todo` list for the player: gear and money handed out at the start, and
- * the bonuses of the starting Rank. Both need the gear parser and the rest of the effect-line reader. The terms,
- * advancement, aging and mustering out come after this.
+ * Gear handed out at the start is made by starting-gear.mjs, the bonuses of the starting Rank by benefits.mjs. Lines the
+ * effect reader cannot read yet go to the character's `todo` list. The terms, advancement, aging and mustering out come
+ * after this.
  */
 import {attributeDM} from "../rolls/engine.mjs";
 import {gainSkill} from "./chargen.mjs";
 import {applyEffect} from "./effects.mjs";
+import {createGear} from "./starting-gear.mjs";
+import {rankBonus} from "./benefits.mjs";
+import {nameKey} from "./skill-names.mjs";
 
 /** Careers whose recruits are adults at 18 at the youngest. */
 export const MILITARY = ["intelligence", "marines", "navy", "peacekeepers", "recon"];
@@ -123,11 +126,13 @@ function giveTalent(ch, key, careerId, line, ctx) {
 }
 
 /**
- * One line of a career's starting list: a skill, or a sum of credits, or gear. Skills are gained; credits are read by
- * the effect reader; gear goes to the `todo` list until the gear parser is ported.
+ * One line of a career's starting list: a skill, or a sum of credits, or gear.
  * @param {boolean} auto  The line is one of the career's automatic skills, so a skill name is always a skill.
+ * Issued gear is the character's to keep. (The app marks it and hands it back when the character musters out. That was
+ * a bug in the app, so it is not ported.)
+ * @param {object} kit    `{gear, quality}`: the gear maker and the Quality and Condition the career issues.
  */
-function startLine(ch, ctx, text, auto, S, line) {
+function startLine(ch, ctx, text, auto, S, line, kit) {
   const x = text.trim();
   if ( !x || /^(Literacy|Mathematics|Science(: Academic)?|Dress & Style)$/i.test(x) ) {
     if ( S.id === "academics" && /Science/.test(x) ) {
@@ -146,14 +151,22 @@ function startLine(ch, ctx, text, auto, S, line) {
     return;
   }
   const found = ctx.resolve(x.replace(/ at \d+%\.?$/, "").replace(/\.$/, "")) || (auto && ctx.resolve(x.split(" (")[0]));
-  if ( found?.skill ) {
-    // With no item list to look in yet, a name that is a skill is a skill. (The app also checks it is not a piece of gear.)
+  if ( found?.skill && (auto || !kit.gear.findRef(kit.gear.parseGear(x).n) || /FT\b|^(Authority|Hand to Hand|Body Armor|Combat Armor)/.test(x)) ) {
     const local = /Local Expert/.test(found.skill.n);
     const gained = gainSkill(ch, found, ctx, {focus: local ? (/colony|settlement|territory/i.exec(x) || ["home"])[0] : undefined, env: S.env});
     if ( gained ) line.push(gained);
     return;
   }
-  (ch.todo ??= []).push({from: ctx.career.name, text: `Gear: ${x}`});
+  // "A in place of the B": B is taken away.
+  let gear = x;
+  const swap = /^(.*) in place of the (.*?)(?:$|;)/i.exec(gear);
+  if ( swap ) {
+    const i = ch.items.findIndex(item => nameKey(item.name).includes(nameKey(swap[2])));
+    if ( i >= 0 ) ch.items.splice(i, 1);
+    gear = swap[1];
+  }
+  const made = kit.gear.addItem(ch, gear, kit.quality);
+  if ( made ) line.push(`Gear: ${made}`);
 }
 
 /**
@@ -261,6 +274,9 @@ export function enterCareer(ch, id, ctx, o = {}) {
   // The automatic skills and the starting gear. A list is split in two by "~~": what comes before it is gear unless a
   // heading says otherwise.
   const kit = career.gear;
+  const supplies = {gear: createGear({weapons: ctx.weapons, armor: ctx.armor, items: ctx.items, cards: ctx.cards}, d), quality: {}};
+  const quality = supplies.gear.parseGear(kit.quality);
+  supplies.quality = {q: quality.q, c: quality.c};
   const side = id === "belters" ? (ch.belter ? "native" : "corporate") : null;
   let gear = false;
   for ( const raw of kit.items.concat(["~~"], kit.auto) ) {
@@ -268,17 +284,20 @@ export function enterCareer(ch, id, ctx, o = {}) {
     const m = /^(native|corporate)::(.*)$/.exec(raw), x = m ? m[2] : raw;
     if ( m && m[1] !== side ) continue;
     if ( /^Gear:|^Issued to all|^Career Skills/i.test(x) ) { gear = /gear|issued/i.test(x); continue; }
-    startLine(ch, here, x, kit.auto.includes(raw) && !gear, S, line);
+    startLine(ch, here, x, kit.auto.includes(raw) && !gear, S, line, supplies);
   }
-  for ( const x of assignment.gear || [] ) startLine(ch, here, x, false, S, line);
+  for ( const x of assignment.gear || [] ) startLine(ch, here, x, false, S, line, supplies);
   if ( sub?.issue ) {
-    for ( const x of sub.issue.split(/[;\n]/) ) if ( !/deployment|pay ?x|x ?pay|recruit/i.test(x) && x.trim() ) startLine(ch, here, x.trim(), false, S, line);
+    for ( const x of sub.issue.split(/[;\n]/) ) if ( !/deployment|pay ?x|x ?pay|recruit/i.test(x) && x.trim() ) startLine(ch, here, x.trim(), false, S, line, supplies);
   }
   if ( sub?.effect && /\+1D10x\d+cr at the start/i.test(sub.effect) ) line.push(...applyEffect(ch, /\+1D10x\d+cr/i.exec(sub.effect)[0], here));
   if ( sub && /Injury Severity/.test(sub.effect || "") ) S.sevMod = 1;
   for ( const outfit of kit.outfits.slice(0, 2) ) {
     const name = outfit.name.replace(/\s*\[.*$/, "").replace(/\s*Used .*$|\s*Your day.*$/, "").replace(/[.:]+$/, "");
-    if ( name.length < 60 ) (ch.todo ??= []).push({from: career.name, text: `Gear: ${name}`});
+    if ( !ch.items.some(i => nameKey(i.name) === nameKey(name)) && name.length < 60 ) {
+      const made = supplies.gear.addItem(ch, `${name} (${quality.q || "Standard"}, ${quality.c || "Used"})`, {});
+      if ( made ) line.push(`Gear: ${made}`);
+    }
   }
 
   // Hardening to kinds of stress.
@@ -298,16 +317,7 @@ export function enterCareer(ch, id, ctx, o = {}) {
     line.push(`Day Work: ${gainSkill(ch, S.dayWork, ctx)}`);
   }
 
-  // The bonuses of the rank the character starts at are read later; for now they are left to the player.
-  S.paid = S.paid || {};
-  const rows = career.ranks[S.ladder]?.rows ?? [];
-  for ( let r = 1; r <= S.rank; r++ ) {
-    const key = `${S.ladder}:${r}`;
-    if ( S.paid[key] ) continue;
-    S.paid[key] = 1;
-    for ( const x of [career.ranks[S.ladder].auto, ...(rows[r - 1]?.bonus ?? [])] ) {
-      if ( x && !/^N\/A|^None|^Other possible/i.test(x) ) (ch.todo ??= []).push({from: `${career.name}, Rank ${r}`, text: x});
-    }
-  }
+  // What the rank the character starts at gives.
+  rankBonus(ch, {...here, gear: supplies.gear}, S, 1, S.rank, line);
   return true;
 }

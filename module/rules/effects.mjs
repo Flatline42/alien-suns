@@ -89,7 +89,11 @@ export function applyEffect(character, text, ctx, source = "") {
     return [`To resolve by hand: ${original}`];
   }
   // Each pattern removes what it has dealt with, so what is left over can be seen at the end.
-  let rest = original.replace(/\bGain (?=[+-]\d)/g, "");
+  let rest = original.replace(/\bGain (?=[+-]\d)/g, "")
+    // Odds and ends of wording on the pages.
+    .replace(/Social Standing/g, "Social Background")
+    .replace(/Local Expert \((?:your|the) [^)]*?(colony|settlement|territory)[^)]*\)/gi, "Local Expert ($1)")
+    .replace(/Take a Cut \/ Slash/g, "Take a Cut").replace(/\[Survival\] Skill of your choice/gi, "[Survival]").replace(/ \(if any\)/, ".");
   const eat = (pattern, handle) => { rest = rest.replace(pattern, (...args) => (handle(...args) === false ? args[0] : " ")); };
 
   // Stress: "+1D4 Stress" or "Reduces Stress by 1D10". Stress that comes and goes during play is only a note.
@@ -187,6 +191,26 @@ export function applyEffect(character, text, ctx, source = "") {
     const list = trimmed.split(/,\s*(?:or |and )?|\s+or\s+|\s+and\s+|\s+& (?=Log|Res)/).map(x => x.trim()).filter(Boolean);
     return list.length && list.every(x => ctx.resolve(x)) ? {list, either: /\bor\b/.test(trimmed)} : null;
   };
+  // "+10 to Credibility", "+1D6 to Streetwise or Charm": add to a skill the character has, or start it.
+  const SITUATION = /^\s*(?:rolls?|checks?)?\s*(?:when|while|with(?!in\s*$)|within|among|in the dark|if|made|against|per |for |on (?:your|a|any)|\((?!your|select|class|home|colonial|ground))/i;
+  eat(/([+-]\d+D\d+|[+-]\d+|(?<![\dD+x-])\d+D\d+)%? (?:DM )?(?:to )?(?:your |one |assigned )?((?:\[Survival\]|[A-Z](?:[\w'\/&-]|\.(?=\w))*(?:: [A-Z]\w+)?)(?:(?:,? (?:or|and|&|of|to|in)(?: any)? |, | |\/ ?|: )(?:\[Survival\]|[A-Z(](?:[\w'()\/&-]|\.(?=\w))*))*(?: \((?:your|select)[^)]*\))?)( skills?)?([^.;,]*)/g, (all, amount, name, suffix, tail) => {
+    let found = skillNames(name);
+    if ( !found ) {
+      // Drop words from the end until what is left is a skill; the dropped words are what the bonus is for.
+      const words = name.split(" ");
+      while ( words.length > 1 && !found ) {
+        tail = ` ${words.pop()}${tail}`;
+        found = skillNames(words.join(" ").replace(/,$/, ""));
+      }
+    }
+    if ( !found ) return false;
+    // A bonus only for a situation is a note, not a gain.
+    if ( SITUATION.test(tail) || /^ \((?:when|if|\+)/.test(tail) ) return " ";
+    for ( const skill of found.either ? [ctx.choose(found.list, "Choose a skill")] : found.list ) {
+      const local = /Local Expert/.test(skill) && !/\(/.test(skill);
+      say(gainSkill(character, skill, ctx, {add: rollText(amount, ctx.d), focus: local ? (ctx.home ?? "home settlement") : undefined}));
+    }
+  });
   eat(/(?:Gain|You (?:gain|may add)|\badd)\s+(?:one )?((?:\[Survival\]|[A-Z][\w'\/&-]*)(?: (?:\/|&|of|to|or|\[?[A-Z(][\w'()\/&-]*))*)( Skills?(?: of your choice)?| training)?(?: at (\d+)%)?(?:,? or \+(\d+) if you already have it)?/g, (all, name, suffix, first, add) => {
     const found = skillNames(name.replace(/ (Skill|Training)$/, ""));
     if ( !found ) return false;
