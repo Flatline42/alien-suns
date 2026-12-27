@@ -27,7 +27,7 @@ export async function promptRollDialog(ctx) {
   /** Read the form. */
   const available = Object.fromEntries(ctx.spendable.map(s => [s.key, s.active]));
   const read = form => {
-    const data = new FormDataExtended(form).object;
+    const data = new FormDataExtended(form.closest("form") ?? form).object;
     const wanted = {};
     form.querySelectorAll("input[data-spend]").forEach(input => { wanted[input.dataset.spend] = input.value; });
     const mode = data.mode === "opposed" ? "opposed" : "difficulty";
@@ -74,10 +74,9 @@ export async function promptRollDialog(ctx) {
     content,
     rejectClose: false,
     render: (event, dialog) => {
-      const form = dialog.element.querySelector("form");
+      const form = dialog.element.querySelector(".roll-form");
       form.addEventListener("input", () => update(form));
       form.addEventListener("change", () => update(form));
-      form.addEventListener("submit", e => e.preventDefault());
       update(form);
     },
     buttons: [

@@ -196,8 +196,6 @@
 .bleeding .bleed-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font: 11px var(--as-mono); }
 .bleeding .bleed-controls input { width: 52px; height: 20px; }
 .bleeding .stage { color: var(--as-gold); text-transform: uppercase; }
-.skill-picker .row { display: grid; grid-template-columns: 1fr 180px; gap: 6px; margin-bottom: 6px; }
-.skill-picker select[multiple] { width: 100%; }
 .alien-suns.bleed-card ul { margin: 0; padding-left: 18px; }
 
 /* ---- Gear ---- */
@@ -244,24 +242,27 @@
 .alien-suns.roll-card .dmg-total .big { font-size: 20px; color: #fff; }
 .alien-suns.roll-card .attack-note, .alien-suns.roll-card .dmg-how, .alien-suns.roll-card .dmg-armor { font-size: 11px; opacity: .85; }
 .alien-suns.roll-card .damage.miss { opacity: .7; }
-.alien-suns.take-hit .field { display: flex; flex-direction: column; margin-bottom: 4px; }
+.alien-suns .take-hit .field { display: flex; flex-direction: column; margin-bottom: 4px; }
 
-/* ---- Gear catalogue ---- */
-.gear-picker { display: flex; flex-direction: column; gap: 6px; height: 62vh; min-height: 360px; }
-.gear-picker .filters { display: grid; grid-template-columns: 1fr 160px 260px; gap: 6px; }
-.gear-picker .table-wrap { flex: 1 1 0; min-height: 0; overflow-y: auto; border: 1px solid #555; }
-.gear-picker table { width: 100%; border-collapse: collapse; font-size: 13px; }
-.gear-picker th { position: sticky; top: 0; background: var(--as-panel, #222); color: #ddd; text-align: left; padding: 4px 8px; font: 11px var(--as-mono); text-transform: uppercase; z-index: 1; }
-.gear-picker th[data-sort] { cursor: pointer; }
-.gear-picker th[data-sort]:hover { color: #fff; text-decoration: underline; }
-.gear-picker td { padding: 3px 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
-.gear-picker td.name { font-weight: bold; }
-.gear-picker td.details { font: 11px var(--as-mono); opacity: .85; }
-.gear-picker .num { text-align: right; white-space: nowrap; }
-.gear-picker .pick { width: 24px; text-align: center; }
-.gear-picker tbody tr { cursor: pointer; }
-.gear-picker tbody tr:hover { background: rgba(255, 255, 255, .08); }
-.gear-picker tbody tr.chosen { background: rgba(160, 50, 40, .35); }
-.gear-picker tr[hidden] { display: none; }
-.gear-picker .none { padding: 12px; text-align: center; opacity: .7; }
-.gear-picker .hint { margin: 0; font-size: 11px; opacity: .75; }
+
+/* ---- Pickers (gear catalogue, skill list) ---- */
+.alien-suns .picker { display: flex; flex-direction: column; gap: 6px; height: 62vh; min-height: 360px; }
+.alien-suns .picker .filters { display: grid; grid-template-columns: 1fr 200px; gap: 6px; }
+.alien-suns .gear-picker .filters { grid-template-columns: 1fr 140px 250px; }
+.alien-suns .picker .table-wrap { flex: 1 1 0; min-height: 0; overflow-y: auto; border: 1px solid #555; }
+.alien-suns .picker table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.alien-suns .picker th { position: sticky; top: 0; background: var(--as-panel, #222); color: #ddd; text-align: left; padding: 4px 8px; font: 11px var(--as-mono); text-transform: uppercase; z-index: 1; }
+.alien-suns .picker th[data-sort] { cursor: pointer; }
+.alien-suns .picker th[data-sort]:hover { color: #fff; text-decoration: underline; }
+.alien-suns .picker td { padding: 3px 8px; border-top: 1px solid rgba(255, 255, 255, .08); }
+.alien-suns .picker td.name { font-weight: bold; }
+.alien-suns .picker td.details { font: 11px var(--as-mono); opacity: .85; }
+.alien-suns .picker .num { text-align: right; white-space: nowrap; }
+.alien-suns .picker .pick { width: 24px; text-align: center; }
+.alien-suns .picker tbody tr { cursor: pointer; }
+.alien-suns .picker tbody tr:hover { background: rgba(255, 255, 255, .08); }
+.alien-suns .picker tbody tr.chosen { background: rgba(160, 50, 40, .35); }
+.alien-suns .picker tr[hidden] { display: none; }
+.alien-suns .picker .none { padding: 12px; text-align: center; opacity: .7; }
+.alien-suns .picker .hint { margin: 0; font-size: 11px; opacity: .75; }
+.alien-suns .picker .checkbox { display: flex; align-items: center; gap: 6px; }

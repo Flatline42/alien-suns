@@ -26,7 +26,7 @@ export async function promptAttackDialog(ctx) {
 
   /** Read the form. Spend boxes that do not belong to the chosen skill are ignored. */
   const read = form => {
-    const data = new FormDataExtended(form).object;
+    const data = new FormDataExtended(form.closest("form") ?? form).object;
     const skill = skillOf(data.skill);
     const available = {}, wanted = {};
     form.querySelectorAll("input[data-spend]").forEach(input => {
@@ -87,10 +87,9 @@ export async function promptAttackDialog(ctx) {
     content,
     rejectClose: false,
     render: (event, dialog) => {
-      const form = dialog.element.querySelector("form");
+      const form = dialog.element.querySelector(".roll-form");
       form.addEventListener("input", () => update(form));
       form.addEventListener("change", () => update(form));
-      form.addEventListener("submit", e => e.preventDefault());
       update(form);
     },
     buttons: [

@@ -328,11 +328,11 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** Be hit: ask where and for how much. */
   static async #onTakeHit() {
     const options = LOCATIONS.map(key => `<option value="${key}">${game.i18n.localize(`ALIENSUN.Location.${key}`)}</option>`).join("");
-    const content = `<form class="take-hit">
+    const content = `<div class="take-hit">
       <div class="field"><label>${game.i18n.localize("ALIENSUN.Body.HitWhere")}</label><select name="location">${options}</select></div>
       <div class="field"><label>${game.i18n.localize("ALIENSUN.Body.HitDamage")}</label><input type="number" name="amount" value="1" min="0" step="1" autofocus></div>
       <label class="checkbox"><input type="checkbox" name="armor" checked> ${game.i18n.localize("ALIENSUN.Body.HitArmor")}</label>
-    </form>`;
+    </div>`;
     const hit = await foundry.applications.api.DialogV2.wait({
       window: {title: game.i18n.localize("ALIENSUN.Body.TakeHit"), icon: "fa-solid fa-burst"},
       classes: ["alien-suns"],

@@ -42,7 +42,7 @@ export async function pickGear() {
   </tr>`).join("");
 
   const kindOptions = KINDS.map(([, type]) => `<option value="${type}">${t(`ALIENSUN.Gear.Kind.${type}`)}</option>`).join("");
-  const content = `<div class="gear-picker">
+  const content = `<div class="picker gear-picker">
     <div class="filters">
       <input type="search" name="search" placeholder="${t("ALIENSUN.Gear.Search")}" autocomplete="off" autofocus>
       <select name="kind"><option value="">${t("ALIENSUN.Gear.AllKinds")}</option>${kindOptions}</select>
@@ -64,7 +64,7 @@ export async function pickGear() {
 
   return DialogV2.wait({
     window: {title: t("ALIENSUN.Gear.Add"), icon: "fa-solid fa-plus", resizable: true},
-    classes: ["alien-suns", "gear-picker-dialog"],
+    classes: ["alien-suns", "picker-dialog"],
     position: {width: 860, height: "auto"},
     content,
     rejectClose: false,
