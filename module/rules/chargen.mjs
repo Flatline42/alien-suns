@@ -81,11 +81,12 @@ export function bestAttribute(character, skill) {
  * Give the character a skill, or raise it. A new skill starts at `first`; one already had goes up by `add`.
  * @returns {string|null}  What happened, as a line for the history; null when the name is not a skill.
  */
-export function gainSkill(character, name, ctx, {first = FIRST_LEVEL, add = SKILL_STEP, focus: given, least = 0} = {}) {
-  const found = ctx.resolve(name);
+export function gainSkill(character, name, ctx, {first = FIRST_LEVEL, add = SKILL_STEP, focus: given, least = 0, env} = {}) {
+  // A name is looked up; something already looked up (`{skill, focus, also}`) is used as it is.
+  const found = typeof name === "string" ? ctx.resolve(name) : name;
   if ( !found?.skill ) return null;
-  let focus = given ?? found.focus;
-  if ( found.skill.n === "[Survival]" && !focus ) focus = ctx.choose(SURVIVAL_ENVIRONMENTS, "Survival: choose an environment");
+  let focus = given || found.focus;
+  if ( found.skill.n === "[Survival]" && !focus ) focus = env || ctx.choose(SURVIVAL_ENVIRONMENTS, "Survival: choose an environment");
   let skill = character.skills.find(s => s.n === found.skill.n && (!found.skill.sel || !focus || !s.f || nameKey(s.f) === nameKey(focus) || (s.fk && nameKey(s.fk) === nameKey(focus))));
   const was = skill ? skill.v : 0;
   if ( skill ) skill.v = Math.max(least, Math.min(100, skill.v + add));
@@ -96,7 +97,7 @@ export function gainSkill(character, name, ctx, {first = FIRST_LEVEL, add = SKIL
     if ( found.skill.enh ) skill.enh = 1;
     character.skills.push(skill);
   }
-  if ( found.also ) gainSkill(character, {skill: found.also}, ctx, {first, add, least});
+  if ( found.also ) gainSkill(character, {skill: found.also}, ctx, {first, add, least, env});
   return `${skill.n}${skill.f ? ` (${skill.f})` : ""} ${was ? `${was}% to ` : ""}${skill.v}%`;
 }
 
