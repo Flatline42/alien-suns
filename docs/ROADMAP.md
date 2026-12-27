@@ -62,9 +62,13 @@ The rules author maintains a standalone web app (`Character Record.html`). It is
 
 Answered by the web companion app (2026-12-27): natural 01 under a Break still succeeds; spending is before the roll; improvement gain is never below 0; attribute recovery has no INT DM; stress thresholds; how pain reduces a roll; the Break Reaction and Catastrophic Response tables exist in the app's reference data (not yet ported).
 
-- Do injuries lower attributes, or only location HP? (The app only reduces HP.)
-- Break-forced failure gets no stress relief (the app treats it as a plain Failure with 0 stress). Confirm with the author.
-- Should the attribute DM used for a roll be the one before or after spending? (Built: before.)
+Settled with the user on 2026-12-27 (follow the web companion app; if the app changes, compare with the oracle tests):
+- Injuries reduce location HP only, and pain reduces rolls. They do not lower attributes.
+- A stress Break that forces a success to fail is a plain Failure: no stress relief and no stress penalty.
+- The attribute DM for a roll is the one before spent points come off.
+
+Still open:
+- Damage, combat, initiative and weapons rules beyond what the app implements.
 
 ---
 
