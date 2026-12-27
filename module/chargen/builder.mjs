@@ -252,7 +252,6 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
       const rows = promptRows(need);
       this.#typed = rows.map((row, i) => this.#typed[i] ?? Array(row.count).fill(""));
       const totals = rows.map((row, i) => this.#typed[i].every(v => v !== "") ? this.#typed[i].reduce((a, b) => a + Number(b), 0) : 0);
-      context.many = rows.length > 1;
       context.rows = rows.map((row, i) => {
         const values = this.#typed[i];
         const filled = values.every(v => v !== "" && Number.isFinite(Number(v)));

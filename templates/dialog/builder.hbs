@@ -20,7 +20,6 @@
         {{#each options}}<button type="button" data-action="pick" data-index="{{index}}" {{#if ../busy}}disabled{{/if}}>{{label}}</button>{{/each}}
       </div>
     {{else}}
-      {{#if many}}<div class="builder-buttons top"><button type="button" data-action="rollAll" {{#if busy}}disabled{{/if}}><i class="fa-solid fa-dice"></i> {{localize "ALIENSUN.Builder.RollAll"}}</button></div>{{/if}}
       {{#each rows}}
       <div class="prompt-row">
         <div class="prompt-head"><strong>{{label}}</strong> <span class="hint">D{{sides}} ({{range}})</span></div>
