@@ -247,6 +247,17 @@
       "Depleted": "{n} depleted",
       "Restored": "restored"
     },
+    "Import": {
+      "Title": "Import from the companion app",
+      "Hint": "Choose a character file saved by the web companion app (a .json file). A new character is made from it.",
+      "Button": "Import from app",
+      "NoFile": "No file was chosen.",
+      "NotJson": "That file could not be read as JSON.",
+      "NotCharacter": "That file is not a character from the companion app.",
+      "Done": "Imported {name}: {skills} skills and {gear} items.",
+      "Left": "Not brought over yet: {list}.",
+      "Failed": "The import failed: {error}"
+    },
     "Stress": {
       "Heading": "Stress",
       "Save": "Composure save",

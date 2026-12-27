@@ -12,6 +12,7 @@ import GearSheet from "./sheets/gear-sheet.mjs";
 import {activateCardListeners} from "./rolls/roll-card.mjs";
 import {registerSettings} from "./config/settings.mjs";
 import {loadGear, loadSkills} from "./data/library.mjs";
+import {addImportButton} from "./import/import-dialog.mjs";
 
 const {DocumentSheetConfig} = foundry.applications.apps;
 
@@ -48,3 +49,4 @@ Hooks.once("ready", () => {
 });
 
 Hooks.on("renderChatMessageHTML", activateCardListeners);
+Hooks.on("renderActorDirectory", addImportButton);

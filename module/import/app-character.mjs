@@ -1,0 +1,172 @@
+/**
+ * Turns a character exported by the author's web companion app into data for this system.
+ *
+ * Kept apart from the rest of the system on purpose: the app's file format is not ours to control, so everything that
+ * knows about it is in this one file. It has no Foundry globals (it can be tested in Node), reads every field
+ * defensively (a missing or odd field is skipped, never an error) and reports what it could not bring over.
+ */
+import {
+  ATTRIBUTE_KEYS, CONDITIONS, DEFAULT_CONDITION, DEFAULT_QUALITY, LOCATIONS, QUALITIES, RANGE_BANDS, SKILL_MAX,
+  STORED_ATTRIBUTES
+} from "../config/rules.mjs";
+import {entryAttributes} from "../data/library.mjs";
+
+/** The app writes Condition and Quality as words, in the same order as our keys. */
+const APP_CONDITIONS = ["Mint", "Pristine", "New", "Good", "Used", "Worn", "Shabby", "Malfunctioning", "Damaged", "Broken", "Ruined"];
+const APP_QUALITIES = [
+  "Kludged", "Ad-Hoc", "Inferior", "Knock-off", "Cheap", "Standard", "Reliable (Expeditionary)", "Reliable (Industrial)",
+  "Reliable (Military)", "Reliable", "High-End", "Elite", "Hi-Tech", "Experimental"
+];
+
+const text = value => (typeof value === "string" ? value : value == null ? "" : String(value));
+const whole = (value, fallback = 0) => (Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : fallback);
+const count = (value, fallback = 0) => Math.max(0, whole(value, fallback));
+const list = value => (Array.isArray(value) ? value : []);
+const object = value => (value && typeof value === "object" && !Array.isArray(value) ? value : {});
+const escape = value => text(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const paragraphs = value => text(value).split("\n").filter(Boolean).map(line => `<p>${escape(line)}</p>`).join("");
+const perLocation = values => Object.fromEntries(LOCATIONS.map((key, i) => [key, count(list(values)[i])]));
+
+const conditionKey = name => CONDITIONS[Math.max(0, APP_CONDITIONS.indexOf(name))]?.key ?? DEFAULT_CONDITION;
+const qualityKey = name => QUALITIES[APP_QUALITIES.indexOf(name)]?.key ?? DEFAULT_QUALITY;
+
+/** Whether a file looks like a character from the app. */
+export function looksLikeAppCharacter(data) {
+  return !!data && typeof data === "object" && typeof data.name === "string" && !!data.attr && Array.isArray(data.skills);
+}
+
+/** One of the app's items as the data for a weapon, armor or gear item of ours. */
+export function convertItem(item) {
+  const common = {
+    quantity: count(item.qty, 1), quality: qualityKey(item.q), condition: conditionKey(item.c),
+    mass: Math.max(0, Number(item.mass) || 0), price: Math.max(0, Number(item.price) || 0), size: text(item.size),
+    availability: text(item.avail), description: paragraphs(item.d), rules: paragraphs(item.mech),
+    stored: !!item.stored
+  };
+  if ( item.max ) common.uses = {value: Math.min(count(item.uses), count(item.max)), max: count(item.max)};
+
+  const weapon = object(item.w);
+  const armor = object(item.armor);
+  if ( weapon.k === "gun" ) {
+    return {name: text(item.name), type: "weapon", img: "icons/svg/sword.svg", system: {
+      ...common, kind: "gun", class: text(weapon.cl ?? "0"), damage: count(weapon.dmg),
+      skills: weapon.sk === "HWFT" ? ["HWFT: Heavy Weapons Firearms Training"] : [],
+      magazine: {value: count(weapon.in), max: count(weapon.mag)}, ammunition: list(weapon.ammo).map(text),
+      loaded: text(weapon.load), ranges: RANGE_BANDS.map((band, i) => (Number.isFinite(list(weapon.rng)[i]) ? whole(weapon.rng[i]) : null)),
+      rateOfFire: count(weapon.rof), recoil: text(weapon.rec), automatic: !!weapon.auto
+    }};
+  }
+  if ( weapon.k === "melee" ) {
+    return {name: text(item.name), type: "weapon", img: "icons/svg/sword.svg", system: {
+      ...common, kind: "melee", class: text(weapon.cl ?? "0"), damage: count(weapon.dmg),
+      skills: (list(weapon.sks).length ? list(weapon.sks) : [weapon.sk]).filter(Boolean).map(text),
+      damageType: text(weapon.type), thrown: !!weapon.thr
+    }};
+  }
+  if ( item.armor ) {
+    const reduced = object(armor.rd);
+    return {name: text(item.name), type: "armor", img: "icons/svg/shield.svg", system: {
+      ...common, stored: false, class: text(armor.cl ?? "0"), rating: perLocation(armor.ar), damage: perLocation(armor.dmg),
+      bulk: count(armor.bulk), thermal: count(armor.th), corrosive: count(armor.co), radiological: count(armor.ra),
+      reduced: {thermal: count(reduced.th), corrosive: count(reduced.co), radiological: count(reduced.ra)},
+      worn: !!item.worn, power: {value: count(item.pow), max: count(item.powMax)}, air: {value: count(item.air), max: count(item.airMax)}
+    }};
+  }
+  return {name: text(item.name), type: "gear", img: "icons/svg/item-bag.svg", system: common};
+}
+
+/** One of the app's skills as a skill item. `skillList` is data/skills.json, for the attribute choices the list gives. */
+function convertSkill(skill, skillList) {
+  const entry = skillList.find(s => s.n === skill.n);
+  const attribute = ATTRIBUTE_KEYS[text(skill.a)] ?? (entry ? entryAttributes(entry)[0] : "str");
+  const choices = entry ? entryAttributes(entry) : [attribute];
+  return {
+    name: text(skill.n), type: "skill", img: "icons/svg/d20-grey.svg", system: {
+      category: text(skill.c || entry?.c), attributes: choices, attribute: choices.includes(attribute) || !entry ? attribute : choices[0],
+      focus: text(skill.f), level: Math.min(SKILL_MAX, count(skill.v)), marked: !!skill.fail,
+      description: entry?.d ? paragraphs(entry.d) : "", rules: entry?.x ? paragraphs(entry.x) : ""
+    }
+  };
+}
+
+/** A readable summary of what the app kept that this system has no place for yet, for the Notes box. */
+function summary(app) {
+  const parts = [];
+  const section = (title, lines) => { if ( lines.length ) parts.push(`<h3>${escape(title)}</h3><ul>${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>`); };
+  const origin = object(app.origin);
+  section("Origin", [origin.type && `${origin.type}, ${[origin.settlement, origin.region].filter(Boolean).join(", ")}`, origin.world, origin.env, origin.raised].filter(Boolean));
+  section("Personality Traits", list(app.traits).filter(t => t?.n).map(t => `${t.n}: ${t.t ?? ""}`));
+  section("Careers", list(app.careers).map(c => `${c.name}${c.assign ? ` (${c.assign})` : ""}: ${c.terms ?? "?"} terms, ${c.years ?? "?"} years, rank ${c.rank ?? "?"}${c.title ? ` ${c.title}` : ""}${c.left ? `, left ${c.left}` : ""}`));
+  section("Bonds", list(app.bonds).map(b => `${b.name}, ${b.who ?? ""}${b.standing ? ` (${b.standing}, ${b.score ?? "?"})` : ""}`));
+  section("Contacts, Allies and Enemies", list(app.people).map(p => `${p.kind ?? "Contact"}: ${p.npc?.name ?? p.name ?? "?"}${p.type ? `, ${p.type}` : ""}${p.npc?.job ? `, ${p.npc.job}` : ""}`));
+  section("Assets", list(app.assets).map(a => a.n).filter(Boolean));
+  section("Perks", list(app.perks).map(p => p.text).filter(Boolean));
+  section("Injuries", list(app.injuries).map(text));
+  if ( list(app.history).length ) {
+    parts.push(`<details><summary>History</summary>${list(app.history).map(h => `<h4>${escape(h.t)} (${escape(h.age)})</h4>${list(h.lines).map(l => `<p>${escape(l)}</p>`).join("")}`).join("")}</details>`);
+  }
+  return parts.join("");
+}
+
+/**
+ * @param {object} app        The parsed export from the app.
+ * @param {object[]} [skillList]  data/skills.json.
+ * @returns {{actor: object, items: object[], notes: string[]}}
+ *   `actor` is the data for a new Actor, `items` its embedded items, and `notes` is what was not brought over.
+ */
+export function convertAppCharacter(app, skillList = []) {
+  const attr = object(app.attr), spent = object(app.spent), regained = object(app.regained);
+  const attributes = {};
+  for ( const key of STORED_ATTRIBUTES ) {
+    const name = Object.keys(ATTRIBUTE_KEYS).find(n => ATTRIBUTE_KEYS[n] === key);
+    // The app takes spent points off the score; here the score stays and the points are kept as spent.
+    attributes[key] = {
+      value: Math.max(1, count(attr[name], 50) + count(spent[name])), mod: 0, spent: count(spent[name]), regained: count(regained[name])
+    };
+  }
+
+  const bleedRates = list(app.bleedN), bleedLeft = list(app.bleedLeft);
+  const ammo = Object.entries(object(app.ammo)).map(([type, rounds]) => ({type, rounds: count(rounds)})).filter(a => a.type);
+  const origin = object(app.origin), talents = list(app.talents).filter(t => t?.n);
+
+  const system = {
+    attributes,
+    damage: Object.fromEntries(LOCATIONS.map((key, i) => [key, count(list(app.dmg)[i])])),
+    health: {loss: count(app.healthLoss), damage: count(app.healthDmg)},
+    bleed: {boxes: Math.min(16, count(app.bleed)), rate: perLocation(bleedRates), rounds: perLocation(bleedLeft.length ? bleedLeft : bleedRates)},
+    ammo,
+    stress: {value: Math.min(100, count(app.stress))},
+    conditions: list(app.conditions).filter(c => c?.n).map(c => ({name: text(c.n), form: c.f === "Minor" ? "Minor" : "Serious", effect: text(c.e)})),
+    addictions: list(app.addictions).filter(a => a?.n).map(a => ({
+      name: text(a.n), cat: Math.max(1, count(a.cat, 1)), cap: Math.max(1, count(a.cap, 5)), potency: text(a.pot), withdrawal: text(a.wd), cost: text(a.cost)
+    })),
+    hardened: list(app.hardened).map(text).filter(Boolean),
+    saves: Object.entries(object(app.saves)).map(([trigger, n]) => ({trigger, count: count(n)})),
+    heat: count(app.heat), fame: whole(app.fame),
+    bio: {
+      vocation: text(app.vocation), homeworld: [origin.settlement, origin.region].filter(Boolean).join(", "), ethnicity: text(app.kin),
+      eyes: text(app.eyes), height: app.height ? `${app.height} cm` : "", weight: text(app.weight), hairColor: text(app.hair),
+      hairStyle: text(app.style), alias: text(app.alias)
+    },
+    talent: {
+      name: talents.map(t => t.n).join(", "),
+      notes: talents.map(t => `${t.n} ${t.v ?? ""}%${t.pn ? ` (perk: ${t.pn})` : ""}`).join("; ")
+    },
+    notes: `${text(app.notes) ? paragraphs(app.notes) : ""}${summary(app)}`
+  };
+
+  const items = [
+    ...list(app.skills).filter(s => s?.n).map(s => convertSkill(s, skillList)),
+    ...list(app.items).filter(i => i?.name).map(convertItem)
+  ];
+
+  // What there is no place for yet.
+  const notes = [];
+  if ( count(app.cash) || list(app.ledger).length || Object.keys(object(app.funds)).length ) notes.push("Money and the ledger (cash, funds, ledger entries)");
+  if ( list(app.bonds).length || list(app.people).length ) notes.push("Bonds and contacts (kept as text in the Notes)");
+  if ( list(app.history).length ) notes.push("Life history (kept as text in the Notes)");
+  if ( list(app.mods).length ) notes.push("Modifiers (mods)");
+  if ( list(app.awards).length || list(app.todo).length ) notes.push("Awards and to-do items");
+  if ( count(app.age) ) notes.push(`Age ${app.age}`);
+  return {actor: {name: text(app.name) || "Imported character", type: "character", system}, items, notes};
+}
