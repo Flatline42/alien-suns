@@ -271,3 +271,32 @@ export const RANGE_BANDS = ["PB", "ML", "CL", "SH", "MD", "FR", "L", "VL", "D", 
 
 /** What a new character is wearing. The lists have both. */
 export const STARTER_CLOTHES = ["T-Shirt / Blouse", "Jeans"];
+
+/* -------------------------------------------- */
+/*  Attacks                                     */
+/* -------------------------------------------- */
+
+/** Fire modes: the modifier to hit. Single shots are always possible; the rest need a weapon that fires automatically. */
+export const FIRE_MODES = {single: 0, semi: -5, burst: 0, auto: -10};
+/** A Burst fires this many rounds. Full-Auto empties the magazine. */
+export const BURST_ROUNDS = 5;
+/** How many rounds of a Burst or Full-Auto fire can hit, before the outcome's multiplier. A World setting may change them. */
+export const DEFAULT_BURST_HITS = 3;
+export const DEFAULT_AUTO_HITS = 5;
+
+/** Skills a punch, kick or grapple is rolled with, best one the character has is used. */
+export const MELEE_SKILLS = ["Hand to Hand", "Boxing", "Brawling", "Street Fighting", "Karate", "Jiu-Jitsu", "Capoeira", "Dambe"];
+/** Skills a firearm is rolled with. Heavy weapons prefer the Heavy Weapons skill. */
+export const GUN_SKILLS = [
+  "PMFT: Paramilitary Firearms Training", "CFT: Civilian Firearms Training", "CQFT: Close Quarters Firearms Training",
+  "MFT: Marksman Firearms Training", "HWFT: Heavy Weapons Firearms Training", "Spray & Pray"
+];
+export const HEAVY_WEAPON_SKILL = GUN_SKILLS[4];
+
+/** Throwing a melee weapon: the modifier by size at range band 2 (Close) and 3 (Short). A size not listed cannot be thrown that far. */
+export const THROWN_MODIFIERS = {S: {2: -20, 3: -40}, M: {2: -30}};
+/** Swinging a large weapon in tight spaces, at point blank and melee range. */
+export const CLOSE_QUARTERS_MODIFIERS = {L: [-10, 0], XL: [-20, -10]};
+/** A Boat Tail round gains this at Far range and beyond (range band 5). */
+export const BOAT_TAIL_BONUS = 10;
+export const BOAT_TAIL_FROM_BAND = 6;

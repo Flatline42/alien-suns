@@ -93,7 +93,8 @@
 
     <div class="locations">
       <h2>{{localize "ALIENSUN.Body.Locations"}} <span class="build">{{localize "ALIENSUN.Body.Build"}} {{system.build}}</span>
-        <span class="muted pain-total">{{localize "ALIENSUN.Roll.Pain"}} &minus;{{system.pain}}</span></h2>
+        <span class="muted pain-total">{{localize "ALIENSUN.Roll.Pain"}} &minus;{{system.pain}}</span>
+        <a class="take-hit-button" data-action="takeHit" data-tooltip="ALIENSUN.Body.TakeHit"><i class="fa-solid fa-burst"></i></a></h2>
       <table>
         <thead><tr><th>{{localize "ALIENSUN.Body.Location"}}</th><th>{{localize "ALIENSUN.Body.HP"}}</th><th>{{localize "ALIENSUN.Body.Lost"}}</th><th>{{localize "ALIENSUN.Roll.Pain"}}</th><th>{{localize "ALIENSUN.Gear.AR"}}</th><th>{{localize "ALIENSUN.Body.Bleed"}}</th></tr></thead>
         <tbody>
@@ -193,7 +194,10 @@
   <section class="gear">
     <h2><span class="title">{{localize "ALIENSUN.Gear.Heading"}}</span>
       <span class="gear-load {{#if overloaded}}over{{/if}}">{{localize "ALIENSUN.Gear.Carrying" load=load carry=carryLabel}} &middot; {{localize "ALIENSUN.Gear.BulkWorn"}} {{bulk}} &middot; {{localize "ALIENSUN.Gear.Feel"}}: {{clothingFeel}}</span>
-      <span class="header-actions"><a data-action="addGear" data-tooltip="ALIENSUN.Gear.Add"><i class="fa-solid fa-plus"></i></a></span>
+      <span class="header-actions">
+        <a data-action="attackUnarmed" data-tooltip="ALIENSUN.Attack.Unarmed"><i class="fa-solid fa-hand-fist"></i></a>
+        <a data-action="addGear" data-tooltip="ALIENSUN.Gear.Add"><i class="fa-solid fa-plus"></i></a>
+      </span>
     </h2>
     {{#unless gearGroups.length}}<p class="muted">{{localize "ALIENSUN.Gear.NoGear"}}</p>{{/unless}}
     {{#each gearGroups as |group|}}
@@ -207,8 +211,13 @@
           <td class="qty"><input type="number" data-gear-id="{{row.id}}" data-gear-field="system.quantity" value="{{row.quantity}}" min="0"></td>
           <td class="quality">{{row.quality}}</td>
           <td class="condition"><select data-gear-id="{{row.id}}" data-gear-field="system.condition">{{#each @root.conditionChoices as |c|}}<option value="{{c.key}}" {{#if (eq c.key row.condition)}}selected{{/if}}>{{c.label}}</option>{{/each}}</select></td>
-          <td class="uses">{{row.uses}}</td>
+          <td class="uses">{{#if row.isGun}}{{row.magazine}}{{else}}{{row.uses}}{{/if}}</td>
           <td class="row-actions">
+            {{#if row.isGun}}
+            <select class="ammo" data-ammo-for="{{row.id}}" data-tooltip="ALIENSUN.Gear.LoadedWith">{{#each row.ammoChoices}}<option value="{{type}}" {{#if selected}}selected{{/if}}>{{type}}</option>{{/each}}</select>
+            <a data-action="reloadWeapon" data-tooltip="ALIENSUN.Attack.Reload"><i class="fa-solid fa-rotate"></i></a>
+            {{/if}}
+            {{#if row.isWeapon}}<a class="attack-button" data-action="attack" data-tooltip="ALIENSUN.Attack.Attack"><i class="fa-solid fa-crosshairs"></i></a>{{/if}}
             {{#if row.damaged}}<a data-action="mendArmor" data-tooltip="ALIENSUN.Gear.Mend"><i class="fa-solid fa-screwdriver-wrench"></i></a>{{/if}}
             <a data-action="deleteGear" data-tooltip="ALIENSUN.Gear.Delete"><i class="fa-solid fa-trash"></i></a>
           </td>
@@ -217,6 +226,11 @@
       </tbody>
     </table>
     {{/each}}
+    {{#if ammoReserve.length}}
+    <div class="ammo-reserve"><b>{{localize "ALIENSUN.Gear.AmmoReserve"}}</b>
+      {{#each ammoReserve}}<label>{{type}} <input type="number" data-ammo-type="{{type}}" value="{{rounds}}" min="0"></label>{{/each}}
+    </div>
+    {{/if}}
   </section>
 
 </div>

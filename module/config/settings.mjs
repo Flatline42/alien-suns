@@ -1,4 +1,4 @@
-import {BUILD_FORMULAS, DEFAULT_BUILD_FORMULA} from "./rules.mjs";
+import {BUILD_FORMULAS, DEFAULT_AUTO_HITS, DEFAULT_BURST_HITS, DEFAULT_BUILD_FORMULA} from "./rules.mjs";
 
 export const SYSTEM_ID = "alien-suns";
 
@@ -13,6 +13,18 @@ export function registerSettings() {
       for ( const actor of game.actors ) { actor.prepareData(); actor.render(); }
     }
   });
+  for ( const [key, initial] of [["burstHits", DEFAULT_BURST_HITS], ["autoHits", DEFAULT_AUTO_HITS]] ) {
+    game.settings.register(SYSTEM_ID, key, {
+      name: `ALIENSUN.Settings.${key}`, hint: `ALIENSUN.Settings.${key}Hint`,
+      scope: "world", config: true, type: Number, default: initial
+    });
+  }
+}
+
+/** Rounds of a Burst or Full-Auto attack that can hit, before the result's multiplier. */
+export function automaticHits() {
+  const read = (key, fallback) => { try { return game.settings.get(SYSTEM_ID, key) || fallback; } catch { return fallback; } };
+  return {burst: read("burstHits", DEFAULT_BURST_HITS), auto: read("autoHits", DEFAULT_AUTO_HITS)};
 }
 
 /** How Build is worked out. Falls back to the default while settings are not yet loaded. */

@@ -5,7 +5,7 @@ import {attributeDM, stressTier} from "../rolls/engine.mjs";
 import {armorState, carriedMass} from "../rules/gear.mjs";
 import {bleedStage, bodyState, buildValue, derivedStats, describeAttribute, healthMax, rung} from "../rules/body.mjs";
 
-const {SchemaField, NumberField, StringField, HTMLField} = foundry.data.fields;
+const {ArrayField, SchemaField, NumberField, StringField, HTMLField} = foundry.data.fields;
 
 /**
  * Data model shared by Character and NPC actors.
@@ -41,6 +41,11 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       health: new SchemaField({loss: count(), damage: count()}),
       // Bleeding: Bleed Boxes filled (of 16), the Bleed N at each location, and the rounds left at each.
       bleed: new SchemaField({boxes: count(), rate: perLocation(), rounds: perLocation()}),
+      // Rounds in reserve, by the name of the ammunition (a list, because the names can contain dots).
+      ammo: new ArrayField(new SchemaField({
+        type: new StringField({required: true, blank: false}),
+        rounds: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
+      })),
       stress: new SchemaField({value: new NumberField({required: true, nullable: false, integer: true, min: 0, max: STRESS_MAX, initial: 0})}),
       heat: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0}),
       fame: new NumberField({required: true, nullable: false, integer: true, initial: 0}),

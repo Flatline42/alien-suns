@@ -229,3 +229,19 @@
 .gear-sheet-body table { width: 100%; border-collapse: collapse; font-size: 11px; }
 .gear-sheet-body table input { width: 100%; text-align: center; }
 .gear-sheet-body .ranges caption { text-align: left; font-size: 11px; opacity: .8; }
+
+/* ---- Attacks ---- */
+.gear-table .row-actions select.ammo { height: 20px; max-width: 90px; font-size: 11px; }
+.gear-table .row-actions a.attack-button { color: #d44; }
+.gear .ammo-reserve { font: 11px var(--as-mono); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.gear .ammo-reserve input { width: 4em; }
+.locations h2 .take-hit-button { margin-left: 8px; color: #d44; cursor: pointer; }
+.alien-suns .attack-parts { list-style: none; margin: 6px 0 0; padding: 0; font-size: 11px; }
+.alien-suns .attack-parts li { display: flex; justify-content: space-between; padding: 0 8px; }
+.alien-suns .attack-error { color: #e07a70; margin: 4px 0 0; font-size: 12px; }
+.alien-suns.roll-card .attack { margin-top: 6px; border-top: 1px solid #444; padding-top: 4px; }
+.alien-suns.roll-card .attack-outcome { font-weight: normal; opacity: .85; }
+.alien-suns.roll-card .dmg-total .big { font-size: 20px; color: #fff; }
+.alien-suns.roll-card .attack-note, .alien-suns.roll-card .dmg-how, .alien-suns.roll-card .dmg-armor { font-size: 11px; opacity: .85; }
+.alien-suns.roll-card .damage.miss { opacity: .7; }
+.alien-suns.take-hit .field { display: flex; flex-direction: column; margin-bottom: 4px; }

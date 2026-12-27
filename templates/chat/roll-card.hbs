@@ -17,15 +17,46 @@
   </div>
   {{/if}}
 
-  <div class="outcome">{{resultLabel}}</div>
+  <div class="outcome">{{resultLabel}}{{#if attack}} <span class="attack-outcome">&mdash; {{attack.outcomeLabel}}</span>{{/if}}</div>
   {{#if wouldBe}}<div class="would-be">{{wouldBe}}</div>{{/if}}
   {{#if break}}<div class="break {{#if break.automatic}}automatic{{/if}}"><i class="fa-solid fa-triangle-exclamation"></i> {{break.text}} {{break.aftermath}}</div>{{/if}}
   {{#if marked}}<div class="marked-note"><i class="fa-solid fa-arrow-up"></i> {{localize "ALIENSUN.Advance.AutoMarked" label=label}}</div>{{/if}}
   {{#each spentList}}<div class="spent-note"><i class="fa-solid fa-heart-crack"></i> {{localize "ALIENSUN.Roll.SpentNote" abbr=abbr points=points before=before after=after}}</div>{{/each}}
 
+  {{#if attack}}
+  <div class="attack">
+    <div class="attack-skill">{{attack.skill}}{{#if attack.untrained}} ({{localize "ALIENSUN.Attack.Untrained"}}){{/if}}</div>
+    {{#if attack.hit}}
+    <div class="damage">
+      <div class="dmg-total"><span class="big">{{attack.damage.damage}}</span> {{attack.damage.typeLabel}} &middot; {{attack.damage.location}}</div>
+      <div class="dmg-how">
+        {{#if attack.damage.automatic}}{{localize "ALIENSUN.Attack.RoundsLanded" hits=attack.damage.hits each=attack.damage.each}}
+        {{else}}{{localize "ALIENSUN.Attack.DamageLine" base=attack.damage.base mult=attack.damage.multiplier each=attack.damage.each}}{{/if}}
+      </div>
+      {{#if attack.damage.hasArmor}}
+      <div class="dmg-armor">
+        {{#if attack.damage.noEffect}}{{localize "ALIENSUN.Attack.NoEffect"}}
+        {{else}}{{localize "ALIENSUN.Attack.ArmorLine" ar=attack.damage.targetAR through=attack.damage.through}}{{#if attack.damage.armorLoss}} {{localize "ALIENSUN.Attack.ArmorFalls" n=attack.damage.armorLoss}}{{/if}}{{/if}}
+      </div>
+      {{/if}}
+    </div>
+    {{else}}
+    <div class="damage miss">{{localize "ALIENSUN.Attack.NoDamage"}}</div>
+    {{/if}}
+    {{#each attack.lines}}<div class="attack-note">{{this}}</div>{{/each}}
+    {{#if attack.canApply}}
+    <div class="apply">
+      <button type="button" data-action="applyDamage" {{#if attack.applied}}disabled{{/if}}>
+        <i class="fa-solid fa-burst"></i> {{#if attack.applied}}{{localize "ALIENSUN.Attack.DamageDone" name=attack.apply.targetName}}{{else}}{{localize "ALIENSUN.Attack.ApplyDamage" name=attack.apply.targetName hp=attack.apply.hp}}{{/if}}
+      </button>
+    </div>
+    {{else if attack.hit}}<div class="attack-note">{{localize "ALIENSUN.Attack.TakeHitHint" hp=attack.damage.hp}}</div>{{/if}}
+  </div>
+  {{/if}}
+
   <details class="breakdown">
     <summary>{{localize "ALIENSUN.Roll.Breakdown"}}</summary>
-    <ul>{{#each targetParts}}<li><span>{{label}}</span><span>{{#if (gt value 0)}}+{{/if}}{{value}}</span></li>{{/each}}</ul>
+    <ul>{{#each targetParts}}<li><span>{{label}}</span><span>{{#if (gt value 0)}}+{{/if}}{{value}}</span></li>{{/each}}{{#each attack.parts}}<li><span>{{label}}</span><span>{{signed}}</span></li>{{/each}}</ul>
   </details>
 
   {{#if stress}}

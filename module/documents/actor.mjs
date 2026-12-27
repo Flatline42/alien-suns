@@ -1,4 +1,7 @@
 import {LOCATIONS} from "../config/rules.mjs";
+import {reload} from "../rules/combat.mjs";
+import {spreadLayerDamage} from "../rules/gear.mjs";
+import {performAttack} from "../rolls/attack.mjs";
 import {starterGearData, starterSkillData} from "../data/library.mjs";
 import {bleedRound} from "../rules/body.mjs";
 import {performCheck} from "../rolls/check.mjs";
@@ -118,5 +121,115 @@ export default class AlienSunActor extends Actor {
       if ( n ) update[`system.attributes.${key}.spent`] = this.system.attributes[key].spent + n;
     }
     if ( Object.keys(update).length ) await this.update(update);
+  }
+
+  /* -------------------------------------------- */
+  /*  Attacks, damage and ammunition              */
+  /* -------------------------------------------- */
+
+  /**
+   * Make an attack. Asks how, rolls, wears the weapon, uses ammunition and posts the result.
+   * @param {Item|null} [weapon]  A weapon item, or null to attack unarmed.
+   */
+  rollAttack(weapon = null) {
+    return performAttack(this, weapon);
+  }
+
+  /** Rounds in reserve of one kind of ammunition. */
+  ammoReserve(type) {
+    return this.system.ammo.find(a => a.type === type)?.rounds ?? 0;
+  }
+
+  /** Set the rounds in reserve of one kind of ammunition. */
+  async setAmmoReserve(type, rounds) {
+    const list = this.system.ammo.map(a => ({type: a.type, rounds: a.rounds}));
+    const entry = list.find(a => a.type === type);
+    if ( entry ) entry.rounds = Math.max(0, rounds);
+    else list.push({type, rounds: Math.max(0, rounds)});
+    await this.update({"system.ammo": list});
+  }
+
+  /** Fill a gun's magazine from the reserve. */
+  async reloadWeapon(weapon) {
+    const gun = weapon.system;
+    const type = gun.loaded;
+    const done = reload({rounds: gun.magazine.value, capacity: gun.magazine.max, reserve: this.ammoReserve(type)});
+    if ( done.message ) return ui.notifications.info(game.i18n.format(`ALIENSUN.Attack.Reload_${done.message}`, {weapon: weapon.name, type}));
+    await weapon.update({"system.magazine.value": done.rounds});
+    await this.setAmmoReserve(type, done.reserve);
+    return this.#say(game.i18n.format("ALIENSUN.Attack.Reloaded", {
+      weapon: weapon.name, n: done.loaded, type, reserve: done.reserve
+    }));
+  }
+
+  /** Load a different kind of ammunition: the rounds in the gun go back to the reserve. */
+  async changeAmmo(weapon, type) {
+    const gun = weapon.system;
+    if ( type === gun.loaded ) return;
+    await this.setAmmoReserve(gun.loaded, this.ammoReserve(gun.loaded) + gun.magazine.value);
+    await weapon.update({"system.loaded": type, "system.magazine.value": 0});
+    return this.#say(game.i18n.format("ALIENSUN.Attack.AmmoChanged", {weapon: weapon.name, type}));
+  }
+
+  /**
+   * Take damage at a location, and wear the armor that is worn there.
+   * @param {object} p
+   * @param {string} p.location   A key from LOCATIONS.
+   * @param {number} p.hp         Hit points lost.
+   * @param {number} [p.armorLoss]  AR the armor loses at the location.
+   */
+  async applyDamage({location, hp, armorLoss = 0}) {
+    const update = {};
+    if ( hp ) update[`system.damage.${location}`] = this.system.damage[location] + hp;
+    if ( Object.keys(update).length ) await this.update(update);
+    if ( armorLoss > 0 ) await this.wearArmor(location, armorLoss);
+  }
+
+  /**
+   * Add to the damage the worn armor has taken at a location. The highest Class takes it first.
+   * @param {string} location
+   * @param {number} amount
+   */
+  async wearArmor(location, amount) {
+    const worn = this.items.filter(i => i.type === "armor" && i.system.worn && i.system.rating[location] > 0);
+    const layers = worn.map(i => ({id: i.id, class: i.system.class, ar: i.system.rating[location], damage: i.system.damage[location]}));
+    const total = layers.reduce((sum, l) => sum + l.damage, 0) + amount;
+    const next = spreadLayerDamage(layers, total);
+    const updates = worn.filter(i => next[i.id] !== i.system.damage[location]).map(i => ({_id: i.id, [`system.damage.${location}`]: next[i.id]}));
+    if ( updates.length ) await this.updateEmbeddedDocuments("Item", updates);
+  }
+
+  /**
+   * Be hit for some damage. Worn armor takes off its AR, and what is left goes to the location; the armor wears by
+   * what got through.
+   * @param {string} location
+   * @param {number} amount
+   * @param {object} [options]
+   * @param {boolean} [options.armor=true]  Whether worn armor protects. Off for damage that went through already.
+   */
+  async takeHit(location, amount, {armor = true} = {}) {
+    const index = LOCATIONS.indexOf(location);
+    const ar = armor ? this.system.armor.ar[index] : 0;
+    const through = Math.max(0, amount - ar);
+    const lines = [];
+    if ( ar ) lines.push(game.i18n.format("ALIENSUN.Attack.ArmorStops", {
+      ar, location: game.i18n.localize(`ALIENSUN.Location.${location}`), through
+    }));
+    await this.applyDamage({location, hp: through, armorLoss: ar ? through : 0});
+    const body = this.system.body.locations[index];
+    lines.push(game.i18n.format("ALIENSUN.Attack.LocationState", {
+      location: game.i18n.localize(`ALIENSUN.Location.${location}`), left: body.left, max: body.max,
+      pain: game.i18n.localize(`ALIENSUN.Pain.${body.painKey}`)
+    }));
+    return this.#say(lines);
+  }
+
+  /** Post a few lines to chat as this actor. */
+  #say(lines) {
+    const list = [lines].flat();
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({actor: this}),
+      content: `<div class="alien-suns bleed-card"><ul>${list.map(l => `<li>${foundry.utils.escapeHTML(l)}</li>`).join("")}</ul></div>`
+    });
   }
 }

@@ -30,7 +30,11 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       addGear: AlienSunActorSheet.#onAddGear,
       editGear: AlienSunActorSheet.#onEditGear,
       deleteGear: AlienSunActorSheet.#onDeleteGear,
-      mendArmor: AlienSunActorSheet.#onMendArmor
+      mendArmor: AlienSunActorSheet.#onMendArmor,
+      attack: AlienSunActorSheet.#onAttack,
+      attackUnarmed: AlienSunActorSheet.#onAttackUnarmed,
+      reloadWeapon: AlienSunActorSheet.#onReload,
+      takeHit: AlienSunActorSheet.#onTakeHit
     }
   };
 
@@ -108,6 +112,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       .filter(group => group.rows.length);
     context.conditionChoices = CONDITIONS.map(c => ({key: c.key, label: game.i18n.localize(`ALIENSUN.Condition.${c.key}`)}));
     context.load = Math.round(system.load * 100) / 100;
+    context.ammoReserve = system.ammo.map((a, i) => ({index: i, type: a.type, rounds: a.rounds}));
     context.overloaded = system.load > system.derived.carry;
     context.bulk = system.armor.bulk;
     context.clothingFeel = system.clothingFeel;
@@ -134,7 +139,11 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       isArmor: item.type === "armor",
       damaged: item.type === "armor" && LOCATIONS.some(key => s.damage[key] > 0),
       uses: s.uses.max ? `${s.uses.value}/${s.uses.max}` : "",
-      summary
+      summary,
+      isWeapon: item.type === "weapon",
+      isGun: item.type === "weapon" && s.isGun,
+      ammoChoices: item.type === "weapon" && s.isGun ? s.ammunition.map(type => ({type, selected: type === s.loaded})) : [],
+      magazine: item.type === "weapon" && s.isGun ? `${s.magazine.value}/${s.magazine.max}` : ""
     };
   }
 
@@ -160,6 +169,19 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
         if ( input.dataset.gearField === "system.stored" ) value = !input.checked; // The box says "on you".
         if ( input.type === "number" ) value = Math.max(0, Math.trunc(Number(value) || 0));
         await item?.update({[field]: value});
+      });
+    });
+    // The kind of ammunition a gun is loaded with, and the rounds kept in reserve.
+    this.element.querySelectorAll("select[data-ammo-for]").forEach(select => {
+      select.addEventListener("change", async event => {
+        event.stopPropagation();
+        await this.document.changeAmmo(this.document.items.get(select.dataset.ammoFor), select.value);
+      });
+    });
+    this.element.querySelectorAll("input[data-ammo-type]").forEach(input => {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        await this.document.setAmmoReserve(input.dataset.ammoType, Math.max(0, Math.trunc(Number(input.value) || 0)));
       });
     });
     this.element.querySelectorAll("input[data-skill-mark]").forEach(input => {
@@ -260,6 +282,10 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     }
     const data = await Promise.all(choice.map(({type, entry}) => gearItemData(type, entry)));
     if ( data.length ) await this.document.createEmbeddedDocuments("Item", data);
+    // A gun comes with two spare magazines.
+    for ( const d of data.filter(x => x.type === "weapon" && x.system.kind === "gun") ) {
+      await this.document.setAmmoReserve(d.system.loaded, this.document.ammoReserve(d.system.loaded) + d.system.magazine.max * 2);
+    }
   }
 
   static #onEditGear(event, target) {
@@ -280,5 +306,49 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   static async #onMendArmor(event, target) {
     const item = this.document.items.get(target.closest("[data-gear-row]").dataset.gearRow);
     await item?.update({"system.damage": Object.fromEntries(LOCATIONS.map(key => [key, 0]))});
+  }
+
+  /** Attack with a weapon. */
+  static #onAttack(event, target) {
+    const weapon = this.document.items.get(target.closest("[data-gear-row]").dataset.gearRow);
+    return weapon ? this.document.rollAttack(weapon) : null;
+  }
+
+  /** Attack with fists, feet and elbows. */
+  static #onAttackUnarmed() {
+    return this.document.rollAttack(null);
+  }
+
+  /** Fill a gun's magazine from the reserve. */
+  static #onReload(event, target) {
+    const weapon = this.document.items.get(target.closest("[data-gear-row]").dataset.gearRow);
+    return weapon ? this.document.reloadWeapon(weapon) : null;
+  }
+
+  /** Be hit: ask where and for how much. */
+  static async #onTakeHit() {
+    const options = LOCATIONS.map(key => `<option value="${key}">${game.i18n.localize(`ALIENSUN.Location.${key}`)}</option>`).join("");
+    const content = `<form class="take-hit">
+      <div class="field"><label>${game.i18n.localize("ALIENSUN.Body.HitWhere")}</label><select name="location">${options}</select></div>
+      <div class="field"><label>${game.i18n.localize("ALIENSUN.Body.HitDamage")}</label><input type="number" name="amount" value="1" min="0" step="1" autofocus></div>
+      <label class="checkbox"><input type="checkbox" name="armor" checked> ${game.i18n.localize("ALIENSUN.Body.HitArmor")}</label>
+    </form>`;
+    const hit = await foundry.applications.api.DialogV2.wait({
+      window: {title: game.i18n.localize("ALIENSUN.Body.TakeHit"), icon: "fa-solid fa-burst"},
+      classes: ["alien-suns"],
+      content,
+      rejectClose: false,
+      buttons: [
+        {
+          action: "hit", label: "ALIENSUN.Body.TakeHit", icon: "fa-solid fa-burst", default: true,
+          callback: (event, button) => {
+            const form = button.form.elements;
+            return {location: form.location.value, amount: Math.max(0, Math.trunc(Number(form.amount.value) || 0)), armor: form.armor.checked};
+          }
+        },
+        {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => null}
+      ]
+    });
+    if ( hit?.amount ) await this.document.takeHit(hit.location, hit.amount, {armor: hit.armor});
   }
 }

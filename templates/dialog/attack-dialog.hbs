@@ -1,0 +1,72 @@
+<form class="roll-form attack-form">
+  <h3 class="roll-title">{{localize "ALIENSUN.Attack.Title" weapon=weaponName name=actor.name}}</h3>
+
+  <div class="rows">
+    <div class="row input">
+      <label for="skill">{{localize "ALIENSUN.Roll.Skill"}}</label>
+      <select id="skill" name="skill">
+        {{#each skills}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}} ({{level}}%{{#if untrained}}, {{localize "ALIENSUN.Attack.Untrained"}}{{/if}})</option>{{/each}}
+      </select>
+    </div>
+    <div class="row"><span>{{localize "ALIENSUN.Roll.DM"}} (<span data-skill-attribute></span>)</span><span class="v" data-skill-dm></span></div>
+    <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">&minus;{{pain}}</span></div>
+
+    {{#if gun}}
+    <div class="row input">
+      <label for="mode">{{localize "ALIENSUN.Attack.Mode"}}</label>
+      <select id="mode" name="mode">{{#each modes}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+    </div>
+    {{/if}}
+    <div class="row input">
+      <label for="range">{{localize "ALIENSUN.Attack.Range"}}</label>
+      <select id="range" name="range">{{#each ranges}}<option value="{{i}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+    </div>
+    <div class="row input">
+      <label for="location">{{localize "ALIENSUN.Attack.Location"}}</label>
+      <select id="location" name="location"><option value="roll">{{localize "ALIENSUN.Attack.RollLocation"}}</option>{{#each locations}}<option value="{{index}}">{{label}}</option>{{/each}}</select>
+    </div>
+
+    {{#if target}}
+    <div class="row"><span>{{localize "ALIENSUN.Attack.Target"}}</span><span class="v">{{target.name}}</span></div>
+    <p class="hint">{{localize "ALIENSUN.Attack.TargetHint"}}</p>
+    {{else}}
+    <div class="row input"><label for="targetAR">{{localize "ALIENSUN.Attack.TargetAR"}}</label><input id="targetAR" type="number" name="targetAR" value="0" min="0" step="1"></div>
+    <div class="row input">
+      <label for="targetClass">{{localize "ALIENSUN.Attack.TargetClass"}}</label>
+      <select id="targetClass" name="targetClass">{{#each classes}}<option value="{{@index}}">{{this}}</option>{{/each}}</select>
+    </div>
+    {{/if}}
+
+    <div class="row input">
+      <label for="difficulty">{{localize "ALIENSUN.Roll.Difficulty"}}</label>
+      <select id="difficulty" name="difficulty">
+        {{#each difficulties}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="row input">
+      <label for="modifiers">{{localize "ALIENSUN.Roll.Mods"}}</label>
+      <input id="modifiers" type="text" name="modifiers" placeholder="e.g. 5, -2" autocomplete="off">
+    </div>
+
+    {{#each spendAttributes}}
+    <div class="row input spend" data-for="{{forSkills}}">
+      <label for="spend-{{key}}">{{localize "ALIENSUN.Roll.Spend" abbr=abbr}} <span class="muted">({{name}})</span></label>
+      <input id="spend-{{key}}" type="number" data-spend="{{key}}" value="0" min="0" max="{{../spendMax}}" step="1">
+    </div>
+    <p class="spend-preview" data-for="{{forSkills}}" data-spend-preview="{{key}}"></p>
+    {{/each}}
+    {{#if spendAttributes.length}}<p class="hint" data-spend-total></p>{{/if}}
+
+    {{#if hasStressDice}}
+    <div class="row stress-info">
+      <span>{{localize "ALIENSUN.Roll.StressDice" tier=stressTierLabel}}</span>
+      <span class="v">&minus;{{stressDice}}d10</span>
+    </div>
+    <p class="hint">{{localize "ALIENSUN.Roll.StressBreak" min=stressBreakMin}}{{#if stressFails}} {{localize "ALIENSUN.Roll.StressBreakFails"}}{{/if}}</p>
+    {{/if}}
+  </div>
+
+  <ul class="attack-parts" data-attack-parts></ul>
+  <p class="attack-error" data-attack-error hidden></p>
+  <div class="row total"><span>{{localize "ALIENSUN.Roll.Target"}}</span><span class="v" data-target></span></div>
+</form>

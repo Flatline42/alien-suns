@@ -7,6 +7,30 @@ const TEMPLATE = "systems/alien-suns/templates/chat/roll-card.hbs";
 const signed = n => (n > 0 ? `+${n}` : `${n}`);
 const t = key => game.i18n.localize(key);
 
+/** The stress a roll brings. An attack has its own figure for each result. */
+const stressDelta = data => data.attack?.stress ?? data.result.stress;
+
+/** The attack part of a card: what was hit, what it did, and what happened to the weapon. */
+function attackContext(attack, applied) {
+  const d = attack.damage;
+  return {
+    ...attack,
+    outcomeLabel: attack.outcome,
+    parts: attack.parts.map(p => ({...p, signed: signed(p.value)})),
+    hit: !!d,
+    damage: d ? {
+      ...d,
+      typeLabel: d.type,
+      automatic: attack.mode === "burst" || attack.mode === "auto",
+      multiplier: d.multiplier,
+      hasArmor: d.armored,
+      noEffect: d.noEffect
+    } : null,
+    applied: !!applied.damage,
+    canApply: !!attack.apply
+  };
+}
+
 /** Build the template context for a roll card from stored flag data. */
 function cardContext(data, applied = {}) {
   const {result, target} = data;
@@ -55,29 +79,30 @@ function cardContext(data, applied = {}) {
     stressSum: result.stressSum,
     break: brk.triggered ? {text: breakText.trim(), aftermath, automatic: brk.automatic} : null,
     spentList: (data.spentList ?? []).map(s => ({abbr: s.abbr, points: s.points, before: s.before, after: s.before - s.points})),
-    stress: result.stress ? {
-      delta: result.stress,
-      label: signed(result.stress),
-      gain: result.stress > 0,
+    stress: stressDelta(data) ? {
+      delta: stressDelta(data),
+      label: signed(stressDelta(data)),
+      gain: stressDelta(data) > 0,
       applied: !!applied.stress
-    } : null
+    } : null,
+    attack: data.attack ? attackContext(data.attack, applied) : null
   };
 }
 
 /** Post the roll result as a chat message with apply buttons. */
-export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spentList = [], marked = false}) {
+export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spentList = [], marked = false, attack = null}) {
   const data = {
     actorUuid: actor.uuid, actorName: actor.name, label, attributeKey, isSkill, difficulty, marked,
     attributeLabel: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
     attributeAbbr: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
     spentList,
     difficultyLabel: t(`ALIENSUN.Difficulty.${difficulty}`),
-    result, target
+    result, target, attack
   };
   const content = await renderTemplate(TEMPLATE, cardContext(data));
   const chatData = ChatMessage.applyMode({
     speaker: ChatMessage.getSpeaker({actor}),
-    rolls: [roll],
+    rolls: [roll].flat(),
     content,
     sound: CONFIG.sounds.dice,
     flags: {[FLAG]: {card: data, applied: {}}}
@@ -101,7 +126,7 @@ async function onApplyStress(message, button) {
   const actor = await fromUuid(data.actorUuid);
   if ( !actor?.isOwner ) return ui.notifications.warn(t("ALIENSUN.Roll.NotOwner"));
   button.disabled = true;
-  const delta = data.result.stress;
+  const delta = stressDelta(data);
   const {value, breakingPoint} = await actor.applyStress(delta);
   ui.notifications.info(game.i18n.format("ALIENSUN.Roll.StressApplied", {
     name: actor.name, delta: signed(delta), value, tier: t(`ALIENSUN.StressTier.${stressTier(value).key}`)
@@ -114,9 +139,33 @@ async function onApplyStress(message, button) {
   }
 }
 
+/** Handle the "apply damage" button: the target takes the hit and its armor wears. */
+async function onApplyDamage(message, button) {
+  const data = message.getFlag(FLAG, "card");
+  const applied = message.getFlag(FLAG, "applied") ?? {};
+  if ( applied.damage || !data.attack?.apply ) return;
+  const {targetUuid, location, hp, armorLoss} = data.attack.apply;
+  const target = await fromUuid(targetUuid);
+  const actor = target?.actor ?? target;
+  if ( !actor?.isOwner ) return ui.notifications.warn(t("ALIENSUN.Attack.NotOwner"));
+  button.disabled = true;
+  await actor.applyDamage({location, hp, armorLoss});
+  ui.notifications.info(game.i18n.format("ALIENSUN.Attack.DamageApplied", {name: actor.name, hp}));
+  if ( message.canUserModify(game.user, "update") ) {
+    await message.update({[`flags.${FLAG}.applied.damage`]: true});
+    await refreshCard(message);
+  }
+}
+
 /** Wire up chat card buttons. Called from the renderChatMessageHTML hook. */
 export function activateCardListeners(message, html) {
   if ( !message.getFlag(FLAG, "card") ) return;
+  html.querySelectorAll("[data-action='applyDamage']").forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      onApplyDamage(message, button);
+    });
+  });
   html.querySelectorAll("[data-action='applyStress']").forEach(button => {
     button.addEventListener("click", event => {
       event.preventDefault();

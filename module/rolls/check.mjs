@@ -12,6 +12,19 @@ import {postRollCard} from "./roll-card.mjs";
  * @param {Item} [options.skill]           Skill check. The skill's linked attribute supplies the DM. Points can be
  *                                         spent from that attribute, Intuition, and (Social skills) Conviction.
  */
+/**
+ * Roll the D100 with the stress dice taken off it ("1d100 - 2d10"). The natural result is the D100 alone.
+ * @param {{dice: number}} tier  The actor's stress tier.
+ */
+export async function rollD100(tier) {
+  const roll = new Roll(tier.dice ? `1d100 - ${tier.dice}d10` : "1d100");
+  await roll.evaluate();
+  return {
+    roll, d100: roll.dice[0].total,
+    stressDice: tier.dice ? roll.dice[1].results.map(r => r.result) : []
+  };
+}
+
 export async function performCheck(actor, {attributeKey, skill} = {}) {
   const isSkill = !!skill;
   const key = isSkill ? skill.system.attribute : attributeKey;
@@ -48,10 +61,7 @@ export async function performCheck(actor, {attributeKey, skill} = {}) {
   if ( spend ) await actor.spendAttributes(spentPoints);
 
   // Stress dice are D10s subtracted from the D100: "1d100 - 2d10". The natural result is the D100 alone.
-  const roll = new Roll(tier.dice ? `1d100 - ${tier.dice}d10` : "1d100");
-  await roll.evaluate();
-  const d100 = roll.dice[0].total;
-  const stressDice = tier.dice ? roll.dice[1].results.map(r => r.result) : [];
+  const {roll, d100, stressDice} = await rollD100(tier);
   const result = resolveRoll(target.total, d100, {stressDice, tier});
 
   // A failed skill check marks the skill for improvement ("Getting Better").

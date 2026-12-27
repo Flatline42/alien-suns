@@ -1,7 +1,7 @@
 import {test, describe} from "node:test";
 import assert from "node:assert/strict";
 import {parseUses} from "../module/rules/gear.mjs";
-import {CONDITIONS, QUALITIES, STARTER_CLOTHES} from "../module/config/rules.mjs";
+import {CONDITIONS, CRITICAL_FAILURE, CRITICAL_SUCCESS, FIRE_MODES, QUALITIES, RANGE_BANDS, RESULT_TIERS, STARTER_CLOTHES} from "../module/config/rules.mjs";
 import fs from "node:fs";
 
 const read = name => JSON.parse(fs.readFileSync(new URL(`../data/reference/${name}.json`, import.meta.url), "utf8"));
@@ -45,5 +45,18 @@ describe("gear data", () => {
       assert.equal(w.rng.length, 10, w.n);
       assert.ok(w.ammo.length && w.mag >= 0, w.n);
     }
+  });
+});
+
+describe("attack words", () => {
+  const lang = JSON.parse(fs.readFileSync(new URL("../lang/en.json", import.meta.url), "utf8")).ALIENSUN;
+
+  test("every attack outcome, fire mode, range and error has words", () => {
+    for ( const tier of [...RESULT_TIERS, CRITICAL_SUCCESS, CRITICAL_FAILURE] ) assert.ok(lang.Attack.Outcome[tier.attack.key], tier.attack.key);
+    for ( const mode of Object.keys(FIRE_MODES) ) assert.ok(lang.Attack[`Mode_${mode}`] && lang.Attack.Part[mode], mode);
+    for ( const band of RANGE_BANDS ) assert.ok(lang.Range[band], band);
+    for ( const key of ["range", "boatTail", "thrown", "closeQuarters", "weaponCondition"] ) assert.ok(lang.Attack.Part[key], key);
+    for ( const key of ["tooFarToReach", "outOfRange", "cannotThrow", "tooFarToThrow", "empty", "burstShort"] ) assert.ok(lang.Attack.Error[key], key);
+    for ( const key of ["drop", "toss", "fling"] ) assert.ok(lang.Attack[`Event_${key}`], key);
   });
 });
