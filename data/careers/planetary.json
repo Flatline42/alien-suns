@@ -1,0 +1,1094 @@
+{
+ "id": "planetary",
+ "name": "Planetary Defense",
+ "source": "older layout",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Planetary Defense are colonial militia and defense forces pulled from the colonial civilian population. They defend the colony from various threats, including pirates, indigenous species and hostile bioforms, and fill many emergency response roles. Most hold other work, and turn out when called."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [STAMINA] or [CONVICTION] with an [Easy +10] DM to be entered on the Muster Roll.",
+   "+10 if you have served a term in the Colonials career, or were born on the colony you are joining.",
+   "Success = Mustered. Name the colony you defend with your GM, then choose your Day Work (1d).",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Stamina",
+     "Conviction"
+    ],
+    "dm": 10,
+    "label": "Roll [STAMINA] or [CONVICTION] with an [Easy +10] DM to be entered on the Muster Roll.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Planetary Defense personnel are hardened against Attrition: Sleep Deprivation. The alarm goes at night, after a day's work, and the day's work is still there in the morning.\nThey remain fully susceptible to every other Attrition stressor, and to Violence, Helplessness, Isolation and Alien Stress.",
+ "hardened": "Attrition: Sleep Deprivation",
+ "gear": {
+  "quality": "Standard Quality, Worn Condition",
+  "items": [
+   "Flak Jacket",
+   "Hidhat 11mm Colonial Carbine",
+   "Handheld",
+   "First Aid Kit",
+   "Survival Kit, for your colony's environment"
+  ],
+  "auto": [
+   "CFT (Civilian Firearms Training)",
+   "Local Expert (your colony)",
+   "First Aid",
+   "Your Day Work skill (1d)"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Line Militia",
+   "desc": "Infantry. Holds a wall, a gate or a landing field with a rifle and whoever else turned out.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "CFT",
+    "Combat Tactics",
+    "Body Armor (Class I-III)",
+    "Combat Awareness",
+    "Detect Ambush",
+    "Hand to Hand",
+    "[Survival]",
+    "Hide & Evade",
+    "First Aid",
+    "Combat Leadership"
+   ],
+   "gear": [
+    "MPAD 11mm Service Rifle in place of the carbine",
+    "Combat Knife"
+   ],
+   "adv": [
+    "CFT",
+    "Combat Tactics",
+    "Body Armor (Class I-III)",
+    "Combat Awareness"
+   ]
+  },
+  {
+   "name": "Outrider",
+   "desc": "Patrols the ground beyond the settlement, by vehicle or on foot, and reports what is moving on it.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Recon",
+    "Vehicle (Ground)",
+    "Land Navigation",
+    "Tracking",
+    "[Survival]",
+    "CFT",
+    "Detect Ambush",
+    "Cartography",
+    "Comms",
+    "Mechanical"
+   ],
+   "gear": [
+    "Exploration Kit",
+    "Motion Tracker"
+   ],
+   "adv": [
+    "Recon",
+    "Vehicle (Ground)",
+    "Land Navigation",
+    "Tracking"
+   ]
+  },
+  {
+   "name": "Bioform Control",
+   "desc": "Deals with the local wildlife when it comes inside the fence, and tracks it when it does not.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Xenozoology",
+    "Hunting",
+    "Tracking",
+    "Animal Handling",
+    "Ecology",
+    "MFT",
+    "Toxicology",
+    "[Survival]",
+    "Animal Training",
+    "Enviro Suit"
+   ],
+   "gear": [
+    "Tadashi 12-Gauge Riot Shotgun",
+    "Field Toxicology Analyzer"
+   ],
+   "adv": [
+    "Xenozoology",
+    "Hunting",
+    "Tracking",
+    "Animal Handling"
+   ]
+  },
+  {
+   "name": "Orbital Watch",
+   "desc": "Mans the colony's sensors and traffic control. Usually the first to know a ship is not what it says it is.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Sensors",
+    "Comms",
+    "Computers",
+    "Ship Combat Tactics",
+    "Navigation",
+    "Interface",
+    "Electronics",
+    "Administration",
+    "Astrogation",
+    "Liaison"
+   ],
+   "gear": [
+    "Computer",
+    "Tactical Comms Kit"
+   ],
+   "adv": [
+    "Sensors",
+    "Comms",
+    "Computers",
+    "Ship Combat Tactics"
+   ]
+  },
+  {
+   "name": "Battery Crew",
+   "desc": "Crews the colony's defense batteries, such as they are.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Gunnery",
+    "HWFT",
+    "Sensors",
+    "Electronics",
+    "Mechanical",
+    "Weaponsmith",
+    "Ship Combat Tactics",
+    "Comms",
+    "Basic Tech",
+    "Combat Awareness"
+   ],
+   "gear": [
+    "Target Designator & Optics Package"
+   ],
+   "adv": [
+    "Gunnery",
+    "HWFT",
+    "Sensors",
+    "Electronics"
+   ]
+  },
+  {
+   "name": "Interceptor Pilot",
+   "desc": "Flies the colony's armed small craft and aircraft.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Small Craft Pilot",
+    "VTOL",
+    "Gunnery",
+    "Navigation",
+    "Sensors",
+    "Aircraft (select)",
+    "Zero G Adaptation",
+    "Comms",
+    "Vacc Suit",
+    "Ship Combat Tactics"
+   ],
+   "gear": [
+    "Pressurized Flight Suit"
+   ],
+   "adv": [
+    "Small Craft Pilot",
+    "VTOL",
+    "Gunnery",
+    "Navigation"
+   ]
+  },
+  {
+   "name": "Fire & Rescue",
+   "desc": "Fires, hull and dome breaches, collapses. Goes in when everyone else is coming out.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Trauma Response",
+    "Vacc Suit",
+    "Breaching Ops",
+    "Enviro Suit",
+    "Climbing",
+    "Life Support",
+    "First Aid",
+    "Exo-Suit",
+    "Strength Training",
+    "Vehicle (Ground)"
+   ],
+   "gear": [
+    "Vacc Suit",
+    "Breaching Kit",
+    "Trauma Foam Cannister"
+   ],
+   "adv": [
+    "Trauma Response",
+    "Vacc Suit",
+    "Breaching Ops",
+    "Enviro Suit"
+   ]
+  },
+  {
+   "name": "Field Medic",
+   "desc": "Treats the militia's casualties, and the colony's when the clinic is full.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "Pharmaceuticals",
+    "MedTech",
+    "Cryogenics",
+    "Counseling",
+    "Surgery",
+    "Vehicle (Ground)",
+    "Combat Awareness"
+   ],
+   "gear": [
+    "Trauma Kit"
+   ],
+   "adv": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "Pharmaceuticals"
+   ]
+  },
+  {
+   "name": "Sapper",
+   "desc": "Builds the shelters and defenses, clears what is in the way, and takes down what has become unsafe.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Demolitions",
+    "Construction & Carpentry",
+    "Mechanical",
+    "Detect Traps",
+    "Shelter Building",
+    "Loader",
+    "Electronics",
+    "Basic Repair",
+    "Breaching Ops",
+    "Cartography"
+   ],
+   "gear": [
+    "Mechanical Kit",
+    "Demolition Kit"
+   ],
+   "adv": [
+    "Demolitions",
+    "Construction & Carpentry",
+    "Mechanical",
+    "Detect Traps"
+   ]
+  },
+  {
+   "name": "Civil Defense Warden",
+   "desc": "Runs the shelters, the drills and the evacuations, and counts heads afterward.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Authority",
+    "Logistics",
+    "Organizational Leadership",
+    "Liaison",
+    "Local Expert",
+    "Administration",
+    "Comms",
+    "First Aid",
+    "Oratory",
+    "Persuasion"
+   ],
+   "gear": [
+    "Tactical Comms Kit",
+    "Portable Defibrillator Unit"
+   ],
+   "adv": [
+    "Authority",
+    "Logistics",
+    "Organizational Leadership",
+    "Liaison"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Endurance Training",
+    "Strength Training",
+    "Carousing",
+    "Gambling",
+    "Gaming"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle (Ground)",
+    "Local Expert",
+    "[Survival]",
+    "Basic Repair",
+    "First Aid",
+    "Family / Tribe",
+    "Awareness / Notice",
+    "Hunting",
+    "Language (select)",
+    "Animal Handling"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Charm",
+    "Persuasion",
+    "Streetwise",
+    "Liaison",
+    "Charismatic Leadership",
+    "Intimidation",
+    "Foraging",
+    "Shelter Building",
+    "Firecraft",
+    "Water Procurement"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Combat Leadership",
+    "Combat Tactics",
+    "Legal",
+    "Administration",
+    "Logistics",
+    "Organizational Leadership",
+    "Research",
+    "Teach",
+    "Engineer",
+    "Language (select)"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": true,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Pirate Raid",
+   "desc": "Ships from the Dark, and the Navy three weeks away.",
+   "res": {
+    "scene": "Ships came in from the Dark for the depot, the fuel tanks and whatever was on the landing field. The Navy was three weeks away, and the militia was what there was.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "They took what they came for, and went through your position to get it. Take a Ballistic Injury (+2 on the Severity roll). +3D10 Stress (Combat)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You were told to hold the depot, and you did not. +2D10 Stress (Failure to Save). Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "They hit the far side of the settlement. You stood at your post and listened to it."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "Your section held the landing field for long enough. +5 to your next Advancement roll. +5 to CFT or Combat Tactics."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "One of their boats was crippled on the field, and the rest left without the fuel. +10 to your next Advancement roll. +1D10 Fame. Gain one Muster Star. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Perimeter Season",
+   "desc": "Something outside the fence that wants in.",
+   "res": {
+    "scene": "Something outside the fence wanted in: a migration, a swarm, or neighbors who had been on the world longer than the colony had.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "It came through the fence on your watch. Roll once on the Injuries Tables (+1 on the Severity roll). +2D10 Stress (Close Call)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You fired on something that turned out not to have been a threat, and the council needed someone to answer for it. +2D10 Stress (Inflicting Harm). Reprimanded. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Nights on the fence line, and nothing came."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You learned how it moved, and where to stand. +5 to your next Advancement roll. +10 to Tracking or Xenozoology."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You turned it with noise and fire, not rifles, and nobody on either side of the fence was hurt. +10 to your next Advancement roll. Gain one Muster Star. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Disaster Response",
+   "desc": "A breach, a fire or a storm, and the militia has the vehicles.",
+   "res": {
+    "scene": "A dome seal, a reactor scram, a storm front, or a fire in the lower levels. The militia was called out because it had the vehicles and the people.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "The structure came down with you inside it. Take a Blunt Injury (+2 on the Severity roll). +3D10 Stress (Entrapment)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You reached the section too late. +3D10 Stress (Failure to Save)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Sandbags, stretchers and soup."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You got a work crew out. +5 to your next Advancement roll. +10 to Trauma Response or First Aid. Gain one Colonial Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You ran a shelter of two hundred people for a week, and all two hundred walked out. Promoted 1 Rank. Gain one Muster Star. Gain one Colonial Ally. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Standing Watch",
+   "desc": "Drills, a guard rota, and the rest of your life.",
+   "res": {
+    "scene": "One weekend in four and two weeks a year: drills, a guard rota, and equipment older than most of the people carrying it. The rest of the time, you had other work.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "Equipment went missing from the armory, and you had signed for it. Lose 1D10x100cr. Reprimanded. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Your employer told you to miss muster, or lose your place. Choose one: Report for muster: Lose 1D10x100cr in wages. +5 to your next Advancement roll. Miss it: +1D10x100cr. Reprimanded. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You turned out when called. +1D10x20cr in muster pay."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You ran the range, and got your section shooting straight. +5 to your next Advancement roll. +5 to CFT or Teach."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "Your section took the colony's annual competition, and you were asked to train the others. +10 to your next Advancement roll. +10 to your Day Work skill. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Joint Exercise",
+   "desc": "A season training with a Coalition Marine detachment.",
+   "res": {
+    "scene": "A Coalition Marine detachment came through to train with the colony's defense force for a season, and left some of its equipment behind.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A live-fire accident. Roll once on the Injuries Tables."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The Marines' assessment of your unit was read out to the council. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You learned that their equipment worked, and yours did not."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You qualified on their equipment. +5 to your next Advancement roll. +10 to any one Assignment Skill Table skill."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The detachment's commander put your name in a report. Promoted 1 Rank. Gain one Muster Star. Gain one Marine Contact. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to Local Expert (your colony)",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Recruit",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Guard",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Lance",
+     "bonus": [
+      "+5 to CFT or First Aid."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Corporal",
+     "bonus": [
+      "+5 to Authority inside your colony. Leads a section of 4-8."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Sergeant",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Lieutenant",
+     "bonus": [
+      "+10 to Resource (your colony)."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Captain",
+     "bonus": [
+      "+10 Credibility inside your colony. Commands a company, or one settlement's defense."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Major",
+     "bonus": [
+      "+15 to Resource."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Colonel",
+     "bonus": [
+      "+15 Credibility. +1D10 Fame."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Marshal",
+     "bonus": [
+      "+20 Credibility and Resource. Commands a world's defense force, under its colonial government."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. Struck from the Muster Roll.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "First Aid Kit (Standard, Used).",
+    "cash": "1D10x5cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "Survival Kit (Standard, Worn).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "Flak Jacket (Standard, Shabby).",
+    "cash": "1D10x15cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "Handheld (Cheap, Used).",
+    "cash": "1D10x25cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Nothing but your discharge.",
+    "cash": "1D10x25cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "First Aid Kit (Standard, New).",
+    "cash": "1D10x25cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Survival Kit (Standard, Used).",
+    "cash": "1D10x40cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Combat Knife (Standard, Used).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Flak Jacket (Standard, Used).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "General Tool Kit (Standard, Used).",
+    "cash": "1D10x60cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "You keep your issue weapon: Hidhat 11mm Colonial Carbine (Standard, Used).",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Handheld (Standard, Good).",
+    "cash": "1D10x90cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Colonial Contact.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Medical Kit (Standard, Good).",
+    "cash": "1D10x125cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Hidhat 11mm Colonial Carbine (Standard, Good).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Exploration Kit (Standard, Used).",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Flak Jacket (Standard, New).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Motion Tracker (Standard, Used).",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Colonial Contact.",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Defense Stipend.",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Trauma Kit (Standard, Used).",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Armory Access.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Homestead Allotment.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Muster Star, and one Colonial Contact.",
+    "cash": "1D10x375cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "MPAD 11mm Service Rifle (Standard, New).",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Muster Star.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Tactical Comms Kit (Standard, New).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Defense Stipend.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Armory Access.",
+    "cash": "1D10x375cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Colonial Ally of equal or greater rank.",
+    "cash": "1D10x450cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Homestead Allotment.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "A reference: +10 to the Recruitment roll for any Coalition military career or Enforcement, and you start it at Rank 2.",
+    "cash": "1D10x550cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Colonial Land Grant.",
+    "cash": "1D10x625cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Defense Stipend, and Armory Access.",
+    "cash": "1D10x750cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Two Muster Stars.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Recon Drone (Reliable (Military), New).",
+    "cash": "1D10x375cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Armory Access, and one Colonial Ally.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Colonial Land Grant.",
+    "cash": "1D10x625cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Two Colonial Allies of greater rank.",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "MPAD 11mm Service Rifle (Elite, Mint).",
+    "cash": "1D10x875cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Homestead Allotment, and a Defense Stipend.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Colonial Land Grant, and one Muster Star.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "+1D10 Fame, and two Muster Stars.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Freedom of the Colony: a Colonial Land Grant, a Defense Stipend, Armory Access, two Muster Stars, and +1D10 Fame.",
+    "cash": "2D10x1000cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "MUSTER ROLL",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "While serving",
+   "avail": "By enlistment",
+   "desc": "The colony's list of those who turn out when called.",
+   "mech": "While on the Roll, the holder may keep and carry their issued arms inside the colony, and is paid 1D10x20cr for each call-out of a day or more. A member who does not answer a call-out is Reprimanded. The Roll has no standing outside the colony."
+  },
+  {
+   "name": "MUSTER STAR",
+   "price": "N/A",
+   "mass": "0",
+   "size": "T",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A small metal star, fixed to the militia brassard, for one action in the colony's defense. The colony's register lists what each was given for.",
+   "mech": "Each Muster Star gives +5 to Credibility with the people and government of that colony (maximum +15). Once, a Star may be presented at any household or office of that colony for a week's lodging and one reasonable favor. A Star that has been presented no longer gives its bonus."
+  },
+  {
+   "name": "DEFENSE STIPEND",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A small payment from the colony to those who have served in its defense.",
+   "mech": "Pays 1D10x50cr once per game year. It ends if the colony's charter is revoked."
+  },
+  {
+   "name": "ARMORY ACCESS",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Once per game year",
+   "avail": "Issued only",
+   "desc": "Standing permission to draw from the colony's armory.",
+   "mech": "Once per game year, the holder may borrow one weapon of up to Class IV, one suit of armor of up to Class III, or one kit, at Standard Quality and Worn Condition, for up to one month. It must be signed for and returned. An item not returned ends the Access, and the holder owes its listed price."
+  }
+ ]
+}

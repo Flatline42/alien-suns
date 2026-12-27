@@ -1,0 +1,65 @@
+{
+ "BALLISTICS GSW (Gunshot Wound)": [
+  "Graze Superficial abrasion; no significant penetration or muscle damage. ➤ No Bleed.",
+  "Flesh Wound Shallow penetration into muscle; clean entry/exit with no bone contact. ➤ Bleed 1",
+  "Lodged / Bone Splinter Projectile remains lodged or caused minor bone splintering; significant bleeding. ➤ Bleed 2",
+  "Heavy Bleeding Arterial damage or organ perforation; significant internal injuries. ➤ Bleed 3",
+  "Catastrophic Wound Destruction of a vital organ or Central Nervous System. Massive internal injuries. ➤ Bleed 4"
+ ],
+ "PUNCTURE": [
+  "Minor Penetration Surface-level penetration (e.g., small shard or needle) confined to the dermis. ➤ No Bleed.",
+  "Deep Soft-Tissue Penetration into muscle mass; moderate bleeding; no organ involvement. ➤ Bleed 1",
+  "Deep Penetration Entry near a body cavity; potential for minor internal organ grazing. ➤ Bleed 2",
+  "Organ Puncture Direct hit to vital organs or major vessels; rapid internal hemorrhaging. ➤ Bleed 3",
+  "Impalement Multi-organ failure; high-volume internal hemorrhaging; shock. ➤ Bleed 4"
+ ],
+ "BLUNT IMPACT / CRUSHING": [
+  "Contusion Soft tissue bruising. Localized swelling with no loss of mobility. ½ of HP is restored at the end of combat / event completion. ➤ No Bleed.",
+  "Deep Bruising Significant swelling. Possible hairline fracture of bone. Movement is painful but possible. ➤ No Bleed.",
+  "Major Fracture Displaced bone break or severe concussion. Internal bruising. ➤ Bleed 1",
+  "Internal Trauma Crushed bones and organ rupture likely. Severe internal bleeding or brain swelling. ➤ Bleed 2 if bones are crushed. ➤ Bleed 3 if internal bleeding.",
+  "Crushing Obliteration of skeletal structure or skull; massive multi-system trauma. ➤ Bleed 4"
+ ],
+ "CUT / SLASH": [
+  "Laceration Superficial skin break; minimal bleeding; skin remains largely intact. ➤ 1D4 Bleed Boxes",
+  "Muscle Cut Separation of skin and outer muscle layers; steady venous bleeding. ➤ Bleed 1",
+  "Severe Laceration Deep muscle severance; high-volume venous bleeding; impaired limb use. ➤ Bleed 2",
+  "Arterial Slash Deep severance of major arteries; massive blood loss; exposed bone. ➤ Bleed 3",
+  "Exsanguination Near-decapitation or evisceration; total limb severance and arterial spray. ➤ Bleed 4"
+ ],
+ "THERMAL (HEAT)": [
+  "First-Degree Redness and irritation; superficial epidermal damage only. ➤ No Bleed.",
+  "Second-Degree Blistering and significant pain; damage extends to the dermis. ➤ No Bleed.",
+  "Third-Degree Partial thickness burns; white or charred appearance; nerve damage. ➤ Bleed 1",
+  "Full Thickness Charring of muscle and fat; total destruction of nerves in the area. ➤ Bleed 3",
+  "Fourth-Degree Damage extending through muscle to bone; systemic carbonization. ➤ Bleed 4"
+ ],
+ "THERMAL (COLD)": [
+  "Frostnip Numbness and pallor; superficial freezing only. ➤ No Bleed.",
+  "First-Degree Frostbite Hard, waxy skin; redness and deep aching on rewarming. ➤ 1D4 Bleed Boxes",
+  "Deep Frostbite Mottled blue-purple hard, painful skin, with large, dark blood blisters. Rewarming is excruciatingly painful. Necrosis has begun. ➤ Bleed 1",
+  "Full Body Freezing Extremities have frozen solid, turning black and completely numb. Thawing results in overwhelming systemic shock from necrosis. ➤ Bleed 3",
+  "Systemic Hypothermia The core body temperature has plummeted. Without immediate treatment, the patient will die. ➤ Bleed 4"
+ ],
+ "CORROSIVE": [
+  "Irritant Minor redness or \"itching\" sensation; localized surface reaction. ➤ No Bleed.",
+  "Superficial Burn Visible erosion of the epidermis; localized chemical heat. ➤ 1D4 Bleed Boxes",
+  "Deep Erosion Dissolution of dermal layers; persistent reaction requiring neutralization. ➤ Bleed 2",
+  "Tissue Necrosis Dissolution of muscle tissue; visible bone; systemic chemical toxicity. ➤ Bleed 3",
+  "Liquefactive Necrosis Rapid dissolution of vital structures; systemic organ failure. ➤ Bleed 4"
+ ],
+ "TOXIC / POISON / VENOM": [
+  "Exposure Nausea, headache or a local reaction that passes within hours. ➤ No Bleed.",
+  "Mild Poisoning Vomiting, dizziness and tremor; the body clears it with rest and fluids. ➤ 1D4 Bleed Boxes",
+  "Systemic Poisoning The agent is in the bloodstream; fever, confusion and labored breathing. ➤ Bleed 2",
+  "Organ Failure Liver, kidneys or lungs are shutting down; seizures likely. ➤ Bleed 3",
+  "Multi-System Collapse Respiratory and cardiac arrest without an antitoxin and life support. ➤ Bleed 4"
+ ],
+ "RADIOLOGICAL": [
+  "Low Dose No symptoms. The dose is recorded, and nothing else happens. ➤ No Bleed.",
+  "Mild Radiation Sickness Nausea and fatigue for several days. ➤ 1D4 Bleed Boxes",
+  "Acute Radiation Syndrome Vomiting, skin burns and hair loss; blood counts falling. ➤ Bleed 2",
+  "Severe Radiation Syndrome Bone marrow failure, internal bleeding and infection. ➤ Bleed 3",
+  "Lethal Dose Central nervous system and gut failure. Death in days without stasis. ➤ Bleed 4"
+ ]
+}

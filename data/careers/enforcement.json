@@ -1,0 +1,897 @@
+{
+ "id": "enforcement",
+ "name": "Enforcement",
+ "source": "FINAL, 20 Dec 2026",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Enforcers are civilian contractors, hired to enforce either colonial or corporate law in the Colonies. While some claim to represent the Terran Coalition, there is no formal connection between the two - merely a naming convention like \"United States Steel Corporation\", or \"Bank of America.\" There is no additional authority bestowed by the name.",
+  "The Core Worlds and larger colonies run their own departments. Most colonies hire contractors, with Greywater being the largest and best supplied."
+ ],
+ "recruit": {
+  "text": [
+   "Select or roll 1D10 for your Employer (see 1d. Employer)",
+   "The Roll [STAMINA] or [INTUITION] with the Employer's DM to be hired.",
+   "+5 for each term of prior Peacekeeper, Marine, Navy or Planetary Defense service (max +20).",
+   "A Peacekeeper letter of appointment is honored here: no roll is needed, and you start at Rank 3.",
+   "Success = Hired.",
+   "Determine your jurisdiction.",
+   "If your character has a college education, you are commissioned instead. Use the Officer Rank Table.",
+   "Failure = You may apply to another Employer with an easier Recruitment DM, or attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Stamina",
+     "Intuition"
+    ],
+    "dm": 0,
+    "label": "The Roll [STAMINA] or [INTUITION] with the Employer's DM to be hired.",
+    "sub": true
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "subKind": "Employer",
+ "subs": [
+  {
+   "lo": 1,
+   "hi": 3,
+   "name": "Greywater",
+   "recruitment": "Easy (+10)",
+   "description": "The largest enforcement contractor in the Terran Environs, holding Coalition and Colonial contracts on hundreds of worlds under the Terran Coalition Enforcement brand name.\nIt hires in bulk, trains in six weeks, and pays on time.",
+   "livery": "Terran Coalition Enforcement black, with the compass star on the shoulder.",
+   "issue": "Duty Armor, MPAD 5mm PDW, Deployment Roll -2. Pay x2. License honored in any settlement where Greywater holds a contract.",
+   "dm": 10,
+   "a": [],
+   "pay": 2,
+   "deploy": -2
+  },
+  {
+   "lo": 4,
+   "hi": 5,
+   "name": "Corporate Police",
+   "recruitment": "Routine (0)",
+   "description": "A corporate police force, enforcing the company's interests only. Civil disputes are left to other agencies. Infractions by company personnel on company grounds are dealt with by Corporate Police.",
+   "livery": "If one of the Big Five, their colors, otherwise usually grey, or off white.",
+   "issue": "Duty Armor, -1 to Deployment Rolls. Pay x1.5. License valid on Company property anywhere it operates only.",
+   "dm": 0,
+   "a": [],
+   "pay": 0,
+   "deploy": -1
+  },
+  {
+   "lo": 6,
+   "hi": 7,
+   "name": "Settlement Contractor",
+   "recruitment": "Routine (0)",
+   "description": "Smaller, local firms holding a contract for one or two settlements. Understaffed, underpaid, and on first name terms with everyone it polices. Including the criminals.",
+   "livery": "Usually brown, tan, or blue with black trim.",
+   "issue": "Ballistic Mesh shirt, one Criminal Contact.",
+   "dm": 0,
+   "a": [],
+   "pay": 1,
+   "deploy": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "City Department",
+   "recruitment": "Difficult (-10)",
+   "description": "A public department owned by shareholders on a Core World or populous colony. Civil service grades, a union, courts that actually follow the law, and a lot of paperwork.",
+   "livery": "Usually various shades of blue or green.",
+   "issue": "Ballistic mesh shirt, Danubia-Pseshove Shok Baton, +1 to Deployment roll.\nYou may take a pension in place of any one Mustering Out roll.",
+   "dm": -10,
+   "a": [],
+   "pay": 1,
+   "deploy": 1
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Constabulary / Sheriff",
+   "recruitment": "Routine",
+   "description": "A handful of the settlement's own officers, hired by the council, who report to the people that live there.",
+   "livery": "Green or colonial brown.",
+   "issue": "Ballistic mesh shirt. +2 to Deployment rolls. x ½ pay. +10 to Local Expert (your colony). Gain one Ally in the Settlement.",
+   "dm": 0,
+   "a": [],
+   "pay": 0.5,
+   "deploy": 2
+  }
+ ],
+ "stressMod": "All Enforcement Officers are hardened against Violence: Fighting / Brawling. Throwing hand with people who don't want to come along with you is a routine part of the job.\nAll other Stressors remain in effect.",
+ "hardened": "Violence: Fighting / Brawling",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [],
+  "auto": [
+   "Authority",
+   "Local Expert",
+   "Awareness / Notice",
+   "Gear: All Assignments",
+   "Enforcement License",
+   "Duty Uniform, in  your Employer's livery",
+   "Shichiro 9mm Semi-Auto Pistol",
+   "Employer branded Handheld, with Enforcement level encryption (-20 to break).",
+   "1D10x50 in credits."
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Patrol",
+   "desc": "General policing and first-response duties. Officers patrol assigned districts, respond to emergency calls, enforce local laws, investigate disturbances, and make arrests.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Authority",
+    "PMFT",
+    "Vehicle",
+    "Hand to Hand",
+    "First Aid",
+    "Blunt Weapons",
+    "Streetwise",
+    "Interview",
+    "Detect Concealment",
+    "Body Language"
+   ],
+   "gear": [
+    "Danubia-Peshkov Shok Baton",
+    "First Aid Kit"
+   ],
+   "adv": [
+    "Authority",
+    "PMFT",
+    "Vehicle",
+    "Hand to Hand"
+   ]
+  },
+  {
+   "name": "Tactical",
+   "desc": "Specialized armed response to high-risk incidents. Duties include raids, high-risk warrants, hostage situations, riot control, and operations requiring specialized weapons and team tactics.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "PMFT",
+    "Combat Tactics",
+    "Breaching Ops",
+    "CQFT",
+    "Body Armor (Class I-III)",
+    "Combat Armor (Class IV-V)",
+    "Combat Awareness",
+    "Hand to Hand",
+    "Combat Leadership",
+    "First Aid"
+   ],
+   "gear": [
+    "Duty Armor (if not already issued)",
+    "Riot Control Gear",
+    "Riot Shield",
+    "Tadashi 12-Gauge Riot Shotgun",
+    "Breaching Kit"
+   ],
+   "adv": [
+    "PMFT",
+    "Combat Tactics",
+    "Breaching Ops",
+    "Legal"
+   ]
+  },
+  {
+   "name": "Investigations",
+   "desc": "Criminal investigation and case development. Detectives investigate serious offenses, interview witnesses and suspects, retain informants, gather evidence, and build cases for prosecution.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Investigation",
+    "Interview",
+    "Interrogation",
+    "Legal",
+    "Body Language",
+    "Research",
+    "Streetwise",
+    "Photo & Film",
+    "Computers",
+    "Psychology"
+   ],
+   "gear": [
+    "Investigation Kit",
+    "Computer"
+   ],
+   "adv": [
+    "Investigate",
+    "Interview",
+    "Interrogation",
+    "Legal"
+   ]
+  },
+  {
+   "name": "Narcotics",
+   "desc": "Investigation and enforcement targeting the production, distribution, and trafficking of controlled substances. Work includes undercover operations, surveillance, informant handling, seizures, and dismantling distribution networks.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Street Deal",
+    "Streetwise",
+    "Toxicology",
+    "Shadow & Track",
+    "Fast Talk",
+    "Impersonation",
+    "Investigate",
+    "CQFT",
+    "Detect Concealment",
+    "Bribery"
+   ],
+   "gear": [
+    "Field Toxicology Analyzer",
+    "Surveillance Kit"
+   ],
+   "adv": [
+    "Street Deal",
+    "Streetwise",
+    "Toxicology",
+    "Shadow & Track"
+   ]
+  },
+  {
+   "name": "Vice",
+   "desc": "Enforcement targeting illegal gambling, prostitution, human trafficking, illicit entertainment, and other prohibited commercial activities. Officers conduct inspections, undercover investigations, surveillance, and targeted enforcement operations.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Streetwise",
+    "Impersonation",
+    "Fast Talk",
+    "Body Language",
+    "Carousing",
+    "Gambling",
+    "Photo & Film",
+    "Charm",
+    "Interview",
+    "Bribery"
+   ],
+   "gear": [
+    "Cover Identity",
+    "Surveillance Kit"
+   ],
+   "adv": [
+    "Streetwise",
+    "Impersonation",
+    "Fast Talk",
+    "Body Language"
+   ]
+  },
+  {
+   "name": "Gang Unit",
+   "desc": "Identification and investigation of organized street gangs and criminal networks. Officers monitor gang activity, maintain intelligence files, cultivate informants, investigate gang-related violence, and coordinate enforcement operations.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Streetwise",
+    "Intimidation",
+    "Interrogation",
+    "PMFT",
+    "Graffiti & Tagging",
+    "Shadow & Track",
+    "Hand to Hand",
+    "Detect Ambush",
+    "Vehicle",
+    "Body Language"
+   ],
+   "gear": [
+    "MPAD 5mm PDW",
+    "Flak Jacket"
+   ],
+   "adv": [
+    "Streetwise",
+    "Intimidation",
+    "Interrogation",
+    "PMFT"
+   ]
+  },
+  {
+   "name": "Internal Affairs",
+   "desc": "Investigation of misconduct, corruption, and policy violations within law enforcement. Officers investigate complaints, examine operational records, interview personnel, and conduct internal disciplinary investigations.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Investigate",
+    "interview",
+    "Legal",
+    "Accounting",
+    "Interrogation",
+    "Bureaucracy",
+    "Computers",
+    "Body Language",
+    "Research",
+    "Credibility"
+   ],
+   "gear": [
+    "Computer",
+    "Surveillance Kit"
+   ],
+   "adv": [
+    "Investigate",
+    "Interview",
+    "Legal",
+    "Accounting"
+   ]
+  },
+  {
+   "name": "Forensics",
+   "desc": "Crime-scene investigation, evidence recovery, and scientific analysis. Personnel document scenes, collect and preserve evidence, conduct laboratory examinations, and provide expert testimony.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Investigate",
+    "Chemistry",
+    "Toxicology",
+    "Photo & Film",
+    "Biology",
+    "Computers",
+    "Research",
+    "Electronics",
+    "Detect Concealment",
+    "Legal"
+   ],
+   "gear": [
+    "Investigation Kit",
+    "Field Toxicology Analyzer"
+   ],
+   "adv": [
+    "Investigate",
+    "Chemistry",
+    "Toxicology",
+    "Photo & Film"
+   ]
+  },
+  {
+   "name": "Custody",
+   "desc": "Detention, prisoner processing, and custodial operations. Officers supervise holding facilities, manage detainees, maintain security, transport prisoners, and oversee court transfers.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Authority",
+    "Hand to Hand",
+    "Intimidation",
+    "Blunt Weapons",
+    "Detect Concealment",
+    "First Aid",
+    "Vehicle",
+    "Streetwise",
+    "Body Language",
+    "Street Deal"
+   ],
+   "gear": [
+    "Restraints, 4 additional sets",
+    "Riot Baton",
+    "Riot Control Gear"
+   ],
+   "adv": [
+    "Authority",
+    "Hand to Hand",
+    "Intimidation",
+    "Blunt Weapons"
+   ]
+  },
+  {
+   "name": "Port Authority",
+   "desc": "Law enforcement and security at commercial ports, orbital terminals, landing fields, and transportation hubs. Duties include cargo inspections, customs enforcement, immigration control, and investigations into smuggling and trafficking.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Detect Concealment",
+    "Investigate",
+    "Logistics",
+    "Bureaucracy",
+    "Vacc Suit",
+    "Zero G Adaptation",
+    "Legal",
+    "Computers",
+    "Sensors",
+    "Bribery"
+   ],
+   "gear": [
+    "Vacc Suit",
+    "Breaching Torch"
+   ],
+   "adv": [
+    "Detect Concealment",
+    "Investigate",
+    "Logistics",
+    "Bureaucracy"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Endurance Training",
+    "Carousing",
+    "Gambling"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle",
+    "Urban Survival",
+    "Local Expert",
+    "Language",
+    "First Aid",
+    "Repair",
+    "Body Language",
+    "Family / Tribe",
+    "Awareness / Notice",
+    "Strength Training"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Bribery",
+    "Intimidation",
+    "Fast Talk",
+    "Streetwise",
+    "Charm",
+    "Streetfighting",
+    "Resist Torture / Drugs",
+    "Street Deal",
+    "Liaison",
+    "Persuasion"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Legal",
+    "Psychology",
+    "Accounting",
+    "Computers",
+    "Organizational Leadership",
+    "Bureaucracy",
+    "Language",
+    "Electronic Security",
+    "Toxicology",
+    "Research"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Crackdown",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "Deployment to an area experiencing severe civil unrest, organized resistance, or widespread criminal activity. Operations involve heightened security measures, aggressive enforcement, restricted movement, and sustained pressure to restore order under volatile conditions."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Company Town",
+   "dm": -10,
+   "diff": "(-10)",
+   "desc": "Contracted enforcement within an isolated corporate settlement, industrial facility or company-controlled station. Limited independent oversight, conflicting corporate interests, and restricted access to outside authorities complicate routine operations and the enforcement of local law."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "The Beat",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Standard enforcement duties within an established precinct, distinct, or jurisdiction. Responsibilities include routine operations, incident response, investigations, public safety and maintaining order amid the usual demands of local law enforcement."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Task Force",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "Assigned to a coordinated mult-agency operation targeting a specific criminal organization, security threat, or enforcement priority. Resources, personnel, and operation support are provided through a dedicated command structure, though interdepartmental interests may complicate cooperation."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Protection Detail",
+   "dm": 20,
+   "diff": "Simple (+20)",
+   "desc": "Dedicated security assignment protecting designated individuals, facilities, or sensitive proceedings. Duties include threat assessment, access control, surveillance, escort operations and maintaining security against potential interference, intimidations or attack."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "The operation failed badly enough to trigger an internal investigation. Evidence was mishandled, reports contradicted one another, and responsibility ultimately settled on your unit. The department protects its own interests, leaving you to face the consequences.",
+    "Demoted 1 Rank (minimum Rank 1).",
+    "Roll 1D10. On a 1-3 you were charged and convicted: enter Incarceration at the end of this term.",
+    "Gain one Enforcement Enemy",
+    "+3D10 Stress (Helplessness: Betrayal).",
+    "+2D10 Heat.",
+    "-1D10 Fame.",
+    "+2 Demerits."
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "An operation went seriously wrong. Personnel were injured, evidence was compromised, or the situation escalated beyond control. The department distanced itself from the incident, leaving your unit to answer for the consequences.",
+    "You may not roll for Advancement this term.",
+    "+3D10 Stress (Violence: Inflicting Harm).",
+    "+2D10 Heat.",
+    "-1D10 Fame.",
+    "+1D10 Complicity.",
+    "+1 Demerits"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "Your assignment was compromised by outside interests. Someone offered payment, favors or protection in exchange for looking the other way.",
+    "You are presented with a choice - Become complicit, or stay out of it:",
+    "Accept:",
+    "+1D10 x 300cr.",
+    "+1D10 Heat.",
+    "+1D10 Complicity.",
+    "+1 Demerit.",
+    "Refuse:",
+    "Cooperation dried up, support was withdrawn, and you were left exposed.",
+    "Take a Blunt Injury.",
+    "+1D10 Stress (Helplessness: Isolation).",
+    "-1D10 Complicity.",
+    "Gain one Criminal Enemy."
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "Routine duties completed without distinction. Incidents were handled, reports filed, and operational targets were largely met. Nothing went particularly wrong, but little changed, and the same problems remained waiting for the next shift.",
+    "You may not roll for Advancement this term, unless your Complicity is 50 or higher.",
+    "+1D10 x 100cr in overtime.",
+    "+1D6 Complicity."
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "Your work produced tangible results, with investigations advancing, a successful operation, and a persistent enforcement problem finally brought under control. Your performance was recognized, and you established a reputation for professional competence.",
+    "You may roll for Advancement (Step 6).",
+    "+5 to Investigate or Authority.",
+    "Gain one Criminal Contact (an informant, cooperating witness, or associate who owes you)."
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "A significant operation achieved its objectives, disrupting an established criminal interest and resolving a serious enforcement problem. Your performance earned departmental recognition.",
+    "Promoted 1 Rank.",
+    "Gain one Clearance.",
+    "+1D10 x 500cr bonus.",
+    "Gain one Criminal Enemy.",
+    "+1D10 Fame.",
+    "-1D6 Stress.",
+    "-1D10 Complicity.",
+    "+1 Merit."
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "An exceptional break brought significant results and attracted attention well beyond your jurisdiction. Your work withstood scrutiny, exposed egregious criminal activity, and earned recognition at the highest levels.",
+    "Promoted 2 Rank.",
+    "Gain two Clearances.",
+    "+1D10 x 1,000cr bonus.",
+    "Gain one Coalition Authority Ally.",
+    "+2D10 Fame.",
+    "+1D10 Heat.",
+    "-1D10 Stress.",
+    "-2D10 Complicity.",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Probationner",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Officer",
+     "bonus": [
+      "+5 to any one Skill on your Assignment Skill Table"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Officer",
+     "bonus": [
+      "+5 to Authority or Streetwise.",
+      "Gain one Enforcement Contact"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Sergeant",
+     "bonus": [
+      "+10 to Authority."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Lieutenant",
+     "bonus": [
+      "+10 to your Assignment's Primary Skill.",
+      "Gain one Clearance."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Captain",
+     "bonus": [
+      "+1D6 to Social Background.",
+      "Gain one Criminal Contact"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Commander",
+     "bonus": [
+      "+10 Credibility",
+      "+1D10 Fame",
+      "T1 Executive Armored Suit [Standard | New]"
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Deputy Chief",
+     "bonus": [
+      "+10 Resource with Enforcement Organizations.",
+      "Gane one Enforcement Ally",
+      "Retainer (Minor)"
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Chief",
+     "bonus": [
+      "+1D10 Social Background",
+      "+2D10 Fame",
+      "Pension"
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Commissioner",
+     "bonus": [
+      "+10 Credibility",
+      "+1D10 Social Background",
+      "Gain one Government Ally",
+      "Gain one vigilante Ally",
+      "Gain two Clearances"
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Restraints, 2 sets (Standard, Used).",
+   "cash": "1D10x25cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Danubia-Peshkov Shok Baton (Standard, Used).",
+   "cash": "1D10x50cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "First Aid Kit (Standard, Good).",
+   "cash": "1D10x75cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Your service pistol: Shichiro 9mm Semi-Auto Pistol (Standard, Good). The registry shows it destroyed.",
+   "cash": "1D10x100Cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "One Enforcement Contact.",
+   "cash": "1D10x150cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "One Criminal Contact.",
+   "cash": "1D10x200cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Duty Armor (Standard, Good), with the patches removed.",
+   "cash": "1D10x300cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Reserve License: your Enforcement License stays valid in your last Jurisdiction.",
+   "cash": "1D10x400cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "One Clearance.",
+   "cash": "1D10x500cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Retainer (Minor).",
+   "cash": "1D10x700cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Retainer (Standard), and one Enforcement Ally of equal or greater Rank",
+   "cash": "1D10x1000cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Full Pension: a Pension, two Clearances, and a License endorsed for every settlement on a single world.",
+   "cash": "2D10x2000cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "RIOT SHIELD",
+   "price": "650cr",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "A tall, curved ballistic shield with a  vision slot at head height. Colored in Employer's colors and logo.",
+   "mech": "Carried on one arm. Against attacks from the front, bearer counts as behind Class IV cover. The bearer may use only one-handed weapons while carrying it. +10 to Authority or Intimidation rolls while being used."
+  },
+  {
+   "name": "ENFORCEMENT LICENSE",
+   "price": "Issued Only | 500cr on Black Market",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued",
+   "desc": "A handheld update with your Employer, Jurisdiction and your ID / Badge number.",
+   "mech": "Provides an automatic +10 to Authority rolls when shown.\nAllows the holder to open carry up to Class III weapons on worlds or colonies that otherwise would prohibit such activities without prosecution.\nInside your jurisdiction, you may detain a person for up to 24 hours.\nOutside of your Jurisdiction, the License is null and void, unless indicated otherwise."
+  },
+  {
+   "name": "CLEARANCE LEVEL",
+   "price": "Issued Only | 1000cr per level on Black Market",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued",
+   "desc": "A handheld update indicating you have a Clearance Level equal to the number of Clearances you have received. (2 Clearances = Clearance Level 2).",
+   "mech": "Each Clearance Level gives a +5 to Credibility, Authority, or Resource Rolls (one roll per game week). A Critical Failure prevents any further attempts at the Department where the roll was made."
+  },
+  {
+   "name": "RETAINER",
+   "price": "Private Contract",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Until canceled",
+   "avail": "Issued",
+   "desc": "A private contract with a standing payment from a Contact for remaining on call.",
+   "mech": "Pays once per game month for availability: Minor: 1D10x100cr, Standard 1D10x400cr.\nThe Contact may call upon you to perform a job for them once a month. Refusal ends the Retainer."
+  },
+  {
+   "name": "PENSION",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued",
+   "desc": "A pension is paid by the department, colony or contractor you were employed by.",
+   "mech": "A pension pays 1D10x1000 once per game year, multiplied by the Employer's Pay grade. It is revoked if the Holder's Heat exceeds 50pts, and is immediately canceled if the holder is convicted of a crime on the colony world where it was issued."
+  }
+ ]
+}

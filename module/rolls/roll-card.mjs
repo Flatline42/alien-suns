@@ -14,7 +14,9 @@ function cardContext(data, applied = {}) {
   if ( target.mode === "opposed" ) {
     parts.push({label: t("ALIENSUN.Roll.OpposedBase"), value: target.opposedBase});
     parts.push({label: t(data.isSkill ? "ALIENSUN.Roll.Skill" : "ALIENSUN.Roll.Attribute"), value: target.base});
+    parts.push({label: t("ALIENSUN.Roll.DM"), value: target.dm});
     parts.push({label: t("ALIENSUN.Roll.Opposing"), value: -target.opposing});
+    parts.push({label: t("ALIENSUN.Roll.Difficulty"), value: target.difficulty});
   } else {
     parts.push({label: t(data.isSkill ? "ALIENSUN.Roll.Skill" : "ALIENSUN.Roll.Attribute"), value: target.base, always: true});
     parts.push({label: t("ALIENSUN.Roll.DM"), value: target.dm});
@@ -28,11 +30,19 @@ function cardContext(data, applied = {}) {
   let breakText = "";
   if ( brk.automatic ) breakText = t("ALIENSUN.Break.Automatic");
   else if ( brk.byStress ) breakText = game.i18n.format("ALIENSUN.Break.ByStress", {value: Math.max(...brk.dice)});
+  if ( brk.count > 1 ) breakText += ` ${game.i18n.format("ALIENSUN.Break.Count", {count: brk.count})}`;
   if ( brk.forcesFailure ) breakText += ` ${t("ALIENSUN.Break.Fails")}`;
+  const consequence = brk.consequence;
+  const aftermath = !consequence ? "" : [
+    consequence.condition === "minor" ? t("ALIENSUN.Break.Minor") : "",
+    consequence.condition === "serious" ? t("ALIENSUN.Break.Serious") : "",
+    consequence.catastrophic ? t("ALIENSUN.Break.Catastrophic") : t("ALIENSUN.Break.Table")
+  ].filter(Boolean).join(" ");
 
   return {
     ...data,
     resultLabel: t(`ALIENSUN.Result.${result.key}`),
+    wouldBe: result.wouldBe ? game.i18n.format("ALIENSUN.Break.WouldBe", {result: t(`ALIENSUN.Result.${result.wouldBe}`)}) : "",
     success: result.success,
     critical: !!result.critical,
     margin: signed(result.margin),
@@ -43,8 +53,8 @@ function cardContext(data, applied = {}) {
     hasStressDice: result.stressDice.length > 0,
     stressDiceText: result.stressDice.join(" + "),
     stressSum: result.stressSum,
-    break: brk.triggered ? {text: breakText.trim(), automatic: brk.automatic} : null,
-    spent: data.spent ? {abbr: data.attributeAbbr, points: data.spent, before: data.attributeBefore, after: data.attributeBefore - data.spent} : null,
+    break: brk.triggered ? {text: breakText.trim(), aftermath, automatic: brk.automatic} : null,
+    spentList: (data.spentList ?? []).map(s => ({abbr: s.abbr, points: s.points, before: s.before, after: s.before - s.points})),
     stress: result.stress ? {
       delta: result.stress,
       label: signed(result.stress),
@@ -55,14 +65,13 @@ function cardContext(data, applied = {}) {
 }
 
 /** Post the roll result as a chat message with apply buttons. */
-export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, attributeBefore, marked = false}) {
+export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spentList = [], marked = false}) {
   const data = {
     actorUuid: actor.uuid, actorName: actor.name, label, attributeKey, isSkill, difficulty, marked,
     attributeLabel: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
     attributeAbbr: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
-    attributeBefore,
+    spentList,
     difficultyLabel: t(`ALIENSUN.Difficulty.${difficulty}`),
-    spent: target.spend,
     result, target
   };
   const content = await renderTemplate(TEMPLATE, cardContext(data));
@@ -93,10 +102,11 @@ async function onApplyStress(message, button) {
   if ( !actor?.isOwner ) return ui.notifications.warn(t("ALIENSUN.Roll.NotOwner"));
   button.disabled = true;
   const delta = data.result.stress;
-  const value = await actor.applyStress(delta);
+  const {value, breakingPoint} = await actor.applyStress(delta);
   ui.notifications.info(game.i18n.format("ALIENSUN.Roll.StressApplied", {
-    name: actor.name, delta: signed(delta), value, tier: stressTier(value).key
+    name: actor.name, delta: signed(delta), value, tier: t(`ALIENSUN.StressTier.${stressTier(value).key}`)
   }));
+  if ( breakingPoint ) ui.notifications.warn(game.i18n.format("ALIENSUN.Roll.StressBreakingPoint", {name: actor.name}));
   // The author or a GM can update the message. If neither, the actor update above still stands.
   if ( message.canUserModify(game.user, "update") ) {
     await message.update({[`flags.${FLAG}.applied.stress`]: true});

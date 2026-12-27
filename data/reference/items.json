@@ -1,0 +1,1452 @@
+[
+ {
+  "n": "MPAD Standard Handheld",
+  "price": 300,
+  "mass": 0.12,
+  "size": "C",
+  "uses": "6",
+  "avail": "Common",
+  "d": "Comms, credit chip, personal AI, document storage and basic mapping. Uses are days between recharges."
+ },
+ {
+  "n": "MPAD Standard Computer",
+  "price": 400,
+  "mass": 3.2,
+  "size": "M",
+  "uses": "5",
+  "avail": "Common",
+  "d": "A general-purpose terminal. Uses are operating sessions between recharges."
+ },
+ {
+  "n": "Burner Handheld",
+  "price": 40,
+  "priceT": "40cr",
+  "mass": 0.25,
+  "size": "S/C",
+  "uses": "4",
+  "avail": "Common",
+  "d": "A Cheap Quality Handheld with no registered owner and a prepaid account.",
+  "mech": "Uses the Cheap Handheld stats. Tracing its owner through the device requires a Hard (-30) Computer Hacking or Investigate check. Once it has been traced, or used for more than one job, it is thrown away."
+ },
+ {
+  "n": "Secure Comms Handheld",
+  "price": 400,
+  "priceT": "Handheld price for its Quality +400cr",
+  "mass": 0,
+  "size": "",
+  "uses": "As Handheld",
+  "avail": "Issued",
+  "d": "A Handheld of the stated Quality fitted with a service encryption module and key set (Coalition Intelligence or RECON).",
+  "mech": "Uses the Handheld stats for its Quality. Intercepting or decrypting its traffic requires an Impossible (-40) Comms or Computer Hacking check. When the keys are revoked it functions as an ordinary Handheld of the same Quality."
+ },
+ {
+  "n": "MPAD Diagnostic Rig",
+  "price": 950,
+  "priceT": "950cr",
+  "mass": 2.5,
+  "size": "M",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "A portable, ruggedized diagnostic terminal used by mechanics, engineers and cyber-techs to interface directly with machinery, vehicles, cybernetics and shipboard systems. It functions as a Kit, and relies on a supply of consumable hardware: single-use logic probes, thermal paste, calibration shunts and disposable data-spikes for bypassing burned-out ports.",
+  "mech": "+10 DM to Electronics, Basic Tech or Cybernetics: Hardware checks made to diagnose system faults or attempt field bypasses. Consumes 1 Use per diagnostic run or repair attempt."
+ },
+ {
+  "n": "Physical Flash Drive / Local Encrypted Storage",
+  "price": 300,
+  "priceT": "300cr",
+  "mass": 0.02,
+  "size": "T",
+  "uses": "N/A",
+  "avail": "Common",
+  "d": "A small, air-gapped solid-state storage module for keeping research data, records or sensitive files off any networked system.",
+  "mech": "Secure, non-networked data storage, immune to remote Computer Hacking; physical access to the drive is required to compromise it. Holds the equivalent of a Standard Server's Data rating (1d6+4). No Condition Check from normal use. Condition may never be repaired above Good."
+ },
+ {
+  "n": "Universal Data Jack",
+  "price": 300,
+  "priceT": "300cr",
+  "mass": 0.3,
+  "size": "T",
+  "uses": "30",
+  "avail": "Common",
+  "d": "A folding set of physical connector heads and adapter tips covering most legacy and current port standards found on terminals, vehicles and industrial machinery across the Coalition and Terran Environs.",
+  "mech": "Required to physically connect a Cyberdeck, Computer or Handheld to any system lacking wireless access. Without one, Computer Hacking or Interface checks against air-gapped or legacy hardware fail automatically. It carries no bonus of its own. Uses are days of field service before a Condition Check."
+ },
+ {
+  "n": "Tactical Comms Kit",
+  "price": 650,
+  "priceT": "650cr",
+  "mass": 1.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "Four encrypted short-range headsets, a belt relay and a charging cradle for keeping a boarding party, patrol or damage control team in contact through bulkheads.",
+  "mech": "+10 to Comms checks made to coordinate a unit within 5km, or within one vessel or station. Intercepting its traffic requires a Hard (-30) Comms check. Each Use is one shift of operation."
+ },
+ {
+  "n": "Creator Rig",
+  "price": 300,
+  "priceT": "300cr",
+  "mass": 1.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Common",
+  "d": "A stabilized camera, a clip microphone, a folding light and an editing program, all run from a Handheld or Computer.",
+  "mech": "+10 to Visual Media, Photo & Film and AVTech checks made using it. Each Use is one finished piece of content. Recharged from any power outlet."
+ },
+ {
+  "n": "Follow Drone",
+  "price": 600,
+  "priceT": "600cr",
+  "mass": 0.8,
+  "size": "C",
+  "uses": "8",
+  "avail": "Uncommon",
+  "d": "A small quadrotor camera that keeps its owner in frame from 2-10m without being flown.",
+  "mech": "+5 to Visual Media and Photo & Film checks, and it records whatever happens around its owner. Each Use is one 40 minute flight. It is unarmored, noisy indoors, and has no thermal camera."
+ },
+ {
+  "n": "Recon Drone",
+  "price": 3500,
+  "priceT": "3,500cr",
+  "mass": 2,
+  "size": "C",
+  "uses": "8",
+  "avail": "Rare",
+  "d": "A hand-launched quadrotor with optical and thermal cameras, flown from a Handheld or Computer.",
+  "mech": "Operated with the Interface skill (Trainee or better). Range 2km from the operator. +10 to Recon checks made using its feed. Each Use is one 40 minute flight. Integrated Standard AI holds position and returns on signal loss."
+ },
+ {
+  "n": "Target Designator & Optics Package",
+  "price": 1800,
+  "priceT": "1,800cr",
+  "mass": 1.2,
+  "size": "C",
+  "uses": "10",
+  "avail": "Rare",
+  "d": "A handheld laser designator and rangefinder with a magnified day and thermal optic.",
+  "mech": "+10 to Recon checks made at Long range or beyond. A designated target grants +10 to one Gunnery or indirect fire attack made against it in the same round. Each Use is one hour of operation."
+ },
+ {
+  "n": "Musical Instrument",
+  "price": 250,
+  "priceT": "250cr",
+  "mass": 1,
+  "size": "C to M",
+  "uses": "Permanent",
+  "avail": "Common",
+  "d": "One instrument of the owner's choice, or a mixing controller.",
+  "mech": "Required for Play Instrument checks with that instrument. Quality above Standard gives +5 per step, to a maximum of +15."
+ },
+ {
+  "n": "Backpack, Small",
+  "price": 40,
+  "mass": 0.9,
+  "size": "M",
+  "uses": "10",
+  "avail": "V. Cmn",
+  "d": "A single or two-strap day pack, roughly 20L of internal volume plus external webbing for tool loops or small pouches. Base Load Capacity: 10kg, added to the wearer's carry capacity. Hi-Tech and Experimental: 15kg and 20kg."
+ },
+ {
+  "n": "Backpack, Medium",
+  "price": 60,
+  "mass": 1.4,
+  "size": "M",
+  "uses": "10",
+  "avail": "V. Cmn",
+  "d": "A heavier, sturdier pack with twice the internal room. Base Load Capacity: 20kg. Hi-Tech and Experimental: 25kg and 35kg."
+ },
+ {
+  "n": "Backpack, Large",
+  "price": 100,
+  "mass": 2,
+  "size": "L",
+  "uses": "10",
+  "avail": "V. Cmn",
+  "d": "A framed expedition pack. Base Load Capacity: 30kg. Hi-Tech and Experimental: 40kg and 50kg."
+ },
+ {
+  "n": "Capture Net",
+  "price": 150,
+  "mass": 4,
+  "size": "L",
+  "uses": "5",
+  "avail": "Uncmn",
+  "d": "A reinforced, weighted mesh for entangling and restraining people or fauna, thrown by hand or fired from a compressed-gas launcher.",
+  "mech": "+10 to the roll made to ensnare a target at Close range or nearer. An ensnared target takes -30 to physical actions until free. Getting free requires a Difficult (-10) Strength or Agility check, or one round with a blade. Each Use is one deployment and repacking."
+ },
+ {
+  "n": "Climbing Kit",
+  "price": 200,
+  "mass": 6,
+  "size": "M",
+  "uses": "10",
+  "avail": "Common",
+  "d": "Dynamic ropes, carabiners, a reinforced harness, pitons, ascenders and a belay device.",
+  "mech": "+10 to Climbing checks. A failed Climbing check made while roped in is an arrested fall, not a fall. Each Use is one climb."
+ },
+ {
+  "n": "Digital Survival Guide",
+  "price": 40,
+  "mass": 0.32,
+  "size": "C",
+  "uses": "5",
+  "avail": "Common",
+  "d": "A closed, dedicated reader loaded with survival manuals, flora and fauna databases, navigation principles and emergency triage protocols. It has no data slots for other programs.",
+  "mech": "+5 to [Survival] and Land Navigation checks in any environment its database covers. An untrained user may attempt First Aid on a CAT-1 injury at Routine difficulty by following it. Uses are days of reading before recharge."
+ },
+ {
+  "n": "Diving Gear",
+  "price": 200,
+  "mass": 10,
+  "size": "M",
+  "uses": "6x10",
+  "avail": "Uncmn",
+  "d": "An exposure suit (wet or dry), closed-circuit rebreather, buoyancy control device, fins and a sealed full-face mask. Add 100cr for a helmet.",
+  "mech": "+10 to Swimming and other checks made underwater. Each Use is one dive."
+ },
+ {
+  "n": "Emergency Survival Kit (ESK)",
+  "price": 60,
+  "mass": 1.8,
+  "size": "C",
+  "uses": "6",
+  "avail": "Common",
+  "d": "A pocket package of emergency rations, purification tablets, a thermal blanket, a few dressings and a short-range distress beacon. Environment-specific (Desert / Arid, Tropical, Temperate, Cold, Arctic or Vacuum), chosen at purchase.",
+  "mech": "+5 to [Survival] checks in its environment. Treats CAT-1 wounds as a First Aid Kit, without the bonus. Uses are the number of days it will sustain one person. The larger Survival Kit is listed under Kits."
+ },
+ {
+  "n": "Filter Mask",
+  "price": 75,
+  "mass": 0.4,
+  "size": "C",
+  "uses": "5",
+  "avail": "Common",
+  "d": "A half-mask respirator that protects against particulates, smoke and low-grade airborne toxins and pathogens.",
+  "mech": "+10 to Stamina or [Survival] checks made to resist airborne hazards. No use in thin atmosphere or vacuum. Uses are hours of filtration per cartridge."
+ },
+ {
+  "n": "Flood Light",
+  "price": 80,
+  "mass": 3,
+  "size": "M",
+  "uses": "12",
+  "avail": "Common",
+  "d": "A broad-beam work light for flooding a work area, crash site or perimeter.",
+  "mech": "Negates darkness penalties within 30m. Uses are hours of operation per power cell."
+ },
+ {
+  "n": "Geiger Counter",
+  "price": 80,
+  "mass": 0.45,
+  "size": "C",
+  "uses": "4",
+  "avail": "Common",
+  "d": "A handheld dosimeter and spectrometer that detects and measures ionizing radiation.",
+  "mech": "+10 to Basic Science or [Survival] checks made to locate a radiation source or plot a safe route through an irradiated area. Uses are hours of active scanning; passive background monitoring draws no Uses."
+ },
+ {
+  "n": "Goggles",
+  "price": 90,
+  "mass": 0.25,
+  "size": "S",
+  "uses": "9",
+  "avail": "Common",
+  "d": "Sealed protective eyewear against dust, chemical splash, high wind and glare.",
+  "mech": "+10 to Stamina or [Survival] checks made to resist environmental blinding. Uses are shifts before the lenses need maintenance."
+ },
+ {
+  "n": "Grapnel Gun",
+  "price": 450,
+  "mass": 3,
+  "size": "M",
+  "uses": "10",
+  "avail": "Uncmn",
+  "d": "A compressed-gas launcher for traversal, salvage and zero-g work. Fires a poly-cable rated to 500kg of static weight, with a motorized retraction spool and a manual brake for controlled descents. The drum holds 50m of cable.",
+  "mech": "+10 to Climbing checks made to scale a vertical surface or secure a line across a gap. Each Use is one fired line and retraction."
+ },
+ {
+  "n": "Hard Case",
+  "price": 75,
+  "mass": 2,
+  "size": "M",
+  "uses": "10",
+  "avail": "Common",
+  "d": "A rugged, sealed polymer transit case for electronics, medical supplies, documents and other fragile items.",
+  "mech": "Contents are sealed against water and dust, and ignore the first point of Condition Damage from impact. Holds 15kg. May take one Backpack Mod from the list above."
+ },
+ {
+  "n": "Lantern",
+  "price": 80,
+  "mass": 1,
+  "size": "C",
+  "uses": "6",
+  "avail": "Common",
+  "d": "A self-contained light that illuminates a campsite, workspace or hab module in all directions.",
+  "mech": "Lights a 10m radius. Each Use is one shift or one night."
+ },
+ {
+  "n": "Locator Beacon",
+  "price": 75,
+  "mass": 0.5,
+  "size": "M",
+  "uses": "5",
+  "avail": "Common",
+  "d": "A self-contained emergency transmitter that broadcasts a distress signal and position to nearby receivers, orbital relays or rescue vessels.",
+  "mech": "+10 to Comms checks made to raise a receiver with it, or to locate it. Uses are days of continuous broadcast."
+ },
+ {
+  "n": "Magnetic Compass",
+  "price": 20,
+  "mass": 0.15,
+  "size": "C",
+  "uses": "6",
+  "avail": "Common",
+  "d": "A simple, reliable instrument that aligns with a planetary magnetic field. A backup for when digital mapping fails.",
+  "mech": "+5 to Land Navigation checks. No use on a world without a magnetic field. Uses are checks before it needs realignment."
+ },
+ {
+  "n": "MPAD Multi-Tool",
+  "price": 45,
+  "mass": 0.4,
+  "size": "T",
+  "uses": "20",
+  "avail": "V. Cmn",
+  "d": "A folding, palm-sized hand tool combining a driver-bit head, a flat pry bar and a wire stripper / cutter, with a small sealant canister in the handle for patching minor hull or suit breaches.",
+  "mech": "+5 DM to Mechanical or Electronics rolls for basic repair tasks. The sealant gives +10 DM to Vacc Suit or hull breach repairs; the canister is a Consumable, replaced after every 3 uses."
+ },
+ {
+  "n": "NVGs",
+  "price": 200,
+  "mass": 0.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Common"
+ },
+ {
+  "n": "O2 Tank, Small",
+  "price": 25,
+  "mass": 2,
+  "size": "C",
+  "uses": "8",
+  "avail": "Abndnt",
+  "d": "A high-pressure cylinder of breathable gas with a standard regulator, for life support systems, pressure suits and rebreathers.",
+  "mech": "Uses are hours of air for one person."
+ },
+ {
+  "n": "O2 Tank, Standard",
+  "price": 60,
+  "mass": 7.5,
+  "size": "M",
+  "uses": "10",
+  "avail": "Common",
+  "d": "A high-pressure cylinder of breathable gas with a standard regulator, for life support systems, pressure suits and rebreathers.",
+  "mech": "Uses are hours of air for one person."
+ },
+ {
+  "n": "O2 Tank, Large",
+  "price": 100,
+  "mass": 12,
+  "size": "L",
+  "uses": "20",
+  "avail": "Common",
+  "d": "A high-pressure cylinder of breathable gas with a standard regulator, for life support systems, pressure suits and rebreathers.",
+  "mech": "Uses are hours of air for one person."
+ },
+ {
+  "n": "Parachute",
+  "price": 500,
+  "mass": 7.5,
+  "size": "M",
+  "uses": "10",
+  "avail": "Uncmn",
+  "d": "A canopy for slowing the descent of a person or cargo module through atmosphere. Thinner atmospheres need larger canopies.",
+  "mech": "+10 to Parachuting checks. Each Use is one jump and repack. On a failed landing roll, any parachute inflicts damage to the legs by atmospheric density, multiplied by gravity:"
+ },
+ {
+  "n": "Portable Generator",
+  "price": 240,
+  "mass": 13,
+  "size": "L",
+  "uses": "8",
+  "avail": "Common",
+  "d": "A portable power source for outpost machinery and recharging. Lower tiers burn diesel or local petrochemicals; mid tiers use solar or thermoelectric capture; high tiers use miniature fusion.",
+  "mech": "Powers a camp or one piece of heavy equipment, and recharges any number of personal devices. +5 to Electronics or Mechanical checks that depend on stable power. Each Use is one day of operation."
+ },
+ {
+  "n": "Pressure Tent, 2 Person",
+  "price": 1200,
+  "mass": 22,
+  "size": "L",
+  "uses": "6",
+  "avail": "Common",
+  "d": "A deployable shelter that holds a breathable atmosphere, regulates temperature and protects its occupants from vacuum, toxic atmosphere and weather.",
+  "mech": "Sustains its rated number of occupants. +10 to [Survival] checks against exposure while inside. Each Use is one deployment, or one day of life support."
+ },
+ {
+  "n": "Pressure Tent, 4 Person",
+  "price": 2400,
+  "mass": 33,
+  "size": "L",
+  "uses": "6",
+  "avail": "Common",
+  "d": "A deployable shelter that holds a breathable atmosphere, regulates temperature and protects its occupants from vacuum, toxic atmosphere and weather.",
+  "mech": "Sustains its rated number of occupants. +10 to [Survival] checks against exposure while inside. Each Use is one deployment, or one day of life support."
+ },
+ {
+  "n": "Pressure Tent, 8 Person",
+  "price": 4800,
+  "mass": 55,
+  "size": "L",
+  "uses": "6",
+  "avail": "Common",
+  "d": "A deployable shelter that holds a breathable atmosphere, regulates temperature and protects its occupants from vacuum, toxic atmosphere and weather.",
+  "mech": "Sustains its rated number of occupants. +10 to [Survival] checks against exposure while inside. Each Use is one deployment, or one day of life support."
+ },
+ {
+  "n": "Raft",
+  "price": 700,
+  "mass": 11,
+  "size": "L",
+  "uses": "6",
+  "avail": "Uncmn",
+  "d": "A deployable flotation craft for four people and 400kg.",
+  "mech": "Each Use is one deployment and repacking, or one day afloat."
+ },
+ {
+  "n": "Rebreather",
+  "price": 50,
+  "mass": 0.4,
+  "size": "S",
+  "uses": "8",
+  "avail": "Common",
+  "d": "A pocket closed-circuit oxygen canister with a mouthpiece, which also plugs into the emergency port of a Vacc Suit.",
+  "mech": "Each Use is 90 minutes of breathable air (12 hours in all). It supplies air only: it gives no protection from pressure, cold or corrosive atmosphere."
+ },
+ {
+  "n": "Rebreather Mask",
+  "price": 250,
+  "mass": 0.8,
+  "size": "S",
+  "uses": "3",
+  "avail": "Common",
+  "d": "A full-face filtration mask rated for particulates, low-grade toxins and thin atmosphere. Not rated for hard vacuum or full corrosive exposure.",
+  "mech": "Negates penalties from Poor air quality or airborne CAT 1-2 Corrosive or toxic environments for the life of the cartridge (8 hours). Each Use is one cartridge. Swapping a spent cartridge takes an action. Cartridges: Common, 30cr each."
+ },
+ {
+  "n": "Respirator",
+  "price": 250,
+  "mass": 2.5,
+  "size": "C",
+  "uses": "6",
+  "avail": "Common",
+  "d": "A powered compressor mask with a belt unit, which concentrates thin air to a breathable pressure.",
+  "mech": "The wearer breathes normally in Thin and Very Thin atmospheres. It does not filter toxins, and is no use in vacuum. Each Use is 4 hours of operation."
+ },
+ {
+  "n": "Sleeping Bag",
+  "price": 150,
+  "mass": 2,
+  "size": "M",
+  "uses": "8",
+  "avail": "Common",
+  "d": "An insulated, water-resistant bag rated to -20C.",
+  "mech": "A rest taken in it counts as sheltered rest in cold conditions. +5 to [Survival] checks against cold. Uses are weeks of use before a Condition Check."
+ },
+ {
+  "n": "Solar Recharger",
+  "price": 275,
+  "mass": 1.5,
+  "size": "C",
+  "uses": "12",
+  "avail": "Common",
+  "d": "A folding panel array with a storage cell.",
+  "mech": "Restores 1 Use to one connected Electronics item for each 4 hours of direct sunlight. Uses are days of service before a Condition Check."
+ },
+ {
+  "n": "Survival Rations",
+  "price": 21,
+  "mass": 0.5,
+  "size": "S",
+  "uses": "8",
+  "avail": "V. Cmn"
+ },
+ {
+  "n": "Tarpaulin",
+  "price": 20,
+  "mass": 1,
+  "size": "M",
+  "uses": "13",
+  "avail": "Common",
+  "d": "A 3m x 3m waterproof sheet with grommets.",
+  "mech": "+5 to Shelter Building checks. Uses are deployments before a Condition Check."
+ },
+ {
+  "n": "Tent, 1 Person",
+  "price": 100,
+  "mass": 1.5,
+  "size": "C",
+  "uses": "9",
+  "avail": "Common",
+  "d": "An unpressurized shelter for the rated number of people.",
+  "mech": "Protects its occupants from wind, rain and dust. Uses are deployments before a Condition Check."
+ },
+ {
+  "n": "Tent, 2 Person",
+  "price": 180,
+  "mass": 3,
+  "size": "M",
+  "uses": "12",
+  "avail": "Common",
+  "d": "An unpressurized shelter for the rated number of people.",
+  "mech": "Protects its occupants from wind, rain and dust. Uses are deployments before a Condition Check."
+ },
+ {
+  "n": "Tent, 4 Person",
+  "price": 320,
+  "mass": 6,
+  "size": "L",
+  "uses": "9",
+  "avail": "Common",
+  "d": "An unpressurized shelter for the rated number of people.",
+  "mech": "Protects its occupants from wind, rain and dust. Uses are deployments before a Condition Check."
+ },
+ {
+  "n": "Tent, 8 Person",
+  "price": 600,
+  "mass": 12,
+  "size": "L",
+  "uses": "6",
+  "avail": "Uncmn",
+  "d": "An unpressurized shelter for the rated number of people.",
+  "mech": "Protects its occupants from wind, rain and dust. Uses are deployments before a Condition Check."
+ },
+ {
+  "n": "Tent, 10 Person",
+  "price": 800,
+  "mass": 18,
+  "size": "X",
+  "uses": "7",
+  "avail": "Uncmn"
+ },
+ {
+  "n": "Thermal Goggles",
+  "price": 200,
+  "mass": 0.75,
+  "size": "C",
+  "uses": "8",
+  "avail": "Common",
+  "d": "Imagers that show heat instead of visible light, for finding warm targets through smoke, fog, thin foliage or darkness.",
+  "mech": "+10 to Awareness / Notice and Tracking checks made to find warm bodies, fresh tracks or recently run machinery. No benefit where target and background are at the same temperature. Uses are battery cycles."
+ },
+ {
+  "n": "Water Purifier",
+  "price": 120,
+  "mass": 0.8,
+  "size": "S",
+  "uses": "6",
+  "avail": "Uncmn",
+  "d": "A hand-pumped filter and sterilizer.",
+  "mech": "Each Use makes 10 liters of water safe to drink. +10 to Water Procurement checks."
+ },
+ {
+  "n": "Paid Lease",
+  "price": 1200,
+  "mass": 0,
+  "uses": "",
+  "avail": "Common",
+  "d": "One year's rent, paid in advance, on a single room. The address is on a public register.",
+  "own": 1
+ },
+ {
+  "n": "Colonial Land Grant",
+  "price": 2000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Issued",
+  "d": "Title to one hectare on a colony or member world. Live on it, or lease it for 1D10x20cr.",
+  "own": 1
+ },
+ {
+  "n": "Homestead Allotment",
+  "price": 3000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Colony charter",
+  "d": "A plot with a basic dwelling and the right to work it. Yields 1D10x30cr if worked.",
+  "own": 1
+ },
+ {
+  "n": "Haven Berth",
+  "price": 3000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Rare",
+  "d": "A cabin and a locker at one haven. Rolls to locate the holder there are at -20.",
+  "own": 1
+ },
+ {
+  "n": "Safehouse",
+  "price": 4000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Rare",
+  "d": "A small room or flat rented through someone else's name. Rolls to locate the holder inside are at -10.",
+  "own": 1
+ },
+ {
+  "n": "Studio",
+  "price": 6000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Rare",
+  "d": "A soundproofed production space. +10 to Visual Media, Holography, AVTech and Performer checks for content made there.",
+  "own": 1
+ },
+ {
+  "n": "Concession (Minor)",
+  "price": 3000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Uncommon",
+  "d": "A cart, a stall or a single vehicle. Pays 1D10x100cr while worked.",
+  "own": 1
+ },
+ {
+  "n": "Concession (Standard)",
+  "price": 12000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Rare",
+  "d": "A shopfront, a kitchen or a small depot, with two staff. Pays 1D10x300cr while worked.",
+  "own": 1
+ },
+ {
+  "n": "Practice (Minor)",
+  "price": 8000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Rare",
+  "d": "A one-room clinic. Pays 1D10x200cr while someone licensed works there.",
+  "own": 1
+ },
+ {
+  "n": "Practice (Standard)",
+  "price": 30000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Very Rare",
+  "d": "A clinic with a treatment room, a small theater and two staff. Pays 1D10x600cr.",
+  "own": 1
+ },
+ {
+  "n": "Private Collection",
+  "price": 15000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Very Rare",
+  "d": "A case of relics (20kg, Size X), worth 1D10x1500cr in total. +10 to Credibility with collectors and Dealers when displayed.",
+  "own": 1
+ },
+ {
+  "n": "Claim Share (Minor)",
+  "price": 3000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x20cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Claim Share (Standard)",
+  "price": 12000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x80cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Claim Share (Major)",
+  "price": 40000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x270cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Charter Share (Minor)",
+  "price": 5000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x50cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Charter Share (Standard)",
+  "price": 15000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x150cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Company Stock (Minor)",
+  "price": 5000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x50cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Company Stock (Standard)",
+  "price": 20000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x200cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Company Stock (Major)",
+  "price": 75000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x750cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Front Share (Minor)",
+  "price": 5000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x100cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Front Share (Standard)",
+  "price": 20000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x400cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Survey Claim (Minor)",
+  "price": 5000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x100cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Survey Claim (Standard)",
+  "price": 20000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x400cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Ship Share (Minor)",
+  "price": 6000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x100cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Ship Share (Standard)",
+  "price": 25000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x500cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Hull Share (Minor)",
+  "price": 8000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x150cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Hull Share (Standard)",
+  "price": 30000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x600cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Finder's Share (Minor)",
+  "price": 10000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x100cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Finder's Share (Major)",
+  "price": 50000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x500cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Firm Share (Standard)",
+  "price": 20000,
+  "mass": 0,
+  "uses": "",
+  "d": "Pays 1D10 x400cr per game year.",
+  "own": 1
+ },
+ {
+  "n": "Berth Voucher",
+  "price": 400,
+  "mass": 0,
+  "uses": "",
+  "avail": "Common",
+  "d": "One berth, air and water on up to 5 in-system voyages or 1 FTL voyage, in exchange for a Hand's duty shift. \"Standard Berth Voucher\" on a career page is this item.",
+  "own": 1
+ },
+ {
+  "n": "Corporate Insurance (Associate)",
+  "price": 500,
+  "mass": 0,
+  "uses": "",
+  "avail": "Common",
+  "d": "One rescue or tow per game year; 50% of treatment costs at Corporate clinics.",
+  "own": 1
+ },
+ {
+  "n": "Corporate Insurance (Full)",
+  "price": 1000,
+  "mass": 0,
+  "uses": "",
+  "avail": "Uncommon",
+  "d": "Rescue or tow on request; 100% of treatment costs at Corporate-run clinics; hostel berth for 14 days per year.",
+  "own": 1
+ },
+ {
+  "n": "Marine Veterans' Association",
+  "price": 200,
+  "mass": 0,
+  "uses": "",
+  "avail": "Former Marines",
+  "d": "A berth at any Association hall for 14 days per year; 25% of treatment costs at military clinics.",
+  "own": 1
+ },
+ {
+  "n": "Belt / Suspenders",
+  "price": 35,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Chronometer",
+  "price": 75,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Hat / Knit Cap",
+  "price": 40,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Sunglasses",
+  "price": 25,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Gloves",
+  "price": 50,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Assorted Jewelry",
+  "price": 200,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Scarf",
+  "price": 30,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Contact Lenses",
+  "price": 100,
+  "mass": 0,
+  "uses": ""
+ },
+ {
+  "n": "Back-Alley Kit",
+  "price": 50,
+  "priceT": "50-300cr (Variable)",
+  "mass": 5,
+  "size": "M",
+  "uses": "1D6",
+  "avail": "Uncommon",
+  "d": "Cobbled from salvaged surgical tools, expired sutures, veterinary supplies and repurposed industrial instruments. No two are alike.",
+  "mech": "Kludged Quality. Any Medical skill check other than Blackhand Practice takes the standard -50 Kludged DM when this kit stands in for proper equipment; a Blackhand ignores the penalty. Any failed roll made using the kit by anyone other than a Blackhand drops its Condition to Ruined, destroying its remaining Uses."
+ },
+ {
+  "n": "First Aid Kit",
+  "price": 40,
+  "priceT": "40cr",
+  "mass": 1,
+  "size": "C",
+  "uses": "1D10",
+  "avail": "Very Common",
+  "d": "Adhesive bandages, gauze, antiseptic wipes and a single-use hemostatic patch.",
+  "mech": "Treats CAT-1 wounds only. +5 to First Aid checks; no bonus to any other Medical skill. A Naval First Aid Kit is this item at Reliable (Military) Quality."
+ },
+ {
+  "n": "Medical Kit",
+  "price": 300,
+  "priceT": "300cr",
+  "mass": 3,
+  "size": "C",
+  "uses": "2D10",
+  "avail": "Common",
+  "d": "Suture kit, digital vitals monitor, folding splints and a small pharmaceutical case (analgesics, antibiotics, antiseptics).",
+  "mech": "Treats CAT 1-2 wounds. +10 to First Aid, Trauma Response or Diagnose checks made using it."
+ },
+ {
+  "n": "Trauma Kit",
+  "price": 1500,
+  "priceT": "1,500cr",
+  "mass": 6,
+  "size": "M",
+  "uses": "1D6+2",
+  "avail": "Rare",
+  "d": "Hard-shell field case: hemostatic gauze, chest seals, a portable tourniquet system, an airway kit and a compact defibrillator unit.",
+  "mech": "Treats CAT 3-4 wounds (and CAT 1-2, though its specialized components are largely wasted on minor injuries). +10 to Trauma Response or Trauma Tech checks made using it."
+ },
+ {
+  "n": "Field Surgery Kit",
+  "price": 8000,
+  "priceT": "8,000cr",
+  "mass": 20,
+  "size": "X",
+  "uses": "1D4",
+  "avail": "Very Rare",
+  "d": "A sealed, sterilizable portable operating theater: surgical instrument rolls, a folding operating table / stretcher, powered bone saw, cauterizer and a limited blood and plasma reserve.",
+  "mech": "Treats CAT 4-5 wounds. +15 to Surgery, Trauma Tech or Cybernetics: Wetware checks made using it for invasive procedures."
+ },
+ {
+  "n": "Diagnostic Scanner",
+  "price": 350,
+  "priceT": "350cr",
+  "mass": 0.4,
+  "size": "S",
+  "uses": "20",
+  "avail": "Common",
+  "d": "Reads vitals and scans injury sites without a manual exam. Integrated Standard AI.",
+  "mech": "+10 to Diagnose or MedTech checks. On a Success or better, it reveals the Injury Severity Category without a separate roll. Recharges from any standard power source after 8 hours."
+ },
+ {
+  "n": "Trauma Foam Cannister",
+  "price": 90,
+  "priceT": "90cr",
+  "mass": 0.3,
+  "size": "S",
+  "uses": "4",
+  "avail": "Common",
+  "d": "Pressurized hemostatic sealant foam.",
+  "mech": "One application stops a Bleed of any rating at once, and seals a CAT 1-3 open wound well enough for transport. It restores no HP. Removing it for proper treatment requires a Difficult (-10) First Aid or Trauma Response check; forcing it open without removal reopens the Bleed at its original rating."
+ },
+ {
+  "n": "Adhesive Smart Bandage",
+  "price": 25,
+  "priceT": "25cr",
+  "mass": 0.1,
+  "size": "T",
+  "uses": "5",
+  "avail": "Very Common",
+  "d": "Self-adhering synthetic skin with clotting agents and slow-release antiseptic.",
+  "mech": "Seals a CAT-1 wound on application, with no roll. +5 to any later Medical skill check made to treat the same site if it worsens. Replace every 24 hours until the wound is healed."
+ },
+ {
+  "n": "Portable Defibrillator Unit",
+  "price": 600,
+  "priceT": "600cr",
+  "mass": 2,
+  "size": "C",
+  "uses": "20",
+  "avail": "Common",
+  "d": "Compact automated defibrillator with voice-guided prompts and an internal Standard AI.",
+  "mech": "+15 to Trauma Response or MedTech checks made to treat cardiac arrest or attempt Combat Resuscitation. Untrained users (0% in the relevant skill) may attempt a Routine unmodified check using the prompts. Recharges from any standard power source after 4 hours."
+ },
+ {
+  "n": "Bone Brace",
+  "price": 900,
+  "priceT": "900cr",
+  "mass": 1.8,
+  "size": "C",
+  "uses": "5",
+  "avail": "Uncommon",
+  "d": "Rigid exoskeletal brace.",
+  "mech": "Halves recovery time for a CAT 2-3 Blunt fracture when worn continuously. Fitting it requires a Routine Surgery or MedTech check. An improperly fitted brace gives no bonus, and may worsen the injury on a Failure."
+ },
+ {
+  "n": "Synthetic Plasma Transfusion Unit",
+  "price": 1200,
+  "priceT": "1,200cr",
+  "mass": 4,
+  "size": "M",
+  "uses": "3",
+  "avail": "Rare",
+  "d": "Portable synthesizer producing universal-donor plasma on demand. No blood-type matching required.",
+  "mech": "Restores 1D10 HP to a patient in CAT 3-5 Bleed shock when used with a successful Trauma Response or MedTech check, or stabilizes a patient at 0 HP for a further hour without a skill roll. Requires external power. Each Use consumes one bag of synthesis stock."
+ },
+ {
+  "n": "Autosuture Unit",
+  "price": 700,
+  "priceT": "700cr",
+  "mass": 1,
+  "size": "C",
+  "uses": "15",
+  "avail": "Uncommon",
+  "d": "Handheld device that closes lacerations and incisions with programmable precision.",
+  "mech": "+10 to Surgery or First Aid checks made to close CAT 2-4 Slash or post-surgical wounds. Halves the time required for the treatment roll. Does not function without a charged cell."
+ },
+ {
+  "n": "Field Toxicology Analyzer",
+  "price": 450,
+  "priceT": "450cr",
+  "mass": 0.6,
+  "size": "S",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "Portable analyzer that identifies known toxins, venoms and contaminants from a blood, tissue or environmental sample.",
+  "mech": "+15 to Toxicology or Diagnose checks made to identify a specific agent, and reduces the Difficulty of a General Antitoxin's pre-injection identification check by one step. Each test consumes one cartridge. Exotic, uncatalogued agents still risk Failure."
+ },
+ {
+  "n": "Med-Stasis Bag (\"Bodybag\")",
+  "price": 2500,
+  "priceT": "2,500cr",
+  "mass": 5,
+  "size": "M",
+  "uses": "4",
+  "avail": "Rare",
+  "d": "Inflatable full-body wrap using a rapid-cooling chemical gel and battery-powered chillers to flash-cool a critically wounded patient, slowing tissue death and blood loss.",
+  "mech": "Activated on a patient at CAT-5 / T-5, it extends the Terminal Status window from 2 turns to 2 hours. It does not heal or stabilize HP. Each activation requires a fresh power cell."
+ },
+ {
+  "n": "Tracker Tag",
+  "price": 200,
+  "priceT": "200cr",
+  "mass": 0,
+  "size": "T",
+  "uses": "Permanent",
+  "avail": "Issued",
+  "d": "A locator the size of a rice grain, set under the skin between the shoulder blades. Fitted to inmates and parolees.",
+  "mech": "Reports the wearer's position to a facility or parole office whenever it is in range of a public network. Removing it takes a Surgery or Cybernetics: Hardware check at Difficult (-10), and its silence is noticed within 1D10 hours."
+ },
+ {
+  "n": "Analgesic Injector Pack",
+  "price": 60,
+  "priceT": "60cr",
+  "mass": 0.5,
+  "size": "S",
+  "uses": "10",
+  "avail": "Very Common",
+  "mech": "Suppresses pain signaling for 1D6 hours per dose. The user ignores any cumulative Difficulty penalty from an existing CAT 1-2 injury for the duration. Does not treat CAT-3+ injuries, and does not stop Bleeds."
+ },
+ {
+  "n": "Coagulant Injector",
+  "price": 80,
+  "priceT": "80cr",
+  "mass": 0.4,
+  "size": "S",
+  "uses": "10",
+  "avail": "Very Common",
+  "mech": "Accelerates clotting at an open wound. Reduces an active Bleed rating by 1 (by 2 on a Good Success or better First Aid or Trauma Response check) without a full treatment attempt."
+ },
+ {
+  "n": "Broad-Spectrum Antibiotic",
+  "price": 45,
+  "priceT": "45cr",
+  "mass": 0.3,
+  "size": "S",
+  "uses": "10",
+  "avail": "Very Common",
+  "mech": "Treats CAT 1-2 Corrosive-type complications, including infections from unsterile treatment (such as a Back-Alley Kit Complication). An injection given within the 1D10-hour onset window resolves it automatically."
+ },
+ {
+  "n": "Combat Stimulant (Stimjim)",
+  "price": 90,
+  "priceT": "90cr",
+  "mass": 0.2,
+  "size": "S",
+  "uses": "6",
+  "avail": "Uncommon",
+  "mech": "+1D10 Stamina and +10 Composure for 1D6 hours. When it wears off, the user crashes: -2D10 Stamina and Composure for 1D10 hours. Using it more than once a week risks addiction: Routine Substance Tolerance save."
+ },
+ {
+  "n": "Sedative",
+  "price": 50,
+  "priceT": "50cr",
+  "mass": 0.3,
+  "size": "S",
+  "uses": "10",
+  "avail": "Common",
+  "mech": "The target makes a Composure check (Difficulty set by the GM, typically Difficult to Challenging) or falls unconscious for 1D6x10 minutes. Commonly used to prepare a patient for Surgery."
+ },
+ {
+  "n": "Field Anesthetic (Numbitol)",
+  "price": 150,
+  "priceT": "150cr",
+  "mass": 0.5,
+  "size": "S",
+  "uses": "6",
+  "avail": "Uncommon",
+  "mech": "Required for any Surgery check performed on a conscious patient. Without it, the patient must pass a Hard (-30) Composure check each round or the surgery fails. One dose covers one procedure of up to one hour."
+ },
+ {
+  "n": "Emergency Stabilizer",
+  "price": 200,
+  "priceT": "200cr",
+  "mass": 0.2,
+  "size": "S",
+  "uses": "1",
+  "avail": "Rare",
+  "d": "Single-use auto-injector of synthetic adrenaline and clotting agents.",
+  "mech": "Required to attempt Combat Resuscitation or Crisis Stabilization (Trauma Response) on a patient in CAT-5 / T-5 condition."
+ },
+ {
+  "n": "Radiation Antitoxin",
+  "price": 120,
+  "priceT": "120cr",
+  "mass": 0.3,
+  "size": "S",
+  "uses": "10",
+  "avail": "Uncommon",
+  "mech": "Chelates and flushes ionizing contamination. Reduces accumulated RADs by 1D10 per dose, up to twice per day. Does not prevent new exposure."
+ },
+ {
+  "n": "General Antitoxin",
+  "price": 250,
+  "priceT": "250cr",
+  "mass": 0.3,
+  "size": "S",
+  "uses": "6",
+  "avail": "Rare",
+  "d": "Autoinjector doses of a polyvalent biologic cocktail formulated against the most commonly encountered Terran-analog and colonial-native venoms, toxins and biologic injectants (bites, stings, spines). It does not identify the toxin, only whether the agent falls within its covered spectrum.",
+  "mech": "Coverage 65%. On administration, roll 1D100. 65 or under: the toxin is covered, and ongoing systemic effects (Bleed from hemotoxic action, Stat drain, paralysis and so on, per GM ruling) halt at once. Damage already dealt is not healed. 66+: the toxin is not covered; the dose is consumed with no effect."
+ },
+ {
+  "n": "Armor Repair Kit",
+  "price": 850,
+  "priceT": "850cr",
+  "mass": 4,
+  "size": "M",
+  "uses": "10",
+  "avail": "Rare",
+  "d": "Composite patch stock, rivet gun, plate-alignment jig and a multitester for verifying seal integrity across ballistic and environmental armor layers.",
+  "mech": "Used with the Armor Smith skill for AR and Condition restoration and Custom Modification rolls. Each attempt consumes 1 Use. A depleted kit can not support further repair attempts until restocked."
+ },
+ {
+  "n": "Breaching Kit",
+  "price": 800,
+  "priceT": "800cr",
+  "mass": 5,
+  "size": "M",
+  "uses": "6",
+  "avail": "Uncommon",
+  "d": "Frame charges, bypass leads, a manual door spreader and sealant strips for forcing hatches, airlocks and bulkhead doors.",
+  "mech": "+10 to Breaching Ops checks made to gain entry by explosive or electrical bypass. Each attempt consumes one Use. It does not cut plate; a Breaching Torch is required for that."
+ },
+ {
+  "n": "Cooking Kit",
+  "price": 120,
+  "priceT": "120cr",
+  "mass": 2.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Common",
+  "d": "Field burner, nesting cookware, seasoning rack and ration-conversion tools for turning raw or preserved stock into a meal.",
+  "mech": "+10 to Cooking (Home) or Culinary Arts checks. On a Success or better, Stress is reduced by 1D4 for each person fed; on a Good Success or better, by 1D4+1. Ration bricks and paste need no roll; fresh or foraged ingredients do. A knife roll is the knives from this kit: +5 to the same checks, and one of its knives counts as an MPAD Combat Knife."
+ },
+ {
+  "n": "Counter Security Kit",
+  "price": 900,
+  "priceT": "900cr",
+  "mass": 1.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Rare",
+  "d": "RF / optical bug sweeper, signal jammer and a lock-bypass probe set, built for defeating security measures, not installing them.",
+  "mech": "+10 to Electronic Security checks made to detect, disable or bypass alarms, locks or surveillance devices. Doubles the sweeper's detection range against passive listening devices of Standard Quality or below. It does not help with physical guards or biometric checkpoints, which fall under Infiltration."
+ },
+ {
+  "n": "Demolition Kit",
+  "price": 1200,
+  "priceT": "1,200cr",
+  "mass": 4,
+  "size": "M",
+  "uses": "6",
+  "avail": "Rare",
+  "d": "Shaped and block charges, detonators, a timer and remote trigger, and a wire and cap tool roll in a padded case.",
+  "mech": "+10 to Demolitions checks made to place, time or disarm a charge. Each Use is one charge, sufficient to breach a standard bulkhead door or destroy an object of Size M or smaller. Possession without a military, mining or Coalition license adds +1D10 Heat if discovered."
+ },
+ {
+  "n": "Disguise Kit",
+  "price": 300,
+  "priceT": "300cr",
+  "mass": 1.2,
+  "size": "C",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "Adhesive prosthetics, cosmetic-grade synth-skin, a pigment kit and a compact voice-modulation unit for short-duration identity alteration.",
+  "mech": "+15 to Disguise checks, reduced to +5 if the disguise must survive close physical contact or biometric scanning. Each application consumes one Use, and holds for 1 hour per 10% of Disguise skill before it needs touching up."
+ },
+ {
+  "n": "Electrical Kit",
+  "price": 250,
+  "priceT": "250cr",
+  "mass": 2,
+  "size": "C",
+  "uses": "10",
+  "avail": "Common",
+  "d": "Wire strippers, a soldering iron, multimeter and an assortment of connectors, fuses and low-voltage components.",
+  "mech": "+10 to Electronics checks, and supports the skill's Component Scavenging ability with no further tools. Not sufficient for work needing a fabrication bench, such as new circuit boards or cyberware."
+ },
+ {
+  "n": "Exploration Kit",
+  "price": 500,
+  "priceT": "500cr",
+  "mass": 4,
+  "size": "M",
+  "uses": "15",
+  "avail": "Uncommon",
+  "d": "Handheld terrain scanner, sample containers, marker stakes, a coil of climbing line and a folding tripod-mounted optic for long-distance observation.",
+  "mech": "+10 to Land Navigation or Cartography checks, and +5 to Recon checks when surveying unfamiliar terrain from a fixed position."
+ },
+ {
+  "n": "Investigation Kit",
+  "price": 400,
+  "priceT": "400cr",
+  "mass": 1.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "UV light, print-lifting tape, sample swabs, a digital case-file recorder and a compact chemical field-test kit for evidence work on site.",
+  "mech": "+10 to Investigate checks made at a scene. +15 to Investigate's Forensic Analysis ability when paired with lab-grade follow-up equipment. Field-test results are indicative only; conclusive analysis requires a laboratory."
+ },
+ {
+  "n": "Mechanical Kit",
+  "price": 350,
+  "priceT": "350cr",
+  "mass": 6,
+  "size": "M",
+  "uses": "10",
+  "avail": "Common",
+  "d": "Socket and wrench sets, gasket stock, bearing pullers and a hydraulic hand-pump for servicing engines, actuators and pressurized moving systems.",
+  "mech": "+10 to Mechanical checks. It lacks the precision instruments required for reactor, drive or other Ship Ops-grade Engineer work."
+ },
+ {
+  "n": "Repair Kit",
+  "price": 100,
+  "priceT": "100cr",
+  "mass": 1.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Very Common",
+  "d": "Multi-driver, adhesive sealant, wire ties, spare fasteners and a roll of patch tape, covering most everyday breakages.",
+  "mech": "+5 to Basic Repair checks, including the skill's jury-rig and percussive maintenance abilities. Not a substitute for a Mechanical, Electrical or Weaponsmith Kit when the work calls for one. A Naval Repair Kit is this item at Reliable (Military) Quality."
+ },
+ {
+  "n": "Security Kit",
+  "price": 600,
+  "priceT": "600cr",
+  "mass": 3,
+  "size": "M",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "Swipe-card programmer, biometric enrollment reader, tumbler-lock tension tools and a portable alarm-panel interface for installing or servicing access control systems.",
+  "mech": "+10 to SecurityTech checks. +5 to Pick Lock checks against mechanical tumbler locks. Intended for installation and maintenance; defeating an active system calls for a Counter Security Kit."
+ },
+ {
+  "n": "Ship-Systems Diagnostic Kit",
+  "price": 2500,
+  "priceT": "2,500cr",
+  "mass": 9,
+  "size": "M",
+  "uses": "15",
+  "avail": "Rare",
+  "d": "Precision radiation dosimeter, containment-field flux monitor, plasma injector probes, drive-shaft laser alignment tool and a diagnostics processor cross-referenced against FTL Drive, Torch Drive and Power Core schematics.",
+  "mech": "+15 to Engineer, Power Core, Torch Drive or FTL Drive checks. It is required: any Ship Ops-grade diagnostic or calibration check on these systems above Routine Difficulty fails without it, whatever the skill level. No bonus to hands-on structural or mechanical repair. Each Use is one full diagnostic and calibration cycle. A depleted unit must be recalibrated against a certified reference core, with a Routine Engineer check at a drydock or engineering bay."
+ },
+ {
+  "n": "Surveillance Kit",
+  "price": 750,
+  "priceT": "750cr",
+  "mass": 2,
+  "size": "M",
+  "uses": "8",
+  "avail": "Rare",
+  "d": "A handful of adhesive micro-cameras, audio bugs, a directional parabolic microphone and a receiver / recorder unit for remote monitoring.",
+  "mech": "+10 to Sensors or Recon checks made to establish or maintain covert observation of a location. Each deployed device is one Use and, at Standard Quality, is Routine to detect with an active Electronic Security sweep."
+ },
+ {
+  "n": "Survival Kit",
+  "price": 300,
+  "priceT": "300cr",
+  "mass": 3,
+  "size": "M",
+  "uses": "10",
+  "avail": "Common",
+  "d": "Water purification tabs, thermal blanket, firestarter, basic rations, a signal flare and the tools suited to one environment.",
+  "mech": "+10 to [Survival] checks in the environment it was packed for, which is chosen at purchase. A kit for a different environment from the one it is sold in is one Availability step harder to find. Each Use is one day's supplies for one person. The pocket-sized Emergency Survival Kit (ESK) is listed under Survival and Environmental Gear."
+ },
+ {
+  "n": "Tool (General) Kit",
+  "price": 75,
+  "priceT": "75cr",
+  "mass": 2,
+  "size": "C",
+  "uses": "10",
+  "avail": "Very Common",
+  "d": "A generic assortment of hand tools: screwdrivers, pliers, a utility knife, tape and fasteners, with no specialization toward any one trade. \"General Tool Kit\" on a career page is this item.",
+  "mech": "+5 to any one Trades or Technical skill check made with it, in the absence of a more specialized Kit. +1 when used together with an Electrical or Mechanical Kit."
+ },
+ {
+  "n": "Weaponsmith Kit",
+  "price": 950,
+  "priceT": "950cr",
+  "mass": 5,
+  "size": "M",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "Barrel vise, punch and pin set, precision files, a bore-scope and calibration gauges for printing, modifying or repairing melee weapons and small arms.",
+  "mech": "Used with the Weaponsmith skill for Condition repairs. Required to attempt the skill's Custom Modifications ability."
+ },
+ {
+  "n": "AGI Behavioral Reader",
+  "price": 1600,
+  "priceT": "1,600cr",
+  "mass": 2,
+  "size": "C",
+  "uses": "15",
+  "avail": "Rare",
+  "d": "A cabled diagnostic unit that jacks directly into an AGI-governed drone, battle-bot or shipboard core to read behavioral logs, personality drift and instability flags without going through the unit's normal interface.",
+  "mech": "+15 to AI Training or Cybernetics: Hardware checks made to diagnose or correct AGI instability. A Routine check reads a unit's current Personality Band without attempting repair. Direct physical access to the unit is required."
+ },
+ {
+  "n": "Bioresponse Analyzer",
+  "price": 1400,
+  "priceT": "1,400cr",
+  "mass": 0.6,
+  "size": "S",
+  "uses": "20",
+  "avail": "Rare",
+  "d": "Handheld device that reads involuntary physiological tells (capillary response, pupil dilation, vocal micro-tremor, neural interface bleed) to determine whether a subject is baseline organic, augmented, or actively running a cybernetic or AGI interface.",
+  "mech": "+15 to Cybernetics: Hardware or Diagnose checks made to assess a subject's augmentation level. Used alongside Psychology, it can flag (not confirm) elevated stress consistent with deception. Corporate and Coalition security details use these routinely. No permit is needed to own one."
+ },
+ {
+  "n": "Breaching Torch",
+  "price": 700,
+  "priceT": "700cr",
+  "mass": 3,
+  "size": "C",
+  "uses": "6",
+  "avail": "Uncommon",
+  "d": "Handheld thermal cutting tool that burns through standard bulkhead plating, sealed doors or Class III armor plate, given time and a stable brace point.",
+  "mech": "+15 to Breaching Ops checks made to cut through a barrier. The cut is loud and bright, and takes at least 1D4 rounds depending on material. On a Failed roll, anyone within Melee range of the cut without eye protection takes a CAT-1 Thermal injury to the eyes. Fuel cells: Common, 50cr. The lighter workshop Cutting Torch is listed under Melee Weapons."
+ },
+ {
+  "n": "EVA Tether & Anchor Gun",
+  "price": 550,
+  "priceT": "550cr",
+  "mass": 2.5,
+  "size": "C",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "Compressed-gas launcher that fires a magnetic or explosive-bolt piton trailing a retractable tether, for zero g maneuvering, vertical ascent or securing a line between structures.",
+  "mech": "+15 to Zero G Adaptation or Climbing checks made to cross a gap or vertical surface on the tether. Each piton anchors up to 200kg of sustained load. Fired at a surface harder than the piton rating (Class III), the round is wasted. Replacement piton cartridges: Common, 40cr for 5."
+ },
+ {
+  "n": "Field Specimen Container",
+  "price": 900,
+  "priceT": "900cr",
+  "mass": 3,
+  "size": "C",
+  "uses": "10",
+  "avail": "Uncommon",
+  "d": "Insulated, actively cooled case with six isolated sample chambers, for preserving biological or xenobiological specimens in transit.",
+  "mech": "+10 to Xenobiology or Biology checks made to preserve sample integrity in the field, and it prevents specimen degradation entirely for the length of its charge. Uses are days of preservation per charge. A specimen removed and re-sealed without power-cycling the case risks contamination; a Toxicology or Diagnose check catches it before analysis."
+ },
+ {
+  "n": "Grav-Boots",
+  "price": 500,
+  "priceT": "500cr",
+  "mass": 2,
+  "size": "C",
+  "uses": "8",
+  "avail": "Uncommon",
+  "d": "Boot-mounted magnetic soles for keeping footing on ferrous hull plating, station decking or vehicle exteriors in zero g or low g.",
+  "mech": "The wearer walks normally on ferrous surfaces in zero g. The clamp is passive and needs no power to hold. The quick-release servo runs for 8 hours per charge; each Use is one charge. Without power the boots still hold, but movement drops to a slow shuffle (-10 to any Agility check requiring quick footwork)."
+ },
+ {
+  "n": "IR / Thermal Visor Attachment",
+  "price": 450,
+  "priceT": "450cr",
+  "mass": 0.4,
+  "size": "T",
+  "uses": "6",
+  "avail": "Uncommon",
+  "d": "Clip-on optic providing thermal and low-light imaging, compatible with most helmets and standard eyewear frames.",
+  "mech": "+10 to Awareness / Notice or Detect Concealment checks made in low light or zero visibility, and negates Difficulty penalties from darkness alone (smoke, fog and active countermeasures still apply). No benefit where ambient and target temperatures are nearly identical."
+ },
+ {
+  "n": "Motion Tracker",
+  "price": 950,
+  "priceT": "950cr",
+  "mass": 1.4,
+  "size": "C",
+  "uses": "8",
+  "avail": "Uncommon",
+  "d": "Detects motion and mass within a 30m radius through most solid barriers below Class III density, displaying contacts on a handheld sonar-style readout, with a ping that rises in pitch as a contact closes. It tracks movement, not life: swinging chains, automatic doors and falling debris register as readily as a person.",
+  "mech": "+15 to Combat Awareness or Detect Ambush checks made to notice an approaching threat before it is in visual range. Difficult (-10) to read accurately in crowded or heavily trafficked areas. Each Use is one sensor check. Recharges from any standard power source after 4 hours."
+ },
+ {
+  "n": "Ore & Compound Analyzer",
+  "price": 650,
+  "priceT": "650cr",
+  "mass": 1,
+  "size": "S",
+  "uses": "15",
+  "avail": "Uncommon",
+  "d": "Handheld spectrographic scanner that identifies mineral composition, ore purity or unknown chemical compounds from a small sample or direct surface reading.",
+  "mech": "+10 to Prospecting checks made to assess a claim's viability. +10 to Chemistry or Toxicology checks made to identify an unknown substance from a physical sample. It can not scan through more than a few centimeters of solid material; deep deposits still require core sampling."
+ },
+ {
+  "n": "Restraints",
+  "price": 15,
+  "priceT": "15cr per set",
+  "mass": 0.1,
+  "size": "T",
+  "uses": "1",
+  "avail": "Common",
+  "d": "A single-use locking polymer strap for wrists or ankles.",
+  "mech": "A restrained subject takes -30 to any action needing the bound limbs. Escaping requires a Hard (-30) Dexterity or Strength check, one attempt per 10 minutes. Cutting them off takes one round with any blade."
+ },
+ {
+  "n": "Cover Identity",
+  "price": 2000,
+  "priceT": "2,000cr (Standard), 5,000cr (Reliable)",
+  "mass": 0.01,
+  "size": "T",
+  "uses": "Permanent until flagged",
+  "avail": "Rare (Standard), Very Rare (Reliable)",
+  "d": "A complete alternate identity: ID, credit history, and employment and residence records entered in colonial registries.",
+  "mech": "Passes routine inspection (port entry, purchases, traffic stops) without a roll. Closer scrutiny, such as a background investigation or biometric cross-check, requires a Disguise or Bureaucracy check at +10 (Standard) or +20 (Reliable). On a failed check the identity is flagged. A Reliable identity survives its first failed check. Using a flagged identity adds +1D10 Heat each time."
+ }
+]

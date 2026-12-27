@@ -1,0 +1,764 @@
+{
+ "id": "academics",
+ "name": "Academics",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Academics, professional researchers, educators, and analysts employed by universities, corporations, governments, and private institutions. Their work ranges from foundational theory and applied research to instruction, archival work, policy advising, and alien relic R&D."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [GENERAL EDUCATION] with a [HARD -30] DM to enlist.",
+   "Success = Hired.",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "General Education"
+    ],
+    "dm": -30,
+    "label": "Roll [GENERAL EDUCATION] with a [HARD -30] DM to enlist.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Academics do not suffer frustration or stress from Administration or bureaucratic obstruction (they do, but it's just another Tuesday for them). Years of research, archives, and institutional red tape have desensitized them to these particular Helplessness-category stressors.\nAcademics remain fully susceptible to violence and alien-category related stress triggers, and to Helplessness caused from other sources, such as personal danger, loss, professional ruin, violence, etc.",
+ "hardened": "",
+ "gear": {
+  "quality": "Standard, Used",
+  "items": [
+   "AUTOMATIC SKILLS: Any career specific skills that are Assignment Neutral.",
+   "Literacy",
+   "Mathematics",
+   "Science: Academic"
+  ],
+  "auto": [],
+  "outfits": [
+   {
+    "name": "Standard Academic Uniform or Outfit Your day to day wear:",
+    "quality": "",
+    "stat": {
+     "class": "1",
+     "hd": "0",
+     "ch": "1",
+     "ab": "1",
+     "arms": "1",
+     "legs": "1",
+     "thrm": "2",
+     "corr": "0",
+     "rads": "0",
+     "wt": "1",
+     "blk": "1",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Lab Coat / Scrubs Used during lab classes:",
+    "quality": "",
+    "stat": {
+     "class": "2",
+     "hd": "0",
+     "ch": "3",
+     "ab": "3",
+     "arms": "3",
+     "legs": "3",
+     "thrm": "2",
+     "corr": "25",
+     "rads": "10",
+     "wt": "2",
+     "blk": "1",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Field Survey /. Inclement Weather Gear Used during field trips:",
+    "quality": "",
+    "stat": {
+     "class": "2",
+     "hd": "0",
+     "ch": "5",
+     "ab": "5",
+     "arms": "5",
+     "legs": "5",
+     "thrm": "10",
+     "corr": "5",
+     "rads": "3",
+     "wt": "3",
+     "blk": "2",
+     "pwr": "0",
+     "air": "0"
+    }
+   }
+  ]
+ },
+ "assign": [
+  {
+   "name": "Physical Sciences",
+   "desc": "Physics, chemistry, geology, and materials research, typically funded by MPAD engineering divisions, Coalition survey programs, or corporate R&D labs.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Science: Academic",
+    "Mathematics",
+    "Chemistry",
+    "Geology",
+    "Research",
+    "Library Search",
+    "Computer Programming",
+    "Electronics",
+    "Basic Tech",
+    "Expert"
+   ],
+   "adv": [
+    "Science: Academic",
+    "Mathematics",
+    "Chemistry",
+    "Geology"
+   ]
+  },
+  {
+   "name": "Life Sciences",
+   "desc": "Biology, botany, and genetics research focused on terrestrial and colonial ecosystems, agricultural viability, and biological adaptation.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Biology",
+    "Botany",
+    "Genetics",
+    "Science: Academics",
+    "Zoology",
+    "Ecology",
+    "Chemistry",
+    "Research",
+    "Library Search",
+    "Basic Tech"
+   ],
+   "adv": [
+    "Biology",
+    "Botany",
+    "Genetics",
+    "Science: Academic"
+   ]
+  },
+  {
+   "name": "Medical Research",
+   "desc": "Pharmaceutical development, toxicology, and clinical trial design conducted for hospitals, pharmaceutical divisions, or Coalition health authorities.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Pharmaceuticals",
+    "Toxicology",
+    "Diagnose",
+    "Science: Academic",
+    "Genetics",
+    "Biology",
+    "Chemistry",
+    "Research",
+    "Library Search",
+    "Med Tech"
+   ],
+   "adv": [
+    "Pharmaceuticals",
+    "Toxicology",
+    "Diagnose",
+    "Science: Academic"
+   ]
+  },
+  {
+   "name": "Engineering",
+   "desc": "Applied structural, mechanical, and systems research supporting colonial infrastructure, ship design, and industrial fabrication.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Engineer",
+    "Mechanical",
+    "Electronics",
+    "Science: Academic",
+    "Computer Programming",
+    "Construction & Carpentry",
+    "Basic Tech",
+    "Power Core",
+    "GyroTech",
+    "Research"
+   ],
+   "adv": [
+    "Engineer",
+    "Mechanical",
+    "Electronics",
+    "Science: Academic"
+   ]
+  },
+  {
+   "name": "Computer Sciences",
+   "desc": "Software architecture, AI training, and data systems research for corporate, military, or academic computing needs.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Computer Programming",
+    "Computers",
+    "Mathematics",
+    "AI Training",
+    "AI Hacking",
+    "AI (Vibing / Prompting)",
+    "Cyberdeck",
+    "Electronics",
+    "Computer Hacking",
+    "Research"
+   ],
+   "adv": [
+    "Computer Programming",
+    "Computers",
+    "Mathematics",
+    "AI Training"
+   ]
+  },
+  {
+   "name": "Social Sciences",
+   "desc": "Study of human behavior, colonial demographics, and cultural adaptation across the Terran Environs.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Anthropology",
+    "Psychology",
+    "Research",
+    "Science: Academic",
+    "Interview",
+    "Investigate",
+    "Library Search",
+    "Local Expert",
+    "Body Language",
+    "Stock Market"
+   ],
+   "adv": [
+    "Anthropology",
+    "Psychology",
+    "Research",
+    "Science: Academic"
+   ]
+  },
+  {
+   "name": "Historical Studies",
+   "desc": "Preservation and interpretation of Terran and colonial history, including pre-Coalition archives and lost-colony research",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "History",
+    "Archaeology",
+    "Research",
+    "Library Search",
+    "Anthropology",
+    "Investigate",
+    "Local Expert",
+    "Language",
+    "Teach",
+    "Expert"
+   ],
+   "adv": [
+    "History",
+    "Archaeology",
+    "Research",
+    "Library Search"
+   ]
+  },
+  {
+   "name": "Political Sciences",
+   "desc": "Analysis of Coalition governance, corporate charters, and colonial policy, often employed by think tanks or government offices.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Legal",
+    "Bureaucracy",
+    "Diplomat",
+    "Research",
+    "Advocate",
+    "Administration",
+    "Local Expert",
+    "Interview",
+    "Credibility",
+    "Liaison"
+   ],
+   "adv": [
+    "Legal",
+    "Bureaucracy",
+    "Diplomat",
+    "Research"
+   ]
+  },
+  {
+   "name": "Xenology",
+   "desc": "Study of alien biology, culture, and artifacts, frequently working alongside Coalition Survey or corporate xenological divisions.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Xenobiology",
+    "Xenobotany",
+    "Xenozoology",
+    "Science: Academic",
+    "Anthropology",
+    "Archaeology",
+    "Research",
+    "Ecology",
+    "Biology",
+    "Toxicology"
+   ],
+   "adv": [
+    "Xenolgiolity",
+    "Xenobotany",
+    "Xenozoology",
+    "Science: Academic"
+   ]
+  },
+  {
+   "name": "Education",
+   "desc": "Instruction and curriculum development at any level, from colonial primary schools to university faculties.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Teach",
+    "Library Search",
+    "Research",
+    "Administration",
+    "Psychology",
+    "Diplomat",
+    "Local Expert",
+    "Credibility",
+    "Expert",
+    "Body Language"
+   ],
+   "adv": [
+    "Teach",
+    "Library Search",
+    "Research",
+    "Administration"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Bureaucracy",
+    "Credibility",
+    "Expert"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle (Ground)",
+    "Computers",
+    "Basic Repair",
+    "First Aid",
+    "Cooking (Home)",
+    "Sewing",
+    "Animal Handling",
+    "Land Navigation",
+    "Swimming",
+    "Hide & Evade"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Language (select)",
+    "Interview",
+    "Investigate",
+    "Diplomat",
+    "Broker",
+    "Accounting",
+    "Advocate",
+    "Stock Market",
+    "Liaison",
+    "Resource"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Research",
+    "Administration",
+    "Bureaucracy",
+    "Science: Advanced",
+    "Mathematics",
+    "Language",
+    "History",
+    "Advocate",
+    "Computer Programming",
+    "Psychology"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  10,
+  10,
+  10,
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -30,
+  -30
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Classified Project",
+   "dm": -30,
+   "diff": "Hard (-30)",
+   "desc": "Black ops research, off-grid and restricted projects, and NDAs."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Relic Excavation",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "You worked at an excavation site, unearthing, cataloging, and analyzing alien relics, technology and ruins."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Outer Rim Field Study",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "You were assigned to a field expedition on the frontier doing environmental surveying, xenological bioform cataloging and data collection."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Core & Hub World University Tenure",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "You held a post at a Core World university. Standard academia, teaching, institutional funding and internal faculty politics."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Corporate R&D Grant",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "You worked under a megacorporation grant doing high-pressure commercial research and product development"
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "Years of work fell apart around your ears, and it went public in an ugly way. Bad data, shortcuts, bad planning, safety margins ignored. All of it led to people getting hurt, the work retracted and a very public, and very ugly legal case. Careers were ruined.",
+    "Demoted 1 Rank. If you were already Rank 1, your contract is terminated, and you Muster Out at Unsatisfied",
+    "+2D10 Stress (Helplessness: Failure to Save)",
+    "+2D10 Heat",
+    "-2D10 Fame",
+    "-2 Findings (minimum 0)",
+    "Gain one Academic Enemy",
+    "Gain one Legal Enemy",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "Overpromising seemed like a good idea at the time - it bought you some much needed time and extra funding, but then underdelivering, well, that didn't go so well.",
+    "You may not roll for Advancement this term",
+    "+1D10 Stress (Attrition: Relentless Pressure to Perform)",
+    "-1 Finding",
+    "Gain one Academic Enemy",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "Sometimes things don't work out. This term the projects continually failed to meet expectations, and the losses stacked up.",
+    "You may not roll for Advancement this term",
+    "+1D6 Stress (Attrition: Relentless Pressure to Perform)",
+    "No progress on your Research Paper"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "The work was routine. The office was routine. The people were routine. The routine was routine.",
+    "You may not roll for Advancement this term",
+    "No progress on your Research Paper"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "This was a good term. Your work was manageable, and the funding was generous (for once), and you actually had time for your own work.",
+    "You may roll for Advancement (Step 6)",
+    "+1 Finding",
+    "Gain one Academic Ally"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "You managed to impress the right people this term, and it paved the way for recognition and further funding.",
+    "Promoted 1 Rank",
+    "+2 Findings",
+    "Gain one Citation of Merit",
+    "+1D10x500cr bonus",
+    "+1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "Unexpectedly, this term was an unparalleled success.",
+    "Promoted 1 Rank",
+    "+3 Findings",
+    "+2D10 Fame",
+    "+1D6 Heat (unwanted corporate interest)",
+    "Gain one Citation of Merit",
+    "Gain one Academic Ally",
+    "+1D10x1000cr bonus",
+    "-1D10 Stress",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "Four years of grant proposals, deadlines and deliverables.",
+ "ranks": [
+  {
+   "auto": "+10 to Credibility",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Research Assistant",
+     "bonus": [
+      "None"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Research Associate",
+     "bonus": [
+      "+5 to Library Search or Research checks made through institutional archives."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Instructor",
+     "bonus": [
+      "+5 Credibility within your field"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Assistant Professor",
+     "bonus": [
+      "+10 Credibility within your field; may requisition Standard Quality field equipment through your institution."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Assoc. Professor",
+     "bonus": [
+      "+10 to Resource checks (institutional access)."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Professor",
+     "bonus": [
+      "+15 Credibility"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Senior Professor",
+     "bonus": [
+      "+15 Resource; gain access to Reliable Quality equipment requisitions."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Distinguished Prof.",
+     "bonus": [
+      "+20 Credibility; gain access to restricted or classified archives (GM discretion)."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Dean",
+     "bonus": [
+      "+20 Resource; gain access to High-End Quality equipment requisitions; institutional hiring authority."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Laureate / Emeritus",
+     "bonus": [
+      "+25 Credibility and Resource; your name alone opens doors across the Terran Environs"
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "A box of your notes and personal effects, missing a few things.",
+   "cash": "1D10x10cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Universal Data Jack (Standard, Used). Institutional surplus.",
+   "cash": "1D10x25cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Investigation Kit (Standard, Good).",
+   "cash": "1D10x50cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Academic / Corporate Handheld (Standard, Used). Has preloaded ringtones that are seemingly impossible to remove or reset.",
+   "cash": "1D6x100cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "A field kit; player's choice of Exploration Kit or Field Specimen Container (Standard, New).",
+   "cash": "1D10x100cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Physical Flash Drive / Local Encrypted Storage (Standard, New), loaded with your own accumulated notes and data.",
+   "cash": "1D6x250cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "A letter of recommendation with real weight behind it, usable once as a +15 DM to your Recruitment roll in another Career of your choice.",
+   "cash": "1D10x250cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "An analyzer; player's choice of Ore & Compound Analyzer or Bioresponse Analyzer (Reliable (Expeditionary), New).",
+   "cash": "1D10x400cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "+1D10 to Social Background.\nA standing invitation to return as a guest lecturer (operates as +1D10 Fame when used), and one Academic Ally.",
+   "cash": "1D6x700cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "A career achievement prize, presented at a formal ceremony and entered in the institution's permanent archive.\n+1D10 to Social Background.\n+1D6 Fame\n+10 Credibility",
+   "cash": "1D10x750cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Computer (Elite, Mint); a custom-fitted research workstation, biometric-locked and chipped to you, presented by your institution.\n+2D10 to Social Background.\n+1D10 Fame\n+2D10 Credibility",
+   "cash": "1D10x1000cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Endowment Gift: Academic / Corporate Handheld (Hi-Tech, Mint) and Exploration Kit (High-End, Mint), presented at a formal institutional ceremony, plus a permanent standing reference\n+2D10 Social Background\n+2D10 Fame\n2D10 Credibility",
+   "cash": "2D10x1000cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "QUALITY: Standard",
+   "price": "300cr",
+   "mass": "0.02kg",
+   "size": "Tiny",
+   "uses": "N/A (passive storage; no Condition Check from normal use)",
+   "avail": "Common",
+   "desc": "A small, air-gapped solid-state storage module for keeping research data, records, or sensitive files off any networked system - standard-issue for academics who don't trust a server, an AI, or an open network with their work.",
+   "mech": "Functions as secure, non-networked data storage, immune to remote Computer Hacking (physical access to the drive itself is required to compromise it). Holds the equivalent of a Server's Data rating at Standard Quality (1d6+4)."
+  }
+ ]
+}

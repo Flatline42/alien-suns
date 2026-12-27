@@ -1,0 +1,42 @@
+[
+ {
+  "lo": 1,
+  "hi": 2,
+  "c": [
+   "Collapse",
+   "You lose consciousness for 1D10 minutes, and can not be roused."
+  ]
+ },
+ {
+  "lo": 3,
+  "hi": 4,
+  "c": [
+   "Fugue",
+   "You act without knowing it for 1D10 hours. The GM decides what you did. You remember none of it."
+  ]
+ },
+ {
+  "lo": 5,
+  "hi": 6,
+  "c": [
+   "Rampage",
+   "You attack whoever is nearest, and keep attacking, until you are restrained or 1D10 rounds have passed."
+  ]
+ },
+ {
+  "lo": 7,
+  "hi": 8,
+  "c": [
+   "Flight",
+   "You run until you can not run any further, leaving behind anything that slows you down."
+  ]
+ },
+ {
+  "lo": 9,
+  "hi": 10,
+  "c": [
+   "Shutdown",
+   "You are awake and unresponsive for 1D10 hours. You can be led, and nothing else."
+  ]
+ }
+]

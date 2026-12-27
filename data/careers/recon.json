@@ -1,0 +1,872 @@
+{
+ "id": "recon",
+ "name": "Coalition RECON",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [
+  "the Cash column of the Mustering Out table is empty"
+ ],
+ "intro": [
+  "First in, last out. Coalition RECON performs a multi-faceted role within Coalition defense and expansion. Diving deep into the uncharted wilds beyond the Rim. RECON explores strange new worlds, charting new resources, alien relics, documenting new species, and cataloguing potential new colonial worlds, while also providing black-ops style strikes within and without the Terran Environs. RECON requires the best of the best."
+ ],
+ "recruit": {
+  "text": [
+   "RECON does not recruit. It runs Selection, and most who attempt it do not pass.",
+   "Roll [STAMINA] with a [Hard -30] DM, then roll [CONVICTION] with a [Hard -30] DM.",
+   "Both rolls must succeed.",
+   "+5 to both rolls for each term already served in the Coalition Navy, Coalition Marines, Coalition Peacekeepers or Coalition Intelligence, to a maximum of +20.",
+   "+5 to both rolls for each Combat Action Citation or Sealed Commendation held.",
+   "Success = Selected.",
+   "Failure = Attempt a different Career / Draft / Drifter. A character who came from another Coalition service may return to it at their previous Rank. Selection may be attempted again after one further term served elsewhere."
+  ],
+  "options": [
+   {
+    "all": [
+     {
+      "a": [
+       "Stamina"
+      ],
+      "dm": -30
+     },
+     {
+      "a": [
+       "Conviction"
+      ],
+      "dm": -30
+     }
+    ],
+    "label": "Roll [STAMINA] with a [Hard -30] DM, then roll [CONVICTION] with a [Hard -30] DM."
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "RECON operators are hardened against all Alien Triggers. Meeting something nobody has a name for is the job they were selected to do. You still automatically take the minimum damage.\nRECON are also hardened against choice of 1 from each Major Stressors. Choose one from each:\nViolence\nHelplessness\nIsolation\nAttrition\nRECON are still susceptible to any Stressor they are not trained for, and still take the minimum Stress damage for those that they are.",
+ "hardened": "",
+ "gear": {
+  "quality": "Reliable (Military) Quality, New Condition",
+  "items": [
+   "RECON Field Suit",
+   "Mitsuomaryam 14mm Gauss Carbine",
+   "Sora 9mm Pistol",
+   "Combat Knife",
+   "Secure Comms Handheld",
+   "Survival Kit (Reliable (Expeditionary)), for an environment of your choice",
+   "Trauma Foam Cannister"
+  ],
+  "auto": [
+   "+10 to STR",
+   "+10 to STA",
+   "+10 to Conviction",
+   "CQFT (Close Quarters Firearms Training)",
+   "Zero G Combat",
+   "Recon"
+  ],
+  "outfits": [
+   {
+    "name": "RECON Field Suit",
+    "quality": "",
+    "stat": {
+     "class": "5",
+     "hd": "18",
+     "ch": "20",
+     "ab": "20",
+     "arms": "18",
+     "legs": "18",
+     "thrm": "55",
+     "corr": "35",
+     "rads": "45",
+     "wt": "6",
+     "blk": "4",
+     "pwr": "24",
+     "air": "16"
+    }
+   }
+  ]
+ },
+ "assign": [
+  {
+   "name": "Commando",
+   "desc": "Enters and takes the target: raids, seizures and hostage recoveries on stations, ships and installations, at close range. Breaching Kit; Tactical Comms Kit",
+   "lo": 1,
+   "hi": 1,
+   "group": "Internal Operations",
+   "skills": [
+    "CQFT",
+    "Breaching Ops",
+    "Combat Tactics",
+    "Infiltration",
+    "PMFT",
+    "Hand to Hand",
+    "Combat Awareness",
+    "Zero G Combat",
+    "Knife Fighting",
+    "Stealth"
+   ],
+   "adv": [
+    "CQFT",
+    "Breaching Ops",
+    "Combat Tactics",
+    "Infiltration"
+   ]
+  },
+  {
+   "name": "Sniper",
+   "desc": "Kills a named person at long range, or covers the team from a hide while it works, and leaves nothing to say who fired. Vickers Transtellar 15mm Sniper Rifle; Target Designator & Optics Package",
+   "lo": 2,
+   "hi": 2,
+   "group": "Internal Operations",
+   "skills": [
+    "MFT",
+    "Stealth",
+    "Hide & Evade",
+    "Recon",
+    "Shadow & Track",
+    "Land Navigation",
+    "Detect Ambush",
+    "Sensors",
+    "Combat Awareness",
+    "Climbing"
+   ],
+   "adv": [
+    "MFT",
+    "Stealth",
+    "Hide & Evade",
+    "Recon"
+   ]
+  },
+  {
+   "name": "Operative",
+   "desc": "Lives inside an organization or a settlement under a false identity, sometimes for years, to put the team on target or to do the job alone. Counter Security Kit; Disguise Kit; Cover Identity (Standard)",
+   "lo": 3,
+   "hi": 3,
+   "group": "Internal Operations",
+   "skills": [
+    "Infiltration",
+    "Disguise",
+    "Forgery",
+    "Electronic Security",
+    "Interrogation",
+    "Streetwise",
+    "Body Language",
+    "Use Poison",
+    "Language (Select)",
+    "Knife Fighting"
+   ],
+   "gear": [
+    "Breaching Kit",
+    "Demolition Kit"
+   ],
+   "adv": [
+    "Infiltration",
+    "Disguise",
+    "Forgery",
+    "Electronic Sec."
+   ]
+  },
+  {
+   "name": "Sherpa",
+   "desc": "First onto an uncharted world. Charts terrain, resources, atmosphere and biosphere, marks the landing zones and routes for whoever follows, and judges whether a colony could live there. Exploration Kit; Ore & Compound Analyzer; Locator Beacon",
+   "lo": 4,
+   "hi": 4,
+   "group": "External Operations",
+   "skills": [
+    "Land Navigation",
+    "Cartography",
+    "Sensors",
+    "Geology",
+    "Local Expert",
+    "Ecology",
+    "Parachuting",
+    "Comms",
+    "Climbing",
+    "[Survival]"
+   ],
+   "adv": [
+    "Land Navigation",
+    "Cargography",
+    "Sensors",
+    "Geology"
+   ]
+  },
+  {
+   "name": "Ranger",
+   "desc": "Lives on uncharted or hostile ground for weeks or months, out of contact, watching whatever lives there without being seen. Recon Drone; Motion Tracker",
+   "lo": 5,
+   "hi": 5,
+   "group": "External Operations",
+   "skills": [
+    "Recon",
+    "Stealth",
+    "Hide & Evade",
+    "Tracking",
+    "[Survival]",
+    "Foraging",
+    "Hunting",
+    "Xenozoology",
+    "Vacc Suit",
+    "Detect Ambush"
+   ],
+   "adv": [
+    "Recon",
+    "Stealth",
+    "Hide & Evade",
+    "Tracking"
+   ]
+  },
+  {
+   "name": "Xenologist",
+   "desc": "Locates, assesses and secures non-human relics, ruins and organisms, and decides what can safely be moved. Investigation Kit; Field Specimen Container; Field Toxicology Analyzer",
+   "lo": 6,
+   "hi": 6,
+   "group": "External Operations",
+   "skills": [
+    "Archaeology",
+    "Xenobiology",
+    "Investigate",
+    "Science: Academic",
+    "Anthropology",
+    "Detect Traps",
+    "Research",
+    "Toxicology",
+    "Xenobotany",
+    "Enviro Suit"
+   ],
+   "adv": [
+    "Archealogy",
+    "Xenobiology",
+    "Investigate",
+    "Science: Academic"
+   ]
+  },
+  {
+   "name": "Medic",
+   "desc": "Keeps a team alive far from help, treats injuries no manual covers, and decides who can be moved and who can not. Trauma Kit; Med-Stasis Bag",
+   "lo": 7,
+   "hi": 7,
+   "group": "Joint Operations",
+   "skills": [
+    "Trauma Response",
+    "Surgery",
+    "Diagnose",
+    "Phamra.",
+    "Toxicology",
+    "Cryogenics",
+    "Trauma Tech",
+    "Xenobiology",
+    "MedTech",
+    "CQFT"
+   ],
+   "gear": [
+    "Trauma Kit",
+    "Med-Stasis Bag"
+   ],
+   "adv": [
+    "Trauma Response",
+    "Surgery",
+    "Diagnose",
+    "Pharmaceuticals"
+   ]
+  },
+  {
+   "name": "Pilot",
+   "desc": "Flies insertions and extractions into denied space, hostile atmospheres and unknown gravity wells, under fire and without being tracked. Pressurized Flight Suit",
+   "lo": 8,
+   "hi": 8,
+   "group": "Joint Operations",
+   "skills": [
+    "Small Craft Pilot",
+    "Pilot (Small Craft)",
+    "Navigation",
+    "Astrogation",
+    "VTOL",
+    "Sensors",
+    "Gunnery",
+    "Zero G Adaptation",
+    "Engineer",
+    "Comms"
+   ],
+   "gear": [
+    "Pressurized Flight Suit"
+   ],
+   "adv": [
+    "Small Craft Pilot",
+    "Pilot (Small)",
+    "Navigation",
+    "Astrogation"
+   ]
+  },
+  {
+   "name": "Demolitions",
+   "desc": "Breaches, destroys and denies: bulkheads, black sites, landing fields, and anything the Coalition does not want left behind. Demolition Kit; Breaching Torch",
+   "lo": 9,
+   "hi": 9,
+   "group": "Joint Operations",
+   "skills": [
+    "Demolitions",
+    "Breaching Ops",
+    "Electronics",
+    "Detect Traps",
+    "Mechanical",
+    "Chemistry",
+    "Combat Tactics",
+    "HWFT",
+    "Zero G Combat",
+    "Engineer"
+   ],
+   "adv": [
+    "Demolitions",
+    "Breaching Ops",
+    "Electronics",
+    "Detect Traps"
+   ]
+  },
+  {
+   "name": "Containment",
+   "desc": "Isolates and destroys what has got loose: an AGI that has stopped taking instruction, an organism, a contaminant. Goes in first and leaves last. Computer; AGI Behavioral Reader; Universal Data Jack",
+   "lo": 10,
+   "hi": 10,
+   "group": "Joint Operations",
+   "skills": [
+    "Enviro Suit",
+    "AI Hacking",
+    "Xenobiology",
+    "Toxicology",
+    "AI Training",
+    "Computer Hacking",
+    "Interface",
+    "Sensors",
+    "Combat Tactics",
+    "CQFT"
+   ],
+   "adv": [
+    "Enviro Suit",
+    "AI Hacking",
+    "Xenobiology",
+    "Toxicology"
+   ]
+  }
+ ],
+ "assignNote": [
+  "RECON is divided into three Groups. Your Group decides which Contract Deployments you are sent on (Step 5) and how often your team takes casualties.",
+  "Internal Operations work inside the Terran Environs: covert strikes, terminations and infiltration, against targets the Coalition will not admit to attacking."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "+10 STA",
+    "+10 STR",
+    "+10 AGIL"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vacc Suit",
+    "Zero G Adaptation",
+    "First Aid",
+    "Swimming",
+    "Free Diving",
+    "Climbing",
+    "Parkour",
+    "Basic Repair",
+    "Land Navigation",
+    "Hand to Hand"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Street Fighting",
+    "Stealth",
+    "Hide & Evade",
+    "Resist Torture / Drugs",
+    "Body Language",
+    "Language (Select)",
+    "Urban Survival",
+    "Pick Lock",
+    "Improvised Weapons",
+    "Char. Leadership"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Combat Leadership",
+    "Combat Tactics",
+    "Language (Select)",
+    "Xenobiology",
+    "Anthropology",
+    "Astrogation",
+    "Computer Hacking",
+    "Engineer",
+    "Diplomat",
+    "Surgery"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  10,
+  10,
+  10,
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -30,
+  -30
+ ],
+ "issued": true,
+ "deploy": [],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "The operation suffered a complete and irreversible breakdown from the moment of insertion. Initial intelligence was fundamentally compromised, deployment parameters were demonstrably unsound, and subsequent command decisions compounded an already untenable situation.",
+    "• Demoted 1 Rank (minimum Rank 1)",
+    "• Roll twice on the Injuries Tables (+2 on each Severity roll). Purple Heart, if this was a combat operation.",
+    "• +4D10 Stress (Helplessness: Failure to Save)",
+    "• +4D10 Stress (Helplessness: Abandonment)",
+    "• Gain a Condition (Serious form)",
+    "• +2D10 Heat",
+    "• +2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "The operation experienced significant deviations from its intended parameters, resulting in a substantial degradation of mission effectiveness, compromised operational security, and an unacceptable level of personnel exposure.",
+    "You may not roll for Advancement this term",
+    "Roll once on the Injuries Tables. Purple Heart, if the injury came from combat.",
+    "+4D10 Stress (Violence: Inflicting Harm)",
+    "Gain a Condition (Minor form)",
+    "+1D10 Heat",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "The operation was aborted prior to execution following significant changes to mission parameters.",
+    "You may not roll for Advancement this term",
+    "+3D10 Stress (Attrition: Relentless Pressure to Perform)"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "The operation proceeded largely as expected. Minor complications arose but were resolved without significant disruption.",
+    "You may not roll for Advancement this term",
+    "+2D10 Stress (Isolation: Radio Silence)",
+    "+1D10x300cr hazard pay"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "The operation was executed successfully, with all primary objectives achieved within the established operational parameters. Intelligence proved reliable, coordination remained effective, and personnel demonstrated sound judgment throughout. All team members returned safely.",
+    "You may roll for Advancement (Step 6)",
+    "+10 to one skill on your Assignment Skill Table",
+    "+1D10x500cr hazard pay"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "The operation achieved all primary and secondary objectives, significantly exceeding initial expectations. Execution was exceptional, with negligible losses, no significant compromises, and all personnel returning intact.Formal commendations strongly recommended.",
+    "Promoted 1 Rank",
+    "Gain one Blank Bar",
+    "+1D10x1000cr hazard pay",
+    "Gain one RECON Ally or one Coalition Intelligence Ally",
+    "+1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "The operation delivered results far beyond anything anticipated during planning. All objectives were achieved, multiple unforeseen strategic opportunities exploited, and enemy capabilities substantially degraded beyond the intended scope of engagement. Personnel performance was exemplary, casualties negligible, and operational security maintained throughout. The outcome has materially altered the strategic situation in the Coalition's favor.",
+    "Promoted 1 Rank",
+    "Gain one Blank Bar",
+    "Gain one Finder's Share (Minor)",
+    "+1D10x1000cr bonus",
+    "-1D10 Stress",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "deployGroups": {
+  "Internal Operations": [
+   {
+    "lo": 1,
+    "hi": 1,
+    "name": "Deep Cover",
+    "dm": -50,
+    "diff": "Hopeless (-50)",
+    "desc": "Your term is spent in deep cover using an identity that took you a year to build, reporting to a handler you've never met."
+   },
+   {
+    "lo": 2,
+    "hi": 3,
+    "name": "Termination",
+    "dm": -40,
+    "diff": "Impossible (-40)",
+    "desc": "Coalition Intelligence named a target. Your objective was to terminate it."
+   },
+   {
+    "lo": 4,
+    "hi": 7,
+    "name": "Cover Strike",
+    "dm": -30,
+    "diff": "Hard (-30)",
+    "desc": ""
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "name": "Standby Rotation",
+    "dm": -20,
+    "diff": "Challenging (-20)",
+    "desc": "Stand by. You're packed and ready to deploy at a moment's notice. Stand by."
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "name": "Selection Cadre",
+    "dm": -10,
+    "diff": "Difficult (-10)",
+    "desc": "You were rotated out of the field to run Selection. You put recruits through their absolute worst weeks of their lives, crushing dreams and souls alike. Good times."
+   }
+  ],
+  "External Operations": [
+   {
+    "lo": 1,
+    "hi": 1,
+    "name": "Beyond the Rim",
+    "dm": -50,
+    "diff": "Hopeless (-50)",
+    "desc": "Second star to the right, straight on until morning … here be dragons. Beyond the rim, the humanity's farthest frontier. You are one of the few who have left a footprint on a world no one has ever seen. Issued the RECON Beyond the Rim Deployment Leather Jacket. Receive 1 Mission patch for each deployment Beyond the Rim."
+   },
+   {
+    "lo": 2,
+    "hi": 3,
+    "name": "Relic Recovery",
+    "dm": -40,
+    "diff": "Impossible (-40)",
+    "desc": "What they found was [CLASSIFIED]. What happened after that was [CLASSIFIED]. Your unit was sent to [CLASSIFIED] to clean up the [CLASSIFIED]."
+   },
+   {
+    "lo": 4,
+    "hi": 7,
+    "name": "Contact Watch",
+    "dm": -30,
+    "diff": "Hard (-30)",
+    "desc": "The term was spent in concealment, watching something non-human someplace humanity was never meant to tread."
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "name": "Standby Rotation",
+    "dm": -20,
+    "diff": "Challenging (-20)",
+    "desc": "Stand by. You're packed and ready to deploy at a moment's notice. Stand by."
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "name": "Selection Cadre",
+    "dm": -10,
+    "diff": "Difficult (-10)",
+    "desc": "You were rotated out of the field to run Selection. You put recruits through their absolute worst weeks of their lives, crushing dreams and souls alike. Good times."
+   }
+  ],
+  "Joint Operations": [
+   {
+    "lo": 1,
+    "hi": 1,
+    "name": "Incursion Response",
+    "dm": -50,
+    "diff": "Hopeless (-50)",
+    "desc": "A colony went dark. You were sent in before the Marines to determine why."
+   },
+   {
+    "lo": 2,
+    "hi": 3,
+    "name": "AGI Containment",
+    "dm": -40,
+    "diff": "mpossible (-40)",
+    "desc": "AGIs are orders of magnitude smarter, and meaner, than an AI. Keeping an AGI caged in a box monitoring port traffic and colonial life support is like keeping an apex predator in a cage watching prey just out of reach. Sooner or later, something is bound to go wrong."
+   },
+   {
+    "lo": 4,
+    "hi": 7,
+    "name": "Quarantine",
+    "dm": -30,
+    "diff": "Hard (-30)",
+    "desc": "It. Got. Out. Your unit is deployed to put it back in."
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "ref": "internal"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "ref": "External"
+   }
+  ]
+ },
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "+10 to Credibility",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Recruit",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Ensign",
+     "bonus": [
+      "+5 to any single Assignment Skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Lt. Junior Grade",
+     "bonus": [
+      "+5 to assigned FT skill or Recon."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Lieutenant",
+     "bonus": [
+      "+1D6 to Composure."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Lieutenant Commander",
+     "bonus": [
+      "+10 to your Assignment's Primary Skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Commander",
+     "bonus": [
+      "+10 to Combat Leadership."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Captain",
+     "bonus": [
+      "+15 to Credibility (+20 when dealing with military branches)."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Rear Admiral",
+     "bonus": [
+      "+15 to Resource.",
+      "Access to classified RECON records (at GM's Discretion)."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Vice Admiral",
+     "bonus": [
+      "+20 to Credibility and Resource."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Admiral",
+     "bonus": [
+      "+25 to Credibility and Resource.",
+      "Operational Immunity (may not be arrested or held by colonial law enforcement)."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Combat Knife │ Reliable (Military) │ Good",
+   "cash": ""
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Trauma Kit │ Reliable (Military) │ Used │ 1D6 uses remaining",
+   "cash": ""
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Tactical Recon Vest │ Reliable (Military) │ Used",
+   "cash": ""
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Sora 9mm Pistol │ Reliable (Military) │ New",
+   "cash": ""
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "Motion Tracker │ Reliable (Military) │ New",
+   "cash": ""
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "One RECON Contact. A former teammate who may be called upon once per month for information or a minor favor.",
+   "cash": ""
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "+1D10 Agility or Stamina (Player's Choice)",
+   "cash": ""
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Recon Drone │ Reliable (Military) │ New",
+   "cash": ""
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "Cover Identity │ Standard",
+   "cash": ""
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Blank Bar",
+   "cash": ""
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Finder's Share │ Minor",
+   "cash": ""
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Endowment: RECON Field Suit │ Hi-Tech │ Mint │ Keys intact. Mitsuomaryam 14mm Gauss Carbine │ Elite │ Mint.\nFinder's Share │ Major.\nOne Blank Bar.\n+2D10 Social Background.",
+   "cash": ""
+  }
+ ],
+ "cards": [
+  {
+   "name": "BLANK BAR",
+   "price": "",
+   "mass": "0.kg",
+   "size": "Entry",
+   "uses": "N/A",
+   "avail": "Issued only",
+   "desc": "A plain black service bar with no device or text. Given for an operation that has no public record.",
+   "mech": "+10 to Credibility with RECON, Coalition Intelligence and senior military officers who are cleared to know what it is. Cumulative to a maximum of +30. No effect on anyone else."
+  },
+  {
+   "name": "FINDER'S SHARE",
+   "price": "",
+   "mass": "0kg",
+   "size": "Entry",
+   "uses": "Permanent",
+   "avail": "Issued Only",
+   "desc": "Minor\t\t\t\t\t\t\t\t\t\t\t10,000cr\nMajor\t\t\t\t\t\t\t\t\t\t\t50,000cr\nA registered share in the development rights of a world, resource or site that the holder's team charted. It is entered under a holding name so that the survey itself stays classified.",
+   "mech": "Pays a dividend once per game year. Minor: 1D10x100cr | Major: 1D10x500cr."
+  },
+  {
+   "name": "RESERVE RECALL",
+   "price": "",
+   "mass": "0",
+   "size": "Entry",
+   "uses": "1",
+   "avail": "Former RECON",
+   "desc": "All former RECON remain on an active recall list for 10 years post service.",
+   "mech": "If triggered, reactivation is involuntary for a single operation. Accepting pays 1D10x1000cr, adds one RECON contact, and is resolved per a normal RECON term.\nRefusal adds +3D10 Heat, and removes any and all RECON Post Service benefits, including any Contacts and Allies."
+  }
+ ]
+}

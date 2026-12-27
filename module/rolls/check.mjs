@@ -1,5 +1,5 @@
 import {ATTRIBUTES, SKILL_MAX, SPEND_MAX_PER_ROLL} from "../config/rules.mjs";
-import {difficultyMod, resolveRoll, targetNumber} from "./engine.mjs";
+import {clampSpend, difficultyMod, resolveRoll, spendableAttributes, targetNumber} from "./engine.mjs";
 import {promptRollDialog} from "./roll-dialog.mjs";
 import {postRollCard} from "./roll-card.mjs";
 
@@ -9,8 +9,8 @@ import {postRollCard} from "./roll-card.mjs";
  * @param {Actor} actor
  * @param {object} options
  * @param {string} [options.attributeKey]  Attribute check.
- * @param {Item} [options.skill]           Skill check. The skill's linked attribute supplies the DM and is the
- *                                         attribute that can be spent.
+ * @param {Item} [options.skill]           Skill check. The skill's linked attribute supplies the DM. Points can be
+ *                                         spent from that attribute, Intuition, and (Social skills) Conviction.
  */
 export async function performCheck(actor, {attributeKey, skill} = {}) {
   const isSkill = !!skill;
@@ -21,22 +21,31 @@ export async function performCheck(actor, {attributeKey, skill} = {}) {
   const base = isSkill ? skill.system.level : attr.active;
   const label = isSkill ? skill.name : game.i18n.localize(`ALIENSUN.Attribute.${key}`);
 
+  // Attributes the player may spend points from on this roll (skill rolls only).
+  const spendable = !isSkill ? [] : spendableAttributes(key, skill.system.category === "social").map(k => {
+    const a = actor.system.attributes[k];
+    return {key: k, abbr: ATTRIBUTES[k].abbr, name: game.i18n.localize(`ALIENSUN.Attribute.${k}`), active: a.active, dm: a.dm};
+  });
+
   const choice = await promptRollDialog({
     actor, label, attributeKey: key, attributeAbbr: ATTRIBUTES[key].abbr, base, dm: attr.dm, pain: actor.pain,
-    isSkill, attributeActive: attr.active, spendMax: isSkill ? Math.min(SPEND_MAX_PER_ROLL, attr.active) : 0,
+    isSkill, attributeActive: attr.active, spendable, spendMax: isSkill ? SPEND_MAX_PER_ROLL : 0,
     stressDice: tier.dice, stressBreakMin: tier.breakMin, stressFails: tier.failsOnBreak,
     stressTierLabel: game.i18n.localize(`ALIENSUN.StressTier.${tier.key}`)
   });
   if ( !choice ) return null;
 
-  const spend = isSkill ? choice.spend : 0;
+  // Points per attribute, clamped to what each attribute has left and to the limit for the roll.
+  const spentPoints = clampSpend(choice.spend, Object.fromEntries(spendable.map(s => [s.key, s.active])));
+  const spend = Object.values(spentPoints).reduce((a, b) => a + b, 0);
   const target = targetNumber({
     mode: choice.mode, base, dm: attr.dm, difficulty: difficultyMod(choice.difficulty), opposing: choice.opposing,
     modifiers: choice.modifiers, spend, pain: actor.pain
   });
 
-  // The Hail Mary points come off the attribute before the roll and stay depleted whatever the result.
-  if ( spend ) await actor.spendAttribute(key, spend);
+  // The points come off the attributes before the roll and stay depleted whatever the result.
+  const spentList = spendable.filter(s => spentPoints[s.key]).map(s => ({abbr: s.abbr, points: spentPoints[s.key], before: s.active}));
+  if ( spend ) await actor.spendAttributes(spentPoints);
 
   // Stress dice are D10s subtracted from the D100: "1d100 - 2d10". The natural result is the D100 alone.
   const roll = new Roll(tier.dice ? `1d100 - ${tier.dice}d10` : "1d100");
@@ -50,8 +59,7 @@ export async function performCheck(actor, {attributeKey, skill} = {}) {
   if ( marked ) await skill.update({"system.marked": true});
 
   await postRollCard({
-    actor, roll, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty,
-    attributeBefore: attr.active, marked
+    actor, roll, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty, spentList, marked
   });
   return {roll, result, target};
 }

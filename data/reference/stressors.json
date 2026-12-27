@@ -1,0 +1,254 @@
+[
+ {
+  "g": "Violence",
+  "n": "Fighting / Brawling",
+  "d": "An unarmed or hand to hand fight or brawl, such as a bar fight, gang fight, etc. where hands or melee weapons are used instead of firearms.",
+  "ok": "0",
+  "fail": "1D6"
+ },
+ {
+  "g": "Violence",
+  "n": "Combat",
+  "d": "Being in a firefight of any sort; being shot at, having to take cover, or running from a shooter.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Violence",
+  "n": "Space Combat",
+  "d": "Being aboard a ship under fire, where the outcome is decided by people and systems you can not see.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Violence",
+  "n": "Witnessing Death",
+  "d": "Seeing someone die, or finding a dead body, like a crewmate killed in a firefight, finding bodies on a derelict.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Violence",
+  "n": "Gore",
+  "d": "Seeing severe injury, open wounds or human remains at close hand, without the death itself being witnessed.",
+  "ok": "0",
+  "fail": "1D6"
+ },
+ {
+  "g": "Violence",
+  "n": "Inflicting Harm",
+  "d": "Killing or maiming by your own hand. Compounded if the target was defenseless. Shooting someone who's surrendering, venting a compartment with people still inside.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Violence",
+  "n": "Bodily Trauma",
+  "d": "Your own body is injured, broken, or changed by injury, like losing a limb, decompression injuries, radiological injuries.",
+  "ok": "1D4",
+  "fail": "2D10"
+ },
+ {
+  "g": "Violence",
+  "n": "Close Call",
+  "d": "Nearly dying, even if you survive unscathed, like a suit breach sealed with seconds to spare, a round through your armor that missed vitals.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Violence",
+  "n": "Mass Death",
+  "d": "Death on a scale too large to take in, such as a habitat breach, an orbital strike, a debris field full of bodies.",
+  "ok": "1D10",
+  "fail": "3D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Entrapment",
+  "d": "Physical confinement with no way out, such as being sealed in a flooded or depressurized compartment, or waking to a jammed cryopod door.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Loss of Autonomy",
+  "d": "Someone or something else is controlling you; you've been captured, in restraints, have been drugged, an AI has locked you out, or a corporate override on your armor.",
+  "ok": "1D4",
+  "fail": "2D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Overruled",
+  "d": "A decision you were responsible for is reversed or taken over by a higher authority, and you can not contest it.",
+  "ok": "0",
+  "fail": "1D6"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Failure to Save",
+  "d": "Someone suffers or dies, and you were not able to prevent it, such as watching a crewmate drift out of reach, a med-bay that lacks the right drugs.",
+  "ok": "1D4",
+  "fail": "2D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Abandonment",
+  "d": "Being left behind or cut off. Comms silence, a ship leaving without you, your distress call not being answered.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Betrayal",
+  "d": "Someone you trusted turns on you for their own gain, such as selling you out, exposing a secret, or leaving you to take the blame.",
+  "ok": "1D4",
+  "fail": "2D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Isolation",
+  "d": "Being kept from the people who would help: held apart, shut out, or deliberately cut off by someone else.",
+  "ok": "0",
+  "fail": "1D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "The Final Calculus",
+  "d": "Doom you can see coming; the fuel won't get you home, life support will run out before rescue arrives.",
+  "ok": "1D4",
+  "fail": "3D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Loss of a Companion",
+  "d": "A Companion dies, or the relationship is otherwise broken from a disagreement or estrangement.",
+  "ok": "1D10",
+  "fail": "3D10"
+ },
+ {
+  "g": "Helplessness",
+  "n": "Finding the Body of a Companion",
+  "d": "Finding the remains of a Companion or loved one.",
+  "ok": "1D10",
+  "fail": "3D10"
+ },
+ {
+  "g": "Isolation",
+  "n": "The Long Transit",
+  "d": "Spending more than two weeks awake during a long voyage instead of Cryo.",
+  "ok": "0",
+  "fail": "1D10"
+ },
+ {
+  "g": "Isolation",
+  "n": "Sensory Deprivation",
+  "d": "Being deprived of sensory input with no outside reference.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Isolation",
+  "n": "Castaway",
+  "d": "Surviving an orbital catastrophe and left to drift, or landing on an isolated location and left to your devices with nothing more than a soccer ball for company.",
+  "ok": "1D4",
+  "fail": "2D10"
+ },
+ {
+  "g": "Isolation",
+  "n": "Solo EVA",
+  "d": "A brief moment of insignificance amongst the background of space.",
+  "ok": "0",
+  "fail": "1D6"
+ },
+ {
+  "g": "Isolation",
+  "n": "Radio Silence",
+  "d": "Dead air. There's no one out there. You are the only person within radio contact in the hemisphere, on the world, in the entire star system.",
+  "ok": "0",
+  "fail": "1D10"
+ },
+ {
+  "g": "Attrition",
+  "n": "Sleep Deprivation",
+  "d": "Going more than 24 hours without sleep.",
+  "ok": "0",
+  "fail": "1D10"
+ },
+ {
+  "g": "Attrition",
+  "n": "High-G Burn",
+  "d": "Spending more than the recommended time at high G.",
+  "ok": "0",
+  "fail": "1D6"
+ },
+ {
+  "g": "Attrition",
+  "n": "Cryo-Transit Sickness",
+  "d": "Awaking ill from Cryo-Transit. Typically from an unusually long sleep.",
+  "ok": "0",
+  "fail": "1D6"
+ },
+ {
+  "g": "Attrition",
+  "n": "Starvation & Rationing",
+  "d": "Going without or very limited food and water for several days or more.",
+  "ok": "0",
+  "fail": "1D10"
+ },
+ {
+  "g": "Attrition",
+  "n": "Relentless Pressure to Perform",
+  "d": "Combat operations, high intensity deadlines, extreme expectations from superiors.",
+  "ok": "0",
+  "fail": "1D10"
+ },
+ {
+  "g": "Attrition",
+  "n": "Contempt",
+  "d": "Sustained verbal abuse, humiliation, or being treated as less than a person by those you are required to serve or obey.",
+  "ok": "0",
+  "fail": "1D6"
+ },
+ {
+  "g": "Alien",
+  "n": "Contact",
+  "d": "First contact with an unknown species, regardless of whether or not it is intelligent.",
+  "ok": "1D4",
+  "fail": "2D10"
+ },
+ {
+  "g": "Alien",
+  "n": "Witnessing Alien Activity",
+  "d": "Observing alien activity, usually - but not always - from an intelligent species doing whatever it is that they do.",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Alien",
+  "n": "Incomprehension",
+  "d": "Alien tech that is beyond your understanding, operates strangely, breaks the laws of physics, or otherwise just works in ways that to your logic, shouldn't. Magnets! How do they work?!?",
+  "ok": "0",
+  "fail": "2D10"
+ },
+ {
+  "g": "Alien",
+  "n": "Violation of Self",
+  "d": "Serious infection, or alien influence on or inside your body or mind. Parasitism, infection, alien tissue growth in a wound, intrusive thoughts that don't feel like yours.",
+  "ok": "1D10",
+  "fail": "3D10"
+ },
+ {
+  "g": "Alien",
+  "n": "Uncanny Valley",
+  "d": "Something that should be familiar is absolutely not. It looks like it should be, but just is wrong on a primal level that you can not quite put your finger on. Something that is expected to look or act one way doesn't.",
+  "ok": "0",
+  "fail": "1D10"
+ },
+ {
+  "g": "Alien",
+  "n": "Insignificance",
+  "d": "The overwhelming realization that you do not matter. Viewing space for too long out of an observation dome, alien ruins that predate humanity, an alien species that doesn't even register humanity's existence.",
+  "ok": "0",
+  "fail": "2D10"
+ }
+]

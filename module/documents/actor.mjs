@@ -2,6 +2,7 @@ import {STARTER_SKILLS} from "../config/rules.mjs";
 import {performCheck} from "../rolls/check.mjs";
 import {rollAdvancement, rollRecovery} from "../rolls/advancement.mjs";
 import {STORED_ATTRIBUTES} from "../config/rules.mjs";
+import {applyStress} from "../rolls/engine.mjs";
 
 /** The Alien Suns Actor document. */
 export default class AlienSunActor extends Actor {
@@ -52,24 +53,25 @@ export default class AlienSunActor extends Actor {
   }
 
   /**
-   * Add (or, with a negative number, remove) stress. Stress cannot go below zero.
+   * Add (or, with a negative number, remove) stress. Stress stays between 0 and 100.
    * @param {number} delta
-   * @returns {Promise<number>}  The new stress value.
+   * @returns {Promise<{value: number, breakingPoint: boolean}>}  The new stress value, and whether it just reached 100.
    */
   async applyStress(delta) {
-    const value = Math.max(0, this.system.stress.value + delta);
-    await this.update({"system.stress.value": value});
-    return value;
+    const result = applyStress(this.system.stress.value, delta);
+    await this.update({"system.stress.value": result.value});
+    return result;
   }
 
   /**
-   * Spend points of an attribute as a bonus to a roll. Spent points stay depleted until recovered.
-   * @param {string} key
-   * @param {number} points
+   * Spend points of one or more attributes as a bonus to a roll. Spent points stay depleted until recovered.
+   * @param {Object<string, number>} points  Points to spend per attribute key.
    */
-  async spendAttribute(key, points) {
-    if ( !points ) return;
-    const spent = this.system.attributes[key].spent + points;
-    await this.update({[`system.attributes.${key}.spent`]: spent});
+  async spendAttributes(points) {
+    const update = {};
+    for ( const [key, n] of Object.entries(points) ) {
+      if ( n ) update[`system.attributes.${key}.spent`] = this.system.attributes[key].spent + n;
+    }
+    if ( Object.keys(update).length ) await this.update(update);
   }
 }

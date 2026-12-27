@@ -1,5 +1,5 @@
 import {DEFAULT_DIFFICULTY, DIFFICULTIES} from "../config/rules.mjs";
-import {attributeDM, difficultyMod, parseModifiers, targetNumber} from "./engine.mjs";
+import {attributeDM, clampSpend, difficultyMod, parseModifiers, targetNumber} from "./engine.mjs";
 
 const {DialogV2} = foundry.applications.api;
 const {renderTemplate} = foundry.applications.handlebars;
@@ -10,7 +10,7 @@ const signed = n => (n > 0 ? `+${n}` : `${n}`);
 /**
  * Show the roll dialog and resolve with the player's choices, or null if cancelled.
  * Two modes: a normal difficulty roll, or an opposed roll against another character's skill.
- * @returns {Promise<{mode: string, difficulty: string, opposing: number, modifiers: number, spend: number}|null>}
+ * @returns {Promise<{mode: string, difficulty: string, opposing: number, modifiers: number, spend: Object<string, number>}|null>}
  */
 export async function promptRollDialog(ctx) {
   const content = await renderTemplate("systems/alien-suns/templates/dialog/roll-dialog.hbs", {
@@ -20,20 +20,23 @@ export async function promptRollDialog(ctx) {
       key: d.key, selected: d.key === DEFAULT_DIFFICULTY,
       label: `${game.i18n.localize(`ALIENSUN.Difficulty.${d.key}`)} (${signed(d.mod)})`
     })),
-    canSpend: ctx.spendMax > 0,
+    canSpend: ctx.spendable.length > 0,
     hasStressDice: ctx.stressDice > 0
   });
 
   /** Read the form. */
+  const available = Object.fromEntries(ctx.spendable.map(s => [s.key, s.active]));
   const read = form => {
     const data = new FormDataExtended(form).object;
+    const wanted = {};
+    form.querySelectorAll("input[data-spend]").forEach(input => { wanted[input.dataset.spend] = input.value; });
     const mode = data.mode === "opposed" ? "opposed" : "difficulty";
     return {
       mode,
       difficulty: data.difficulty || DEFAULT_DIFFICULTY,
       opposing: Math.max(0, Math.trunc(Number(data.opposing) || 0)),
       modifiers: parseModifiers(data.modifiers),
-      spend: Math.max(0, Math.min(ctx.spendMax, Math.trunc(Number(data.spend) || 0)))
+      spend: clampSpend(wanted, available)
     };
   };
 
@@ -43,20 +46,25 @@ export async function promptRollDialog(ctx) {
     form.querySelectorAll("[data-mode]").forEach(el => { el.hidden = el.dataset.mode !== c.mode; });
     const t = targetNumber({
       mode: c.mode, base: ctx.base, dm: ctx.dm, difficulty: difficultyMod(c.difficulty), opposing: c.opposing,
-      modifiers: c.modifiers, spend: c.spend, pain: ctx.pain
+      modifiers: c.modifiers, spend: Object.values(c.spend).reduce((a, b) => a + b, 0), pain: ctx.pain
     });
     form.querySelector("[data-target]").textContent = t.total;
-    const preview = form.querySelector("[data-spend-preview]");
-    if ( preview ) {
-      const after = ctx.attributeActive - c.spend;
-      const dmAfter = attributeDM(after);
-      preview.textContent = c.spend
+    // Each attribute shows what it would drop to. The total is limited to the points allowed per roll.
+    for ( const s of ctx.spendable ) {
+      const points = c.spend[s.key] ?? 0;
+      const preview = form.querySelector(`[data-spend-preview="${s.key}"]`);
+      if ( !preview ) continue;
+      const after = s.active - points;
+      preview.textContent = points
         ? game.i18n.format("ALIENSUN.Roll.SpendPreview", {
-          abbr: ctx.attributeAbbr, before: ctx.attributeActive, after, dmBefore: signed(ctx.dm), dmAfter: signed(dmAfter)
+          abbr: s.abbr, before: s.active, after, dmBefore: signed(s.dm), dmAfter: signed(attributeDM(after))
         })
-        : game.i18n.format("ALIENSUN.Roll.SpendNone", {abbr: ctx.attributeAbbr, active: ctx.attributeActive});
-      preview.classList.toggle("depleting", c.spend > 0);
+        : game.i18n.format("ALIENSUN.Roll.SpendNone", {abbr: s.abbr, active: s.active});
+      preview.classList.toggle("depleting", points > 0);
     }
+    const total = Object.values(c.spend).reduce((a, b) => a + b, 0);
+    const totalEl = form.querySelector("[data-spend-total]");
+    if ( totalEl ) totalEl.textContent = game.i18n.format("ALIENSUN.Roll.SpendTotal", {total, max: ctx.spendMax});
   };
 
   return DialogV2.wait({

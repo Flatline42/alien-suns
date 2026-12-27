@@ -1,0 +1,22 @@
+{
+ "file": "Character sheet latest/index.html",
+ "sha256": "e18f3018323e753cfa4774cb08292468ddc5bec87566a1bff50fef462ca3cffa",
+ "counts": {
+  "skills": 222,
+  "careers": 22,
+  "tables": {
+   "talents": 23,
+   "traits": 100,
+   "stressors": 36,
+   "conditions": 10,
+   "addictions": 10,
+   "breaks": 5,
+   "catas": 5,
+   "injury": 9,
+   "life": 23,
+   "weapons": 111,
+   "armor": 109,
+   "items": 149
+  }
+ }
+}

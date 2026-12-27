@@ -1,0 +1,502 @@
+[
+ [
+  "Jealous",
+  "Cannot stand to share what they love, whether a person, a ship or a prize.",
+  "+10% Awareness / Notice to spot a rival; -10% Composure saves when that rival is present."
+ ],
+ [
+  "Mischievous",
+  "A trickster who loves to mislead and confound.",
+  "Gain Fast Talk; Composure save to pass up a good prank."
+ ],
+ [
+  "Hacker",
+  "Lives on the Net, modifies hardware, and would rather message than talk.",
+  "Gain Computer Hacking; -10% to face-to-face Social skill rolls with strangers."
+ ],
+ [
+  "Artistic",
+  "A natural painter, writer or musician.",
+  "Gain Paint & Draw, Composition or Play Instrument (player's choice)."
+ ],
+ [
+  "Bookworm",
+  "Reads fast, retains more, and always has a reader loaded.",
+  "+10% Research and Library Search; halve the time needed to review written data."
+ ],
+ [
+  "Green Thumb",
+  "Grows things well, even in bad soil or failing tanks.",
+  "Gain Agriculture (Colonial); ignore 10% of environmental penalties to growing rolls."
+ ],
+ [
+  "Handy",
+  "Good at modifying and repairing machines.",
+  "Gain Mechanical; +10% Basic Repair."
+ ],
+ [
+  "Forgetful",
+  "Drifts from one task into the next without finishing.",
+  "Once per session the GM may call a Recall roll to see if a routine task was left undone."
+ ],
+ [
+  "Dreamer",
+  "Rich inner life and a wandering mind.",
+  "+5 Intuition; -10% Awareness / Notice when idle or on watch."
+ ],
+ [
+  "Athletic",
+  "Trains for the pleasure of it and has no patience for complaints.",
+  "Gain Endurance Training; +10% to Stamina rolls vs. fatigue."
+ ],
+ [
+  "Gourmet",
+  "A superior cook who can work out a recipe by taste.",
+  "Gain Culinary Arts; +10% Smell/Taste rolls to detect spoilage or additives in food and drink."
+ ],
+ [
+  "Kleptomaniac",
+  "Compulsively pockets small things and sometimes returns them.",
+  "Gain Pick Pocket; Composure save to leave an unattended trinket alone."
+ ],
+ [
+  "Gearhead",
+  "Loves vehicles and ships and will talk about them at length.",
+  "Gain one Vehicle skill of choice; +10% Mechanical on that vehicle type."
+ ],
+ [
+  "Dancer",
+  "Trained or simply gifted in movement.",
+  "Gain Dance; +10% to balance and Zero G Adaptation rolls."
+ ],
+ [
+  "Argumentative",
+  "Silver-tongued, with a large vocabulary and a taste for debate.",
+  "Gain Oratory; Composure save to let a wrong statement stand."
+ ],
+ [
+  "Frugal",
+  "Never spends a credit that does not need spending.",
+  "Gain Accounting; Composure save to buy above Standard tier when a cheaper option exists."
+ ],
+ [
+  "Vengeful",
+  "Easy to offend, slow to forgive, keeps a ledger.",
+  "+10% to rolls made directly against someone who wronged them; never gets a social bonus with that person."
+ ],
+ [
+  "Tempestuous",
+  "Moods swing hard, and anger comes first.",
+  "-10% Composure saves; on a failed save: +10% to Melee skills and -10% to all else for the scene."
+ ],
+ [
+  "High Strung",
+  "Frets under strain, and friends wind them back down.",
+  "-10% Composure saves when working alone; +10% with a trusted crewmate present."
+ ],
+ [
+  "Excitable",
+  "Gets fired up over the most basic things.",
+  "+10% on the first roll of any new task; -10% to rolls that need quiet or stillness."
+ ],
+ [
+  "Impulsive",
+  "Acts on whim and cannot stand to wait.",
+  "+1 to Initiative; halve the penalty for rushing a task; cannot claim a bonus for taking extra time."
+ ],
+ [
+  "Fearless",
+  "Simply does not feel fear.",
+  "+20% Composure saves vs. Violence; Composure save to retreat from a fight."
+ ],
+ [
+  "Brave",
+  "Feels the fear and beats it.",
+  "Once per session, reroll one failed Composure save."
+ ],
+ [
+  "Coward",
+  "Fears the dark, startles easily, runs from danger, and bullies can tell.",
+  "-10% Composure saves vs. Violence and in darkness; +10% Hide & Evade; the GM names one odd phobia."
+ ],
+ [
+  "Neurotic",
+  "Paranoid. Has to check things twice and has theories.",
+  "+10% Detect Ambush and Detect Traps; routine tasks take half again as long."
+ ],
+ [
+  "Neat",
+  "Cleans when nervous and will not use dirty kit.",
+  "+10% Personal Grooming and gear upkeep rolls; -10% Composure saves in filthy surroundings."
+ ],
+ [
+  "Slob",
+  "Unbothered by filth and will eat anything.",
+  "+10% Stamina rolls vs. spoiled food and foul conditions; -10% Personal Grooming and gear upkeep rolls."
+ ],
+ [
+  "Bully",
+  "Comfortable with coercion and quick to find a weakness.",
+  "Gain Intimidation; +10% Body Language to read what a target fears."
+ ],
+ [
+  "Humble",
+  "Never brags or volunteers an opinion.",
+  "-10% Credibility; +10% to go unnoticed or be underestimated."
+ ],
+ [
+  "Talks to Self",
+  "And enjoys the conversation.",
+  "-10% Stealth while concentrating; +10% Composure saves vs. Helplessness: Isolation."
+ ],
+ [
+  "Lucky",
+  "Things tend to break their way.",
+  "Once per session, reroll any one failed roll."
+ ],
+ [
+  "Clumsy",
+  "Trips, drops, breaks, and sometimes starts fires.",
+  "Once per session the GM may turn a failed physical roll into a mishap: dropped tool, broken item or minor injury."
+ ],
+ [
+  "Sedentary",
+  "Listless, hard to motivate, and fond of staying put.",
+  "Gain Gaming; -10% to Athletics skills and sustained exertion."
+ ],
+ [
+  "Hydrophobe",
+  "Will not swim, soak or board a boat unless forced.",
+  "-10% Swimming, Free Diving and Watercraft; Composure save to enter open or deep water."
+ ],
+ [
+  "Astrophobe",
+  "Dreads open space and the sight of the stars with nothing in between.",
+  "-10% Vacc Suit and Zero G Adaptation; Composure save to go EVA."
+ ],
+ [
+  "Charismatic",
+  "Likable, makes friends quickly, and holds a room.",
+  "Gain Charismatic Leadership; +10% Charm."
+ ],
+ [
+  "Uncommitted",
+  "Frets under any obligation and bolts when cooped up.",
+  "Composure save to sign a contract longer than a month; +10% Fast Talk to get out of a commitment."
+ ],
+ [
+  "Awed",
+  "Impressed by almost anything, and a soft target for boasting.",
+  "-10% to resist Fast Talk, Oratory and spectacle; -10% Composure saves vs. Alien."
+ ],
+ [
+  "Romantic",
+  "Wants love, flirts easily, and mends relationships.",
+  "Gain Seduction; -10% to resist Seduction."
+ ],
+ [
+  "Unromantic",
+  "Uninterested in romance and blind to advances.",
+  "Automatically resists Seduction; -10% Body Language to notice romantic intent."
+ ],
+ [
+  "Brilliant",
+  "Quick with new ideas and formal systems. Can illuminate or baffle.",
+  "+5 Intellect; Gain Teach."
+ ],
+ [
+  "Logical",
+  "Unbiased, and at home with logic, maths and science.",
+  "+10% Mathematics, Investigate and Diagnose; -10% Counseling."
+ ],
+ [
+  "Erratic",
+  "Illogical, oddly dressed, amusing, and now and then disturbing.",
+  "-10% to anyone's Body Language or Investigate rolls to read them; -10% to their own Charm."
+ ],
+ [
+  "Oblivious",
+  "Ignores surroundings, weather, danger and other people's needs.",
+  "-10% Awareness / Notice and Perception; +10% Composure saves vs. Violence."
+ ],
+ [
+  "Funny",
+  "Finds the humor in any situation.",
+  "Once per session a joke gives one ally +10% on their next Composure save."
+ ],
+ [
+  "Observant",
+  "Notices and remembers more than others, and listens well.",
+  "+5 Awareness; +10% Body Language."
+ ],
+ [
+  "Ambitious",
+  "Fixed on getting ahead and restless when overlooked.",
+  "+10% to Social skill rolls made to impress a superior or claim credit; -10% Composure saves after a public setback."
+ ],
+ [
+  "Daredevil",
+  "An adrenaline addict who makes anything extreme.",
+  "+10% Acrobatics and Parkour; Composure save to refuse a dare."
+ ],
+ [
+  "Fiendish",
+  "Delights in other people's misfortune and knows how to get under the skin.",
+  "+10% Intimidation and to provoke anger; -10% Charm and Counseling."
+ ],
+ [
+  "Familial",
+  "At ease with family, children, and teaching the basics of life.",
+  "Gain Family / Tribe; +10% Teach when the student's skill is below 25%."
+ ],
+ [
+  "Dirtsider",
+  "Needs open sky and gets cabin fever aboard ships and stations.",
+  "Gain Fishing or one [Survival] skill; -10% Composure saves after a month without time planetside."
+ ],
+ [
+  "Sensitive",
+  "Empathic. Feels everything strongly and cries easily.",
+  "+10% Body Language; -10% Composure saves when others are hurt."
+ ],
+ [
+  "Perfectionist",
+  "Slower, but the work is better. Absorbed in the task and its flaws.",
+  "Tasks take half again as long for +10%; -10% Awareness / Notice while working."
+ ],
+ [
+  "Luddite",
+  "Distrusts technology, AI and augmentation. Prefers simple tools.",
+  "-10% to Technical skills involving computers or AI; +10% Basic Repair and Basic Tech."
+ ],
+ [
+  "Vegetarian",
+  "Healthy, and queasy around meat or blood.",
+  "+10% Stamina rolls to resist disease; -10% Composure saves around gore or butchery."
+ ],
+ [
+  "Workaholic",
+  "Thrives on the job, takes it home, hates to miss a shift.",
+  "No fatigue penalty for double shifts; -10% Composure saves when benched or idle."
+ ],
+ [
+  "Pessimistic",
+  "Gloomy. Expects the worst and packs for it.",
+  "Once per session, produce one cheap mundane spare they \"knew they'd need\"; gains nothing from morale or Leadership bonuses."
+ ],
+ [
+  "Abrasive",
+  "Irritable, and happy to share the discontent.",
+  "-10% Charm; +10% Bureaucracy when wearing down a clerk or official by complaint."
+ ],
+ [
+  "Loner",
+  "Turned inward, prefers to be alone, and hates a crowd.",
+  "+10% Composure saves vs. Helplessness: Isolation; -10% to Social skill rolls in a crowd."
+ ],
+ [
+  "Loser",
+  "Unsuccessful in general and in competition especially.",
+  "-10% to opposed contests; +10% Composure saves after a failure."
+ ],
+ [
+  "Mooch",
+  "A parasite who ingratiates in order to use your stuff.",
+  "+10% Charm to borrow gear, credits or a bunk; -10% Social skill rolls with that lender until repaid."
+ ],
+ [
+  "Serious",
+  "No sense of humor, and jokers irritate them.",
+  "+10% to resist taunts and distraction; -10% Charm and Carousing."
+ ],
+ [
+  "Schmoozer",
+  "Gets ahead by befriending peers and flattering superiors.",
+  "+10% Charm and Resource with superiors and peers inside their own organization."
+ ],
+ [
+  "Childish",
+  "Needs play, bores quickly, may keep an imaginary friend.",
+  "Gain Gaming; -10% on tedious tasks."
+ ],
+ [
+  "Shy",
+  "Uneasy with strangers and dislikes attention.",
+  "-10% Social skill rolls with strangers; +10% Stealth to pass unnoticed in a group."
+ ],
+ [
+  "Vain",
+  "High self-regard, loves compliments, checks every mirror.",
+  "+10% Personal Grooming and Dress & Style; -10% to resist flattery."
+ ],
+ [
+  "Intrepid",
+  "Loves to travel, explore and try what is new.",
+  "+10% Land Navigation and [Survival] in uncharted territory; +10% Composure saves vs. Alien."
+ ],
+ [
+  "Ardent",
+  "Believes hard and fights hard for it.",
+  "+5 Conviction; Composure save to compromise a stated belief."
+ ],
+ [
+  "Cocky",
+  "Overrates their own ability, advertises it, and refuses help.",
+  "+10% Composure saves until their first failed roll of the session, then -10%; gains no bonus from being assisted."
+ ],
+ [
+  "Innocent",
+  "Inexperienced, trusting, and optimistic to the point of naivety.",
+  "-10% to resist Fast Talk and Persuasion; +10% to appear harmless."
+ ],
+ [
+  "Critical",
+  "Sharply aware of flaws, their own and everyone else's.",
+  "+10% to find the fault in a plan, argument or piece of gear; -10% Social skill rolls with whoever they just corrected."
+ ],
+ [
+  "Savvy",
+  "Cunning, street-smart and hard to trick.",
+  "Gain Streetwise; +10% to resist Fast Talk, Charm and Seduction."
+ ],
+ [
+  "Clever",
+  "Resourceful and inventive. A problem-solver.",
+  "+10% Scavenging; halve any penalty for improvised tools or missing parts."
+ ],
+ [
+  "Imaginative",
+  "A lateral thinker who rarely takes the obvious route.",
+  "Once per session, an Intuition roll earns one unorthodox approach from the GM."
+ ],
+ [
+  "Distractable",
+  "Cannot hold focus for long, least of all on dull work.",
+  "-10% on tasks longer than ten minutes; +10% Awareness / Notice for incidental details."
+ ],
+ [
+  "Insecure",
+  "Uncomfortable in their own skin and unsure of their ability.",
+  "-10% on rolls made under a superior's eye; any Leadership bonus they receive is +10% greater."
+ ],
+ [
+  "Irreverent",
+  "No use for manners, rank or social context. Speaks plainly.",
+  "-10% Credibility, Diplomat and Liaison; +10% to resist Authority and Intimidation."
+ ],
+ [
+  "Polite",
+  "Respectful, courteous, minds their manners.",
+  "+10% Liaison and Steward; -10% Intimidation."
+ ],
+ [
+  "Partier",
+  "Outgoing, throws legendary parties and can work a crowd.",
+  "Gain Carousing; -10% Composure saves vs. Helplessness: Isolation."
+ ],
+ [
+  "Dominant",
+  "Takes charge of any group and is content only when in control.",
+  "Gain Combat, Organizational or Charismatic Leadership, as suits their background; -10% Composure saves while under orders they disagree with."
+ ],
+ [
+  "Easygoing",
+  "Changes plans to suit others, shares credit, and is not driven by success.",
+  "+10% Composure saves when plans fall apart; any assist bonus they give is +10% greater."
+ ],
+ [
+  "Intractable",
+  "Stubborn to the point of obsession. Never admits to being wrong.",
+  "+20% to resist Persuasion; Composure save to abandon a plan they proposed."
+ ],
+ [
+  "Gentle",
+  "Tender, openly affectionate, with a light hand in all things.",
+  "+10% First Aid and Animal Handling; -10% Intimidation."
+ ],
+ [
+  "Callous",
+  "Self-interested and indifferent to what others feel.",
+  "+10% Composure saves when others are hurt; -10% Counseling and when assisting others."
+ ],
+ [
+  "Animated",
+  "Talks with their hands.",
+  "+10% to communicate across a language barrier; -10% to bluff or conceal emotion."
+ ],
+ [
+  "Reserved",
+  "Keeps emotion inside and looks calm and collected.",
+  "+10% to conceal emotion; -10% to Counseling rolls made on their behalf."
+ ],
+ [
+  "Compassionate",
+  "Generous, and alert to what others feel and need.",
+  "Gain Counseling; Composure save to refuse a sincere plea for aid."
+ ],
+ [
+  "Cultured",
+  "Schooled in high society, with refined taste in art.",
+  "Gain Expert (art and high society); +10% Dress & Style."
+ ],
+ [
+  "Boorish",
+  "Informal, unrefined, sometimes rude, and bored by art.",
+  "-10% Credibility and Diplomat; +10% Carousing on the docks, in barracks and in bars."
+ ],
+ [
+  "Submissive",
+  "Prefers to hand control to a stronger personality.",
+  "+10% when carrying out a direct order from an accepted leader; -10% to resist Intimidation."
+ ],
+ [
+  "Enigmatic",
+  "Secretive and unreadable. Nobody gets past the poker face.",
+  "Gain Gambling; -20% to anyone's Body Language or Investigate rolls to read them."
+ ],
+ [
+  "Loyal",
+  "Dependable. Crew and friends come first, always.",
+  "+10% Composure saves when defending crew; automatically resists Bribery to betray them."
+ ],
+ [
+  "Treacherous",
+  "Duplicitous. Switches sides when it suits.",
+  "+10% Fast Talk and Charm against allies; Composure save to turn down a clearly better offer."
+ ],
+ [
+  "Opportunist",
+  "Always watching for something or someone to exploit.",
+  "+10% on a roll that directly follows an opponent's failed roll."
+ ],
+ [
+  "Optimistic",
+  "Expects the best of people and of outcomes.",
+  "+10% Composure saves vs. Helplessness; -10% to detect betrayal."
+ ],
+ [
+  "Patient",
+  "Never frustrated by waiting. Bides time for the right moment.",
+  "+10% on stakeouts, ambushes and any roll made after deliberately waiting a round."
+ ],
+ [
+  "Joiner",
+  "Wants to belong and will reshape themselves to fit.",
+  "+10% to win acceptance in a new group or faction; -10% Composure saves when shut out."
+ ],
+ [
+  "Practical",
+  "Grounded and utilitarian. Deals with what is, not what is wanted.",
+  "+10% Logistics and Basic Repair; +10% to resist temptation."
+ ],
+ [
+  "Defiant",
+  "Rebellious. Thrives under pressure and danger.",
+  "+10% Resist Torture / Drugs and Composure saves under coercion; Composure save to obey an order they disagree with."
+ ],
+ [
+  "Curious",
+  "Has to investigate the new and unknown. Loves a mystery.",
+  "+10% Research and Investigate into the unknown; Composure save to leave a mystery alone."
+ ]
+]

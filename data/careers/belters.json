@@ -1,0 +1,830 @@
+{
+ "id": "belters",
+ "name": "Belters",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [
+  "the Cash column of the Mustering Out table is empty"
+ ],
+ "intro": [
+  "Belters function as both a Vocation and culture: They are a people born and raised in the outer planets, asteroid fields, and habitats across any system who rarely, if ever, set foot on a real world, or have walked under a real, open sky that was not black.",
+  "Belters are a hard people; living with resource shortages and closer to physical danger are normal for them. Life in the belts can be brutal, short, and deeply rewarding.",
+  "Belter networks and clans form tight-knit alliances that can rupture quickly and descend into violence rapidly, but then reform just as quickly for the greater good."
+ ],
+ "recruit": {
+  "text": [
+   "NATIVE BELTERS: Characters born and raised in the Belt select this Career Path automatically as their first term. No roll is required.",
+   "CORPORATES: Corporates seeking to join a corporate belting crew must roll Composure or Social Background with a -20 (Challenging) DM to earn a berth.",
+   "Success = Enlisted.",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "All Belters are Hardened against Isolation Stressors.\nNative Belters Only: No side effects from Take-Out / Fast Foods, Kibble or worse.",
+ "hardened": "",
+ "gear": {
+  "quality": "Standard, Used",
+  "items": [
+   "native::1 Standard Quality, Patched Vacc Suit, Used Condition",
+   "native::1 Standard Multi-Tool, Used Condition.",
+   "native::10 Rations (Vending Wall Prepak)",
+   "native::Personal O2 Rebreather canister (12-hour reserve).",
+   "native::3 rolls on the Personal Effects and Items Table.",
+   "corporate::1 Cheap Quality, Used Vacc Suit. (Smells of body odor, grease and piss).",
+   "corporate::7 Rations (Vending Wall Prepak)",
+   "corporate::Standard Corporate Work ID, and credit voucher for 1000cr signing bonus."
+  ],
+  "auto": [
+   "native::-2D10 to STR.",
+   "native::+2D10 to AGIL",
+   "native::Zero G Adaptation at 25%.",
+   "native::Vacc Suit at 25%.",
+   "native::Belter Patois (Language, system specific) at 25%",
+   "native::Family / Tribe at 25%"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Mining",
+   "desc": "Bulk mineral and ore extraction from asteroid bodies, working drills, cutters, and remote rigs on independent claims or corporate sites.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Mining",
+    "Loader",
+    "Mechanical",
+    "Basic Repair",
+    "Prospecting",
+    "Geology",
+    "Exo-Suit",
+    "Demolitions",
+    "+1D10 STR",
+    "Zero G Adaptation"
+   ],
+   "adv": [
+    "Mining",
+    "Loader",
+    "Mechanical",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Rig Crew",
+   "desc": "Water and volatile gas extraction and processing for drinking water, frozen oxygen, and propellants for wider system use.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Mining",
+    "Chemistry",
+    "Life Support",
+    "Prospecting",
+    "Basic Repair",
+    "mechanical",
+    "Water Procurement",
+    "Torch Drive",
+    "Geology",
+    "Basic Tech"
+   ],
+   "adv": [
+    "Mining",
+    "Chemistry",
+    "Life Support",
+    "Prospecting"
+   ]
+  },
+  {
+   "name": "Ship Breaker",
+   "desc": "Recovery of wrecks, derelicts, and abandoned equipment; identifying what's worth hauling and what's worth leaving behind.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Scavenging",
+    "Breaching Ops",
+    "Electronics",
+    "Basic Repair",
+    "Mechanical",
+    "Investigate",
+    "Small Craft Pilot",
+    "Hotwiring",
+    "Computers",
+    "Broker"
+   ],
+   "adv": [
+    "Scavenging",
+    "Breaching Ops",
+    "Electronics",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Hauler",
+   "desc": "Bulk transport and tug work, moving ore, ice, and cargo between claims, processing stations, and ports.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Pilot",
+    "Navigation",
+    "Logistics",
+    "Torch Drive",
+    "Sensors",
+    "Comms",
+    "Dock Worker",
+    "Engineer",
+    "Small Craft Pilot",
+    "Broker"
+   ],
+   "adv": [
+    "Pilot",
+    "Navigation",
+    "Logistics",
+    "Torch Drive"
+   ]
+  },
+  {
+   "name": "Rigger",
+   "desc": "EVA and zero-g structural maintenance-hull, habitat, and exterior equipment and structural repair.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Mechanical",
+    "Vacc Suit",
+    "Electronics",
+    "Construction & Carpentry",
+    "Zero G Adaptation",
+    "Basic Repair",
+    "GyroTech",
+    "Engineer",
+    "Exo-Suit",
+    "Power Core"
+   ],
+   "adv": [
+    "Mechanical",
+    "Vacc Suit",
+    "Electronics",
+    "Construction & Carpentry"
+   ]
+  },
+  {
+   "name": "Claims Runner",
+   "desc": "Prospecting, surveying, and staking new mineral claims ahead of competing crews and corporate interests.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Prospecting",
+    "Cartography",
+    "Geology",
+    "Sensors",
+    "Small Craft Pilot",
+    "Navigation",
+    "Mining",
+    "Legal (Colonial)",
+    "Bureaucracy",
+    "Hide & Evade"
+   ],
+   "adv": [
+    "Prospecting",
+    "Cartography",
+    "Geology",
+    "Sensors"
+   ]
+  },
+  {
+   "name": "Trader",
+   "desc": "Trade and logistics between claims, stations, and ports. The practical economy that keeps the Belts, and the system, fed and supplied.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Trader",
+    "Broker",
+    "Merchant",
+    "Local Expert",
+    "Logistics",
+    "Streetwise",
+    "Persuasion",
+    "Accounting",
+    "Bureaucracy",
+    "Family / Tribe"
+   ],
+   "adv": [
+    "Trader",
+    "Broker",
+    "Merchant",
+    "Local Expert"
+   ]
+  },
+  {
+   "name": "Tech",
+   "desc": "Habitat systems maintenance-life support, power, and structural upkeep for a station or long-haul vessel.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Life Support",
+    "Electronics",
+    "Power Core",
+    "Basic Repair",
+    "Mechanical",
+    "GyroTech",
+    "Computers",
+    "Engineer",
+    "Comms",
+    "Basic Tech"
+   ],
+   "adv": [
+    "Life Support",
+    "Electronics",
+    "Power Core",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Security",
+   "desc": "Defense of claims, crews, and cargo against piracy, claim jumpers, and aggressive corporate enforcement.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "CQFT",
+    "Zero G Combat",
+    "Combat Awareness",
+    "Detect Ambush",
+    "Intimidation",
+    "Improvised Weapons",
+    "Brawling",
+    "Recon",
+    "Combat Tactics",
+    "Breaching Ops"
+   ],
+   "adv": [
+    "CQFT",
+    "Zero G Combat",
+    "Combat Awareness",
+    "Detect Ambush"
+   ]
+  },
+  {
+   "name": "Medic",
+   "desc": "Field medicine adapted for zero-g trauma, decompression injury, and the medical isolation of long-haul assignments.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "Pharmaceuticals",
+    "MedTech",
+    "Cryogenics",
+    "Psychology",
+    "Nursing",
+    "Toxicology",
+    "Counseling"
+   ],
+   "adv": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "Pharma"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Graffiti & Tagging",
+    "Streetfighting",
+    "Whittling & Sculpture"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Basic Repair",
+    "Mining",
+    "Scavenging",
+    "Dock Worker",
+    "Construction & Carpentry",
+    "Family / Tribe",
+    "Zero G Adaptation",
+    "Vacc Suit",
+    "Persuasion",
+    "Tailoring"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Street Deal",
+    "Bribery",
+    "Hotwiring",
+    "Breaking & Entering",
+    "Counterfeiting",
+    "Sleight of Hand",
+    "Resist Torture / Drugs",
+    "Intimidation",
+    "Hide & Evade",
+    "Blunt Weapons"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Astrogation",
+    "Engineer",
+    "Power Core",
+    "Torch Drive",
+    "FTL Drive",
+    "Electronic Security",
+    "Legal",
+    "Accounting",
+    "Computer Programming",
+    "Interface"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  10,
+  10,
+  10,
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -30,
+  -30
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Contested Space",
+   "dm": -30,
+   "diff": "Hard (-30)",
+   "desc": "Belter clan conflicts and pirate raids in contested resource zones, characterized by brutal ship to ship combat and boarding actions."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Ship Breaking",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "Salvage work, reclaiming derelicts and decommissioned vessels. Not the most glorious work, but it can pay well if you find something interesting."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Claims Work",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "Extractors and refineries. Mostly water or light metals extraction and collection, but heavy metals as well. Drilling, hauling and processing."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "The Long Haul",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Weeks and months, and sometimes years, spent on cargo runs between the far points in a system."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Station Posting",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "Watch, maintenance, or administrative duty aboard a deep orbital station. Life aboard the station was a little more secure than life out in the big empty. But, things still happened."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "Years in the big empty ended catastrophically. People died, ships and stations were lost, and the entire system heard about it.",
+    "Demoted 1 Rank (minimum Rank 1)",
+    "Roll once on the Injuries Table (+2 on the Severity roll)",
+    "+2D10 Stress (Violence: Mass Death)",
+    "+2D10 Heat",
+    "-1D10 Fame",
+    "Lose 1D10x100cr in shares",
+    "Gain one Bossman Enemy",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "Doors and corners, kid, that's where they get ya. Especially when it's a line item and a cut maintenance corner.",
+    "You may not roll for Advancement this term",
+    "+1D10 Stress (Helplessness: Failure to Save)",
+    "Lose 1D10x100cr in shares",
+    "Gain one Belter Enemy",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "The economy shrank, not as many ships were found in the lanes, supplies were shorted.",
+    "You may not roll for Advancement this term",
+    "+1D6 Stress (Attrition: Relentless Pressure to Perform)",
+    "Lose 1D10x50cr in shares"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "Out to Zed Station, back to Alpha Station. Out to Zed Station, back to Alpha Station. This term was painfully routine.",
+    "You may not roll for Advancement this term",
+    "+1D10x50cr payout"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "Lucky finds and clean runs. This was a good term.",
+    "You may roll for Advancement (Step 6)",
+    "+1D10x100cr",
+    "Gain one Spacer Contact"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "Things worked out for the best in the best way possible. Runs were clean, and your team was flush with success.",
+    "Promoted 1 Rank",
+    "+1D10x500cr",
+    "Gain one Belter Ally",
+    "-1D10 Stress",
+    "+1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "This was a legendary term. Stories about it are still told in station bars. Belters you've never met still buy drinks for you.",
+    "Promoted 1 Rank",
+    "Gain one Claim Share (Minor)",
+    "+2D10 Fame",
+    "+1D10 Heat (claim jumpers took note)",
+    "-1D10 Stress",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "Years in the big empty.",
+ "ranks": [
+  {
+   "auto": "+10 to Credibility",
+   "title": "NATIVE BELTER",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Squib",
+     "bonus": [
+      "N/A - You got a berth. What more you want, eh?"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Washer",
+     "bonus": [
+      "+5 to any Ship Ops or Trades skill."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Lugnut",
+     "bonus": [
+      "+5 to Broker or Trader when dealing with other Belters"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Rawhand",
+     "bonus": [
+      "+10 to Zero G Adaptation or Vacc Suit.",
+      "Roll 1D10: 1-5: +1D10 to Heat, 6-10: 1D10 to Fame"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Blackhand",
+     "bonus": [
+      "+5 to Astrogation or Pilot."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Holder",
+     "bonus": [
+      "+10 to Resource. May legally stake and register independent mining or salvage claims throughout the local system (home system only)."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Driftman",
+     "bonus": [
+      "+15 to Credibility. Lower ranks defer to you."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Capman",
+     "bonus": [
+      "+15 to Social rolls when dealing with Corporations or Colonial officials"
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Bigman",
+     "bonus": [
+      "+20 to Resource skill",
+      "Roll 1D10: 1-5: +2D10 to Heat, 6-10: 2D10 to Fame"
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Bossman",
+     "bonus": [
+      "+25 to Credibility and Resource skills.",
+      "Roll 1D10: 1-5: +2D10 to Heat, 6-10: 2D10 to Fame"
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "+10 to Credibility",
+   "title": "CORPORATE",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Contract Hand",
+     "bonus": [
+      "Welcome to the Belt. +1000cr signing bonus."
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Junior Tech",
+     "bonus": [
+      "+5 to any Ship Ops or Trades skill"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Rated Tech",
+     "bonus": [
+      "+5 to Basic Repair or Mechanical"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Senior Tech",
+     "bonus": [
+      "+10 to Zero G Adaptation or Vacc Suit checks"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Shift lead",
+     "bonus": [
+      "+10 to Resource (corporate access)"
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Foreman",
+     "bonus": [
+      "+15 to Credibility within Belter circles"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Site Supervisor",
+     "bonus": [
+      "+15 to Resource"
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Operations Coordinator",
+     "bonus": [
+      "+20 to Administration & Logistics."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "District Superintendent",
+     "bonus": [
+      "+25 Resource and Corporate Authority"
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Director",
+     "bonus": [
+      "+30 Corporate Credibility and Resource"
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Rebreather Mask (Knock-off, Used)",
+   "cash": ""
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Repair Kit (Inferior, Used)",
+   "cash": ""
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Small O2 Tank (Standard, Used)",
+   "cash": ""
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Grav-Boots (Standard, Good)",
+   "cash": ""
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "Mechanical Kit (Standard, Used)",
+   "cash": ""
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Standard Berth Voucher",
+   "cash": ""
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "T1 VaccSuit  (Reliable (Industrial), Good)",
+   "cash": ""
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Corporate Insurance* │ Belter Alliance**",
+   "cash": ""
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "Utility Exoskeleton (Lady Feride) (Standard, Good)",
+   "cash": ""
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Claim Share (Minor)",
+   "cash": ""
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Claim Share (Standard)",
+   "cash": ""
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Endowment:\nT3 VaccSuit  (High-End, Mint)\n+1D10 Social Background\nCorporate Insurance* │ Belter Alliance**",
+   "cash": ""
+  }
+ ],
+ "cards": [
+  {
+   "name": "BERTH VOUCHER",
+   "price": "400cr",
+   "mass": "0.01 kg",
+   "size": "Card",
+   "uses": "1",
+   "avail": "Common",
+   "desc": "An issued chit (usually digital, carried in your Handheld) from a company carrier or Clan vessel granting one berth, air and water on up to 5 in-system voyages, or 1 FTL voyage in exchange for work. Redeemed at the carrier's agent or aboard the vessel.",
+   "mech": "Covers one passage between ports served by the issuer anywhere in the system. The holder stands a Hand's duty shift (Basic Repair or Mechanical, Standard) in lieu of fare for the voyage. Standard quality is issued by Solar Shipping or a similar carrier."
+  },
+  {
+   "name": "Claim Share (Major)",
+   "price": "40,000cr",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Rare",
+   "desc": "A registered portion of a working Claim's output, entered in the Clan ledger and the system registry. Price is the transfer sale value only.",
+   "mech": "Pays a dividend once per game year:"
+  },
+  {
+   "name": "Associate",
+   "price": "500cr per year",
+   "mass": "N/A",
+   "size": "N/A",
+   "uses": "Ongoing",
+   "avail": "Common",
+   "desc": "Once per game year, one rescue or tow from any Corporate Insurance Associated vessel within the system (arrival 1D10 days).\nPays 50% of treatment costs at Corporate clinics.",
+   "mech": ""
+  },
+  {
+   "name": "Full",
+   "price": "1000cr per year",
+   "mass": "N/A",
+   "size": "N/A",
+   "uses": "Ongoing",
+   "avail": "Uncommon",
+   "desc": "Full membership benefits of the Corporate Insurance package, including access to stations and company depots, and medical facilities, funded by dues. Membership from Mustering Out has dues paid for ten years.\nRescue or tow on request (arrival 1D10 days). Pays 100% of treatment costs at Corporate-run clinics. Berth at associated CI hostels for up to 14 days per year.\nFavor: One Common-availability item from members' stores is available once per year, limited to maximum Standard Quality and Good Condition item no larger than Medium.\nMembers must answer CI tagged distress calls within reach or lose standing (GM).\n➤ BELTER ALLIANCE (Belters Only)\nUnlike Corporate Insurance, which guarantees a response and services, the Belter Alliance is a loose brotherhood-like confederation of linked individuals and clans who rely on an honor system of pay it forward to operate. No one keeps records, and there are no ledgers. It is entirely dependent upon the honor (fame) of the people who make up the network.\nNew members are vouched for by someone else within the system, tying their reputation to theirs. New members are presented with a Reckoning totem (a small metal clip with a tally of 1D10+2 notched washers called \"marks\") clipped to your vacc suit or other clothing. Technically worth only about 20 credits, its actual value is your life and reputation, and therefore priceless. The washers are a unit of exchange of favors, with each capable of being traded for anything the person needs at that time - the value of which is not determined monetarily, but by need. It is always 1 washer per favor, regardless of whether it is a spare O2 tank, a ship or their life.\nIf a request is made, the requestee (the person of whom the request is being made) is honorbound to honor that request with no expectation of payment beyond the Reckoning washer. Conversely, the person making the request is honorbound to not endanger the person fulfilling the favor.\nThe greater number of washers you have represents how many times you have helped someone.\nEach time a Belter receives a Reckoning totem during Mustering out, roll 1D10+2 for additional Marks, and roll +1D10 to Fame.",
+   "mech": ""
+  },
+  {
+   "name": "Sworn",
+   "price": "No dues; Obligation",
+   "mass": "N/A",
+   "size": "N/A",
+   "uses": "Ongoing",
+   "avail": "Belters",
+   "desc": "A Vouched individual is new to the Belter Alliance. They are in essence on probation with the brotherhood, and failure to fulfill a favor results in the expulsion from the Brotherhood and the loss of any retained Marks.\nA Sworn individual has fulfilled 10 or more favors (have received 10 or more Marks), have proven themselves as reliable and honorable. A Sworn who fails to fulfill a Favor is reviled, expelled from the brotherhood in absentia, with a bounty placed upon their head. No Belter in any port or on any ship will help, defend or assist a Sworn who has been excommunicated from the Alliance, under penalty of the same, or death.\nMARKS\nEvery member carries a Reckoning Tally. Marks carried represent one favor they have provided each. New Marks may only be gained by helping other Belters.\nFAVORS\nFavors are transactional obligations, and are not handled lightly, and are taken very seriously amongst Belters. They are something that someone has great need of, and represent a massive, potentially life changing imposition on the person the request is made of. Belter culture does not allow the denial of a favor, even if it is to an enemy. If a Mark is offered, it must be accepted.\nYou may never ask a Favor of someone that they can not fulfill or is otherwise impossible for them. You may never ask someone to intentionally harm themselves or end their own life.\nThe exchange is always One Favor, One Mark, regardless of the size of favor. In the case of two conflicting Favors, the first always takes priority.\nUsually, but not required, a Favor needs at least one witness. A recording in lieu of another person may suffice. Some Favors are private between individuals, and thus kept secret. This is fully acceptable, and not questioned.\nA Favor may not be denied except in circumstances where it is impossible to fulfill.",
+   "mech": ""
+  }
+ ]
+}

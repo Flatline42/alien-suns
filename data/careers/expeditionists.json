@@ -1,0 +1,1139 @@
+{
+ "id": "expeditionists",
+ "name": "Expeditionists",
+ "source": "older layout",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Expeditionists are civilians backed by generational wealth, academic institutions, governments or mega-corporations to push the boundaries of human exploration for scientific, security or economic reasons. They work the unexplored parts of settled space, of which there are more than explored ones, and the systems Beyond the Rim, where there is no rescue.",
+  "\"If you're pushing boundaries, safety measures are nothing more than a coward's consolation.\"",
+  "~ Adalberto Leonard, 20 minutes before being vaporized in the BraveStar's engine core containment breach."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [CONVICTION], [GENERAL EDUCATION] or [RISK PROFILE] with a [Difficult -10] DM to find a Backer.",
+   "+5 for each degree earned, and for each term served in the Academics career (maximum +20).",
+   "+5 if your Fame is 10 or higher.",
+   "If your Social Background is 70 or higher, you may fund yourself: no roll is needed, and your Backer is Private Wealth.",
+   "Success = Backed. Roll or choose your Backer (1d).",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "General Education",
+     "Risk Profile",
+     "Conviction"
+    ],
+    "dm": -10,
+    "label": "Roll [CONVICTION], [GENERAL EDUCATION] or [RISK PROFILE] with a [Difficult -10] DM to find a Backer.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "subKind": "Backer",
+ "subs": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Private Wealth",
+   "what it wants": "Its name on something.",
+   "effect": "+1D10x500cr at the start of the career. Nobody reviews the safety margins: +1 on every Injury Severity roll in this career.",
+   "pay": 1,
+   "deploy": 0
+  },
+  {
+   "lo": 3,
+   "hi": 5,
+   "name": "Academic Institution",
+   "what it wants": "Something it can publish.",
+   "effect": "+10 to Research. Cash from deployment results is halved.",
+   "pay": 0.5,
+   "deploy": 0
+  },
+  {
+   "lo": 6,
+   "hi": 7,
+   "name": "Colonial Government",
+   "what it wants": "Charts, claims, and something to tax.",
+   "effect": "+10 to Bureaucracy when dealing with colonial authorities. Everything found belongs to the colony.",
+   "pay": 1,
+   "deploy": 0
+  },
+  {
+   "lo": 8,
+   "hi": 10,
+   "name": "Mega-Corporation",
+   "what it wants": "Something it can sell, or put its logo on.",
+   "effect": "Starting gear is Reliable (Expeditionary) Quality, New Condition, and is returned when you Muster Out. Everything found belongs to the company.",
+   "pay": 1,
+   "deploy": 0
+  }
+ ],
+ "stressMod": "Expeditionists are hardened against Isolation: Radio Silence. Being out of contact is the normal condition of the work.\nThey remain fully susceptible to every other Isolation stressor, and to Violence, Helplessness, Attrition and Alien Stress.",
+ "hardened": "Isolation: Radio Silence",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [
+   "Field Survey / Inclement Weather Gear",
+   "Handheld",
+   "Exploration Kit",
+   "Survival Kit, for your chosen environment",
+   "First Aid Kit",
+   "1D10x50cr in cash"
+  ],
+  "auto": [
+   "[Survival] (one environment of your choice)",
+   "Land Navigation",
+   "First Aid"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "(Xeno) Archaeologist",
+   "desc": "Finds, excavates and records the remains of past civilizations, human or otherwise.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Archaeology",
+    "History",
+    "Research",
+    "Investigate",
+    "Paleontology",
+    "Anthropology",
+    "Language (select)",
+    "Cartography",
+    "Detect Traps",
+    "Photo & Film"
+   ],
+   "gear": [
+    "Investigation Kit",
+    "General Tool Kit"
+   ],
+   "adv": [
+    "Archaeology",
+    "History",
+    "Research",
+    "Investigate"
+   ]
+  },
+  {
+   "name": "Field Scientist",
+   "desc": "Studies a world's life, rock or weather where it is, not in a laboratory. Covers most natural sciences.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Science: Academic",
+    "Xenobiology",
+    "Ecology",
+    "Research",
+    "Xenobotany",
+    "Xenozoology",
+    "Geology",
+    "Toxicology",
+    "Biology",
+    "Enviro Suit"
+   ],
+   "gear": [
+    "Field Toxicology Analyzer",
+    "Field Specimen Container"
+   ],
+   "adv": [
+    "Science: Academic",
+    "Xenobiology",
+    "Ecology",
+    "Research"
+   ]
+  },
+  {
+   "name": "Surveyor",
+   "desc": "Maps planets: terrain, resources, and where it is safe to land.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Cartography",
+    "Land Navigation",
+    "Sensors",
+    "Prospecting",
+    "Geology",
+    "Interface",
+    "Vehicle (Ground)",
+    "Comms",
+    "Aquatic Navigation",
+    "[Survival]"
+   ],
+   "gear": [
+    "Recon Drone"
+   ],
+   "adv": [
+    "Cartography",
+    "Land Navigation",
+    "Sensors",
+    "Prospecting"
+   ]
+  },
+  {
+   "name": "Artifact Collector",
+   "desc": "Recovers relics for a buyer. Permits, and the question of who the relics belong to, are treated as optional.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Archaeology",
+    "Scavenging",
+    "Street Deal",
+    "Forgery",
+    "History",
+    "Bribery",
+    "Detect Traps",
+    "Fast Talk",
+    "CFT",
+    "Trader"
+   ],
+   "gear": [
+    "Sora 8mm Semi-Auto Pistol",
+    "Hard Case with a Concealed False-Bottom Lining"
+   ],
+   "adv": [
+    "Archaeology",
+    "Scavenging",
+    "Street Deal",
+    "Forgery"
+   ]
+  },
+  {
+   "name": "Explorer",
+   "desc": "Goes somewhere nobody has been, to be able to say what is there.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "[Survival]",
+    "Land Navigation",
+    "Climbing",
+    "Tracking",
+    "Foraging",
+    "Hunting",
+    "Shelter Building",
+    "Water Procurement",
+    "CFT",
+    "Endurance Training"
+   ],
+   "gear": [
+    "Hidhat 11mm Colonial Carbine",
+    "a second Survival Kit, for another environment"
+   ],
+   "adv": [
+    "[Survival]",
+    "Land Navigation",
+    "Climbing",
+    "Tracking"
+   ]
+  },
+  {
+   "name": "Academic Journalist",
+   "desc": "Records expeditions and their findings for a general audience, in film, print and on the feeds.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Visual Media",
+    "Photo & Film",
+    "Interview",
+    "Research",
+    "Composition",
+    "Social Media",
+    "Credibility",
+    "Language (select)",
+    "AVTech",
+    "Ecology"
+   ],
+   "gear": [
+    "Creator Rig",
+    "Follow Drone"
+   ],
+   "adv": [
+    "Visual Media",
+    "Photo & Film",
+    "Interview",
+    "Research"
+   ]
+  },
+  {
+   "name": "(Xeno) Anthropologist",
+   "desc": "Studies how a people live by living among them: remote human settlements, and other sophonts where there are any.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Anthropology",
+    "Language (select)",
+    "Interview",
+    "Body Language",
+    "History",
+    "Research",
+    "Diplomat",
+    "Liaison",
+    "Psychology",
+    "Persuasion"
+   ],
+   "gear": [
+    "Computer",
+    "Universal Data Jack"
+   ],
+   "adv": [
+    "Anthropology",
+    "Language (select)",
+    "Interview",
+    "Body Language"
+   ]
+  },
+  {
+   "name": "Vanguard",
+   "desc": "The first into an uncharted system, ahead of any survey.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Recon",
+    "Sensors",
+    "Vacc Suit",
+    "Astrogation",
+    "Small Craft Pilot",
+    "Zero G Adaptation",
+    "Navigation",
+    "Comms",
+    "Trauma Response",
+    "Perception"
+   ],
+   "gear": [
+    "Vacc Suit",
+    "Motion Tracker"
+   ],
+   "adv": [
+    "Recon",
+    "Sensors",
+    "Vacc Suit",
+    "Astrogation"
+   ]
+  },
+  {
+   "name": "Site Breacher (Systems Specialist)",
+   "desc": "Gets a team through the doors, locks, traps and dormant systems of a sealed site.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Breaching Ops",
+    "Electronic Security",
+    "Detect Traps",
+    "Computer Hacking",
+    "SecurityTech",
+    "Demolitions",
+    "Climbing",
+    "Pick Lock",
+    "Interface",
+    "AI Hacking"
+   ],
+   "gear": [
+    "Counter Security Kit",
+    "Breaching Kit"
+   ],
+   "adv": [
+    "Breaching Ops",
+    "Electronic Security",
+    "Detect Traps",
+    "Computer Hacking"
+   ]
+  },
+  {
+   "name": "Dealer",
+   "desc": "Buys and sells relics from a shopfront, usually with financial backing. Not afraid to go out and collect what they sell.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Broker",
+    "History",
+    "Street Deal",
+    "Credibility",
+    "Trader",
+    "Forgery",
+    "Expert",
+    "Persuasion",
+    "Liaison",
+    "Resource"
+   ],
+   "gear": [
+    "Corporate Business Attire",
+    "relics for sale worth 1D10x200cr"
+   ],
+   "adv": [
+    "Broker",
+    "History",
+    "Street Deal",
+    "Credibility"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Endurance Training",
+    "Swimming",
+    "Carousing"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle (Ground)",
+    "First Aid",
+    "Basic Repair",
+    "Language (select)",
+    "Local Expert",
+    "Awareness / Notice",
+    "Firecraft",
+    "Family / Tribe",
+    "Animal Handling",
+    "Climbing"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Charm",
+    "Persuasion",
+    "Fast Talk",
+    "Bribery",
+    "Resource",
+    "Social Media",
+    "Photo & Film",
+    "Liaison",
+    "Charismatic Leadership",
+    "Streetwise"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Research",
+    "History",
+    "Science: Academic",
+    "Legal",
+    "Organizational Leadership",
+    "Teach",
+    "Language (select)",
+    "Library Search",
+    "Accounting",
+    "Diplomat"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Beyond the Rim",
+   "desc": "Past the last relay, where nobody is coming.",
+   "res": {
+    "scene": "The expedition went out past the last relay, to a system with a catalogue number and no name. Whatever happened there, nobody was coming.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A failure took the ship's drive, and the repair took months that the stores had not been packed for. Roll once on the Injuries Tables (+2 on the Severity roll). +2D10 Stress (The Final Calculus)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The supplies ran short on the way back. +1D10 Stress (Starvation & Rationing). -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "A long way to go for rock samples and a beacon."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You charted a system with a world someone could use. +5 to your next Advancement roll. +5 to Cartography or Astrogation. +1D10x300cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You found a structure that nobody had built, recorded it, and left it as it was. +10 to your next Advancement roll. +1D10 Stress (Insignificance). +2D10 Fame. Gain one Eponym. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Vanity Voyage",
+   "desc": "A patron's expedition, in a patron's vessel.",
+   "res": {
+    "scene": "The patron paid for everything and came along. The vessel was the patron's own design, and the safety review had been done by people the patron employed.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A hull seal failed. The patron and two others died, and the inquiry listed you among those who had known. +2D10 Stress (Failure to Save). +1D10 Heat. Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You told the patron the vessel was not safe, and were asked to sign it off anyway. Choose one: Sign: +1D10x500cr, +1D10 Heat, +1 Demerit. Refuse: You are put ashore at the next port. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The patron got the pictures, and went home."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "The patron was pleased, and said so to other people with money. +5 to your next Advancement roll. +1D10x500cr. Gain one Wealthy Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The expedition found what it went for, and the patron put your name beside their own. +10 to your next Advancement roll. +1D10 Fame. +1D10x1000cr. Gain one Eponym. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Backwater Survey",
+   "desc": "An unexplored corner of settled space.",
+   "res": {
+    "scene": "A survey inside settled space: a moon nobody had landed on, a continent seen only from orbit, a cave system under a colony that had been there for forty years.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You fell, and the team could not reach you for two days. Roll once on the Injuries Tables. +1D10 Stress (Entrapment)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Your survey data was wrong, and the Backer had already built on it. Reprimanded. -5 to your next Advancement roll. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Mapped, sampled and filed. +1D10x50cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "A new species, or a deposit, worth a paper. +5 to your next Advancement roll. +5 to any one Assignment Skill Table skill. +1D10x200cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The survey found water, or ore, where the colony needed it most. +10 to your next Advancement roll. +1D10x1000cr. Gain one Eponym. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Relic Site",
+   "desc": "A funded season at a known alien site.",
+   "res": {
+    "scene": "A funded season at a known alien site, with a permit, a camp, and a Backer who wanted results it could show.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You opened something that should have been left shut. The Coalition closed the site. Roll once on the Injuries Tables. +2D10 Stress (Incomprehension). +1D10 Heat. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Pieces went missing from the finds tent, and the inventory was yours. +1D10 Heat. -5 to your next Advancement roll. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "A season of trenches, labels and fragments."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "A find good enough to keep the funding. +5 to your next Advancement roll. +1D10 Fame."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "An intact chamber, recorded before anything in it was moved. Promoted 1 Rank. +2D10 Fame. Gain one Eponym. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Core World Circuit",
+   "desc": "Lectures, funding dinners, and a book that is due.",
+   "res": {
+    "scene": "A term on the Core Worlds between expeditions: lectures, funding dinners, a documentary, and a book that was due.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "Someone showed that part of your best-known finding was wrong, or was not yours. -2D10 Fame. Lose one Eponym, if you hold one. Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The funding round failed, and you covered the difference yourself. Lose 1D10x100cr. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The lectures were attended. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "The documentary sold. +5 to your next Advancement roll. +1D10 Fame. +1D10x500cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "A society medal, and a Backer that funded the next three seasons on the strength of it. Promoted 1 Rank. +1D10 Fame. +1D10x2000cr. Gain one Eponym. Gain one Institutional Ally. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to one [Survival] skill",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Greenhorn",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Fieldhand",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Member",
+     "bonus": [
+      "+5 to Land Navigation or First Aid."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Specialist",
+     "bonus": [
+      "+5 Credibility."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Deputy",
+     "bonus": [
+      "+10 to your Assignment's Primary skill. Second on an expedition of 4-8."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Leader",
+     "bonus": [
+      "+10 to Resource (your Backer). Leads an expedition."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Principal",
+     "bonus": [
+      "+1D10 Fame. +10 Credibility."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Fellow",
+     "bonus": [
+      "+15 to Resource."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Director",
+     "bonus": [
+      "+2D10 Fame. Chooses where the expeditions go."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Laureate",
+     "bonus": [
+      "+20 Credibility and Resource."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. Your Backer has recovered its equipment.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "Survival Kit (Standard, Worn). 5 Uses remaining.",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "Handheld (Cheap, Used).",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "Field Survey / Inclement Weather Gear (Standard, Shabby).",
+    "cash": "1D10x30cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "Exploration Kit (Standard, Worn).",
+    "cash": "1D10x50cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Nothing but your field notes.",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Survival Kit (Standard, Used).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "First Aid Kit (Standard, Used).",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Field Survey / Inclement Weather Gear (Standard, Used).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Exploration Kit (Standard, Used).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Field Specimen Container (Standard, Good).",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Hidhat 11mm Colonial Carbine (Standard, Used).",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Handheld (Standard, Good).",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Academic Contact.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "+1D6 Fame.",
+    "cash": "1D10x250cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Exploration Kit (Standard, Good).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Investigation Kit (Standard, Used).",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Motion Tracker (Standard, Good).",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Vacc Suit (Standard, Good).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Academic or Corporate Contact.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "+1D10 Fame.",
+    "cash": "1D10x350cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Recon Drone (Standard, Good).",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "A relic of minor value, worth 1D10x200cr to a collector. A Broker or Street Deal roll is required to sell it.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Survey Claim (Minor).",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Eponym, and one Academic Contact.",
+    "cash": "1D10x750cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Exploration Kit (Reliable (Expeditionary), New).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Eponym.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Recon Drone (Reliable (Expeditionary), New).",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "+1D10 Fame, and one Academic or Corporate Contact.",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Vacc Suit (Reliable (Expeditionary), New).",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Ally of equal or greater rank among your Backer's people.",
+    "cash": "1D10x900cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Survey Claim (Minor).",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Society Fellowship.",
+    "cash": "1D10x1100cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "+2D10 Fame.",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Survey Claim (Standard).",
+    "cash": "1D10x1500cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Two Eponyms.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Society Fellowship.",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "+2D10 Fame.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Survey Claim (Standard).",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Two Allies of greater rank among your Backer's people.",
+    "cash": "1D10x1500cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Private Collection.",
+    "cash": "1D10x1750cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "A funded season: you may return to this Career with no Recruitment roll, with +10 to your first Advancement roll.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Survey Claim (Standard), and one Eponym.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "+3D10 Fame, and a Society Fellowship.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Legacy: a Survey Claim (Standard), a Private Collection, a Society Fellowship, two Eponyms, and +3D10 Fame.",
+    "cash": "2D10x2000cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "EPONYM",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Earned only",
+   "desc": "A species, a site, a mountain or a moon recorded in the registries under the name of the person who found it.",
+   "mech": "Each Eponym gives +5 to Credibility with academic institutions, societies and Backers (maximum +15). The naming right of an Eponym may be sold once to a sponsor, for 1D10x500cr. The name is changed in the registry, and the Eponym no longer gives its bonus."
+  },
+  {
+   "name": "Survey Claim (Standard)",
+   "price": "20,000cr",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Very Rare",
+   "desc": "A registered finder's interest in a site or deposit that someone else is now working.",
+   "mech": "Pays once per game year: Minor 1D10x100cr, Standard 1D10x400cr. On a roll of 1 it pays nothing, and the claim is being disputed. A claim may be sold at the listed price, with a Broker roll."
+  },
+  {
+   "name": "SOCIETY FELLOWSHIP",
+   "price": "Can not be bought",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "By election",
+   "desc": "Membership of one of the old exploration societies, with a clubhouse on most Core Worlds and Hub Worlds.",
+   "mech": "A room at any clubhouse for up to 14 days per year. Access to the society's archives: +10 to Research, Library Search and Cartography checks made there. +5 to the Recruitment roll for this Career. Fellows are expected to lecture when asked."
+  },
+  {
+   "name": "PRIVATE COLLECTION",
+   "price": "15,000cr",
+   "mass": "20kg",
+   "size": "X",
+   "uses": "Permanent",
+   "avail": "Very Rare",
+   "desc": "A case of relics kept back over a career. Some have papers.",
+   "mech": "Worth 1D10x1500cr in total. Selling any of it requires a Broker roll for the pieces with papers and a Street Deal roll for the rest, and each sale without papers gives +1D6 Heat. Displayed, it gives +10 to Credibility with collectors and Dealers."
+  }
+ ]
+}

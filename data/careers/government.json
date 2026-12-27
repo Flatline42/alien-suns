@@ -1,0 +1,1190 @@
+{
+ "id": "government",
+ "name": "Government",
+ "source": "older layout",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Government is the people who hold office and the people who do the paperwork, from a settlement council to the Coalition itself. The difference between the two is the difference between a township and a nation's capital. A colonial government works under a charter, whether or not a corporation backs it, and it is loud: it announces itself, issues warnings, and tells people when they are walking a thin line. The Coalition is quiet, and final."
+ ],
+ "recruit": {
+  "text": [
+   "Choose the Service you are applying to.",
+   "Colonial Service: Roll [GENERAL EDUCATION] or [SOCIAL BACKGROUND] with a [Routine 0] DM to be appointed.",
+   "Coalition Service: A degree is required. Roll [GENERAL EDUCATION] or [SOCIAL BACKGROUND] with a [Hard -30] DM to be appointed.",
+   "+5 for each term already served in Colonial Service, or as an officer in any Coalition career (maximum +20).",
+   "Success = Appointed.",
+   "Colonial Service: Use the Colonial Rank Table. Name the colony you serve with your GM.",
+   "Coalition Service: Use the Coalition Rank Table.",
+   "Failure = Attempt a different Career / Draft / Drifter. A failed Coalition applicant may attempt Colonial Service instead."
+  ],
+  "options": [
+   {
+    "a": [
+     "General Education",
+     "Social Background"
+    ],
+    "dm": 0,
+    "label": "Colonial Service: Roll [GENERAL EDUCATION] or [SOCIAL BACKGROUND] with a [Routine 0] DM to be appointed.",
+    "sub": false
+   },
+   {
+    "a": [
+     "General Education",
+     "Social Background"
+    ],
+    "dm": -30,
+    "label": "Coalition Service: A degree is required. Roll [GENERAL EDUCATION] or [SOCIAL BACKGROUND] with a [Hard -30] DM to be appointed.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Government officials are hardened against Helplessness: Overruled. Having a decision taken out of their hands by someone above them is an ordinary working day.\nThey remain fully susceptible to every other Helplessness stressor, and to Violence, Isolation, Attrition and Alien Stress.\nHelplessness: Overruled is a new stressor subcategory: a decision you were responsible for is reversed or taken over by a higher authority, and you can not contest it. Suggested Stress: 0 | 1D4.",
+ "hardened": "Helplessness: Overruled",
+ "gear": {
+  "quality": "Standard Quality, New Condition",
+  "items": [
+   "Warrant of Office",
+   "Corporate Business Attire",
+   "Handheld",
+   "Universal Data Jack",
+   "1D10x100cr in cash"
+  ],
+  "auto": [
+   "Bureaucracy",
+   "Administration",
+   "Legal (Colonial)"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Clerk",
+   "desc": "Keeps the registry: births, deaths, titles, permits and licenses. Decides which form is the right one.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Bureaucracy",
+    "Administration",
+    "Computers",
+    "Library Search",
+    "Local Expert",
+    "Legal",
+    "Research",
+    "Interview",
+    "Bribery",
+    "Accounting"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Bureaucracy",
+    "Administration",
+    "Computers",
+    "Library Search"
+   ]
+  },
+  {
+   "name": "Assessor",
+   "desc": "Sets and collects what is owed: taxes, tariffs, customs duty and fees.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Accounting",
+    "Bureaucracy",
+    "Investigate",
+    "Legal",
+    "Broker",
+    "Logistics",
+    "Authority",
+    "Interview",
+    "Computers",
+    "Detect Concealment"
+   ],
+   "gear": [
+    "Investigation Kit"
+   ],
+   "adv": [
+    "Accounting",
+    "Bureaucracy",
+    "Investigate",
+    "Legal"
+   ]
+  },
+  {
+   "name": "Administrator",
+   "desc": "Runs a department or a settlement's services, and its staff.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Administration",
+    "Organizational Leadership",
+    "Logistics",
+    "Bureaucracy",
+    "Liaison",
+    "Resource",
+    "Accounting",
+    "Persuasion",
+    "Local Expert",
+    "Credibility"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Administration",
+    "Organizational Leadership",
+    "Logistics",
+    "Bureaucracy"
+   ]
+  },
+  {
+   "name": "Planner",
+   "desc": "Decides where things are built, and how water, air, power and food are allocated.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Logistics",
+    "Administration",
+    "Cartography",
+    "Research",
+    "Life Support",
+    "Construction & Carpentry",
+    "Agriculture (Colonial)",
+    "Accounting",
+    "Computers",
+    "Power Core"
+   ],
+   "gear": [
+    "Computer",
+    "Exploration Kit"
+   ],
+   "adv": [
+    "Logistics",
+    "Administration",
+    "Cartography",
+    "Research"
+   ]
+  },
+  {
+   "name": "Jurist",
+   "desc": "Works the courts, as a magistrate, a prosecutor or a public advocate.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Legal",
+    "Advocate",
+    "Interview",
+    "Credibility",
+    "Research",
+    "Oratory",
+    "Interrogation",
+    "Body Language",
+    "Bureaucracy",
+    "Investigate"
+   ],
+   "gear": [
+    "Computer, with a legal reference library: +5 to Legal checks made using it"
+   ],
+   "adv": [
+    "Legal",
+    "Advocate",
+    "Interview",
+    "Credibility"
+   ]
+  },
+  {
+   "name": "Envoy",
+   "desc": "Speaks for one government to another, or to a corporation.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Diplomat",
+    "Liaison",
+    "Language (select)",
+    "Body Language",
+    "Persuasion",
+    "History",
+    "Credibility",
+    "Steward",
+    "Anthropology",
+    "Charm"
+   ],
+   "gear": [
+    "Diplomatic Vest T1",
+    "Secure Comms Handheld"
+   ],
+   "adv": [
+    "Diplomat",
+    "Liaison",
+    "Language (select)",
+    "Body Language"
+   ]
+  },
+  {
+   "name": "Delegate",
+   "desc": "Holds a seat: a councilor, an assembly member or a Coalition representative. Elected, or appointed by someone who was.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Oratory",
+    "Credibility",
+    "Persuasion",
+    "Resource",
+    "Charismatic Leadership",
+    "Social Media",
+    "Local Expert",
+    "Liaison",
+    "Charm",
+    "Bribery"
+   ],
+   "gear": [
+    "Diplomatic Vest T1",
+    "Creator Rig"
+   ],
+   "adv": [
+    "Oratory",
+    "Credibility",
+    "Persuasion",
+    "Resource"
+   ]
+  },
+  {
+   "name": "Aide",
+   "desc": "Works for an officeholder: briefings, statements, the press, and the things the officeholder should not be seen doing.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Liaison",
+    "Bureaucracy",
+    "Composition",
+    "Social Media",
+    "Research",
+    "Fast Talk",
+    "Resource",
+    "Persuasion",
+    "Visual Media",
+    "Streetwise"
+   ],
+   "gear": [
+    "A second Handheld",
+    "Creator Rig"
+   ],
+   "adv": [
+    "Liaison",
+    "Bureaucracy",
+    "Composition",
+    "Social Media"
+   ]
+  },
+  {
+   "name": "Auditor",
+   "desc": "Goes through another body's accounts and conduct, and reports what is found to those above it.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Accounting",
+    "Investigate",
+    "Legal",
+    "Research",
+    "Bureaucracy",
+    "Interview",
+    "Computers",
+    "Stock Market",
+    "Body Language",
+    "Authority"
+   ],
+   "gear": [
+    "Computer",
+    "Physical Flash Drive / Local Encrypted Storage"
+   ],
+   "adv": [
+    "Accounting",
+    "Investigate",
+    "Legal",
+    "Research"
+   ]
+  },
+  {
+   "name": "Charter Officer",
+   "desc": "Drafts, reviews and enforces the charters under which colonies exist. In Coalition Service, recommends whether a charter stands.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Legal",
+    "Bureaucracy",
+    "Authority",
+    "Diplomat",
+    "History",
+    "Administration",
+    "Investigate",
+    "Credibility",
+    "Resource",
+    "Advocate"
+   ],
+   "gear": [
+    "Secure Comms Handheld",
+    "Ballistic Mesh Shirt"
+   ],
+   "adv": [
+    "Legal",
+    "Bureaucracy",
+    "Authority",
+    "Diplomat"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Carousing",
+    "Gambling",
+    "Gaming"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle (Ground)",
+    "Local Expert",
+    "Language (select)",
+    "First Aid",
+    "Family / Tribe",
+    "Body Language",
+    "Awareness / Notice",
+    "Basic Repair",
+    "Urban Survival",
+    "Swimming"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Charm",
+    "Persuasion",
+    "Fast Talk",
+    "Bribery",
+    "Liaison",
+    "Resource",
+    "Credibility",
+    "Social Media",
+    "Charismatic Leadership",
+    "Streetwise"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Legal",
+    "History",
+    "Organizational Leadership",
+    "Accounting",
+    "Diplomat",
+    "Research",
+    "Language (select)",
+    "Psychology",
+    "Stock Market",
+    "Teach"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": true,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Failing Charter",
+   "desc": "A colony whose accounts do not balance, with its charter under review.",
+   "res": {
+    "scene": "The colony's accounts did not balance, and its charter was under review. Everyone in the building was either trying to save it or making arrangements for afterward.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "The charter was revoked, and your name was on the last set of figures. +1D10 Stress (Failure to Save). +1D10 Heat. Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You signed the order that cut the water allocation, and a crowd came to the office about it. Take a Blunt Injury (-2 on the Severity roll). +1D10 Stress (Fighting / Brawling)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You kept the registry open and the pay going out."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You found a debt that could be rescheduled, and rescheduled it. +5 to your next Advancement roll. +5 to Accounting or Bureaucracy."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The review passed the colony, on the strength of a submission you wrote. Promoted 1 Rank. Gain one Gazette. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Corporate Charter",
+   "desc": "A colony where the company holds the charter and the budget.",
+   "res": {
+    "scene": "The charter was the company's, and so was the budget. The government's work was to make the company's decisions lawful.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You put an objection in writing. The company asked for someone else, and got them. Blacklisted by that corporation. Demoted 1 Rank (minimum Rank 1). Gain one Corporate Enemy. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A company representative offered you a consultancy fee for a permit. Choose one: Take it: +1D10x500cr, +1D10 Heat, +1 Demerit. Decline: Your superior issued the permit instead. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The permits were issued on time. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You got a safety clause into a contract, and the company did not notice until it was signed. +5 to your next Advancement roll. Gain one Colonial Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You negotiated revised charter terms that gave the colony more, and the company accepted them. +10 to your next Advancement roll. Gain one Gazette. Gain one Corporate Contact. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Settlement Office",
+   "desc": "One building, a counter and a queue.",
+   "res": {
+    "scene": "One building, a counter and a queue. Births, deaths, permits, water rights, and complaints about the neighbors.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A record you had altered as a favor was found. Reprimanded. +1D10 Heat. -10 to your next Advancement roll. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A resident who lost an appeal decided it was personal. +1D10 Stress. Gain one Enemy."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The queue was cleared, most days."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You became the one people asked for by name. +5 to your next Advancement roll. +10 to Local Expert."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You settled a water rights dispute that was older than the office. +10 to your next Advancement roll. Gain one Gazette. Gain one Colonial Ally. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Colonial Capital",
+   "desc": "The seat of a world's government.",
+   "res": {
+    "scene": "The seat of a world's government: a chamber, departments and a press gallery. Everything was announced, and most of it was argued about in public.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A leak was traced to your desk, and the press gallery had your name before you did. -1D10 Fame. +1D10 Heat. Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Your department was merged into another, and your post with it. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The papers moved from one tray to the other. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "A regulation you drafted was passed. +5 to your next Advancement roll. +1D10 Fame."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You were given a portfolio of your own. Promoted 1 Rank. Gain one Gazette. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Coalition Seat",
+   "desc": "A Coalition office on a Core World.",
+   "res": {
+    "scene": "A posting to a Coalition office on a Core World. Nothing was announced. Decisions arrived as a line in a registry, and the people affected found out when something stopped working.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You asked about a file above your grade. The next morning your pass did not open the door, and your new posting was a long way out. +1D10 Stress (Abandonment). Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You drafted the order that closed a colony's port account. Later, you saw what it had done. +1D10 Stress (Failure to Save)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You were not told what your work was for. +1D10x200cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "Your assessment was acted on without a word being changed. +5 to your next Advancement roll. +5 to Credibility."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "A matter of yours was settled in one sitting, and nobody outside the room heard of it. Promoted 1 Rank. +1D10x1000cr. Gain one Gazette. Gain one Coalition Ally. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to Bureaucracy",
+   "title": "COLONIAL",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Assistant",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Officer",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Officer",
+     "bonus": [
+      "+5 to Authority or Local Expert."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Section Head",
+     "bonus": [
+      "+5 Credibility. Supervises a section of 4-8."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Department Head",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Deputy Secretary",
+     "bonus": [
+      "+10 to Resource (your colony)."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Secretary",
+     "bonus": [
+      "+10 Credibility. Runs one department of a colony's government."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Councilor",
+     "bonus": [
+      "+1D10 Fame. +15 to Resource."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Deputy Governor",
+     "bonus": [
+      "+15 Credibility."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Governor",
+     "bonus": [
+      "+20 Credibility and Resource. +1D10 Fame. Head of a colony's government, under its charter."
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "+5 to Credibility",
+   "title": "COALITION",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Attaché",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Adjunct",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Secretary",
+     "bonus": [
+      "+5 to Legal or Diplomat."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Senior Secretary",
+     "bonus": [
+      "+10 to Resource (Coalition)."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Counselor",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Director",
+     "bonus": [
+      "+1D10 to Social Background. +10 Credibility."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Undersecretary",
+     "bonus": [
+      "+15 to Resource."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Commissioner",
+     "bonus": [
+      "+1D10 to Social Background. +15 Credibility. Answers for Coalition business in one system."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Minister",
+     "bonus": [
+      "+20 to Resource."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Chancellor",
+     "bonus": [
+      "+20 Credibility. +1D10 to Social Background."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. Your Warrant of Office is withdrawn, and the registry is told.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "Handheld (Cheap, Used).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "Universal Data Jack (Standard, Worn).",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "Corporate Business Attire (Standard, Shabby).",
+    "cash": "1D10x30cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "A box of personal effects from your desk.",
+    "cash": "1D10x50cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Nothing but a letter confirming your dates of service.",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Handheld (Cheap, Good).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Universal Data Jack (Standard, Used).",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Corporate Business Attire (Standard, Used).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Physical Flash Drive / Local Encrypted Storage (Standard, Good).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Computer (Standard, Worn).",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Ballistic Mesh Shirt (Standard, Used).",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Handheld (Standard, Good).",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Government Contact.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x250cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Computer (Standard, Good).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Corporate Business Attire (Standard, New).",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Ballistic Mesh Shirt (Standard, New).",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Government Contact.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Diplomatic Vest T1 (Standard, Good).",
+    "cash": "1D10x350cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "+1D6 Fame.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Secure Comms Handheld (Standard, Good). Its encryption keys have been revoked.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Service Pension.",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Gazette, and one Government Contact.",
+    "cash": "1D10x750cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Diplomatic Vest T1 (Standard, New).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Gazette.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Secure Comms Handheld (Standard, New). Its encryption keys have been revoked.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Service Pension.",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Diplomatic Vest T2 (Standard, New).",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Government Ally of equal or greater rank.",
+    "cash": "1D10x900cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Laissez-Passer.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "A reference: +10 to the Recruitment roll for any one Career, and you start it at Rank 2.",
+    "cash": "1D10x1100cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Sinecure (Minor).",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Service Pension, and one Gazette.",
+    "cash": "1D10x1500cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Two Gazettes.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Laissez-Passer.",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Executive Armored Suit T1 (High-End, Pristine).",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Sinecure (Minor).",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Two Government Allies of greater rank.",
+    "cash": "1D10x1500cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Colonial Land Grant.",
+    "cash": "1D10x1750cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Sinecure (Standard).",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Service Pension, and two Gazettes.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "+2D10 Fame, and a Sinecure (Minor).",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Honors List: a Sinecure (Standard), a Service Pension, a Laissez-Passer, two Gazettes, and +2D10 Fame.",
+    "cash": "2D10x2000cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "WARRANT OF OFFICE",
+   "price": "Can not be bought",
+   "mass": "0.05kg",
+   "size": "T",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A card and registry entry naming the holder, the office held, and the government that granted it.\nColonial Warrant: Valid inside the named colony. +10 to Authority and Bureaucracy there. It has no force in another colony, and none against the Coalition.\nCoalition Warrant: Valid wherever Coalition law is recognized. +10 to Bureaucracy, and +10 to Credibility with any colonial government. A colonial authority may not hold the bearer for more than 24 hours without notifying the Coalition.",
+   "mech": ""
+  },
+  {
+   "name": "GAZETTE",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "An entry in the official gazette naming an officeholder for a piece of work. A colony prints it. The Coalition files it.",
+   "mech": "Each Gazette gives +5 to Credibility with government bodies (maximum +15). A Gazette may be cited once to have one application, permit or appeal approved without review. A cited Gazette no longer gives its bonus."
+  },
+  {
+   "name": "SERVICE PENSION",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A pension paid by the government served.",
+   "mech": "Pays once per game year: 1D10x200cr for Colonial Service, 1D10x400cr for Coalition Service. A colonial pension ends if the colony's charter is revoked. A Coalition pension ends only if the Coalition says so."
+  },
+  {
+   "name": "Sinecure (Standard)",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Appointment",
+   "uses": "Until withdrawn",
+   "avail": "Issued only",
+   "desc": "A paid seat on a board, a commission or a committee that meets rarely and decides little.",
+   "mech": "Pays once per game year: Minor 1D10x200cr, Standard 1D10x600cr. Once per game year the holder may be asked to vote, sign or attend as instructed. Refusing ends the Sinecure."
+  },
+  {
+   "name": "LAISSEZ-PASSER",
+   "price": "Can not be bought",
+   "mass": "0.05kg",
+   "size": "T",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A travel document that asks every port and checkpoint to let the bearer and their baggage pass without delay.",
+   "mech": "The bearer and up to 20kg of personal baggage are not searched at customs or checkpoints of any government that recognizes the issuer. A colonial Laissez-Passer is recognized on its own world. A Coalition one is recognized wherever Coalition law is. It is withdrawn if the bearer gains 50 or more Heat."
+  }
+ ]
+}

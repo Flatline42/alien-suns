@@ -1,0 +1,780 @@
+{
+ "id": "colonials",
+ "name": "Colonials",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [
+  "skill column \"GP\" read as General Practitioner",
+  "the Cash column of the Mustering Out table is empty"
+ ],
+ "intro": [
+  "Colonials make up the backbone of the Terran Environs. These are your every day, salt of the earth citizens, homesteaders, and blue collar workers looking to build a better life, a better tomorrow on strange, new worlds for themselves and their children. Life is hard in the colonies, but it can also be very rewarding."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [CONVICTION] with a [Routine 0] DM to enlist. If your character has a college education, add +20 to your roll.",
+   "Success = Accepted.",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Conviction"
+    ],
+    "dm": 0,
+    "label": "Roll [CONVICTION] with a [Routine 0] DM to enlist. If your character has a college education, add +20 to your roll.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Colonials are hardened against Attrition: Starvation & Rationing. Late supply ships, short stores and stretched meals are an ordinary season on most colonies.",
+ "hardened": "Attrition: Starvation & Rationing",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [
+   "Colonial Workwear",
+   "Handheld",
+   "General Tool Kit",
+   "Survival Kit, for your colony's environment",
+   "Filter Mask, Vacc Suit or other breathing gear, if your Colony World requires it",
+   "2 rolls on the Personal Effects and Items Table"
+  ],
+  "auto": [
+   "Local Expert (your colony) at 25%",
+   "[Survival] (your colony's environment) at 25%",
+   "One other skill at 25%, set by your Colony World"
+  ],
+  "outfits": [
+   {
+    "name": "Colonial Workwear",
+    "quality": "Standard , Used",
+    "stat": {
+     "class": "2",
+     "hd": "0",
+     "ch": "3",
+     "ab": "3",
+     "arms": "3",
+     "legs": "3",
+     "thrm": "10",
+     "corr": "5",
+     "rads": "3",
+     "wt": "1",
+     "blk": "3",
+     "pwr": "0",
+     "air": "0"
+    }
+   }
+  ]
+ },
+ "assign": [
+  {
+   "name": "Technician",
+   "desc": "Techs keep the colony's power, air, water and machinery running.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Basic Repair",
+    "Mechanical",
+    "Electronics",
+    "Life Support",
+    "Power Core",
+    "Basic Tech",
+    "Computers",
+    "Construction",
+    "Exo-Suit",
+    "GyoTech"
+   ],
+   "gear": [
+    "Mechanical Kit, Electrical Kit"
+   ],
+   "adv": [
+    "Basic Repair",
+    "Mechanical",
+    "Electronics",
+    "Life Support"
+   ]
+  },
+  {
+   "name": "Agriculturalist",
+   "desc": "Agriculturalists grow the colony's food sources, in soil, in tanks, under glass or in fields. They also raise any livestock if available.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Agriculture",
+    "Animal Husbandry",
+    "Botany",
+    "Ecology",
+    "Blade Weapons",
+    "Animal Handling",
+    "Mechanical",
+    "Chemistry",
+    "Water Procurement",
+    "Trader"
+   ],
+   "gear": [
+    "Water Purifier, Seed or Breeding Stock (eggs) worth 1D10x5000cr"
+   ],
+   "adv": [
+    "Agriculture",
+    "Animal Husbandry",
+    "Botany",
+    "Ecology"
+   ]
+  },
+  {
+   "name": "Roughneck",
+   "desc": "Roughnecks load, haul, dig and build. They are the colony's general labor force.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Dock Worker",
+    "Loader",
+    "Mechanical",
+    "Construction",
+    "Mining",
+    "Exo-Suit",
+    "Vehicle (Ground)",
+    "Basic Repair",
+    "Axe & Hatchet",
+    "Demolitions"
+   ],
+   "gear": [
+    "Repair Kit, Grav Boots"
+   ],
+   "adv": [
+    "Dock Worker",
+    "Loader",
+    "Mechanical",
+    "Construction"
+   ]
+  },
+  {
+   "name": "Planetary Ecologist",
+   "desc": "Planetary ecologists study the local biosphere if one is present, to identify compatible bioforms that may be used as food sources or domesticated. If no biosphere is present, they work to adapt dead worlds to living ones.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Ecology",
+    "Biology",
+    "Botany",
+    "Zoology",
+    "Xenobiology",
+    "Chemistry",
+    "Research",
+    "Land Navigation",
+    "Cartography",
+    "Toxicology"
+   ],
+   "gear": [
+    "Exploration Kit, Field Specimen Container"
+   ],
+   "adv": [
+    "Ecology",
+    "Biology",
+    "Botany",
+    "Zoology"
+   ]
+  },
+  {
+   "name": "Quartermaster",
+   "desc": "Quartermasters are in charge of general supply - including the local store. They control rationing and supplies, and put in orders for resupply.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Logistics",
+    "Accounting",
+    "Administration",
+    "Broker",
+    "Resources",
+    "Trader",
+    "Computers",
+    "Dock Worker",
+    "Bureaucracy",
+    "Persuasion"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Logistics",
+    "Accounting",
+    "Administration",
+    "Broker"
+   ]
+  },
+  {
+   "name": "General Practitioner",
+   "desc": "GP's are the colony's doctor and physician. They handle everything from births to industrial accidents to plagues in the local populace,and livestock.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Diagnose",
+    "First Aid",
+    "Pharmaceuticals",
+    "Surgery",
+    "Trauma Response",
+    "MedTech",
+    "Counseling",
+    "Nursing",
+    "Toxicology",
+    "Animals: Veterinary"
+   ],
+   "gear": [
+    "Medical Kit, Diagnostic Scanner"
+   ],
+   "adv": [
+    "Diagnose",
+    "First Aid",
+    "Pharmaceuticals",
+    "Surgery"
+   ]
+  },
+  {
+   "name": "Ranger",
+   "desc": "Usually found on worlds with a native biosphere, Rangers patrol the perimeter of the colony, and know the countryside, weather and wildlife outside the colonial fences better than anyone.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "[Survival]",
+    "Tracking",
+    "CFT",
+    "Land Navigation",
+    "Ecology",
+    "Archery",
+    "Recon",
+    "Pole Weapons",
+    "Detect Ambush",
+    "Vehicle (Ground)"
+   ],
+   "gear": [
+    "Hidhat 11mm Colonial Carbine, Exploration Kit"
+   ],
+   "adv": [
+    "[Survival]",
+    "Tracking",
+    "CFT",
+    "Land Navigation"
+   ]
+  },
+  {
+   "name": "Colonial Administrator",
+   "desc": "Colonial Administrators run the colonial office, registry, permits, legal offices, public services, and report to the board of charter holders.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Administration",
+    "Bureaucracy",
+    "Legal",
+    "Org. Leadership",
+    "Diplomat",
+    "Liaison",
+    "Accounting",
+    "Persuasion",
+    "Credibility",
+    "Oratory"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Administration",
+    "Burreacracy",
+    "Legal",
+    "Org. Leadership"
+   ]
+  },
+  {
+   "name": "Vendor",
+   "desc": "A local shopkeeper, usually no more than a small stall or a supply counter. They specialize in local trade, moving goods from ships to the colony. And perhaps a little smuggling on the side, if you really need something and have the credits.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Trader",
+    "Merchant",
+    "Broker",
+    "Persuasion",
+    "Accounting",
+    "Local Expert",
+    "Streetwise",
+    "Fast Talk",
+    "Bribery",
+    "Body Language"
+   ],
+   "gear": [
+    "Trade Stock worth 1D10x500cr"
+   ],
+   "adv": [
+    "Trader",
+    "Merchant",
+    "Broker",
+    "Persuasion"
+   ]
+  },
+  {
+   "name": "Sheriff",
+   "desc": "Sheriffs are the local law enforcement. They keep the peace in a place where everyone knows everyone.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Authority",
+    "Investigate",
+    "CFT",
+    "Legal",
+    "Interview",
+    "Body Language",
+    "Hand to Hand",
+    "Local Expert",
+    "Detect Concealment",
+    "Vehicle (Ground)"
+   ],
+   "gear": [
+    "Sora 8mm Semi-Auto Pistol, T1 Security Patrol Harness, 4 sets of restraints"
+   ],
+   "adv": [
+    "Authority",
+    "Investigate",
+    "CFT",
+    "Legal"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Family / Tribe",
+    "Sewing",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Animal Handling",
+    "Vehicle (Ground)",
+    "First Aid",
+    "Construction",
+    "Local Expert",
+    "[Survival]",
+    "Foraging",
+    "Hunting",
+    "Fishing",
+    "Shelter Building"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Carousing",
+    "Gambling",
+    "Play Instrument",
+    "Sing",
+    "Gaming",
+    "Persuasion",
+    "Char. Leadership",
+    "Trader",
+    "Whittling & Sculpting",
+    "CFT"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Administration",
+    "Legal",
+    "Accounting",
+    "Science: Academic",
+    "Biology",
+    "Geology",
+    "Eningeer",
+    "Computer Programming",
+    "Teach",
+    "Org. Leadership"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Failing Colony",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "The colony is struggling. Infrastructure isn't working the way it should. It's dealing with multiple stressors, all conspiring against it. It's short of parts, people, and patience."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Hostile World",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "If Australia was an exo-planet, this would be it. Everything outside the habs is there to kill you. The toxic atmosphere, if there was any, the radiation, of which there was plenty - even with an atmosphere, the storms, the geology, the earthquakes, the local volcano, the native chemistry. And if there was a biosphere, its whole evolutionary purpose was to end you."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Company Town",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "The colony is a megacorporate holding. Everything, and everyone - including you - belongs to the Company here. Raw materials go in, marketable resources go out. Day in. Day out."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Established Settlement",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "The colony has been around for a couple of generations. There's even a school!"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Breadbasket World",
+   "dm": 20,
+   "diff": "Simple (+20)",
+   "desc": "Air you can breathe, water you can drink, and real food you can eat! This is more a vacation than a job."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "Four years, and it all came apart. Everything failed when the colony needed it most - infrastructure, leadership and supply runs, and people died. Some of it may be your fault, some of might not.",
+    "Demoted 1 Rank (minimum Rank 1)",
+    "Roll once on the Injuries Table",
+    "+2D10 Stress (Helplessness: Failure to Save)",
+    "+1D10 Stress (Violence: Witnessing Death)",
+    "+2 Demerits",
+    "+1D10 Heat",
+    "Gain one Colonial Enemy",
+    "Fined 1D10x100cr",
+    "Lose 1 Homestead Allotment (if any)"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "A call you made went badly wrong. People were hurt, equipment was lost, and the colony spent the rest of your term cleaning it up the mess.",
+    "You may not roll for Advancement this term",
+    "+1D10 Stress (Helplessness: Failure to Save)",
+    "+1 Demerit",
+    "Gain one Colonial Enemy"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "You did what you could, but things broke faster than you and your team could fix them. The colony ended the term about where it started.",
+    "You may not roll for Advancement this term",
+    "+1D6 Stress (Attrition: Relentless Pressure to Perform)"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "You kept your head down and did the job. The colony is still there.",
+    "You may roll for Advancement this term"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "This was a good term. Your part of the colony ran better than it had any right to, and the colonists appreciated your efforts.",
+    "You may roll for Advancement (Step 6)",
+    "Gain one Colonial Ally"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "You left the colony better than you found it. When something needed doing, you were who people came to.",
+    "Promoted 1 Rank",
+    "+1 Merit",
+    "Gain one Colonial Ally",
+    "+1 Homestead Allotment",
+    "-1D10 Stress"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "The colony wouldn't be what it is without you. Maybe you found something that put it on the map, maybe you held it together when nothing else would. Either way, you've been immortalized by the locals as a sign of gratitude.",
+    "Promoted 1 Rank",
+    "+2 Merits",
+    "+1 Homestead Allotment",
+    "-1D10 Stress",
+    "+1D10 Fame",
+    "Colonial Immortalization (see below)"
+   ]
+  }
+ ],
+ "scene": "Four years. Whatever world you landed on, you were there to do your job and keep the colony running.",
+ "ranks": [
+  {
+   "auto": "+10 to Credibility",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Newcomer",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Settler",
+     "bonus": [
+      "+5 to Local Expert (your colony)."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Resident",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Freeholder",
+     "bonus": [
+      "Gain one Homestead Allotment."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Shift Lead",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Department Head",
+     "bonus": [
+      "+10 to Resource within your colony."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Council Member",
+     "bonus": [
+      "+15 Credibility within your colony. One vote on the colony council."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Council Chair",
+     "bonus": [
+      "+15 to Resource within your colony."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Charter Trustee",
+     "bonus": [
+      "+20 Credibility. Gain one Charter Share (Minor)."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Founder",
+     "bonus": [
+      "+25 Credibility and Resource within your colony. Your name is on the charter."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Colonial Workwear (Standard, Worn). A spare set.",
+   "cash": ""
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Survival Kit, for your colony's environment (Standard, Used).",
+   "cash": ""
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "General Tool Kit (Standard, Good).",
+   "cash": ""
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Water Purifier (Standard, Used).",
+   "cash": ""
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "One Colonial Contact.",
+   "cash": ""
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "One item from your Assignment's Additional Issue, yours to keep, in Good condition.",
+   "cash": ""
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Seed or Breeding Stock worth 1D10x500cr.",
+   "cash": ""
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Hidhat 11mm Colonial Carbine (Standard, Good).",
+   "cash": ""
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "One Homestead Allotment.",
+   "cash": ""
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "One Homestead Allotment, and one Colonial Ally.",
+   "cash": ""
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "One Charter Share (Minor).",
+   "cash": ""
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Founder's Stake: two adjoining Homestead Allotments, one Charter Share (Minor), and +1D10 Social Background within your colony.",
+   "cash": ""
+  }
+ ],
+ "cards": [
+  {
+   "name": "HOMESTEAD ALLOTMENT",
+   "price": "3,000cr",
+   "mass": "0kg",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Charter",
+   "desc": "A plot on the holder's colony with a basic dwelling and the right to work it. Includes a a field, a workshop, or a stall or a berth ni the habitat, depending on the colony world.",
+   "mech": "This functions as a player base, and is provided free of charge. If it is worked by the holder or someone they trust, it may yield up to 1D10x30cr one per game year. A roll of 1 pays nothing. Sale to another colonist is at the listed price. Sale to an outsider needs council approval (a Bureaucracy check) and redutns 80% of the list price. A second Allotment is an adjoining plot and doubles the yearly return."
+  },
+  {
+   "name": "CHARTER SHARE",
+   "price": "",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Charter",
+   "desc": "MINOR\tSHARE\t\t\t\t\t\t\t\t\t\t\t5,000cr\nSTANDARD SHARE\t\t\t\t\t\t\t\t\t           15,000cr\nA registered share in the colony's charter and its export income.",
+   "mech": "Pays a dividend once per game year: Minor 1D10x50cr, Standard 1D10x150cr. A roll of 1 pays nothing. Each share carries one vote on charter matters. If the colony fails, or is abandoned, the share's value is lost at GM's discretion."
+  },
+  {
+   "name": "CHARTER MENTION",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued Only",
+   "desc": "The holder's name is entered in the colony's record for service to the settlement, and usually on a plaque somewhere public. .",
+   "mech": "+5 to Credibility and Family / Tribe rolls within that colony. Cumulative to a maximum of +15. No effects anywhere else."
+  }
+ ]
+}

@@ -1,0 +1,957 @@
+{
+ "id": "criminals",
+ "name": "Criminals & Cartels",
+ "source": "FINAL, 20 Dec 2026",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "The dark underbelly of the Terran Environs. Endemic throughout the colonies, from the Core Worlds to the Outer Rim, crime is ever present. It runs from the neighborhood crew on the corner and in the corridors to the cartels, syndicates through \"legitimate\" family firms at the top, and the organizations at the top are old, patient and hard. They have followed people from world to world since the first colony ships.",
+  "Few people choose an organization. The organization chooses them."
+ ],
+ "recruit": {
+  "text": [
+   "Organized crime is a ladder with missing steps and ceilings. Neighborhood crews sell street gangs, street gangs answer to the Nations, Brotherhoods and Clans, and they pay upward to the Cartels and Syndicates. The Firms deal with the top and keep their distance from everyone else.",
+   "On a failed Recruitment roll, take 3D10 Stress (Violence: Bodily Trauma).",
+   "Roll 1D10 to see who recruits you, and then roll again to see if you actually get in.",
+   "Top Rank. An organization only goes so high. When a promotion would take you above its Top Rank, you are taken up into the organization it answers to, at the new Rank. The GM chooses which, from those listed. Your Assignment, Service Record and Talent carry over. From then on, use the new organization's Top Rank, Getting Out and Cash values.",
+   "Cash. Multiply all cash from Term Results, Your Cut and the What You Took Table by your organization's Cash value."
+  ],
+  "options": [],
+  "none": false
+ },
+ "termYears": 4,
+ "subKind": "Organization",
+ "subs": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Neighborhood Crew",
+   "description": "A handful of youths holding a block, a back alley, a dock or a corner of the market.\nPoorly armed, short-tempered, and loyal to each other and to whoever keeps them supplied. Most crews don't last.",
+   "recruitment": "Easy (+10).\nRisk Profile or Stamina.",
+   "level": "Street",
+   "answers to": "A Street Gang",
+   "top rank": "4: Crew Boss",
+   "getting out": "+2",
+   "cash": "x¼",
+   "dm": 10,
+   "a": [
+    "Risk Profile",
+    "Stamina"
+   ],
+   "pay": 0.25,
+   "deploy": 0,
+   "top": 4,
+   "out": 2
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Street Gang",
+   "description": "Hundreds of members across a district, with colors, sets, and a name painted on every wall.\nStreet Gangs sell for someone bigger, fights its neighbors over corners, and keeps its smaller crews in line.\nYou are jumped in.",
+   "recruitment": "Routine (0).\nRisk Profile or Brawling.\n+10 with a term in The Streets.\nOn a success, you were jumped in: take +3D10 Stress (Violence: Bodily Trauma).",
+   "level": "Street",
+   "answers to": "A Nation, Brotherhood or Clan",
+   "top rank": "5: Lieutenant",
+   "getting out": "0",
+   "cash": "x½",
+   "dm": 0,
+   "a": [
+    "Risk Profile"
+   ],
+   "pay": 0.5,
+   "deploy": 0,
+   "top": 5,
+   "out": 0
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "name": "Nation",
+   "description": "A federation of street gangs across a colony world, thousands strong. It still looks like the street, and its members still wear the colors, but it buys in bulk, launders its money, and has people inside the PeaceKeepers.",
+   "recruitment": "Difficult (-10). Risk Profile or Composure.\n+10 with a term in The Streets or Incarceration.",
+   "level": "Street / Mid-level",
+   "answers to": "A Cartel or Syndicate",
+   "top rank": "6: Territory Boss",
+   "getting out": "-1",
+   "cash": "x½",
+   "dm": -10,
+   "a": [
+    "Risk Profile",
+    "Composure"
+   ],
+   "pay": 0.5,
+   "deploy": 0,
+   "top": 6,
+   "out": -1
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "name": "Brotherhood",
+   "description": "A gang run from inside the prisons. It taxes the street gangs on the outside, settles their disputes, and keeps order inside for whoever pays.\nMembership is for life.",
+   "recruitment": "Routine (0).\nConviction or Stamina.\n+10 with a term in The Streets or Incarceration.",
+   "level": "Mid-level",
+   "answers to": "A Cartel",
+   "top rank": "7: Regional Boss",
+   "getting out": "-2",
+   "cash": "x1",
+   "dm": 0,
+   "a": [
+    "Stamina",
+    "Conviction"
+   ],
+   "pay": 1,
+   "deploy": 0,
+   "top": 7,
+   "out": -2
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "name": "Clan",
+   "description": "A formal hierarchy of mothers / fathers and daughter / sons by oath rather than blood, with offices, business cards and rules for everything.\nProtection, construction, debt collection, and quiet pressure on corporate boards. Mistakes are paid for in person.\nA Clan has a formal way out: a letter of release, sent to every other Clan.",
+   "recruitment": "Challenging (-20). Conviction or Composure. +10 with a term in The Streets or Incarceration.",
+   "level": "Mid-level",
+   "answers to": "A Syndicate",
+   "top rank": "7: Regional Boss",
+   "getting out": "+1",
+   "cash": "x1",
+   "dm": -20,
+   "a": [
+    "Conviction",
+    "Composure"
+   ],
+   "pay": 1,
+   "deploy": 0,
+   "top": 7,
+   "out": 1
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "name": "Cartel",
+   "description": "Built on the narcotics trade, and grown into everything else: fuel, water rights, ports, people. A cartel holds its territory openly and defends it with soldiers, many of them former Coalition troops. It is loud, rich and violent, and it does not let go of anyone who knows how it works.",
+   "recruitment": "Difficult (-10).\nRisk Profile or Stamina.\n+10 with a term in The Streets or Incarceration.\n+10 with a term in the Coalition Marines, Peacekeepers.\n+20 with a term in RECON.",
+   "level": "Top",
+   "answers to": "Nobody",
+   "top rank": "10: Head",
+   "getting out": "-5",
+   "cash": "x2",
+   "dm": -10,
+   "a": [
+    "Risk Profile",
+    "Stamina"
+   ],
+   "pay": 2,
+   "deploy": 0,
+   "top": 10,
+   "out": -5
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "name": "Syndicate",
+   "description": "A sworn brotherhood run on oaths, debts and family ties, following its own communities from station to station. Gambling, loans, counterfeiting and people smuggling, done quietly.\nLeaving is possible, once your debts are paid.",
+   "recruitment": "Difficult (-10).\nComposure or Conviction.",
+   "level": "Top",
+   "answers to": "Nobody",
+   "top rank": "10: Head",
+   "getting out": "-4",
+   "cash": "x2",
+   "dm": -10,
+   "a": [
+    "Conviction",
+    "Composure"
+   ],
+   "pay": 2,
+   "deploy": 0,
+   "top": 10,
+   "out": -4
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Firm",
+   "description": "A family business that presents as a legitimate one: haulage, property, nightclubs, security contracts, and a few seats on colonial councils.\nUnderneath, it moves drugs and guns through the Cartels and Syndicates, and keeps well away from the street.\nBlood and vengeance runs it, and political and economic power fuel it.",
+   "recruitment": "Difficult (-10).\nComposure or Social Background.\n+20 if your Social Background is +65.",
+   "level": "Top",
+   "answers to": "Nobody",
+   "top rank": "10: Head",
+   "getting out": "-5",
+   "cash": "x2",
+   "dm": -10,
+   "a": [
+    "Social Background",
+    "Composure"
+   ],
+   "pay": 2,
+   "deploy": 0,
+   "top": 10,
+   "out": -5
+  }
+ ],
+ "stressMod": "Criminals are hardened against Violence: Witnessing Death. Bodies turn up in this line of work, and the work goes on. You remain susceptible to all other forms of Violence and other Stressors.",
+ "hardened": "Violence: Witnessing Death",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [],
+  "auto": [
+   "Streetwise",
+   "Street Deal",
+   "Local Expert (your home territory, based on size of organization).",
+   "Ballistic Cloth Jacket",
+   "Burner Handheld",
+   "Tadashi 6mm Printed Pistol",
+   "1D10x100cr in Cash"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Street Enforcer",
+   "desc": "Street Enforcers collect what is owed, holds a territory, and makes examples when the organization wants one made.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Intimidation",
+    "Streetfighting",
+    "Spray & Pray",
+    "Streetwise",
+    "Blunt Weapons",
+    "Knife Fighting",
+    "Martial Arts",
+    "Combat Awareness",
+    "Vehicle",
+    "Interrogation"
+   ],
+   "gear": [
+    "Shichiro 9mm Semi-Auto Pistol",
+    "Tire Iron."
+   ],
+   "adv": [
+    "Intimidation",
+    "Streetfighting",
+    "Spray & Pray",
+    "Streetwise"
+   ]
+  },
+  {
+   "name": "Smuggler",
+   "desc": "Moves product through customs, checkpoints, and over borders on (and sometimes in) their own person, their luggage, secret compartments in vehicles and ships, or in shipping containers.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Hide & Evade",
+    "Sleight of Hand",
+    "Streetwise",
+    "Fast Talk",
+    "Disguise",
+    "Resist Torture / Drugs",
+    "Local Expert",
+    "Bribery",
+    "Forgery",
+    "Vehicle"
+   ],
+   "gear": [
+    "Small Backpack with a Concealed False-Bottom Lining."
+   ],
+   "adv": [
+    "Hide & Evade",
+    "Sleight of Hand",
+    "Streetwise",
+    "Fast Talk"
+   ]
+  },
+  {
+   "name": "Safecracker / Burgler",
+   "desc": "Gets into premises, vaults and systems that are locked, and out again with what is inside without being caught or raising alarms. Goods, valuables, or data.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Breaking & Entering",
+    "Pick Lock",
+    "Elect. Security",
+    "Stealth",
+    "Security Tech",
+    "Infiltration",
+    "Climbing",
+    "Detect Traps",
+    "Demolitions",
+    "Scavenging"
+   ],
+   "gear": [
+    "Counter Security Kit",
+    "Security Kit."
+   ],
+   "adv": [
+    "Breaking & Entering",
+    "Pick Lock",
+    "Electronic Security",
+    "Stealth"
+   ]
+  },
+  {
+   "name": "Fixer",
+   "desc": "Knows who can do what, for how much, and puts the two sides of an arrangement in the same room.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Streetwise",
+    "Street Deal",
+    "Liaison",
+    "Persuasion",
+    "Bribery",
+    "Broker",
+    "Local Expert",
+    "Resource",
+    "Body Language",
+    "Credibility"
+   ],
+   "gear": [
+    "A second Burner Handheld",
+    "one Contact of your choice.",
+    "Fixers have +1 to all Owed Favors (2 Owed Favors become 3)."
+   ],
+   "adv": [
+    "Streetwise",
+    "Street Deal",
+    "Liaison",
+    "Persuasion"
+   ]
+  },
+  {
+   "name": "Hitman / Sicario",
+   "desc": "An underworld assassin. They kill people for the organization on the orders of the boss. Also known as a tueur, Auftragsmörder, koroshiya, shāshǒu, Supari, qātil ma'jūr, among other names.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "CQFT",
+    "Stealth",
+    "Shadow & Track",
+    "Infiltration",
+    "MFT",
+    "Knife Fighting",
+    "Disguise",
+    "Use Poison",
+    "Combat Awareness",
+    "Piercing Weapons"
+   ],
+   "gear": [
+    "Sora 9mm Pistol",
+    "Disguise Kit."
+   ],
+   "adv": [
+    "CQFT",
+    "Stealth",
+    "Shadow & Track",
+    "Infiltration"
+   ]
+  },
+  {
+   "name": "Cook / Chemist",
+   "desc": "Makes the product to a standard the organization can put its name to.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Chemistry",
+    "Pharmaceuticals",
+    "Toxicology",
+    "Use Poison",
+    "Basic Science",
+    "Science Academic",
+    "Street Deal",
+    "Research",
+    "Tech",
+    "Demolitions"
+   ],
+   "gear": [
+    "Field Toxicology Analyzer",
+    "Filter Mask."
+   ],
+   "adv": [
+    "Chemistry",
+    "Pharmaceuticals",
+    "Toxicology",
+    "Infiltration"
+   ]
+  },
+  {
+   "name": "Washer / Consigliere / Contador / Frontman",
+   "desc": "Keeps the real books, moves the money, and makes it come out clean on the other side.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Accounting",
+    "Stock Market",
+    "Forgery",
+    "Broker",
+    "Legal",
+    "Bribery",
+    "Computers",
+    "Counterfeiting",
+    "Bureaucracy",
+    "Administration"
+   ],
+   "adv": [
+    "Accounting",
+    "Stock Market",
+    "Forgery",
+    "Broker"
+   ]
+  },
+  {
+   "name": "Bossmang",
+   "desc": "The Bossmang runs a crew, a corner or a territory, and answers to someone else.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Charismatic Leadership",
+    "Intimidation",
+    "Streetwise",
+    "Resource",
+    "Street Deal",
+    "Bribery",
+    "Organizational Leadership",
+    "Body Language",
+    "Persuasion",
+    "Interrogation"
+   ],
+   "gear": [
+    "T1 Diplomatic Vest."
+   ],
+   "adv": [
+    "Charmastic Leadership",
+    "Intimidation",
+    "Streetwise",
+    "Resource"
+   ]
+  },
+  {
+   "name": "Trafficker",
+   "desc": "Traffickers move people, narcotics, weapons, computers and programs between colonies, worlds and systems. If it is illegal where it is going, a Trafficker can get it there.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Street Deal",
+    "Logistics",
+    "Forgery",
+    "Bribery",
+    "Trader",
+    "Navigation",
+    "Small Craft Pilot",
+    "Counterfeiting",
+    "Streetwise",
+    "Language"
+   ],
+   "gear": [
+    "Hard Case with a Concealed False-Bottom Lining",
+    "forged cargo manifests for one shipment."
+   ],
+   "adv": [
+    "Street Deal",
+    "Logistics",
+    "Forgery",
+    "Bribery"
+   ]
+  },
+  {
+   "name": "Arms Dealer",
+   "desc": "Arms Dealers sell \"decommissioned\" Coalition and NOVA Industries munitions, weapons and weapons tech to high end buyers.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Street Deal",
+    "Weaponsmith",
+    "Broker",
+    "Merchant",
+    "PMFT",
+    "Liaison",
+    "Armor Smith",
+    "Forgery",
+    "Credibility",
+    "Diplomat"
+   ],
+   "gear": [
+    "Weaponsmith Kit",
+    "one random unregistered Class III firearm."
+   ],
+   "adv": [
+    "Street Deal",
+    "Weaponsmith",
+    "Broker",
+    "Merchant"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Streetwise",
+    "Gambling",
+    "Martial Arts (Cascade0"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle",
+    "Urban Survival",
+    "Local Expert",
+    "Language",
+    "First Aid",
+    "Repair",
+    "Body Language",
+    "Family / Tribe",
+    "Hide & Evade",
+    "Streetfighting"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Bribery",
+    "Intimidation",
+    "Fast Talk",
+    "Card Shark",
+    "Pick Pocket",
+    "Slight of Hand",
+    "Resist Torture / Drugs",
+    "Char. Leadership",
+    "Seduction",
+    "Spray & Pray"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Legal",
+    "Accounting",
+    "Chemistry",
+    "Computer Hacking",
+    "Forgery",
+    "Organizational Leadership",
+    "Stock Market",
+    "Language",
+    "Elect. Security",
+    "Pharmaceuticals"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Territory War",
+   "dm": -40,
+   "diff": "Impossible (-40)",
+   "desc": "A rival organization challenged your outfit's claim, and leadership refused to give ground. You spent the term enforcing that decision through intimidation, retaliation, and a steady campaign of violence."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Supply Route",
+   "dm": -30,
+   "diff": "Hard (-30)",
+   "desc": "You were responsible for moving the organization's merchandise between districts, colonies, or worlds, getting it past customs inspections, Peacekeeper and Navy patrols, and rival interests. Every shipment had to arrive intact, on schedule, and without attracting the wrong kind of attention."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Holding Territory",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "You maintained the organization's presence across its territory: collecting protection payments, keeping local businesses compliant, managing street crews, and making sure rival outfits understood their place in the order of things."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Collections",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "You collected debts, protection payments, gambling losses, and other obligations owed to the organization. Most people understood the arrangement. Those who didn't required a more personal touch."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Front Business",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "You managed one of the organization's legitimate businesses: a haulage firm, restaurant, construction outfit, or waste contract. You were to keep the operation profitable, the employees cooperative, and the accounts clean.."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "The operation collapsed, and the fallout reached the people above you. A shipment disappeared, a police raid exposed the operation, or someone ended up dead in circumstances that brought unwanted attention. Your name surfaced during the investigation, and the organization has reason to question your loyalty.",
+    "Arrested. Enter Incarceration at the end of this term.",
+    "Demoted 1 Rank (minimum Rank 1)",
+    "Gain one Criminal Enemy (someone who thinks you're a rat)",
+    "+4D10 Stress (Helplessness: Betrayal)",
+    "+3D10 Heat",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "You brought unwanted attention, lost money, or compromised an operation that was supposed to run smoothly. The organization wasn't interested in excuses. Someone had to answer for the failure, and that someone was you. .",
+    "You may not roll for Advancement this term",
+    "Take a Blunt Injury: A love tap, and reminder to stay in line.",
+    "Roll 1D10. On a 1-3 you were also arrested and convicted: enter Incarceration at the end of this term.",
+    "+3D10 Stress (Violence: Bodily Trauma)",
+    "+2D10 Heat",
+    "Lose 1D10x200cr",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "The job was completed, but the numbers didn't add up. Money went missing, commitments weren't met, or the organization received less than it expected. You were held responsible for the shortfall, regardless of whether or not you were.",
+    "You may not roll for Advancement this term",
+    "Lose 1D10x100cr",
+    "+1D10 Heat",
+    "+2D10 Stress (Attrition: Relentless Pressure to Perform)"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "You did the work, kept your mouth shut, and got paid. Some of the people you started the term with didn't finish it.",
+    "You may not roll for Advancement this term",
+    "+1D10x100cr",
+    "+1D10 Stress (Violence: Witnessing Death)"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "You fulfilled your obligations, kept your head down and avoided making trouble for the organization. Nobody had reason to complain, and that was a good thing.",
+    "You may roll for Advancement (Step 6)",
+    "+1D10x300cr",
+    "Gain one Criminal Contact",
+    "+1D6 Heat",
+    "+1D10 Stress (Attrition: Relentless Pressure to Perform)"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "You secured a significant advantage for the organization. A rival outfit lost ground, a valuable arrangement was established, or an existing operation became considerably more profitable. Senior figures recognized your contribution, and your influence within the organization grew.",
+    "Promoted 1 Rank",
+    "+1D10x1000cr",
+    "Gain one Criminal Ally",
+    "+1D10 Fame",
+    "+1D10 Heat",
+    "-1D6 Stress",
+    "+1 Merit",
+    "+2D10 Stress (Attrition: Relentless Pressure to Perform)"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "You accomplished something that fundamentally strengthened the organization's position: secured a lucrative new market, established an untouchable supply route, brought a rival operation under control, or gained access to influential political or corporate interests. Your name now carries weight well beyond your immediate organization.",
+    "Promoted 2 Ranks",
+    "Front Share (Minor)",
+    "+1D10x2000cr",
+    "Gain one Criminal Ally of higher Rank",
+    "+2D10 Fame",
+    "+2D10 Heat",
+    "+2D10 Stress (Attrition: Relentless Pressure to Perform)",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Recruit",
+     "bonus": [
+      "Other possible titles: Prospect, Associate, Runner, Errand Boy, Street Hand"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Member",
+     "bonus": [
+      "Other possible titles: Soldier, Crew Member, Enforcer, Operator, Hand",
+      "+5 to Streetwise or Street Deal."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Member",
+     "bonus": [
+      "Other possible titles: Senior Soldier, Made Member, Lieutenant's Man, Specialist, Collector",
+      "+5 to any one skill on your Assignment Skill Table.",
+      "Shichiro 9mm Semi-Auto Pistol (Standard, Good)."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Crew Leader",
+     "bonus": [
+      "Other possible titles: Capo, Sergeant, Crew Chief, Section Leader, Shot Caller",
+      "+10 Intimidation. Gain one Criminal Contact."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Senior Crew Leader",
+     "bonus": [
+      "Other possible titles: Senior Capo, Lieutenant, Underboss's Man, Operations Chief",
+      "+10 to your Assignment's Primary skill.",
+      "Safehouse."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Lieutenant",
+     "bonus": [
+      "Other possible titles: Captain, Underboss, Senior Lieutenant, District Chief, Division Chief",
+      "+10 Resource with criminal organizations.",
+      "+1D10 Fame.",
+      "Cover Identity (Standard)."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Senior Lieutenant",
+     "bonus": [
+      "Other possible titles: Senior Captain, Consigliere, Regional Chief, Deputy Boss, Executive"
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Organization Leader",
+     "bonus": [
+      "Other possible titles: Boss, Don, Chief, Director, Warlord",
+      "+10 Credibility with criminal organizations.",
+      "T1 Executive Armored Suit T1 (Standard, New)."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Senior Organization Leader",
+     "bonus": [
+      "Other possible titles: High Boss, Chairman, Supreme Chief, Regional Director, Prince.",
+      "+1D10 Social Background.",
+      "+2D10 Fame.",
+      "Front Share (Standard).",
+      "Cover Identity (Reliable)."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Supreme Authority",
+     "bonus": [
+      "Other possible titles: Godfather, Grand Boss, Supreme Chairman, High Chief, Patriarch.",
+      "+10 Credibility with criminal organizations.",
+      "+1D10 Social Background.",
+      "+2D10 Fame.",
+      "A second Safehouse, on another world.",
+      "T2 Executive Armored Suit (Elite, New)."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "HUNTED",
+   "lines": [
+    "You left without permission, violated an agreement, or became a liability the organization wanted dealt with. Your departure was not accepted, and there is a price on your head. The organization counts as an Enemy wherever it operates, and anyone who recognizes you will report your whereabouts.",
+    "+3D10 Heat."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "BURNED",
+   "lines": [
+    "You got out, but not on good terms. You betrayed someone, took what wasn't yours, or left others to deal with the consequences. Nobody is actively hunting you, but your reputation is damaged, and few people in the organization will offer you help. -10 Fame.",
+    "+2D10 Heat."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "WALKED AWAY",
+   "lines": [
+    "You simply stopped showing up. You made no demands, took nothing that wasn't yours, and kept your mouth shut. The organization has no particular interest in pursuing you, provided you stay out of its business.",
+    "+1D10 Heat"
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "LET GO",
+   "lines": [
+    "Your departure was formally accepted. Your obligations were settled, your service acknowledged, and nobody has reason to hold a grudge. Someone in the organization was willing to vouch for you.",
+    "Gain one Criminal Ally of equal or lower Rank."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "You left with the explicit approval of senior leadership. Your service was recognized, your obligations discharged, and your departure made known throughout the organization. You retain the protection and goodwill of people who once answered to you.",
+    "Gain two Criminal Allies, one of higher Rank, and +1D10 Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "The clothes you were wearing, and a Burner Handheld (Cheap, Used).",
+   "cash": "1D10x25cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Tadashi 6mm Printed Pistol (Cheap, Worn).",
+   "cash": "1D10x50cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "A stash of product worth 1D10x100cr. A Street Deal roll is required to sell it.",
+   "cash": "1D10x100cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Shichiro 9mm Semi-Auto Pistol (Standard, Good).",
+   "cash": "1D10x150cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "One Criminal Contact.",
+   "cash": "1D10x200cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Ballistic Mesh Shirt (Standard, New).",
+   "cash": "1D10x300cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Counter Security Kit (Standard, Good).",
+   "cash": "1D10x400cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Cover Identity (Standard).",
+   "cash": "1D10x500cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "Safehouse",
+   "cash": "1D10x750cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Front Share (Minor).",
+   "cash": "1D10x1000cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "One Criminal Ally of equal or greater Rank, and a Cover Identity (Reliable).",
+   "cash": "1D10x1500cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Retirement: Front Share (Standard), a Safehouse, a Cover Identity (Reliable), and an Executive Armored Suit T2 (Elite, Mint).",
+   "cash": "2D10x2000cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "BURNER HANDHELD",
+   "price": "40cr",
+   "mass": "0.25kg",
+   "size": "S/C",
+   "uses": "4",
+   "avail": "Common",
+   "desc": "A Cheap Quality Handheld with no registered owner and a prepaid account.",
+   "mech": "Uses the Cheap Handheld stats. Tracing its owner through the device requires  a Hard (-30) Computer Hacking or Investigate check. Once it has been traced, or sued for more than one job, it is typically thrown away."
+  },
+  {
+   "name": "SAFEHOUSE",
+   "price": "N/Acr",
+   "mass": "N/A",
+   "size": "Premises",
+   "uses": "Permanent",
+   "avail": "Rare",
+   "desc": "A small room or flat, rented through someone else's name.",
+   "mech": "The holder may live there free of charge. Rolls made to locate the holder while they are inside are at -20. Each time it is used while the Holder's Heat is 50 or higher, roll 1D10: on a roll of 1-3, the site has been compromised and is no longer safe."
+  },
+  {
+   "name": "FRONT SHARE STANDARD",
+   "price": "20000cr",
+   "mass": "N/A",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Very Rare",
+   "desc": "A registered share in one of the organizations legitimate businesses.",
+   "mech": "Pays a dividend once per game year."
+  }
+ ]
+}

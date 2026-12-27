@@ -1,0 +1,2901 @@
+[
+ {
+  "n": "MPAD Combat Knife",
+  "k": "melee",
+  "skill": [
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Slash",
+  "dmg": 6,
+  "thr": true,
+  "mass": 0.3,
+  "avail": "Cmn",
+  "price": 45,
+  "d": "\"Combat Knife\" on a career page is this item."
+ },
+ {
+  "n": "ATLAS Survival Knife",
+  "k": "melee",
+  "skill": [
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Slash",
+  "dmg": 7,
+  "thr": true,
+  "mass": 0.35,
+  "avail": "Cmn",
+  "price": 65,
+  "d": ""
+ },
+ {
+  "n": "Shichiro Push Dagger",
+  "k": "melee",
+  "skill": [
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Puncture",
+  "dmg": 4,
+  "thr": false,
+  "mass": 0.2,
+  "avail": "UnCmn",
+  "price": 40,
+  "d": "Punch-grip. Unbalanced for throwing."
+ },
+ {
+  "n": "NOVA Vibro-Edge Knife",
+  "k": "melee",
+  "skill": [
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Slash",
+  "dmg": 8,
+  "thr": false,
+  "mass": 0.35,
+  "avail": "Rare",
+  "price": 650,
+  "d": "Treats armor as one class lower. Tethered power cell."
+ },
+ {
+  "n": "Urvashi Stiletto",
+  "k": "melee",
+  "skill": [
+   "Piercing Weapons"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Puncture",
+  "dmg": 5,
+  "thr": false,
+  "mass": 0.25,
+  "avail": "UnCmn",
+  "price": 90,
+  "d": "Unbalanced for throwing."
+ },
+ {
+  "n": "Nordon-Fili Dueling Rapier",
+  "k": "melee",
+  "skill": [
+   "Piercing Weapons"
+  ],
+  "size": "M",
+  "cl": "I",
+  "type": "Puncture",
+  "dmg": 8,
+  "thr": false,
+  "mass": 0.9,
+  "avail": "Rare",
+  "price": 540,
+  "d": ""
+ },
+ {
+  "n": "Black Phalanx Boarding Pike",
+  "k": "melee",
+  "skill": [
+   "Pole Weapons"
+  ],
+  "size": "L",
+  "cl": "II",
+  "type": "Puncture",
+  "dmg": 10,
+  "thr": false,
+  "mass": 2.8,
+  "avail": "Rare",
+  "price": 410,
+  "d": ""
+ },
+ {
+  "n": "MPAD Composite Quarterstaff",
+  "k": "melee",
+  "skill": [
+   "Staffwork"
+  ],
+  "size": "L",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 8,
+  "thr": false,
+  "mass": 1.6,
+  "avail": "Cmn",
+  "price": 55,
+  "d": ""
+ },
+ {
+  "n": "MPAD Riot Baton",
+  "k": "melee",
+  "skill": [
+   "Blunt Weapons"
+  ],
+  "size": "M",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 6,
+  "thr": false,
+  "mass": 0.6,
+  "avail": "UnCmn",
+  "price": 95,
+  "d": "A 60cm polymer baton with a side handle. \"Riot Baton\" on a career page is this item."
+ },
+ {
+  "n": "Atlas Telescoping Baton",
+  "k": "melee",
+  "skill": [
+   "Blunt Weapons"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 7,
+  "thr": false,
+  "mass": 0.4,
+  "avail": "UnCmn",
+  "price": 110,
+  "d": ""
+ },
+ {
+  "n": "Danubia-Peshkov Shok Baton",
+  "k": "melee",
+  "skill": [
+   "Blunt Weapons"
+  ],
+  "size": "M",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 4,
+  "thr": false,
+  "mass": 0.7,
+  "avail": "UnCmn",
+  "price": 260,
+  "d": "Non-lethal. On a Solid Hit or better the target is stunned for 1D4 rounds."
+ },
+ {
+  "n": "MPAD Colonial Machete",
+  "k": "melee",
+  "skill": [
+   "Blade Weapons"
+  ],
+  "size": "M",
+  "cl": "II",
+  "type": "Slash",
+  "dmg": 10,
+  "thr": true,
+  "mass": 0.9,
+  "avail": "Cmn",
+  "price": 120,
+  "d": ""
+ },
+ {
+  "n": "Hidhat Kukri",
+  "k": "melee",
+  "skill": [
+   "Blade Weapons"
+  ],
+  "size": "M",
+  "cl": "I",
+  "type": "Slash",
+  "dmg": 8,
+  "thr": true,
+  "mass": 0.7,
+  "avail": "UnCmn",
+  "price": 150,
+  "d": ""
+ },
+ {
+  "n": "Gali Combine Cutlass",
+  "k": "melee",
+  "skill": [
+   "Blade Weapons"
+  ],
+  "size": "M",
+  "cl": "II",
+  "type": "Slash",
+  "dmg": 10,
+  "thr": false,
+  "mass": 1.1,
+  "avail": "Rare",
+  "price": 340,
+  "d": ""
+ },
+ {
+  "n": "Meridian Kris Blade",
+  "k": "melee",
+  "skill": [
+   "Blade Weapons"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Puncture",
+  "dmg": 6,
+  "thr": true,
+  "mass": 0.4,
+  "avail": "UnCmn",
+  "price": 145,
+  "d": ""
+ },
+ {
+  "n": "NOVA Monoblade",
+  "k": "melee",
+  "skill": [
+   "Blade Weapons"
+  ],
+  "size": "M",
+  "cl": "V",
+  "type": "Slash",
+  "dmg": 20,
+  "thr": false,
+  "mass": 0.8,
+  "avail": "XRare",
+  "price": 3400,
+  "d": "Xyronite-monofilament edge. Not throwable. Maintenance and repair require Specialist (70%+)."
+ },
+ {
+  "n": "MPAD Hand Axe",
+  "k": "melee",
+  "skill": [
+   "Axe & Hatchet"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Slash",
+  "dmg": 6,
+  "thr": true,
+  "mass": 0.5,
+  "avail": "Cmn",
+  "price": 85,
+  "d": "Also sold as a Survival Axe."
+ },
+ {
+  "n": "Rheinmetall Tactical Tomahawk",
+  "k": "melee",
+  "skill": [
+   "Axe & Hatchet"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Slash",
+  "dmg": 8,
+  "thr": true,
+  "mass": 0.6,
+  "avail": "UnCmn",
+  "price": 175,
+  "d": ""
+ },
+ {
+  "n": "Cygnus Boarding Axe",
+  "k": "melee",
+  "skill": [
+   "Axe & Hatchet"
+  ],
+  "size": "M",
+  "cl": "II",
+  "type": "Slash",
+  "dmg": 10,
+  "thr": false,
+  "mass": 1.4,
+  "avail": "Rare",
+  "price": 410,
+  "d": ""
+ },
+ {
+  "n": "Pry Bar",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Blunt Weapons"
+  ],
+  "size": "M",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 8,
+  "thr": false,
+  "mass": 1.5,
+  "avail": "UBQ",
+  "price": 20,
+  "d": ""
+ },
+ {
+  "n": "Pipe Wrench",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Blunt Weapons"
+  ],
+  "size": "M",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 6,
+  "thr": false,
+  "mass": 1.3,
+  "avail": "Cmn",
+  "price": 35,
+  "d": ""
+ },
+ {
+  "n": "Tire Iron",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Blunt Weapons"
+  ],
+  "size": "M",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 6,
+  "thr": false,
+  "mass": 1,
+  "avail": "UBQ",
+  "price": 15,
+  "d": ""
+ },
+ {
+  "n": "Entrenching Tool",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Blunt Weapons"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 6,
+  "thr": true,
+  "mass": 0.8,
+  "avail": "Cmn",
+  "price": 40,
+  "d": ""
+ },
+ {
+  "n": "Sledgehammer",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Blunt Weapons"
+  ],
+  "size": "XL",
+  "cl": "II",
+  "type": "Blunt",
+  "dmg": 20,
+  "thr": false,
+  "mass": 4,
+  "avail": "Cmn",
+  "price": 150,
+  "d": ""
+ },
+ {
+  "n": "Fire Axe",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Blunt Weapons"
+  ],
+  "size": "L",
+  "cl": "II",
+  "type": "Slash",
+  "dmg": 10,
+  "thr": false,
+  "mass": 2.2,
+  "avail": "Cmn",
+  "price": 130,
+  "d": ""
+ },
+ {
+  "n": "Cutting Torch",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Thermal",
+  "dmg": 6,
+  "thr": false,
+  "mass": 1.2,
+  "avail": "UnCmn",
+  "price": 320,
+  "d": "Requires 1 full round of sustained contact against a stationary or restrained target. 20 uses per fuel cell."
+ },
+ {
+  "n": "Power Drill",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Puncture",
+  "dmg": 4,
+  "thr": false,
+  "mass": 1,
+  "avail": "Cmn",
+  "price": 90,
+  "d": ""
+ },
+ {
+  "n": "Utility Knife",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Slash",
+  "dmg": 4,
+  "thr": false,
+  "mass": 0.1,
+  "avail": "UBQ",
+  "price": 10,
+  "d": ""
+ },
+ {
+  "n": "Sakshi 4mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 1,
+  "rec": "15%",
+  "mag": 1,
+  "mass": 0.3,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 2,
+  "dmgT": "2",
+  "rng": [
+   -5,
+   0,
+   -5,
+   -15,
+   -30,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "VCmn",
+  "price": 25
+ },
+ {
+  "n": "Shichiro 3mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 2,
+  "rec": "20%",
+  "mag": 4,
+  "mass": 0.3,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 2,
+  "dmgT": "2",
+  "rng": [
+   0,
+   -5,
+   -5,
+   -20,
+   -30,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "VCmn",
+  "price": 75
+ },
+ {
+  "n": "Norden-Fiji 3mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 1,
+  "rec": "25%",
+  "mag": 1,
+  "mass": 0.2,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 2,
+  "dmgT": "2",
+  "rng": [
+   0,
+   0,
+   0,
+   -5,
+   -15,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 65
+ },
+ {
+  "n": "Harish 2mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 1,
+  "rec": "10%",
+  "mag": 1,
+  "mass": 0.4,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 1,
+  "dmgT": "1",
+  "rng": [
+   0,
+   0,
+   -5,
+   -10,
+   -30,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "VCmn",
+  "price": 45
+ },
+ {
+  "n": "NOVA 4mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 3,
+  "rec": "15%",
+  "mag": 10,
+  "mass": 0.5,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 3,
+  "dmgT": "3",
+  "rng": [
+   0,
+   0,
+   0,
+   0,
+   -10,
+   -30,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "VRare",
+  "price": 150
+ },
+ {
+  "n": "Rheinmetall 2mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 1,
+  "rec": "15%",
+  "mag": 3,
+  "mass": 0.4,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 1,
+  "dmgT": "1",
+  "rng": [
+   -5,
+   -5,
+   -5,
+   -20,
+   -25,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "Cmn",
+  "price": 35
+ },
+ {
+  "n": "Tooru-Outer Rim 4mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 1,
+  "rec": "15%",
+  "mag": 5,
+  "mass": 0.7,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 2,
+  "dmgT": "2",
+  "rng": [
+   0,
+   0,
+   -10,
+   -15,
+   -35,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 70
+ },
+ {
+  "n": "Odessa 3mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 2,
+  "rec": "20%",
+  "mag": 4,
+  "mass": 0.5,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 2,
+  "dmgT": "2",
+  "rng": [
+   0,
+   0,
+   0,
+   -10,
+   -35,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 55
+ },
+ {
+  "n": "Atlas Arms 2mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 1,
+  "rec": "20%",
+  "mag": 3,
+  "mass": 0.3,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 1,
+  "dmgT": "1",
+  "rng": [
+   0,
+   0,
+   -5,
+   -20,
+   -35,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "VRare",
+  "price": 50
+ },
+ {
+  "n": "Penalosa 4mm Printed Pistol",
+  "k": "gun",
+  "cl": "I",
+  "rof": 1,
+  "rec": "15%",
+  "mag": 5,
+  "mass": 0.4,
+  "size": "S",
+  "ammo": [
+   "Pr"
+  ],
+  "dmg": 2,
+  "dmgT": "2",
+  "rng": [
+   0,
+   0,
+   -5,
+   -10,
+   -30,
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "VRare",
+  "price": 75
+ },
+ {
+  "n": "Sora 8mm Semi-Auto Pistol",
+  "k": "gun",
+  "cl": "II",
+  "rof": 3,
+  "rec": "25%",
+  "mag": 8,
+  "mass": 0.8,
+  "size": "S",
+  "ammo": [
+   "FMJp",
+   "HPp"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   5,
+   5,
+   0,
+   -10,
+   -15,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 160
+ },
+ {
+  "n": "YoshiYuka .308 Winchester Replica",
+  "k": "gun",
+  "cl": "II",
+  "rof": 3,
+  "rec": "40%",
+  "mag": 5,
+  "mass": 3.3,
+  "size": "L",
+  "ammo": [
+   ".308 FMJp"
+  ],
+  "dmg": 8,
+  "dmgT": "8",
+  "rng": [
+   -25,
+   -15,
+   -15,
+   -10,
+   0,
+   5,
+   0,
+   -15,
+   -20,
+   -45
+  ],
+  "avail": "XRare",
+  "price": 500
+ },
+ {
+  "n": "Atlas Arms 5mm Hvy Printed Pistol",
+  "k": "gun",
+  "cl": "II",
+  "rof": 3,
+  "rec": "30%",
+  "mag": 6,
+  "mass": 0.7,
+  "size": "S",
+  "ammo": [
+   "PRp",
+   "FMJp"
+  ],
+  "dmg": 3,
+  "dmgT": "3",
+  "rng": [
+   5,
+   5,
+   5,
+   -5,
+   -20,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 160
+ },
+ {
+  "n": "Dhaval .223 Remington Replica",
+  "k": "gun",
+  "cl": "II",
+  "rof": 3,
+  "rec": "40%",
+  "mag": 5,
+  "mass": 3.3,
+  "size": "L",
+  "ammo": [
+   ".223 FMJp"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   -25,
+   -25,
+   -25,
+   -5,
+   0,
+   0,
+   5,
+   -5,
+   -25,
+   -45
+  ],
+  "avail": "XRare",
+  "price": 400
+ },
+ {
+  "n": "Sakshi .223 Remington Replica",
+  "k": "gun",
+  "cl": "II",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 5,
+  "mass": 3.6,
+  "size": "L",
+  "ammo": [
+   ".223 FMJr"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   -30,
+   -20,
+   -15,
+   -10,
+   0,
+   0,
+   0,
+   -5,
+   -25,
+   -45
+  ],
+  "avail": "XRare",
+  "price": 600
+ },
+ {
+  "n": "Xiaoyan 7mm Lever Action Colonial Rifle",
+  "k": "gun",
+  "cl": "II",
+  "rof": 2,
+  "rec": "50%",
+  "mag": 5,
+  "mass": 2.8,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 7,
+  "dmgT": "7",
+  "rng": [
+   -25,
+   -25,
+   -20,
+   -10,
+   5,
+   5,
+   0,
+   -5,
+   -20,
+   -40
+  ],
+  "avail": "Cmn",
+  "price": 300
+ },
+ {
+  "n": "Rheinmetall 8mm Printed Pistol",
+  "k": "gun",
+  "cl": "II",
+  "rof": 1,
+  "rec": "25%",
+  "mag": 6,
+  "mass": 0.7,
+  "size": "S",
+  "ammo": [
+   "FMJp"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   0,
+   5,
+   0,
+   -15,
+   -25,
+   -40,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "Cmn",
+  "price": 150
+ },
+ {
+  "n": "TPSS 5mm Target Rifle",
+  "k": "gun",
+  "cl": "II",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 6,
+  "mass": 3,
+  "size": "L",
+  "ammo": [
+   "FMJp",
+   "SPp"
+  ],
+  "dmg": 5,
+  "dmgT": "5",
+  "rng": [
+   -35,
+   -20,
+   -15,
+   -15,
+   5,
+   0,
+   0,
+   -15,
+   -25,
+   -35
+  ],
+  "avail": "VRare",
+  "price": 135
+ },
+ {
+  "n": "Arif 6mm Semi-Auto Printed Pistol",
+  "k": "gun",
+  "cl": "II",
+  "rof": 2,
+  "rec": "30%",
+  "mag": 6,
+  "mass": 0.7,
+  "size": "S",
+  "ammo": [
+   "FMJp",
+   "PRp"
+  ],
+  "dmg": 3,
+  "dmgT": "3",
+  "rng": [
+   0,
+   0,
+   0,
+   -10,
+   -20,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 190
+ },
+ {
+  "n": "Urvashi 7mm Bolt Action Colonial Rifle",
+  "k": "gun",
+  "cl": "II",
+  "rof": 3,
+  "rec": "50%",
+  "mag": 5,
+  "mass": 2.8,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 7,
+  "dmgT": "7",
+  "rng": [
+   -30,
+   -25,
+   -20,
+   -10,
+   0,
+   5,
+   0,
+   -10,
+   -20,
+   -45
+  ],
+  "avail": "UnCmn",
+  "price": 200
+ },
+ {
+  "n": "Tadashi 6mm Printed Pistol",
+  "k": "gun",
+  "cl": "II",
+  "rof": 3,
+  "rec": "25%",
+  "mag": 6,
+  "mass": 0.9,
+  "size": "S",
+  "ammo": [
+   "FMJ",
+   "FR",
+   "HP"
+  ],
+  "dmg": 3,
+  "dmgT": "3",
+  "rng": [
+   5,
+   5,
+   0,
+   5,
+   -5,
+   -20,
+   -40,
+   null,
+   null,
+   null
+  ],
+  "avail": "Cmn",
+  "price": 175
+ },
+ {
+  "n": "Arif 8mm Single Shot",
+  "k": "gun",
+  "cl": "II",
+  "rof": 1,
+  "rec": "25%",
+  "mag": 8,
+  "mass": 0.4,
+  "size": "S",
+  "ammo": [
+   "FMJ",
+   "APIT",
+   "API"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   5,
+   5,
+   0,
+   -10,
+   -20,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 243
+ },
+ {
+  "n": "Shichiro 7mm Pistol",
+  "k": "gun",
+  "cl": "II",
+  "rof": 1,
+  "rec": "30%",
+  "mag": 12,
+  "mass": 0.5,
+  "size": "P",
+  "ammo": [
+   "FMJ",
+   "APIT",
+   "FR"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   0,
+   5,
+   0,
+   -15,
+   -20,
+   -40,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "VCmn",
+  "price": 815
+ },
+ {
+  "n": "Madhatter 5mm Sidearm",
+  "k": "gun",
+  "cl": "II",
+  "rof": 3,
+  "rec": "30%",
+  "mag": 5,
+  "mass": 0.9,
+  "size": "S",
+  "ammo": [
+   "FMJ"
+  ],
+  "dmg": 3,
+  "dmgT": "3",
+  "rng": [
+   0,
+   0,
+   0,
+   -15,
+   -25,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "XRare",
+  "price": 948
+ },
+ {
+  "n": "Norden-Fiji 5mm Pistol",
+  "k": "gun",
+  "cl": "II",
+  "rof": 1,
+  "rec": "20%",
+  "mag": 6,
+  "mass": 0.6,
+  "size": "S",
+  "ammo": [
+   "FMJ",
+   "HP",
+   "JHP"
+  ],
+  "dmg": 3,
+  "dmgT": "3",
+  "rng": [
+   5,
+   5,
+   0,
+   -5,
+   -20,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 420
+ },
+ {
+  "n": "MPAD 5mm PDW",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "30%",
+  "mag": 20,
+  "mass": 2.2,
+  "size": "M",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   -10,
+   0,
+   5,
+   0,
+   -15,
+   -15,
+   -45,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 300
+ },
+ {
+  "n": "Shichiro 9mm PDW",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "30%",
+  "mag": 20,
+  "mass": 2.2,
+  "size": "M",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   -10,
+   0,
+   0,
+   5,
+   -5,
+   -20,
+   -45,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 400
+ },
+ {
+  "n": "Hidhat 11mm Colonial Carbine",
+  "k": "gun",
+  "cl": "III",
+  "rof": 1,
+  "rec": "35%",
+  "mag": 20,
+  "mass": 2.8,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 11,
+  "dmgT": "11",
+  "rng": [
+   -20,
+   -10,
+   -10,
+   5,
+   0,
+   0,
+   -5,
+   -25,
+   -45,
+   -60
+  ],
+  "avail": "UnCmn",
+  "price": 375
+ },
+ {
+  "n": "Cygnus 10mm Colonial Carbine",
+  "k": "gun",
+  "cl": "III",
+  "rof": 2,
+  "rec": "35%",
+  "mag": 25,
+  "mass": 2.5,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 10,
+  "dmgT": "10",
+  "rng": [
+   -15,
+   -10,
+   -5,
+   5,
+   5,
+   5,
+   -10,
+   -25,
+   -45,
+   -55
+  ],
+  "avail": "UnCmn",
+  "price": 500
+ },
+ {
+  "n": "Gali Combine 11mm Hvy Pistol",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "45%",
+  "mag": 15,
+  "mass": 1,
+  "size": "P",
+  "ammo": [
+   "FMJp",
+   "HPp"
+  ],
+  "dmg": 8,
+  "dmgT": "8",
+  "rng": [
+   -15,
+   -5,
+   5,
+   0,
+   -10,
+   -20,
+   -40,
+   -60,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 225
+ },
+ {
+  "n": "Black Phalanx Legacy Frontier Rifle",
+  "k": "gun",
+  "cl": "III",
+  "rof": 2,
+  "rec": "50%",
+  "mag": 5,
+  "mass": 3.2,
+  "size": "L",
+  "ammo": [
+   ".338 FMJr"
+  ],
+  "dmg": 9,
+  "dmgT": "9",
+  "rng": [
+   -35,
+   -20,
+   -15,
+   -5,
+   5,
+   0,
+   0,
+   -10,
+   -25,
+   -40
+  ],
+  "avail": "UnCmn",
+  "price": 480
+ },
+ {
+  "n": "NadirTech 12mm Colonial Hunting Rifle",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "35%",
+  "mag": 20,
+  "mass": 2.8,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 12,
+  "dmgT": "12",
+  "rng": [
+   -20,
+   -10,
+   -10,
+   5,
+   0,
+   0,
+   -10,
+   -15,
+   -45,
+   -60
+  ],
+  "avail": "UnCmn",
+  "price": 1596
+ },
+ {
+  "n": "TABAHW Legacy Carbine",
+  "k": "gun",
+  "cl": "III",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 5,
+  "mass": 3.3,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 12,
+  "dmgT": "12",
+  "rng": [
+   -35,
+   -20,
+   -15,
+   -10,
+   5,
+   0,
+   0,
+   -10,
+   -15,
+   -45
+  ],
+  "avail": "UnCmn",
+  "price": 513
+ },
+ {
+  "n": "Shichiro 9mm Semi-Auto Pistol",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "40%",
+  "mag": 6,
+  "mass": 0.8,
+  "size": "S",
+  "ammo": [
+   "FRp"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   5,
+   0,
+   0,
+   -15,
+   -15,
+   -45,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 330
+ },
+ {
+  "n": "Atlas Arms 8mm PDW",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "35%",
+  "mag": 20,
+  "mass": 2.4,
+  "size": "M",
+  "ammo": [
+   "APr"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   -5,
+   0,
+   5,
+   5,
+   -10,
+   -20,
+   -40,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 1460
+ },
+ {
+  "n": "Arif Firearms Division Rifle",
+  "k": "gun",
+  "cl": "III",
+  "rof": 2,
+  "rec": "45%",
+  "mag": 17,
+  "mass": 1.2,
+  "size": "P",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 8,
+  "dmgT": "8",
+  "rng": [
+   -15,
+   -10,
+   5,
+   0,
+   -15,
+   -15,
+   -40,
+   -60,
+   null,
+   null
+  ],
+  "avail": "XRare",
+  "price": 1880
+ },
+ {
+  "n": "YoshiYuka .38 Revolver Replica",
+  "k": "gun",
+  "cl": "III",
+  "rof": 4,
+  "rec": "35%",
+  "mag": 6,
+  "mass": 0.7,
+  "size": "S",
+  "ammo": [
+   "HPp"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   5,
+   0,
+   0,
+   -5,
+   -25,
+   -40,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 1040
+ },
+ {
+  "n": "Nambu 11mm Hvy Revolver",
+  "k": "gun",
+  "cl": "III",
+  "rof": 4,
+  "rec": "50%",
+  "mag": 17,
+  "mass": 1.2,
+  "size": "P",
+  "ammo": [
+   "FMJp"
+  ],
+  "dmg": 8,
+  "dmgT": "8",
+  "rng": [
+   -15,
+   -5,
+   5,
+   0,
+   -15,
+   -25,
+   -45,
+   -65,
+   null,
+   null
+  ],
+  "avail": "XRare",
+  "price": 860
+ },
+ {
+  "n": "Danubia-Peshkov 9mm Carbine",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "40%",
+  "mag": 20,
+  "mass": 2.9,
+  "size": "L",
+  "ammo": [
+   "FMJr",
+   "APr",
+   "BTr"
+  ],
+  "dmg": 9,
+  "dmgT": "9",
+  "rng": [
+   -15,
+   -10,
+   -5,
+   0,
+   5,
+   0,
+   -10,
+   -15,
+   -35,
+   -65
+  ],
+  "avail": "Cmn",
+  "price": 1580
+ },
+ {
+  "n": "Norden-Fiji 11mm Hvy Revolver",
+  "k": "gun",
+  "cl": "III",
+  "rof": 2,
+  "rec": "40%",
+  "mag": 17,
+  "mass": 1.2,
+  "size": "P",
+  "ammo": [
+   "FMJp"
+  ],
+  "dmg": 8,
+  "dmgT": "8",
+  "rng": [
+   -15,
+   -5,
+   5,
+   0,
+   -15,
+   -20,
+   -45,
+   -55,
+   null,
+   null
+  ],
+  "avail": "Cmn",
+  "price": 184
+ },
+ {
+  "n": "Urvashi 9mm PDW",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "25%",
+  "mag": 20,
+  "mass": 2.4,
+  "size": "P",
+  "ammo": [
+   "FMJr",
+   "JHPr",
+   "FRr"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   -10,
+   0,
+   5,
+   5,
+   -5,
+   -20,
+   -35,
+   null,
+   null,
+   null
+  ],
+  "avail": "XRare",
+  "price": 1045
+ },
+ {
+  "n": "Sora 9mm Pistol",
+  "k": "gun",
+  "cl": "III",
+  "rof": 3,
+  "rec": "35%",
+  "mag": 6,
+  "mass": 0.5,
+  "size": "S",
+  "ammo": [
+   "LRNp"
+  ],
+  "dmg": 6,
+  "dmgT": "6",
+  "rng": [
+   0,
+   5,
+   5,
+   -10,
+   -20,
+   -35,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "XRare",
+  "price": 375
+ },
+ {
+  "n": "Tadashi 12-Gauge Riot Shotgun",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 2,
+  "rec": "55%",
+  "mag": 8,
+  "mass": 3.5,
+  "size": "L",
+  "ammo": [
+   "Buck",
+   "Slug"
+  ],
+  "dmg": 10,
+  "dmgT": "10/15",
+  "rng": [
+   0,
+   5,
+   5,
+   0,
+   -10,
+   -30,
+   -65,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 1830
+ },
+ {
+  "n": "Prithvi 5mm PDW",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 3,
+  "rec": "45%",
+  "mag": 25,
+  "mass": 2.6,
+  "size": "M",
+  "ammo": [
+   "FMJr",
+   "SPr",
+   "LRNr"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   -5,
+   0,
+   0,
+   0,
+   -10,
+   -15,
+   -40,
+   null,
+   null,
+   null
+  ],
+  "avail": "Rare",
+  "price": 1672
+ },
+ {
+  "n": "MPAD 11mm Service Rifle",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 3,
+  "rec": "30%",
+  "mag": 20,
+  "mass": 3.2,
+  "size": "L",
+  "ammo": [
+   "FMJr",
+   "APIr"
+  ],
+  "dmg": 20,
+  "dmgT": "20",
+  "rng": [
+   -20,
+   -15,
+   0,
+   0,
+   0,
+   5,
+   -10,
+   -20,
+   -40,
+   -55
+  ],
+  "avail": "Rare",
+  "price": 2095
+ },
+ {
+  "n": "MPAD 9mm V. Hvy Service Pistol",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 2,
+  "rec": "55%",
+  "mag": 18,
+  "mass": 1.9,
+  "size": "M",
+  "ammo": [
+   "FMJp"
+  ],
+  "dmg": 8,
+  "dmgT": "8",
+  "rng": [
+   -10,
+   -5,
+   5,
+   0,
+   -5,
+   -20,
+   -45,
+   -65,
+   null,
+   null
+  ],
+  "avail": "VRare",
+  "price": 1700
+ },
+ {
+  "n": "MPAD 14mm ACR",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 3,
+  "rec": "35%",
+  "mag": 30,
+  "mass": 3.1,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 22,
+  "dmgT": "22",
+  "rng": [
+   -15,
+   -10,
+   -5,
+   5,
+   5,
+   0,
+   -5,
+   -25,
+   -35,
+   -60
+  ],
+  "avail": "VRare",
+  "price": 2861
+ },
+ {
+  "n": "Shichiro 10mm Revolver Sidearm",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 6,
+  "rec": "50%",
+  "mag": 6,
+  "mass": 1.4,
+  "size": "P",
+  "ammo": [
+   "FMJp",
+   "HPp",
+   "APp"
+  ],
+  "dmg": 7,
+  "dmgT": "7",
+  "rng": [
+   -10,
+   -5,
+   0,
+   5,
+   0,
+   -10,
+   -20,
+   -45,
+   -60,
+   null
+  ],
+  "avail": "Rare",
+  "price": 2251
+ },
+ {
+  "n": "TPSS Legacy Sidearm",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 6,
+  "rec": "35%",
+  "mag": 6,
+  "mass": 0.5,
+  "size": "S",
+  "ammo": [
+   ".454 Casull FMJp",
+   "BTp"
+  ],
+  "dmg": 8,
+  "dmgT": "8",
+  "rng": [
+   0,
+   0,
+   0,
+   -5,
+   -15,
+   -40,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 755
+ },
+ {
+  "n": "Black Phalanx 6mm PDW",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 3,
+  "rec": "40%",
+  "mag": 25,
+  "mass": 2.4,
+  "size": "M",
+  "ammo": [
+   "FMJr",
+   "APr",
+   "FRr"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   -15,
+   5,
+   5,
+   0,
+   -5,
+   -25,
+   -35,
+   null,
+   null,
+   null
+  ],
+  "avail": "XRare",
+  "price": 912
+ },
+ {
+  "n": "Yeong-Ja 13mm ACR",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 3,
+  "rec": "35%",
+  "mag": 30,
+  "mass": 3.1,
+  "size": "M",
+  "ammo": [
+   "FMJr",
+   "APr",
+   "APIr"
+  ],
+  "dmg": 21,
+  "dmgT": "21",
+  "rng": [
+   -20,
+   -10,
+   -10,
+   0,
+   0,
+   0,
+   -10,
+   -25,
+   -40,
+   -55
+  ],
+  "avail": "Rare",
+  "price": 563
+ },
+ {
+  "n": "Pravda 14mm ACR",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 3,
+  "rec": "40%",
+  "mag": 30,
+  "mass": 3.9,
+  "size": "L",
+  "ammo": [
+   "FMJr",
+   "APr",
+   "APIr"
+  ],
+  "dmg": 22,
+  "dmgT": "22",
+  "rng": [
+   -25,
+   -5,
+   -5,
+   0,
+   5,
+   0,
+   -15,
+   -20,
+   -40,
+   -60
+  ],
+  "avail": "VRare",
+  "price": 2148
+ },
+ {
+  "n": "MPAD 13mm Squad Automatic Weapon",
+  "k": "gun",
+  "cl": "IV",
+  "rof": 18,
+  "rec": "55%",
+  "mag": 100,
+  "mass": 7.4,
+  "size": "X",
+  "ammo": [
+   "FMJr",
+   "APr"
+  ],
+  "dmg": 17,
+  "dmgT": "17",
+  "rng": [
+   -20,
+   -10,
+   0,
+   0,
+   0,
+   -10,
+   -20,
+   -40,
+   -60,
+   null
+  ],
+  "avail": "Rare",
+  "price": 3400,
+  "d": "A belt-fed automatic weapon carried on a body-mounted articulating arm that takes its weight off the gunner. Uses the HWFT skill."
+ },
+ {
+  "n": "Dhaval Tech 15mm Marksman Rifle",
+  "k": "gun",
+  "cl": "V",
+  "rof": 2,
+  "rec": "50%",
+  "mag": 20,
+  "mass": 4.2,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 30,
+  "dmgT": "30",
+  "rng": [
+   -30,
+   -25,
+   -20,
+   -10,
+   5,
+   5,
+   0,
+   0,
+   -15,
+   -25
+  ],
+  "avail": "Rare",
+  "price": 1550
+ },
+ {
+  "n": "Meridian 15mm Colonial Large Game Rifle",
+  "k": "gun",
+  "cl": "V",
+  "rof": 3,
+  "rec": "55%",
+  "mag": 20,
+  "mass": 4.2,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 30,
+  "dmgT": "30",
+  "rng": [
+   -25,
+   -25,
+   -15,
+   -5,
+   5,
+   0,
+   5,
+   5,
+   -10,
+   -25
+  ],
+  "avail": "Rare",
+  "price": 1460
+ },
+ {
+  "n": "Vickers Transtellar 15mm Sniper Rifle",
+  "k": "gun",
+  "cl": "V",
+  "rof": 3,
+  "rec": "55%",
+  "mag": 5,
+  "mass": 5.5,
+  "size": "X",
+  "ammo": [
+   "FMJr",
+   "APr",
+   "APIr"
+  ],
+  "dmg": 30,
+  "dmgT": "30",
+  "rng": [
+   -35,
+   -25,
+   -20,
+   -15,
+   5,
+   0,
+   0,
+   -10,
+   -15,
+   -40
+  ],
+  "avail": "Rare",
+  "price": 2530
+ },
+ {
+  "n": "FDM 14mm Straight-Pull Sniper Rifle",
+  "k": "gun",
+  "cl": "V",
+  "rof": 2,
+  "rec": "60%",
+  "mag": 5,
+  "mass": 5.7,
+  "size": "X",
+  "ammo": [
+   "FMJr",
+   "LRNr",
+   "JHPr"
+  ],
+  "dmg": 28,
+  "dmgT": "28",
+  "rng": [
+   -30,
+   -20,
+   -15,
+   -5,
+   0,
+   0,
+   0,
+   -5,
+   -15,
+   -35
+  ],
+  "avail": "Rare",
+  "price": 2300
+ },
+ {
+  "n": "Mitsuomaryam 14mm Gauss Carbine",
+  "k": "gun",
+  "cl": "V",
+  "rof": 1,
+  "rec": "40%",
+  "mag": 20,
+  "mass": 4.7,
+  "size": "L",
+  "ammo": [
+   "Gauss"
+  ],
+  "dmg": 28,
+  "dmgT": "28*",
+  "rng": [
+   -30,
+   -20,
+   -10,
+   -10,
+   5,
+   5,
+   0,
+   5,
+   5,
+   0
+  ],
+  "avail": "XRare",
+  "price": 5000
+ },
+ {
+  "n": "Ichika Straight-Pull Hunting Rifle",
+  "k": "gun",
+  "cl": "V",
+  "rof": 2,
+  "rec": "50%",
+  "mag": 5,
+  "mass": 5.1,
+  "size": "X",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 30,
+  "dmgT": "30",
+  "rng": [
+   -30,
+   -20,
+   -20,
+   -10,
+   0,
+   0,
+   0,
+   -5,
+   -20,
+   -40
+  ],
+  "avail": "VRare",
+  "price": 3530
+ },
+ {
+  "n": "InSec Legacy Semi-Auto Pistol",
+  "k": "gun",
+  "cl": "V",
+  "rof": 6,
+  "rec": "45%",
+  "mag": 6,
+  "mass": 0.8,
+  "size": "S",
+  "ammo": [
+   ".550 S&W FMJr",
+   "JHPr"
+  ],
+  "dmg": 9,
+  "dmgT": "9",
+  "rng": [
+   0,
+   0,
+   5,
+   -5,
+   -20,
+   -40,
+   null,
+   null,
+   null,
+   null
+  ],
+  "avail": "UnCmn",
+  "price": 972
+ },
+ {
+  "n": "Meridian Arms 14mm Colonial Rifle",
+  "k": "gun",
+  "cl": "V",
+  "rof": 3,
+  "rec": "55%",
+  "mag": 20,
+  "mass": 4.9,
+  "size": "L",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 28,
+  "dmgT": "28",
+  "rng": [
+   -30,
+   -20,
+   -10,
+   -10,
+   0,
+   5,
+   0,
+   0,
+   -10,
+   -20
+  ],
+  "avail": "VRare",
+  "price": 3028
+ },
+ {
+  "n": "Ichika 6mm Heavy PDW",
+  "k": "gun",
+  "cl": "V",
+  "rof": 3,
+  "rec": "55%",
+  "mag": 30,
+  "mass": 2.1,
+  "size": "M",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 4,
+  "dmgT": "4",
+  "rng": [
+   -10,
+   0,
+   5,
+   0,
+   -5,
+   -25,
+   -35,
+   null,
+   null,
+   null
+  ],
+  "avail": "XRare",
+  "price": 1640
+ },
+ {
+  "n": "Danubia-Peshkov 13mm Bolt Action Hvy Rifle",
+  "k": "gun",
+  "cl": "V",
+  "rof": 1,
+  "rec": "60%",
+  "mag": 5,
+  "mass": 5.5,
+  "size": "X",
+  "ammo": [
+   "FMJr"
+  ],
+  "dmg": 26,
+  "dmgT": "26",
+  "rng": [
+   -30,
+   -25,
+   -20,
+   -5,
+   0,
+   0,
+   0,
+   -15,
+   -20,
+   -40
+  ],
+  "avail": "VRare",
+  "price": 2520
+ },
+ {
+  "n": "Norden-Fiji Marine Bolt-Action 29mm Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 1,
+  "rec": "70%",
+  "mag": 5,
+  "mass": 12.4,
+  "size": "X",
+  "ammo": [
+   "APr"
+  ],
+  "dmg": 80,
+  "dmgT": "80",
+  "rng": [
+   -35,
+   -35,
+   -25,
+   -20,
+   -10,
+   5,
+   5,
+   0,
+   0,
+   -5
+  ],
+  "avail": "XRare",
+  "price": 5685
+ },
+ {
+  "n": "Penalosa 20mm Bolt-Action Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 1,
+  "rec": "80%",
+  "mag": 5,
+  "mass": 12.6,
+  "size": "X",
+  "ammo": [
+   "Gauss"
+  ],
+  "dmg": 56,
+  "dmgT": "56",
+  "rng": [
+   -40,
+   -30,
+   -20,
+   -20,
+   -10,
+   0,
+   0,
+   0,
+   0,
+   -10
+  ],
+  "avail": "XRare",
+  "price": 7750
+ },
+ {
+  "n": "Xiaoping 25mm Bolt-Action Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 1,
+  "rec": "75%",
+  "mag": 3,
+  "mass": 12,
+  "size": "X",
+  "ammo": [
+   "APFSDS"
+  ],
+  "dmg": 70,
+  "dmgT": "70",
+  "rng": [
+   -40,
+   -30,
+   -25,
+   -25,
+   -10,
+   0,
+   0,
+   5,
+   0,
+   -10
+  ],
+  "avail": "XRare",
+  "price": 6865
+ },
+ {
+  "n": "Black Phalanx Semi-Auto Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 2,
+  "rec": "75%",
+  "mag": 6,
+  "mass": 12.7,
+  "size": "X",
+  "ammo": [
+   "HEAP"
+  ],
+  "dmg": 64,
+  "dmgT": "64",
+  "rng": [
+   -45,
+   -30,
+   -20,
+   -15,
+   -15,
+   5,
+   0,
+   0,
+   0,
+   -10
+  ],
+  "avail": "XRare",
+  "price": 7099
+ },
+ {
+  "n": "TPSS 29mm Semi-Auto Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 2,
+  "rec": "80%",
+  "mag": 6,
+  "mass": 12.7,
+  "size": "X",
+  "ammo": [
+   "APFSDS"
+  ],
+  "dmg": 81,
+  "dmgT": "81",
+  "rng": [
+   -40,
+   -35,
+   -25,
+   -15,
+   -10,
+   0,
+   0,
+   5,
+   5,
+   -10
+  ],
+  "avail": "XRare",
+  "price": 8480
+ },
+ {
+  "n": "Penalosa 17mm Semi-Auto Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 2,
+  "rec": "70%",
+  "mag": 5,
+  "mass": 12.4,
+  "size": "X",
+  "ammo": [
+   "HEAT"
+  ],
+  "dmg": 48,
+  "dmgT": "48",
+  "rng": [
+   -35,
+   -30,
+   -25,
+   -20,
+   -5,
+   5,
+   5,
+   0,
+   0,
+   -5
+  ],
+  "avail": "XRare",
+  "price": 6750
+ },
+ {
+  "n": "Shichiro 19mm Semi-Auto Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 2,
+  "rec": "75%",
+  "mag": 8,
+  "mass": 12,
+  "size": "X",
+  "ammo": [
+   "HE"
+  ],
+  "dmg": 53,
+  "dmgT": "53",
+  "rng": [
+   -35,
+   -30,
+   -20,
+   -20,
+   -5,
+   5,
+   5,
+   0,
+   0,
+   -10
+  ],
+  "avail": "XRare",
+  "price": 6700
+ },
+ {
+  "n": "NorthStar 84mm RPG",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 1,
+  "rec": "50%",
+  "mag": 1,
+  "mass": 10.8,
+  "size": "X",
+  "ammo": [
+   "AP"
+  ],
+  "dmg": 100,
+  "dmgT": "100*",
+  "rng": [
+   null,
+   null,
+   -30,
+   -10,
+   5,
+   5,
+   5,
+   -20,
+   -35,
+   -55
+  ],
+  "avail": "XRare",
+  "price": 10000
+ },
+ {
+  "n": "Midhat 25mm Bolt-Action Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 1,
+  "rec": "75%",
+  "mag": 3,
+  "mass": 12.5,
+  "size": "X",
+  "ammo": [
+   "HEAP"
+  ],
+  "dmg": 70,
+  "dmgT": "70",
+  "rng": [
+   -45,
+   -30,
+   -20,
+   -15,
+   -5,
+   0,
+   5,
+   5,
+   0,
+   -10
+  ],
+  "avail": "XRare",
+  "price": 4970
+ },
+ {
+  "n": "Gali 29mm Semi-Auto Anti-Mech Rifle",
+  "k": "gun",
+  "cl": "VI",
+  "rof": 2,
+  "rec": "75%",
+  "mag": 4,
+  "mass": 12.1,
+  "size": "X",
+  "ammo": [
+   "AP"
+  ],
+  "dmg": 81,
+  "dmgT": "81",
+  "rng": [
+   -40,
+   -30,
+   -25,
+   -15,
+   -5,
+   0,
+   0,
+   5,
+   5,
+   -15
+  ],
+  "avail": "XRare",
+  "price": 8373
+ },
+ {
+  "n": "ShengCo 84mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "40%",
+  "mag": 1,
+  "mass": 10.3,
+  "size": "X",
+  "ammo": [
+   "HE"
+  ],
+  "dmg": 100,
+  "dmgT": "100*",
+  "rng": [
+   null,
+   null,
+   -35,
+   -10,
+   0,
+   0,
+   0,
+   -20,
+   -45,
+   -60
+  ],
+  "avail": "XRare",
+  "price": 9420
+ },
+ {
+  "n": "Xiaoyan 84mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 1,
+  "mass": 10.5,
+  "size": "X",
+  "ammo": [
+   "HEAP"
+  ],
+  "dmg": 200,
+  "dmgT": "200*",
+  "rng": [
+   null,
+   null,
+   -25,
+   -5,
+   0,
+   0,
+   0,
+   -20,
+   -45,
+   -55
+  ],
+  "avail": "XRare",
+  "price": 8590
+ },
+ {
+  "n": "Tooru-Outer Rim 60mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 1,
+  "mass": 10.1,
+  "size": "X",
+  "ammo": [
+   "AP"
+  ],
+  "dmg": 125,
+  "dmgT": "125*",
+  "rng": [
+   null,
+   null,
+   -35,
+   -10,
+   0,
+   5,
+   0,
+   -15,
+   -40,
+   -60
+  ],
+  "avail": "XRare",
+  "price": 6060
+ },
+ {
+  "n": "Northstar 99mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "50%",
+  "mag": 1,
+  "mass": 10.1,
+  "size": "X",
+  "ammo": [
+   "AP"
+  ],
+  "dmg": 400,
+  "dmgT": "400*",
+  "rng": [
+   null,
+   null,
+   -35,
+   -5,
+   0,
+   5,
+   0,
+   -20,
+   -45,
+   -65
+  ],
+  "avail": "XRare",
+  "price": 8800
+ },
+ {
+  "n": "Oor Leutgard 62mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 1,
+  "mass": 10.7,
+  "size": "X",
+  "ammo": [
+   "AP"
+  ],
+  "dmg": 585,
+  "dmgT": "585*",
+  "rng": [
+   null,
+   null,
+   -30,
+   -5,
+   0,
+   0,
+   0,
+   -25,
+   -45,
+   -65
+  ],
+  "avail": "XRare",
+  "price": 9180
+ },
+ {
+  "n": "Sino-Swiss 75mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 1,
+  "mass": 10.2,
+  "size": "X",
+  "ammo": [
+   "HE"
+  ],
+  "dmg": 190,
+  "dmgT": "190*",
+  "rng": [
+   null,
+   null,
+   -25,
+   -5,
+   0,
+   0,
+   0,
+   -25,
+   -40,
+   -60
+  ],
+  "avail": "XRare",
+  "price": 7500
+ },
+ {
+  "n": "Taurus-Bersa 53mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 1,
+  "mass": 10.1,
+  "size": "X",
+  "ammo": [
+   "HEAP"
+  ],
+  "dmg": 270,
+  "dmgT": "270*",
+  "rng": [
+   null,
+   null,
+   -30,
+   -5,
+   5,
+   5,
+   0,
+   -15,
+   -40,
+   -55
+  ],
+  "avail": "XRare",
+  "price": 8000
+ },
+ {
+  "n": "Kanako 62mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "50%",
+  "mag": 1,
+  "mass": 10.9,
+  "size": "X",
+  "ammo": [
+   "HEAP"
+  ],
+  "dmg": 160,
+  "dmgT": "160*",
+  "rng": [
+   null,
+   null,
+   -30,
+   -10,
+   0,
+   0,
+   0,
+   -25,
+   -35,
+   -65
+  ],
+  "avail": "XRare",
+  "price": 7700
+ },
+ {
+  "n": "Odessa 95mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "45%",
+  "mag": 1,
+  "mass": 10.3,
+  "size": "X",
+  "ammo": [
+   "APFSDS"
+  ],
+  "dmg": 350,
+  "dmgT": "350*",
+  "rng": [
+   null,
+   null,
+   -30,
+   -5,
+   0,
+   0,
+   5,
+   -15,
+   -40,
+   -60
+  ],
+  "avail": "XRare",
+  "price": 7750
+ },
+ {
+  "n": "Atlas Arms 63mm RPG",
+  "k": "gun",
+  "cl": "VII",
+  "rof": 1,
+  "rec": "50%",
+  "mag": 1,
+  "mass": 10.4,
+  "size": "X",
+  "ammo": [
+   "HEAP"
+  ],
+  "dmg": 130,
+  "dmgT": "130*",
+  "rng": [
+   null,
+   null,
+   -35,
+   -10,
+   0,
+   5,
+   0,
+   -20,
+   -35,
+   -55
+  ],
+  "avail": "XRare",
+  "price": 5563
+ }
+]

@@ -18,9 +18,10 @@
   {{/if}}
 
   <div class="outcome">{{resultLabel}}</div>
-  {{#if break}}<div class="break {{#if break.automatic}}automatic{{/if}}"><i class="fa-solid fa-triangle-exclamation"></i> {{break.text}} {{localize "ALIENSUN.Break.Table"}}</div>{{/if}}
+  {{#if wouldBe}}<div class="would-be">{{wouldBe}}</div>{{/if}}
+  {{#if break}}<div class="break {{#if break.automatic}}automatic{{/if}}"><i class="fa-solid fa-triangle-exclamation"></i> {{break.text}} {{break.aftermath}}</div>{{/if}}
   {{#if marked}}<div class="marked-note"><i class="fa-solid fa-arrow-up"></i> {{localize "ALIENSUN.Advance.AutoMarked" label=label}}</div>{{/if}}
-  {{#if spent}}<div class="spent-note"><i class="fa-solid fa-heart-crack"></i> {{localize "ALIENSUN.Roll.SpentNote" abbr=spent.abbr points=spent.points before=spent.before after=spent.after}}</div>{{/if}}
+  {{#each spentList}}<div class="spent-note"><i class="fa-solid fa-heart-crack"></i> {{localize "ALIENSUN.Roll.SpentNote" abbr=abbr points=points before=before after=after}}</div>{{/each}}
 
   <details class="breakdown">
     <summary>{{localize "ALIENSUN.Roll.Breakdown"}}</summary>

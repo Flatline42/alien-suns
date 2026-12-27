@@ -1,0 +1,1185 @@
+{
+ "id": "medical",
+ "name": "Medical Field",
+ "source": "older layout",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "From the most civilized Core World to the most dangerous colony in the Outer Rim, medical practitioners are always in high demand. Be it practical hands-on first aid and trauma care, surgery, cybernetics or mental health counseling, there is always a place for a medical professional. This is formal medicine: licensed, registered and answerable to a board."
+ ],
+ "recruit": {
+  "text": [
+   "Choose the track you are applying to.",
+   "Clinical Staff: Roll [GENERAL EDUCATION] with a [Difficult -10] DM to be taken on.",
+   "Physician: A degree is required. Roll [GENERAL EDUCATION] or [INTELLECT] with a [Challenging -20] DM to be admitted.",
+   "+5 for each term already served in a medical Assignment of any other career (maximum +20).",
+   "Success = Licensed.",
+   "Clinical Staff: Use the Clinical Rank Table.",
+   "Physician: Use the Physician Rank Table.",
+   "Failure = Attempt a different Career / Draft / Drifter. A failed Physician applicant may attempt Clinical Staff instead."
+  ],
+  "options": [
+   {
+    "a": [
+     "General Education"
+    ],
+    "dm": -10,
+    "label": "Clinical Staff: Roll [GENERAL EDUCATION] with a [Difficult -10] DM to be taken on.",
+    "sub": false
+   },
+   {
+    "a": [
+     "General Education",
+     "Intellect"
+    ],
+    "dm": -20,
+    "label": "Physician: A degree is required. Roll [GENERAL EDUCATION] or [INTELLECT] with a [Challenging -20] DM to be admitted.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Medical practitioners are hardened against Violence: Gore. Open wounds, surgery and remains are what the work looks like.\nThey remain fully susceptible to every other Violence stressor, and to Helplessness, Isolation, Attrition and Alien Stress.\nViolence: Gore is a new stressor subcategory: seeing severe injury, open wounds or human remains at close hand, without the death itself being witnessed. Suggested Stress: 0 | 1D4.",
+ "hardened": "Violence: Gore",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [
+   "Medical License",
+   "Lab Scrubs / Coat",
+   "Handheld",
+   "Medical Kit",
+   "Diagnostic Scanner",
+   "1D10x100cr in cash"
+  ],
+  "auto": [
+   "First Aid",
+   "Diagnose",
+   "MedTech"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "General Practice",
+   "desc": "General medical practice, usually colonial based. The family doctor.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Diagnose",
+    "First Aid",
+    "Pharmaceuticals",
+    "Counseling",
+    "Nursing",
+    "MedTech",
+    "Local Expert",
+    "Interview",
+    "Surgery",
+    "Administration"
+   ],
+   "gear": [
+    "Analgesic Injector Pack",
+    "Broad-Spectrum Antibiotic"
+   ],
+   "adv": [
+    "Diagnose",
+    "First Aid",
+    "Pharmaceuticals",
+    "Counseling"
+   ]
+  },
+  {
+   "name": "Emergency Medicine",
+   "desc": "Emergency rooms and civilian first response. Whatever comes through the door, in the order it is most likely to die.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Trauma Response",
+    "Diagnose",
+    "MedTech",
+    "Surgery",
+    "First Aid",
+    "Pharmaceuticals",
+    "Cryogenics",
+    "Vehicle (Ground)",
+    "Toxicology",
+    "Awareness / Notice"
+   ],
+   "gear": [
+    "Trauma Kit",
+    "Trauma Foam Cannister"
+   ],
+   "adv": [
+    "Trauma Response",
+    "Diagnose",
+    "MedTech",
+    "Surgery"
+   ]
+  },
+  {
+   "name": "Surgery",
+   "desc": "Specialized in surgery, not general practice.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Surgery",
+    "Diagnose",
+    "MedTech",
+    "Trauma Response",
+    "Pharmaceuticals",
+    "Dexterity Training",
+    "Cryogenics",
+    "Cybernetics: Wetware",
+    "Biology",
+    "Organizational Leadership"
+   ],
+   "gear": [
+    "AutoSuture Unit",
+    "Field Anesthetic (Numbitol)"
+   ],
+   "adv": [
+    "Surgery",
+    "Diagnose",
+    "MedTech",
+    "Trauma Response"
+   ]
+  },
+  {
+   "name": "Cybernetics & Augmentation",
+   "desc": "Cybernetic hardware and wetware, and genetic or chemical augmentation. The xenological compounds are usually illegal.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Cybernetics: Hardware & Wetware",
+    "CyberTech",
+    "Surgery",
+    "Genetics",
+    "Electronics",
+    "Pharmaceuticals",
+    "MedTech",
+    "Diagnose",
+    "Trauma Tech",
+    "Street Deal"
+   ],
+   "gear": [
+    "Electrical Kit",
+    "Universal Data Jack"
+   ],
+   "adv": [
+    "Cybernetics: Hardware & Wetware",
+    "CyberTech",
+    "Surgery",
+    "Genetics"
+   ]
+  },
+  {
+   "name": "Psychiatry & Counseling",
+   "desc": "Mental health care and Stress mitigation.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Psychology",
+    "Counseling",
+    "Therapy",
+    "Body Language",
+    "Interview",
+    "Pharmaceuticals",
+    "Diagnose",
+    "Persuasion",
+    "Research",
+    "Investigate"
+   ],
+   "gear": [
+    "Computer",
+    "Sedative"
+   ],
+   "adv": [
+    "Psychology",
+    "Counseling",
+    "Therapy",
+    "Body Language"
+   ]
+  },
+  {
+   "name": "Pharmacology & Toxicology",
+   "desc": "Works out what was drunk, what did the stinging, and what to give for it.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Pharmaceuticals",
+    "Toxicology",
+    "Chemistry",
+    "Diagnose",
+    "Research",
+    "Biology",
+    "Use Poison",
+    "Botany",
+    "MedTech",
+    "Xenobotany"
+   ],
+   "gear": [
+    "Field Toxicology Analyzer",
+    "General Antitoxin"
+   ],
+   "adv": [
+    "Pharmaceuticals",
+    "Toxicology",
+    "Chemistry",
+    "Diagnose"
+   ]
+  },
+  {
+   "name": "Xenomedicine",
+   "desc": "Treats what alien biology does to people, and treats alien biology.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Xenobiology",
+    "Diagnose",
+    "Toxicology",
+    "Animals: Veterinary",
+    "Xenozoology",
+    "Xenobotany",
+    "Genetics",
+    "Research",
+    "Enviro Suit",
+    "Pharmaceuticals"
+   ],
+   "gear": [
+    "Field Toxicology Analyzer",
+    "Field Specimen Container"
+   ],
+   "adv": [
+    "Xenobiology",
+    "Diagnose",
+    "Toxicology",
+    "Animals: Veterinary"
+   ]
+  },
+  {
+   "name": "Trauma Team",
+   "desc": "Corporate armed first response. Goes in for a paying client, stabilizes them and brings them out. Can take a person apart, and put them back together again.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Trauma Response",
+    "Trauma Tech",
+    "PMFT",
+    "Combat Awareness",
+    "Body Armor (Class I-III)",
+    "Surgery",
+    "Cryogenics",
+    "VTOL",
+    "Combat Tactics",
+    "Pharmaceuticals"
+   ],
+   "gear": [
+    "Trauma Kit",
+    "Flak Jacket",
+    "Emergency Stabilizer"
+   ],
+   "adv": [
+    "Trauma Response",
+    "Trauma Tech",
+    "PMFT",
+    "Combat Awareness"
+   ]
+  },
+  {
+   "name": "Research Medicine",
+   "desc": "Studies what nobody has an answer for yet.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Research",
+    "Biology",
+    "Genetics",
+    "Science: Academic",
+    "Chemistry",
+    "Library Search",
+    "Computers",
+    "Xenobiology",
+    "Toxicology",
+    "Teach"
+   ],
+   "gear": [
+    "Computer",
+    "Field Specimen Container"
+   ],
+   "adv": [
+    "Research",
+    "Biology",
+    "Genetics",
+    "Science: Academic"
+   ]
+  },
+  {
+   "name": "Search & Rescue",
+   "desc": "Finds people where they were lost, in wilderness, wreckage or vacuum, and keeps them alive until they reach a hospital.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Trauma Response",
+    "[Survival]",
+    "Cryogenics",
+    "Land Navigation",
+    "Climbing",
+    "Vacc Suit",
+    "Tracking",
+    "Small Craft Pilot",
+    "Comms",
+    "Endurance Training"
+   ],
+   "gear": [
+    "Med-Stasis Bag (\"Bodybag\")",
+    "Survival Kit"
+   ],
+   "adv": [
+    "Trauma Response",
+    "[Survival]",
+    "Cryogenics",
+    "Land Navigation"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Endurance Training",
+    "Carousing",
+    "Gaming"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle (Ground)",
+    "Local Expert",
+    "Language (select)",
+    "Basic Repair",
+    "Family / Tribe",
+    "Body Language",
+    "Awareness / Notice",
+    "Swimming",
+    "Animal Handling",
+    "Urban Survival"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Charm",
+    "Persuasion",
+    "Interview",
+    "Liaison",
+    "Bribery",
+    "Streetwise",
+    "Fast Talk",
+    "Credibility",
+    "Charismatic Leadership",
+    "Counseling"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Research",
+    "Science: Academic",
+    "Biology",
+    "Chemistry",
+    "Organizational Leadership",
+    "Administration",
+    "Teach",
+    "Legal",
+    "Genetics",
+    "Language (select)"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Outbreak",
+   "desc": "A colony under quarantine, with the medical staff on the inside of the line.",
+   "res": {
+    "scene": "Something went through a colony faster than it could be named. The port was closed, and the medical staff were on the inside of the line.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You caught it. Take a Toxic Injury (+2 on the Severity roll). +2D10 Stress (Close Call)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "There were more patients than beds, and you chose who got them. +2D10 Stress (Failure to Save)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You worked the ward until it was over. +1D10 Stress (Witnessing Death)."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You worked out how it was spreading before the laboratory did. +5 to your next Advancement roll. +10 to Diagnose or Toxicology."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "Your treatment protocol was adopted across the colony, and the deaths stopped. +10 to your next Advancement roll. +1D10 Fame. Gain one Distinction. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Rim Clinic",
+   "desc": "One room, and the next nearest help on another world.",
+   "res": {
+    "scene": "One room, one autodoc older than you, and a supply ship that came when it came. The next nearest help was on another world.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A patient died of something a stocked clinic would have treated. The colony's board recorded it against you. +2D10 Stress (Failure to Save). Reprimanded. Gain one Enemy. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The supplies ran out before the ship came. Choose one: Buy unlicensed stock: Lose 1D10x100cr, +1D10 Heat, +1 Demerit. Do without: +1D10 Stress (Failure to Save), -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Fractures, births, and the same three infections."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You learned to do without. +5 to your next Advancement roll. +10 to First Aid or Basic Repair. Gain one Colonial Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You kept the clinic open for a term in which nobody died who did not have to. +10 to your next Advancement roll. Gain one Distinction. Gain one Colonial Ally. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Colonial Practice",
+   "desc": "A waiting room and a list.",
+   "res": {
+    "scene": "A practice in a settled colony: a waiting room, a list, and patients you would see again next year.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You missed a diagnosis, and the licensing board upheld the complaint. Reprimanded. -10 to your next Advancement roll. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A patient came back with a grievance and a blade. Take a Cut / Slash Injury (-2 on the Severity roll). +1D10 Stress (Close Call)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The list was seen. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You caught something early, in someone the colony could not do without. +5 to your next Advancement roll. +1D10x200cr. Gain one Colonial Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "Your practice became the place the neighboring settlements sent their difficult cases. +10 to your next Advancement roll. +1D10x500cr. Gain one Distinction. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Corporate Contract",
+   "desc": "A company clinic, a retinue, or a response team for paying clients.",
+   "res": {
+    "scene": "A corporation bought your services: a company clinic, an executive's retinue, or a response team for clients who paid for the fast one. The contract said whose patients came first.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You treated someone who was not covered, and the company found out. Blacklisted by that corporation. Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The call was to a place where the shooting had not stopped. Take a Ballistic Injury. +1D10 Stress (Combat)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Subscribers were reached within the contracted time. +1D10x200cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You brought back a client everyone else had written off. +5 to your next Advancement roll. +1D10x500cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The company gave you the unit. Promoted 1 Rank. +1D10x1000cr. Gain one Distinction. Gain one Corporate Contact. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Core World Hospital",
+   "desc": "Every specialty, every machine, and a waiting room that never empties.",
+   "res": {
+    "scene": "A large hospital on a Core World: every specialty, every machine, a waiting room that never emptied, and a board that counted the minutes per patient.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A patient died on your shift, and the review found the step you had skipped in the fourteenth hour. +2D10 Stress (Failure to Save). Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Twelve-hour shifts became sixteen. +2D10 Stress (Sleep Deprivation)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You kept up. +1D10x200cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "A senior took the trouble to train you. +5 to your next Advancement roll. +10 to any one Assignment Skill Table skill."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "A mass casualty event came through your department, and the department held. Promoted 1 Rank. +1D10 Fame. Gain one Distinction. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to First Aid",
+   "title": "CLINICAL",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Trainee",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Technician",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Technician",
+     "bonus": [
+      "+5 to Diagnose or MedTech."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Practitioner",
+     "bonus": [
+      "+5 Credibility."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Senior Practitioner",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Charge",
+     "bonus": [
+      "+10 to Resource (your employer). Runs a shift of 4-8."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Supervisor",
+     "bonus": [
+      "+10 Credibility."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Clinical Lead",
+     "bonus": [
+      "+15 to Resource."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Chief of Staff",
+     "bonus": [
+      "+15 Credibility."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Superintendent",
+     "bonus": [
+      "+20 Credibility and Resource."
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "+5 to Diagnose",
+   "title": "PHYSICIAN",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Intern",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Resident",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Resident",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Attending",
+     "bonus": [
+      "+10 Credibility."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Senior Attending",
+     "bonus": [
+      "+10 to Resource (your employer)."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Consultant",
+     "bonus": [
+      "+1D10 to Social Background. +10 to any one Assignment skill."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Department Chief",
+     "bonus": [
+      "+15 to Resource. Runs one department."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Chief of Medicine",
+     "bonus": [
+      "+15 Credibility. +1D10 to Social Background."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Medical Director",
+     "bonus": [
+      "+20 to Resource."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Surgeon General",
+     "bonus": [
+      "+20 Credibility. +1D10 Fame."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. Your Medical License is suspended.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "First Aid Kit (Standard, Used).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "Lab Scrubs / Coat (Standard, Shabby).",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "Diagnostic Scanner (Cheap, Worn).",
+    "cash": "1D10x30cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "Medical Kit (Standard, Worn). 5 Uses remaining.",
+    "cash": "1D10x50cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Nothing but your License.",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "First Aid Kit (Standard, New).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Adhesive Smart Bandage, 2 packs.",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Analgesic Injector Pack.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Medical Kit (Standard, Used).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Diagnostic Scanner (Standard, Used).",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Trauma Foam Cannister, 2.",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Handheld (Standard, Good).",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Medical Contact.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Portable Defibrillator Unit (Standard, Good).",
+    "cash": "1D10x250cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Medical Kit (Standard, New).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Diagnostic Scanner (Standard, New).",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "AutoSuture Unit (Standard, Good).",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Field Toxicology Analyzer (Standard, Good).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Medical Contact.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Trauma Kit (Standard, Good).",
+    "cash": "1D10x350cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Corporate Insurance (Associate).",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Synthetic Plasma Transfusion Unit (Standard, Good).",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Hospital Privileges.",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Distinction, and one Medical Contact.",
+    "cash": "1D10x750cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Trauma Kit (Standard, New).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Distinction.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Med-Stasis Bag (\"Bodybag\") (Standard, New).",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Synthetic Plasma Transfusion Unit (Standard, New).",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Corporate Insurance (Full).",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Medical Ally of equal or greater rank.",
+    "cash": "1D10x900cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Hospital Privileges.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "A reference: +10 to the Recruitment roll for any one Career, and you start it at Rank 2.",
+    "cash": "1D10x1100cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Field Surgery Kit (Standard, Good).",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Practice (Minor).",
+    "cash": "1D10x1500cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Two Distinctions.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Field Surgery Kit (Standard, New).",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Hospital Privileges, and one Medical Ally.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Practice (Minor).",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Two Medical Allies of greater rank.",
+    "cash": "1D10x1500cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Trauma Kit (Elite, Mint).",
+    "cash": "1D10x1750cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Corporate Insurance (Full), with dues paid for life.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Practice (Standard).",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "+1D10 Fame, and two Distinctions.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Chair: a Practice (Standard), Hospital Privileges, two Distinctions, a Field Surgery Kit (High-End, Mint), and +1D10 Fame.",
+    "cash": "2D10x2000cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "MEDICAL LICENSE",
+   "price": "Can not be bought",
+   "mass": "0.05kg",
+   "size": "T",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A card and registry entry naming the holder, their track (Clinical or Physician) and the board that licensed them.",
+   "mech": "The holder may practice medicine, buy restricted pharmaceuticals and medical equipment at the listed price, and sign a cause of death. +10 to Credibility on any medical matter."
+  },
+  {
+   "name": "DISTINCTION",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A note of distinction entered against a License by the board, for a piece of clinical work.",
+   "mech": "Each Distinction gives +5 to Credibility with medical employers, boards and patients (maximum +15). A Distinction may be cited once to have one complaint against the License dismissed: remove 1D10 Heat, or lift a suspension without the check. A cited Distinction no longer gives its bonus."
+  },
+  {
+   "name": "HOSPITAL PRIVILEGES",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "The right to admit patients to one named hospital and to use its theaters, laboratory and staff.",
+   "mech": "At that hospital, the holder treats as if equipped with a Field Surgery Kit and a full laboratory, with no Uses spent, and pays 50% of treatment costs for any patient they bring in. Withdrawn while the License is suspended."
+  },
+  {
+   "name": "Practice (Standard)",
+   "price": "30,000cr",
+   "mass": "0",
+   "size": "Premises",
+   "uses": "Permanent",
+   "avail": "Very Rare",
+   "desc": "A clinic of the holder's own, on a world of their choice. Minor is one room and a waiting area. Standard has a treatment room, a small theater and two staff.",
+   "mech": "Pays once per game year while someone licensed is working there: Minor 1D10x200cr, Standard 1D10x600cr. On a roll of 1 it pays nothing, and a complaint has been made. The holder may live on the premises. A Practice may be sold at the listed price, with a Broker roll."
+  }
+ ]
+}

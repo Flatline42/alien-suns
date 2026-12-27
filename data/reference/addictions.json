@@ -1,0 +1,122 @@
+[
+ {
+  "lo": 1,
+  "hi": 1,
+  "c": [
+   "Sugars / Sweets",
+   "Abundant",
+   "+10",
+   "CAT-2",
+   "Stamina",
+   "5-10cr"
+  ]
+ },
+ {
+  "lo": 2,
+  "hi": 2,
+  "c": [
+   "Caffeine",
+   "Abundant",
+   "+10",
+   "CAT-2",
+   "Intellect",
+   "15-30cr"
+  ]
+ },
+ {
+  "lo": 3,
+  "hi": 3,
+  "c": [
+   "Nicotine",
+   "Common",
+   "0",
+   "CAT-3",
+   "Conviction",
+   "25cr"
+  ]
+ },
+ {
+  "lo": 4,
+  "hi": 4,
+  "c": [
+   "Alcohol",
+   "Common",
+   "0",
+   "CAT-5",
+   "Dexterity",
+   "40cr"
+  ]
+ },
+ {
+  "lo": 5,
+  "hi": 5,
+  "c": [
+   "Sedatives / Tranqs",
+   "Common",
+   "-10",
+   "CAT-5",
+   "Composure",
+   "30cr"
+  ]
+ },
+ {
+  "lo": 6,
+  "hi": 6,
+  "c": [
+   "Stims",
+   "Uncommon",
+   "-10",
+   "CAT-5",
+   "Stamina",
+   "60cr"
+  ]
+ },
+ {
+  "lo": 7,
+  "hi": 7,
+  "c": [
+   "Opioids / Painkillers",
+   "Uncommon",
+   "-20",
+   "CAT-5",
+   "Strength",
+   "100cr"
+  ]
+ },
+ {
+  "lo": 8,
+  "hi": 8,
+  "c": [
+   "Hallucinogens / Dissociatives",
+   "Uncommon",
+   "-10",
+   "CAT-4",
+   "Recall",
+   "75cr"
+  ]
+ },
+ {
+  "lo": 9,
+  "hi": 9,
+  "c": [
+   "Designer Synthetics (Street / Club drugs)",
+   "Black Market",
+   "-20",
+   "CAT-5",
+   "Empathy",
+   "150cr"
+  ]
+ },
+ {
+  "lo": 10,
+  "hi": 10,
+  "c": [
+   "Xeno-Derived Compounds",
+   "Black Market",
+   "-30",
+   "CAT-5",
+   "Random PHYS or MENTAL",
+   "300cr"
+  ]
+ }
+]

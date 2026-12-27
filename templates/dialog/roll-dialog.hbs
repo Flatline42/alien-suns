@@ -8,7 +8,7 @@
 
   <div class="rows">
     <div class="row"><span>{{#if isSkill}}{{localize "ALIENSUN.Roll.Skill"}}{{else}}{{localize "ALIENSUN.Roll.Attribute"}}{{/if}}</span><span class="v">{{base}}</span></div>
-    <div class="row" data-mode="difficulty"><span>{{localize "ALIENSUN.Roll.DM"}} ({{attributeAbbr}} {{attributeActive}})</span><span class="v">{{dmLabel}}</span></div>
+    <div class="row"><span>{{localize "ALIENSUN.Roll.DM"}} ({{attributeAbbr}} {{attributeActive}})</span><span class="v">{{dmLabel}}</span></div>
     <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">&minus;{{pain}}</span></div>
 
     <div class="row input" data-mode="difficulty">
@@ -28,13 +28,14 @@
       <input id="modifiers" type="text" name="modifiers" placeholder="e.g. 5, -2" autocomplete="off">
     </div>
 
-    {{#if canSpend}}
+    {{#each spendable}}
     <div class="row input spend">
-      <label for="spend">{{localize "ALIENSUN.Roll.Spend" abbr=attributeAbbr}} <span class="muted">(0&ndash;{{spendMax}})</span></label>
-      <input id="spend" type="number" name="spend" value="0" min="0" max="{{spendMax}}" step="1">
+      <label for="spend-{{key}}">{{localize "ALIENSUN.Roll.Spend" abbr=abbr}} <span class="muted">({{name}})</span></label>
+      <input id="spend-{{key}}" type="number" data-spend="{{key}}" value="0" min="0" max="{{../spendMax}}" step="1">
     </div>
-    <p class="spend-preview" data-spend-preview></p>
-    {{/if}}
+    <p class="spend-preview" data-spend-preview="{{key}}"></p>
+    {{/each}}
+    {{#if canSpend}}<p class="hint" data-spend-total></p>{{/if}}
 
     {{#if hasStressDice}}
     <div class="row stress-info">

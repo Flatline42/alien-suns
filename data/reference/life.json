@@ -1,0 +1,1512 @@
+{
+ "roll|region|what it was like|settlement dm": [
+  {
+   "head": "1. Home Region / Which part of the Terran Environs you were born in.",
+   "r": [
+    [
+     "1-2",
+     "Outer Rim Worlds",
+     "The outer extent of humanity's expansion. Few official colonies, little support, and supply ships very far between.",
+     "-2"
+    ],
+    [
+     "3-5",
+     "Rim Worlds",
+     "The Old Frontier. Industrialized in places, wild in most, and home to many independent worlds.",
+     "-1"
+    ],
+    [
+     "6-8",
+     "Hub Worlds",
+     "The industrial backbone of the Coalition.",
+     "0"
+    ],
+    [
+     "9-10",
+     "Core Worlds",
+     "The oldest and most developed colonies, and the home of most megacorporations.",
+     "+2"
+    ]
+   ]
+  }
+ ],
+ "roll|settlement|what it was like|skill": [
+  {
+   "head": "You gain Local Expert (your home settlement). / 2. Home Settlement",
+   "r": [
+    [
+     "1",
+     "Failing Colony",
+     "The charter was under review, the service fees were unpaid, and the supply drops had stopped or were about to.",
+     "Scavenging"
+    ],
+    [
+     "2",
+     "Extraction Facility",
+     "A camp built around a mine, a drill or a refinery. Everyone worked for the company, or for someone who did.",
+     "Mining"
+    ],
+    [
+     "3",
+     "Station or Belt Habitat",
+     "A spun rock, an orbital or a depot. No sky, no weather, and every liter of air accounted for.",
+     "Zero G Adaptation"
+    ],
+    [
+     "4",
+     "Homestead Settlement",
+     "A few hundred people, a long way from the next few hundred.",
+     "Basic Repair"
+    ],
+    [
+     "5",
+     "Company Town",
+     "One employer, one store, one landlord. All three were the same corporation.",
+     "Basic Tech"
+    ],
+    [
+     "6",
+     "Industrial Colony",
+     "Factories, yards and transport corridors, and the housing built to fill them.",
+     "Mechanical"
+    ],
+    [
+     "7",
+     "Port City",
+     "A starport and the city that grew up around it. People and cargo from everywhere.",
+     "Language (select)"
+    ],
+    [
+     "8",
+     "Bread Basket Settlement",
+     "Farms, open sky and real food. Wealthy by colonial standards, and watched closely for it.",
+     "Agriculture (Colonial)"
+    ],
+    [
+     "9",
+     "Colonial Capital",
+     "The seat of a world's government: offices, courts and good public services.",
+     "Bureaucracy"
+    ],
+    [
+     "10",
+     "Core Megacity",
+     "Tens of millions of people, stacked. Everything is available, and all of it is owned by someone.",
+     "Urban Survival"
+    ]
+   ]
+  }
+ ],
+ "roll|world|environment|skill": [
+  {
+   "head": "2. Home Settlement / 3. Home World",
+   "r": [
+    [
+     "1-2",
+     "Airless rock or moon. Sealed habitats; nothing outside them.",
+     "Vacuum",
+     "Vacc Suit"
+    ],
+    [
+     "3",
+     "Toxic or corrosive atmosphere. Suits and filters for any work outdoors.",
+     "Hostile Atmosphere",
+     "Enviro Suit"
+    ],
+    [
+     "4",
+     "Ice world. Buried or heated habitats.",
+     "Arctic",
+     "Shelter Building"
+    ],
+    [
+     "5",
+     "Arid world. Thin, dry air and long distances between water.",
+     "Desert / Arid",
+     "Water Procurement"
+    ],
+    [
+     "6",
+     "Cold steppe or tundra. Breathable, and little else in its favor.",
+     "Cold",
+     "Animal Handling"
+    ],
+    [
+     "7",
+     "Dense jungle biosphere. Everything grows, and much of it bites.",
+     "Tropical",
+     "Foraging"
+    ],
+    [
+     "8",
+     "Ocean world. Platforms, islands and a great deal of weather.",
+     "Temperate",
+     "Fishing"
+    ],
+    [
+     "9",
+     "Temperate world. Marginal soil, hard seasons.",
+     "Temperate",
+     "Hunting"
+    ],
+    [
+     "10",
+     "Garden world. Open sky and soil that grows what is planted in it.",
+     "Temperate",
+     "Agriculture (Colonial)"
+    ]
+   ]
+  }
+ ],
+ "roll|who raised you|family bonds": [
+  {
+   "head": "3. Home World / 4. Who Raised You",
+   "r": [
+    [
+     "1",
+     "Nobody. You raised yourself, in corridors, service tunnels or the street.",
+     "0"
+    ],
+    [
+     "2",
+     "A company or colonial creche. You were a ward of the charter.",
+     "0"
+    ],
+    [
+     "3",
+     "You were passed between relatives and foster households.",
+     "1"
+    ],
+    [
+     "4",
+     "One parent.",
+     "1"
+    ],
+    [
+     "5",
+     "Grandparents, or an older brother or sister.",
+     "1"
+    ],
+    [
+     "6",
+     "One parent, and whoever they were with at the time.",
+     "2"
+    ],
+    [
+     "7",
+     "Two parents.",
+     "2"
+    ],
+    [
+     "8",
+     "An extended family or clan household, several generations under one roof.",
+     "3"
+    ],
+    [
+     "9",
+     "A communal household: a cooperative, a congregation, or a ship's crew.",
+     "3"
+    ],
+    [
+     "10",
+     "Two parents, with relatives close by and well established in the settlement.",
+     "4"
+    ]
+   ]
+  }
+ ],
+ "roll|family fortunes|what happened|effect": [
+  {
+   "head": "5. Family Standing / Then roll 1D10 for what was happening to that standing while you were growing up.",
+   "r": [
+    [
+     "1",
+     "Ruined",
+     "The family lost everything: a failed charter, a bad debt, a bad year.",
+     "Gain one Enemy: a creditor."
+    ],
+    [
+     "2",
+     "Disgraced",
+     "Something one of them did became public.",
+     "-1D10 Fame."
+    ],
+    [
+     "3",
+     "Indebted",
+     "The family is behind on its service fees, and the company knows exactly how far.",
+     "Gain one Corporate Contact you would rather not have: the account manager."
+    ],
+    [
+     "4",
+     "Displaced",
+     "The family was moved, by an evacuation, a relocation order or a contract.",
+     "Gain Language (select)."
+    ],
+    [
+     "5-6",
+     "Steady",
+     "Nothing changed.",
+     "None."
+    ],
+    [
+     "7",
+     "Rising",
+     "A promotion, a good harvest or a paid-off note.",
+     "+1D10x100cr."
+    ],
+    [
+     "8",
+     "Respected",
+     "The family is known in the settlement, and thought well of.",
+     "Gain one Colonial Contact."
+    ],
+    [
+     "9",
+     "Connected",
+     "A relative holds office, rank or a title that opens doors.",
+     "Gain one Ally: a relative in government, a corporation or the military."
+    ],
+    [
+     "10",
+     "Legacy",
+     "The family name is known beyond the settlement.",
+     "+1D10 Fame. Gain one Ally."
+    ]
+   ]
+  }
+ ],
+ "roll|what happened": [
+  {
+   "head": "1-4: Something happened to one or both of them. Roll below. / 5-10: Both are alive, as far as you know.",
+   "r": [
+    [
+     "1",
+     "Killed in an industrial accident or a decompression."
+    ],
+    [
+     "2",
+     "Died in an outbreak."
+    ],
+    [
+     "3",
+     "Killed in a raid or an uprising."
+    ],
+    [
+     "4",
+     "Left for work on another world, and did not come back."
+    ],
+    [
+     "5",
+     "Imprisoned."
+    ],
+    [
+     "6",
+     "Signed on to a long haul. They have been in cryo for most of your life, and are now closer to your age than they should be."
+    ],
+    [
+     "7",
+     "They separated, and one of them left."
+    ],
+    [
+     "8",
+     "Relocated by the company over unpaid service fees."
+    ],
+    [
+     "9",
+     "Too ill to work. Something they brought home from a job."
+    ],
+    [
+     "10",
+     "You never knew them. You were told very little."
+    ]
+   ]
+  },
+  {
+   "head": "Roll 1D10: 1-4: Male | 5-6: Androgynous | 7-10: Female. / 5-6: A QUIET YEAR",
+   "r": [
+    [
+     "1",
+     "A Change of Scenery. You moved into a different residence, renovated your living space, or simply rearranged things until home felt a little more homey.\nRoll on the Personal Effects Table [Item is Standard | New]"
+    ],
+    [
+     "2",
+     "A New Pastime. You took up a hobby or recreational interest. It might have been something practical, creative, physical, or simply an entertaining way to spend your free time.\n1 additional roll on the Life Skills Tables."
+    ],
+    [
+     "3",
+     "Part of the Neighborhood. You became a familiar face in your local community, frequenting the same shops, recreation facilities, cafés, or public gathering places.\nGain Local Expert at 25%, or +5 if you already have it."
+    ],
+    [
+     "4",
+     "A Local Celebration. You attended a festival, holiday gathering, sporting event, or other community celebration. Nothing particularly memorable happened, but you enjoyed yourself.\nGain Local Expert at 25%, or +5 if you already have it."
+    ],
+    [
+     "5",
+     "A Change of Routine. You developed a new daily habit, found a different way to spend your leisure time, or adopted a small personal ritual that stuck.\nGain A Player Defined Domestic Skill at 25%, or +5 if you already have it.\nWhen a successful roll is made, this Skill reduces Stress by up to 10 pts."
+    ],
+    [
+     "6",
+     "A Little Travel. You took a short trip somewhere nearby, perhaps visiting another settlement, a local attraction, or simply getting away from your usual surroundings.\nGain Local Expert at 25%, or +5 if you already have it.\nReduce Stress by -1D10."
+    ],
+    [
+     "7",
+     "A New Interest. You developed an interest in something you had previously paid little attention to: local history, music, a particular cuisine, astronomy, sports, or some other subject.\nGain A Player Defined Relevant Skill at 25%, or +5 if you already have it."
+    ],
+    [
+     "8",
+     "Creature Comforts. You acquired something that made everyday life a little nicer: a pet, a collection, a piece of furniture, a recreational device, or a personal luxury.\nRoll on the Personal Effects Table [Item is High End | Pristine]\nReduces Stress by -1D10 when used or interacted with for a shift."
+    ],
+    [
+     "9",
+     "Community Spirit. You participated in a local event, neighborhood project, recreational group, or community activity. You contributed a little time and came away with a sense of belonging.\nReduce Stress by -1D12\nGain a Local Contact / Friend"
+    ],
+    [
+     "10",
+     "A Welcome Break. You spent more time relaxing and enjoying yourself than usual. You caught up on entertainment, explored new interests, or simply took the opportunity to slow down.\nReduce Stress by 1D20."
+    ]
+   ]
+  },
+  {
+   "head": "How did it work out? / TRAGIC LOVE AFFAIR",
+   "r": [
+    [
+     "1",
+     "Your lover died in an accident."
+    ],
+    [
+     "2",
+     "Your lover mysteriously vanished. They went to the store and never came back."
+    ],
+    [
+     "3",
+     "It just didn't work out."
+    ],
+    [
+     "4",
+     "Personal differences came between you."
+    ],
+    [
+     "5",
+     "They were kidnapped."
+    ],
+    [
+     "6",
+     "There were a lot of red flags. Jesus Christ, like SO many."
+    ],
+    [
+     "7",
+     "They committed suicide."
+    ],
+    [
+     "8",
+     "They were killed in a fight."
+    ],
+    [
+     "9",
+     "A rival cut you out."
+    ],
+    [
+     "10",
+     "They are imprisoned."
+    ]
+   ]
+  }
+ ],
+ "roll|childhood|skill": [
+  {
+   "head": "7. Childhood / What growing up was mostly like.",
+   "r": [
+    [
+     "1",
+     "Hungry. There was not always enough, and you learned where to find more.",
+     "Scavenging"
+    ],
+    [
+     "2",
+     "Unsafe. You learned early when to fight and when to run.",
+     "Streetfighting"
+    ],
+    [
+     "3",
+     "Working. You had a job before you had a choice about it.",
+     "Basic Repair"
+    ],
+    [
+     "4",
+     "Moving. A new settlement, or a new world, every few years.",
+     "Language (select)"
+    ],
+    [
+     "5",
+     "Alone. The adults were on shift, and a screen kept you company.",
+     "Gaming"
+    ],
+    [
+     "6",
+     "Ordinary. School, chores, and the same streets every day.",
+     "Cooking (Home)"
+    ],
+    [
+     "7",
+     "Outdoors. As much time outside the walls as you were allowed, and some you were not.",
+     "Climbing"
+    ],
+    [
+     "8",
+     "Schooled. Someone made sure you read.",
+     "Library Search"
+    ],
+    [
+     "9",
+     "Comfortable. Lessons, a room of your own, and time to waste.",
+     "Play Instrument"
+    ],
+    [
+     "10",
+     "Privileged. Tutors, travel, and adults who expected things of you.",
+     "Composition"
+    ]
+   ]
+  }
+ ],
+ "roll|siblings": [
+  {
+   "head": "What growing up was mostly like. / 8. Siblings",
+   "r": [
+    [
+     "1-3",
+     "None."
+    ],
+    [
+     "4-6",
+     "One."
+    ],
+    [
+     "7-8",
+     "Two."
+    ],
+    [
+     "9",
+     "Three."
+    ],
+    [
+     "10",
+     "1D6+2."
+    ]
+   ]
+  }
+ ],
+ "for each sibling roll 1d10": [
+  {
+   "head": "What growing up was mostly like. / 8. Siblings",
+   "r": [
+    [
+     "For each sibling, roll 1D10:"
+    ],
+    [
+     "Age:\n1-5 Older.\n6-10 Younger."
+    ],
+    [
+     "Feelings:\n1-2 They can not stand you.\n3-4 You do not get on.\n5-6 You rarely speak.\n7-8 You get on.\n9-10 They would do anything for you."
+    ]
+   ]
+  }
+ ],
+ "roll|family bond|roll|other bond": [
+  {
+   "head": "Record each Bond as: Name | Who they are | Where they are | Score. / Who They Are",
+   "r": [
+    [
+     "1-2",
+     "Mother or father",
+     "1-2",
+     "A childhood friend"
+    ],
+    [
+     "3",
+     "The other parent, or a step-parent",
+     "3",
+     "A partner or former partner"
+    ],
+    [
+     "4-5",
+     "A brother or sister",
+     "4-5",
+     "Someone you worked or served with"
+    ],
+    [
+     "6",
+     "A grandparent",
+     "6",
+     "A teacher or mentor"
+    ],
+    [
+     "7",
+     "An aunt or uncle",
+     "7",
+     "A neighbor who looked out for you"
+    ],
+    [
+     "8",
+     "A cousin",
+     "8",
+     "Someone you owe your life to"
+    ],
+    [
+     "9",
+     "A husband, wife or partner",
+     "9",
+     "Someone who owes you theirs"
+    ],
+    [
+     "10",
+     "A son or daughter",
+     "10",
+     "A friend met through a common interest"
+    ]
+   ]
+  }
+ ],
+ "roll|where": [
+  {
+   "head": "Reroll a result that does not fit the character's age or Origins. / Where They Are Now",
+   "r": [
+    [
+     "1",
+     "Missing. Nobody has heard from them in over a year."
+    ],
+    [
+     "2",
+     "In prison."
+    ],
+    [
+     "3",
+     "On a long haul, and in cryo for most of it."
+    ],
+    [
+     "4",
+     "In another system. Years away by ship, and messages take as long."
+    ],
+    [
+     "5",
+     "On another world in the same system."
+    ],
+    [
+     "6-7",
+     "On your home world, in another settlement."
+    ],
+    [
+     "8-9",
+     "In your home settlement."
+    ],
+    [
+     "10",
+     "Wherever you are. They live or travel with you."
+    ]
+   ]
+  }
+ ],
+ "roll|standing|what it means|bond score dm": [
+  {
+   "head": "Where They Are Now / How Things Stand",
+   "r": [
+    [
+     "1",
+     "Estranged",
+     "You have not spoken in years, and it was not an accident.",
+     "-15"
+    ],
+    [
+     "2-3",
+     "Strained",
+     "You speak. It does not go well.",
+     "-10"
+    ],
+    [
+     "4-5",
+     "Distant",
+     "Cards, calls and good intentions.",
+     "-5"
+    ],
+    [
+     "6-7",
+     "Steady",
+     "You can pick up where you left off.",
+     "0"
+    ],
+    [
+     "8-9",
+     "Close",
+     "They know most of it.",
+     "+5"
+    ],
+    [
+     "10",
+     "Devoted",
+     "They would cross systems for you, and you for them.",
+     "+10"
+    ]
+   ]
+  }
+ ],
+ "1|setbacks": [
+  {
+   "head": "PART 3: LIFE EVENTS / Roll 1D10 once per term.",
+   "r": [
+    [
+     "1",
+     "Setbacks"
+    ],
+    [
+     "2",
+     "Enemies & Allies"
+    ],
+    [
+     "3-5",
+     "An quiet term\nDowntime is important. Roll to see what you were up to."
+    ],
+    [
+     "6-9",
+     "Relationships & Romance"
+    ],
+    [
+     "9-10",
+     "Opportunities"
+    ]
+   ]
+  }
+ ],
+ "roll|setback": [
+  {
+   "head": "1-2: SETBACKS / Shit happens to the best of us. Some of it's good. This isn't that.",
+   "r": [
+    [
+     "1",
+     "You lose badly in a back alley gambling ring.\nLose 1D10x1000cr.\nIf you can't pay now, you have a debt to pay, in cash, blood, or both: gain one Enemy, the ring."
+    ],
+    [
+     "2",
+     "Something went wrong, and you lost your freedom.\n1-3: You were jailed for 1D10 months. Gain a Record.\n4-5: You were convicted. Enter Incarceration at the end of this term.\n6-10: You were held for ransom for 1D10 months. +3D10 Stress (Loss of Autonomy).\n➤ Go To What Are You Going To Do About It."
+    ],
+    [
+     "3",
+     "You suffered an illness or addiction.\n1-5: You came down with some sort of xeno-crud. Permanently lose 1D10 STAMINA.\n6-10: You suffered an Addiction, which still haunts you today. Roll on the Random Addictions Table."
+    ],
+    [
+     "4",
+     "Lies! Deception! Betrayal! Wow, that was so not cool. Someone you trusted threw you under the bus. +2D10 Stress.\n1-3: You're being blackmailed.\n4-7: You shared a personal secret in a moment of weakness, and now everyone knows about it.\n8-10: You were betrayed by a close friend in either 1-5: Career or 6-10: Romance.\nIf the betrayer is one of your Bonds, that Bond drops by 2D10.\n➤ Go To What Are You Going To Do About It."
+    ],
+    [
+     "5",
+     "You were involved in an Accident.\nRoll once on the Injuries Tables to determine how badly you were injured."
+    ],
+    [
+     "6",
+     "You lost someone close to you. You really cared about them, and their loss still haunts you to this day.\n1-5: They died in an accident.\n6-8: They were murdered by unknown assailants.\n9-10: They were murdered, and you know exactly who did it.\nIf you have Bonds, roll to see which one it was, and remove it. +3D10 Stress (Loss of a Companion).\n➤ Go To What Are You Going To Do About It."
+    ],
+    [
+     "7",
+     "You've been framed.\n1-3: You've been accused of theft. +2D10 Stress, +1D6 Heat.\n4-5: You've been called weak in front of your peers. +1D10 Stress.\n6-7: You've been accused of assault. +2D10 Stress, +1D10 Heat.\n8-9: You've been accused of murder. +3D10 Stress, +2D10 Heat.\n10: You've been accused of betrayal. +2D10 Stress.\n➤ Go To What Are You Going To Do About It."
+    ],
+    [
+     "8",
+     "Law Enforcement wants a word.\n1-3: It's only a couple of Enforcers looking for you. +1D6 to Heat.\n4-6: Pretty much the entire District Station is after your ass. +25 to Heat.\n7-8: It's the Colonial Enforcers. Jesus. What did you do? +35 to Heat.\n9-10: A whole Coalition Unit is after you. +50 to Heat.\n➤ Go To What Are You Going To Do About It."
+    ],
+    [
+     "9",
+     "You've somehow managed to piss off a Corporate middle manager with nothing better to do than make your life a living hell. Gain one Corporate Enemy.\n1-3: Thankfully, they're small. +5 to Heat.\n4-6: It's a colony-wide firm. +10 to Heat.\n7-8: It's a system-wide corporation. +20 to Heat.\n9-10: It's a multi-system Mega-Corp. Just pray it's not NOVA. +50 to Heat.\n➤ Go To What Are You Going To Do About It."
+    ],
+    [
+     "10",
+     "You suffer a Mental breakdown. The Stress finally got you. It came out of nowhere, and now you're dealing with the debris left over from a nuke going off in the middle of your life.\nRoll on the Random Conditions Table.\nJust when things were going swell."
+    ]
+   ]
+  }
+ ],
+ "roll|who s pissed|what happened": [
+  {
+   "head": "Roll once on each table, in order. Record the result as an Enemy. / Who's pissed, and what happened?",
+   "r": [
+    [
+     "1",
+     "A friend",
+     "One of you caused the other to lose status or gain Heat."
+    ],
+    [
+     "2",
+     "A lover",
+     "One of you caused the loss of a lover, friend or relative."
+    ],
+    [
+     "3",
+     "A relative",
+     "One of you caused the other a major humiliation."
+    ],
+    [
+     "4",
+     "A resurfaced childhood bully",
+     "One of you threw the other under the bus."
+    ],
+    [
+     "5",
+     "A person working with you",
+     "One of you injured the other. Roll once on the Injuries Tables for specifics, and 1D10 for who was hurt: 1-5 you, 6-10 them."
+    ],
+    [
+     "6",
+     "Someone you've worked for",
+     "One of you deserted or betrayed the other."
+    ],
+    [
+     "7",
+     "A teammate",
+     "One of you turned down the other's advances."
+    ],
+    [
+     "8",
+     "A Cartel member",
+     "Neither of you really like each other."
+    ],
+    [
+     "9",
+     "A Corporate Executive",
+     "You were romantic rivals."
+    ],
+    [
+     "10",
+     "A Colonial Official",
+     "One of you disrupted the other's Grand Plan."
+    ]
+   ]
+  }
+ ],
+ "roll|feelings": [
+  {
+   "head": "Who's pissed, and what happened? / How bad is it?",
+   "r": [
+    [
+     "1-4",
+     "They loathe you."
+    ],
+    [
+     "5-7",
+     "You hate them."
+    ],
+    [
+     "8-10",
+     "Honestly, the feeling's mutual."
+    ]
+   ]
+  },
+  {
+   "head": "Go to Mutual Feelings. / MUTUAL FEELINGS",
+   "r": [
+    [
+     "1",
+     "They still love you."
+    ],
+    [
+     "2",
+     "You still love them."
+    ],
+    [
+     "3",
+     "You still love each other."
+    ],
+    [
+     "4",
+     "You hate them."
+    ],
+    [
+     "5",
+     "They hate you."
+    ],
+    [
+     "6",
+     "You hate each other."
+    ],
+    [
+     "7",
+     "You're friends."
+    ],
+    [
+     "8",
+     "No feelings either way: it's over."
+    ],
+    [
+     "9",
+     "You like them, but they hate you."
+    ],
+    [
+     "10",
+     "They like you, but you hate them."
+    ]
+   ]
+  }
+ ],
+ "roll|backing|effect": [
+  {
+   "head": "How bad is it? / What've they got? Is it just them, or the whole damn Coalition this time?",
+   "r": [
+    [
+     "1-3",
+     "Just themselves, thankfully.",
+     "None."
+    ],
+    [
+     "4-5",
+     "Themselves and a small crew (1D10) friends.",
+     "None."
+    ],
+    [
+     "6-7",
+     "1-3: An entire family\n4-7: A gang / work crew\n8-10: A ship crew\nHow many? 3D10 other people.",
+     "+1D6 Heat."
+    ],
+    [
+     "8",
+     "1-3: A small local corporation\n4-7: A local cartel\n8-10 A Belter clan.",
+     "+1D10 Heat."
+    ],
+    [
+     "9",
+     "1-3: A Mega-Corp\n4-7: A major cartel\n8-10: A local government\nThis might be a problem.",
+     "+2D10 Heat."
+    ],
+    [
+     "10",
+     "1-4: A Major Mega-Corp (MPAD or NOVA level)\n5-8: System level government assets.\n9: One of the dark cartels.\n10: Coalition level assets.\nThat will definitely be a problem.",
+     "+2D10 Heat."
+    ]
+   ]
+  }
+ ],
+ "roll|background|roll|relationship": [
+  {
+   "head": "You've made a new friend. Record the result as an Ally. / Roll 1D10: 1-4: Male | 5-6: Androgynous | 7-10: Female.",
+   "r": [
+    [
+     "1",
+     "North American",
+     "1",
+     "Like an older sibling"
+    ],
+    [
+     "2",
+     "Black American",
+     "2",
+     "Like a younger sibling"
+    ],
+    [
+     "3",
+     "Central / South American",
+     "3",
+     "A partner / coworker / classmate"
+    ],
+    [
+     "4",
+     "Northern African",
+     "4",
+     "A teacher or mentor"
+    ],
+    [
+     "5",
+     "Central / Southern African",
+     "5",
+     "An old lover"
+    ],
+    [
+     "6",
+     "Japanese / Korean",
+     "6",
+     "An old Enemy"
+    ],
+    [
+     "7",
+     "Pacific Islander",
+     "7",
+     "Like a foster / adopted parent"
+    ],
+    [
+     "8",
+     "Chinese / Southeast Asian",
+     "8",
+     "A relative, like an uncle or aunt"
+    ],
+    [
+     "9",
+     "Central European (Slavic)",
+     "9",
+     "A childhood friend"
+    ],
+    [
+     "10",
+     "European (English / French)",
+     "10",
+     "Met through a common interest, like a university club, or hobby"
+    ]
+   ]
+  }
+ ],
+ "roll|result|effect": [
+  {
+   "head": "You met someone. Now what? / How did it work out?",
+   "r": [
+    [
+     "1",
+     "Go to Tragic Love Affair.",
+     "+2D10 Stress."
+    ],
+    [
+     "2-3",
+     "Go to Love Affair with Problems.",
+     "Gain a Bond: a partner, as Strained."
+    ],
+    [
+     "4-6",
+     "One night stands and hot dates.",
+     "-1D6 Stress."
+    ],
+    [
+     "7-10",
+     "Happy love affair.",
+     "Gain a Bond: a partner, as Close."
+    ]
+   ]
+  }
+ ],
+ "roll|the problem": [
+  {
+   "head": "Go to Mutual Feelings. / LOVE AFFAIR WITH PROBLEMS",
+   "r": [
+    [
+     "1",
+     "Your lover's friends and family hate you."
+    ],
+    [
+     "2",
+     "Your lover's friends and family would use any means to get rid of you."
+    ],
+    [
+     "3",
+     "Your friends and family hate them."
+    ],
+    [
+     "4",
+     "One of you has a romantic rival."
+    ],
+    [
+     "5",
+     "You are separated in some way."
+    ],
+    [
+     "6",
+     "You fight constantly."
+    ],
+    [
+     "7",
+     "You're professional rivals."
+    ],
+    [
+     "8",
+     "One of you is insanely jealous."
+    ],
+    [
+     "9",
+     "One of you is \"messing around\"."
+    ],
+    [
+     "10",
+     "You have conflicting social backgrounds and families."
+    ]
+   ]
+  }
+ ],
+ "roll|opportunity": [
+  {
+   "head": "9-10: OPPORTUNITIES / Some of it's good.",
+   "r": [
+    [
+     "1",
+     "You make a powerful connection in the colonial government. Gain one Ally.\n1-4: Law Enforcement.\n5-7: Colonial Attorney's Office.\n8-10: Colonial Director's Office."
+    ],
+    [
+     "2",
+     "You scored big in a back alley gambling ring. Hope no one noticed.\nGain +1D10x1000cr."
+    ],
+    [
+     "3",
+     "A side gig you were involved in actually paid off!\n+1D10x100cr."
+    ],
+    [
+     "4",
+     "You find a mentor.\nGain one Combat Skill of your choice (Melee, Weapons or Firearms) at 25%.\nIf this is rerolled, your previously gained skill increases by 10%."
+    ],
+    [
+     "5",
+     "You find a life coach.\n+10 to any one skill that takes its Attribute DM from Intellect."
+    ],
+    [
+     "6",
+     "You are owed a favor by a Corporate Executive.\nGain one Corporate Ally. You may call upon them once."
+    ],
+    [
+     "7",
+     "The local Belter clan decide they like you.\nGain one Belter Contact. You can ask for one favor a month, but they'll ask for one in return."
+    ],
+    [
+     "8",
+     "You make a friend in Law Enforcement.\nGain one Enforcement Contact. You may use them for insider information once a month, but they'll want something in return each time you do this."
+    ],
+    [
+     "9",
+     "The local Cartel decides you're okay. Don't ask why, just accept it.\nGain one Cartel Contact. You can call upon them for 1 favor or job a month.\nEach favor will cost you somehow. Each job brings you tighter into their fold.\nYou can't ignore them, either."
+    ],
+    [
+     "10",
+     "You find an Ex-Coalition RECON Specialist willing to train you.\nYou may add CQFT training at 25%.\nIf you already have this skill, add 15% to the skill."
+    ]
+   ]
+  }
+ ],
+ "roll|what you do|what it costs": [
+  {
+   "head": "WHAT ARE YOU GOING TO DO ABOUT IT? / Choose, or roll 1D10.",
+   "r": [
+    [
+     "1-2",
+     "Try to kill them. No. Really. It's that bad. Consequences be damned.",
+     "+2D10 Heat. +2D10 Stress (Inflicting Harm). Roll 1D10: on 6-10, they are dead, and whoever backed them is now your Enemy."
+    ],
+    [
+     "3-4",
+     "Avoid them at all costs. It's just not worth it.",
+     "+1D10 Stress. Nothing is settled."
+    ],
+    [
+     "5-6",
+     "Try to set them up or expose them somehow.",
+     "Roll 1D10. 1-5: It comes back on you: +1D10 Heat. 6-10: It works: they lose their backing, and any Heat they gave you is halved."
+    ],
+    [
+     "7-8",
+     "Ignore them.",
+     "Nothing changes."
+    ],
+    [
+     "9-10",
+     "Verbally tear them a new arsehole.",
+     "-1D6 Stress. Everyone heard."
+    ]
+   ]
+  }
+ ],
+ "roll|item": [
+  {
+   "head": "PERSONAL EFFECTS & ITEMS (optional) / Roll 1D100 three times. Quality and Condition are rolled separately.",
+   "r": [
+    [
+     "1",
+     "A paper photograph of people you no longer speak to."
+    ],
+    [
+     "2",
+     "A handwritten letter you have never opened."
+    ],
+    [
+     "3",
+     "A ring on a chain, too small to wear."
+    ],
+    [
+     "4",
+     "A child's drawing, folded into quarters."
+    ],
+    [
+     "5",
+     "A pocket knife with someone else's initials on the handle."
+    ],
+    [
+     "6",
+     "A tin of real tea leaves, half gone."
+    ],
+    [
+     "7",
+     "A deck of plastic playing cards, one missing."
+    ],
+    [
+     "8",
+     "A set of dice in a cloth bag."
+    ],
+    [
+     "9",
+     "A harmonica."
+    ],
+    [
+     "10",
+     "A paperback book, its cover long gone."
+    ],
+    [
+     "11",
+     "A data chip of family recordings."
+    ],
+    [
+     "12",
+     "A lighter that hasn't lit in years."
+    ],
+    [
+     "13",
+     "A dog tag that isn't yours."
+    ],
+    [
+     "14",
+     "A wristwatch with a mechanical movement."
+    ],
+    [
+     "15",
+     "A religious medallion, worn smooth."
+    ],
+    [
+     "16",
+     "A string of prayer beads."
+    ],
+    [
+     "17",
+     "A small book of scripture."
+    ],
+    [
+     "18",
+     "A pressed flower in a plastic sleeve."
+    ],
+    [
+     "19",
+     "A vial of soil from your home world."
+    ],
+    [
+     "20",
+     "A packet of seeds from your home world."
+    ],
+    [
+     "21",
+     "A seashell from a beach on a world you've never been to."
+    ],
+    [
+     "22",
+     "A key to a door you can no longer get back to."
+    ],
+    [
+     "23",
+     "A souvenir mug from a station that has since been decommissioned."
+    ],
+    [
+     "24",
+     "Three shot glasses from three different ports."
+    ],
+    [
+     "25",
+     "A sketchbook, half full."
+    ],
+    [
+     "26",
+     "A set of watercolor pencils."
+    ],
+    [
+     "27",
+     "A stuffed animal, patched more than once."
+    ],
+    [
+     "28",
+     "A spare pair of reading glasses."
+    ],
+    [
+     "29",
+     "A folding chess set with magnetic pieces."
+    ],
+    [
+     "30",
+     "A baseball cap from a sports team on another world."
+    ],
+    [
+     "31",
+     "A scarf knitted by someone who cared."
+    ],
+    [
+     "32",
+     "A coin from Earth, centuries old."
+    ],
+    [
+     "33",
+     "Paper banknotes in a currency nobody uses anymore."
+    ],
+    [
+     "34",
+     "A model ship kit, still in the box."
+    ],
+    [
+     "35",
+     "A small succulent in a sealed dome."
+    ],
+    [
+     "36",
+     "A hand-carved wooden figurine."
+    ],
+    [
+     "37",
+     "A music player loaded with someone else's playlist."
+    ],
+    [
+     "38",
+     "A pair of earbuds that only work on one side."
+    ],
+    [
+     "39",
+     "A thermos that keeps a drink hot for a full day."
+    ],
+    [
+     "40",
+     "A carton of real cigarettes."
+    ],
+    [
+     "41",
+     "A hip flask."
+    ],
+    [
+     "42",
+     "A bottle of real whiskey, unopened."
+    ],
+    [
+     "43",
+     "A jar of honey from a colony apiary."
+    ],
+    [
+     "44",
+     "A bag of hard candy from a vending wall."
+    ],
+    [
+     "45",
+     "A recipe card in a grandparent's handwriting."
+    ],
+    [
+     "46",
+     "A cookbook of ration-pack recipes."
+    ],
+    [
+     "47",
+     "A medal from someone else's war."
+    ],
+    [
+     "48",
+     "A ticket stub from a concert on a Core World."
+    ],
+    [
+     "49",
+     "A wedding band."
+    ],
+    [
+     "50",
+     "A lock of hair in a locket."
+    ],
+    [
+     "51",
+     "A holographic postcard from a resort."
+    ],
+    [
+     "52",
+     "A framed certificate from a course you never finished."
+    ],
+    [
+     "53",
+     "A strip of station and ship patches."
+    ],
+    [
+     "54",
+     "A tiny screwdriver set for eyeglasses and watches."
+    ],
+    [
+     "55",
+     "A sewing kit in a tin."
+    ],
+    [
+     "56",
+     "A bar of hotel soap from a world you never went back to."
+    ],
+    [
+     "57",
+     "A pair of dress shoes"
+    ],
+    [
+     "58",
+     "A silk tie."
+    ],
+    [
+     "59",
+     "A set of temporary tattoo stencils."
+    ],
+    [
+     "60",
+     "A leather wallet with an old ID card still inside."
+    ],
+    [
+     "61",
+     "Expired transit papers from a colony government that has since been replaced."
+    ],
+    [
+     "62",
+     "A star chart printed on cloth."
+    ],
+    [
+     "63",
+     "A notebook of handwritten calculations, and the pencil that did them."
+    ],
+    [
+     "64",
+     "A child's toy spaceship."
+    ],
+    [
+     "65",
+     "A yo-yo."
+    ],
+    [
+     "66",
+     "A small radio receiver that picks up local stations."
+    ],
+    [
+     "67",
+     "A pocket monocular."
+    ],
+    [
+     "68",
+     "A magnetic compass, useless on half the worlds you've been to."
+    ],
+    [
+     "69",
+     "A box of fishing lures."
+    ],
+    [
+     "70",
+     "A folding paper fan."
+    ],
+    [
+     "71",
+     "A paper map of a city on Earth."
+    ],
+    [
+     "72",
+     "A disposable camera with three shots left."
+    ],
+    [
+     "73",
+     "A puzzle box you have never managed to open."
+    ],
+    [
+     "74",
+     "A jigsaw puzzle, one piece missing."
+    ],
+    [
+     "75",
+     "A musical instrument of your choice."
+    ],
+    [
+     "76",
+     "A pair of drumsticks."
+    ],
+    [
+     "77",
+     "A dented tin whistle."
+    ],
+    [
+     "78",
+     "A tobacco pipe and a pouch."
+    ],
+    [
+     "79",
+     "An embroidered handkerchief."
+    ],
+    [
+     "80",
+     "A pair of cufflinks."
+    ],
+    [
+     "81",
+     "A pin badge from a political campaign that lost."
+    ],
+    [
+     "82",
+     "A union membership card."
+    ],
+    [
+     "83",
+     "A small trophy from a youth league."
+    ],
+    [
+     "84",
+     "A belt buckle shaped like a freighter."
+    ],
+    [
+     "85",
+     "A charm bracelet."
+    ],
+    [
+     "86",
+     "A snow globe of a city on a world with no snow."
+    ],
+    [
+     "87",
+     "A comic book in a sealed sleeve."
+    ],
+    [
+     "88",
+     "A worn-out pair of running shoes."
+    ],
+    [
+     "89",
+     "A small brass bell."
+    ],
+    [
+     "90",
+     "A bag of marbles."
+    ],
+    [
+     "91",
+     "A token from a casino on a Hub World."
+    ],
+    [
+     "92",
+     "An old handheld game console."
+    ],
+    [
+     "93",
+     "A pet's collar with a name tag."
+    ],
+    [
+     "94",
+     "The cryopod tag from your first long transit."
+    ],
+    [
+     "95",
+     "A broken handheld you can't bring yourself to throw away."
+    ],
+    [
+     "96",
+     "A ship in a bottle."
+    ],
+    [
+     "97",
+     "A tin of shoe polish and a horsehair brush."
+    ],
+    [
+     "98",
+     "A pair of fuzzy dice from someone's cockpit."
+    ],
+    [
+     "99",
+     "A wind-up toy robot."
+    ],
+    [
+     "100",
+     "An unlabeled data chip. You don't know what's on it."
+    ]
+   ]
+  }
+ ]
+}

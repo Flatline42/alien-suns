@@ -1,0 +1,882 @@
+{
+ "id": "university",
+ "name": "University",
+ "source": "older layout",
+ "kind": "university",
+ "warn": [],
+ "intro": [
+  "University is the formal higher-education track available to those with the means, aptitude, or ambition to pursue it before committing to a career. Coursework, research, and the day-to-day grind of campus life fill the years between primary schooling and the working world. A degree opens doors that raw skill alone won't, but it comes with debt, deadlines, and very little in the way of real-world experience to back it up.",
+  "University is taken after Origins and before your first Career. It may not be entered once a Career has begun. A first degree takes four years. A Master's Degree takes two more, and a Doctorate four more after that."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [GENERAL EDUCATION] with a [Challenging -20] DM to enroll.",
+   "Success = Enrolled.",
+   "Failure = Did not qualify. May attempt again after 1 year. Add 1 year to your Age for each further attempt, or go on to your first Career instead."
+  ],
+  "options": [
+   {
+    "a": [
+     "General Education"
+    ],
+    "dm": -20,
+    "label": "Roll [GENERAL EDUCATION] with a [Challenging -20] DM to enroll.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Those who earn a degree are hardened against Attrition: Relentless Pressure to Perform. Deadlines, examinations and being questioned by someone with authority over them are familiar ground.\nThey remain fully susceptible to every other Attrition stressor, and to Violence, Helplessness, Isolation and Alien Stress.",
+ "hardened": "Attrition: Relentless Pressure to Perform",
+ "gear": {
+  "quality": "Standard, Used",
+  "items": [],
+  "auto": [],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Business & Corporate Admin",
+   "desc": "Coursework in accounting, contract law, logistics and organizational management. Training aimed squarely at corporate middle management, brokerage, or running a small trading operation.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Accounting",
+    "Administration",
+    "Broker",
+    "Trader",
+    "Stock Market",
+    "Organizational Leadership",
+    "Bureaucracy",
+    "Persuasion",
+    "Credibility",
+    "Interview"
+   ],
+   "adv": [
+    "Accounting",
+    "Administration",
+    "Broker",
+    "Trader"
+   ]
+  },
+  {
+   "name": "Engineering",
+   "desc": "A broad applied-engineering track covering structural, mechanical and electronic systems with an elective concentration in aerospace and orbital systems for students who test into it.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Electronics",
+    "Mechanical",
+    "Basic Tech",
+    "Engineer",
+    "Construction & Carpentry",
+    "GyroTech",
+    "Power Core",
+    "Computer Programming",
+    "Cartography",
+    "Demolitions"
+   ],
+   "adv": [
+    "Electronics",
+    "Mechanical",
+    "Basic Tech",
+    "Engineer"
+   ]
+  },
+  {
+   "name": "Computer Science",
+   "desc": "Programming, system architecture, and network security, with lab time spent building and breaking both.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Computers",
+    "Computer Programming",
+    "Computer Hacking",
+    "Cyberdeck",
+    "Electronic Security",
+    "AI Training",
+    "AI Hacking",
+    "SecurityTech",
+    "Interface",
+    "Electronics"
+   ],
+   "adv": [
+    "Computers",
+    "Computer Programming",
+    "Computer Hacking",
+    "Cyberdeck"
+   ]
+  },
+  {
+   "name": "Natural Sciences",
+   "desc": "A general science degree spanning biology, chemistry and geology, meant as a foundation for research work, environmental consulting or medical school.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Biology",
+    "Chemistry",
+    "Geology",
+    "Botany",
+    "Genetics",
+    "Science: Academic",
+    "Research",
+    "Library Search",
+    "Zoology",
+    "Paleontology"
+   ],
+   "adv": [
+    "Biology",
+    "Chemistry",
+    "Geology",
+    "Botany"
+   ]
+  },
+  {
+   "name": "Xenology",
+   "desc": "The study of non-terrestrial bioforms and the ruins of non-Terran civilizations. Equal parts field biology, archaeology, and educated guesswork about things no one fully understands yet.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Xenobiology",
+    "Xenobotany",
+    "Xenozoology",
+    "Archaeology",
+    "Anthropology",
+    "Biology",
+    "Ecology",
+    "Research",
+    "History",
+    "Toxicology"
+   ],
+   "adv": [
+    "Xenobiology",
+    "Xenobotany",
+    "Xenozoology",
+    "Archaeology"
+   ]
+  },
+  {
+   "name": "Pre-Law & Political Science",
+   "desc": "Contract law, colonial statute, and the practical mechanics of bureaucracy aimed at students headed for corporate legal departments, colonial administration, or private practice.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Legal",
+    "Bureaucracy",
+    "Advocate",
+    "Diplomat",
+    "History",
+    "Liaison",
+    "Credibility",
+    "Investigate",
+    "Interview",
+    "Persuasion"
+   ],
+   "adv": [
+    "Legal",
+    "Bureaucracy",
+    "Advocate",
+    "Diplomat"
+   ]
+  },
+  {
+   "name": "Liberal Arts & Communications",
+   "desc": "Writing, media production, and language study, producing graduates who end up in journalism, corporate PR, or wherever else people need to be convinced of something through media outlets.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Composition",
+    "Social Media",
+    "Visual Media",
+    "Language",
+    "History",
+    "Oratory",
+    "Photo & Film",
+    "Persuasion",
+    "Anthropology",
+    "Expert"
+   ],
+   "adv": [
+    "Composition",
+    "Social Media",
+    "Visual Media",
+    "Language"
+   ]
+  },
+  {
+   "name": "Agriculture & Environmental Science",
+   "desc": "Crop science, livestock management, and colonial ecology. Unglamorous, essential, and never short on job openings given how much the Coalition's economy depends on food that doesn't come out of a vat.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Agriculture (Colonial)",
+    "Botany",
+    "Ecology",
+    "Animal Husbandry",
+    "Zoology",
+    "Chemistry",
+    "Aquaculture (Colonial)",
+    "Genetics",
+    "Animal Handling",
+    "Research"
+   ],
+   "adv": [
+    "Agriculture (Colonial)",
+    "Botany",
+    "Ecology",
+    "Animal Husbandry"
+   ]
+  },
+  {
+   "name": "Astrogation & Applied Physics",
+   "desc": "Orbital mechanics, jump calculations, and sensor theory. For students aiming at the navigator's chair, a berth in flight ops, or graduate work in FTL research.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Astrogation",
+    "Navigation",
+    "Sensors",
+    "FTL Drive",
+    "Science: Academic",
+    "Pilot (Small)",
+    "Power Core",
+    "Torch Drive",
+    "Zero G Adaptation",
+    "Cartography"
+   ],
+   "adv": [
+    "Astrogation",
+    "Navigation",
+    "Sensors",
+    "FTL Drive"
+   ]
+  },
+  {
+   "name": "Fine Arts & Performance",
+   "desc": "Visual art, music and performance, taught with the understanding that most graduates will use it as a second rather than first income.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Composition",
+    "Paint & Draw",
+    "Play Instrument",
+    "Dance",
+    "Sing",
+    "Holography",
+    "Photo & Film",
+    "Performer",
+    "Whittling & Sculpture",
+    "Visual Media"
+   ],
+   "adv": [
+    "Composition",
+    "Paint & Draw",
+    "Play Instrument",
+    "Dance"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Study Major. The Major is kept for every term of study."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Family / Tribe",
+    "Sewing",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "University Life 1",
+   "rows": [
+    "Carousing",
+    "Gaming",
+    "Vehicle (Ground)",
+    "Local Expert",
+    "Body Language",
+    "Charm",
+    "Persuasion",
+    "Streetwise",
+    "Card Shark",
+    "Social Media"
+   ]
+  },
+  {
+   "name": "University Life 2",
+   "rows": [
+    "Gambling",
+    "Hotwiring",
+    "Pick Lock",
+    "Dance",
+    "Sing",
+    "Play Instrument",
+    "Fast Talk",
+    "Awareness / Notice",
+    "Investigate",
+    "Bribery"
+   ]
+  },
+  {
+   "name": "Electives │ Hobbies │ Extracurricular",
+   "rows": [
+    "Teach (Tutoring)",
+    "Language",
+    "Impersonation (Drama Club)",
+    "Juggling (Performance Club)",
+    "Climbing (Outdoors Club)",
+    "Karate (Self Defense Club)",
+    "Culinary Arts (Cooking Club)",
+    "AVTech (Radio / AV Club)",
+    "Sleight of Hand (Magic Club)",
+    "Archery (Archery Club)"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Coursework & Exams",
+   "desc": "",
+   "res": {
+    "scene": "Coursework & Exams",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You failed a core course outright, and the retake pushed everything else back. -15 to your next Advancement roll. 1D6x50cr went to a mandatory retake fee. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You struggled through a brutal course load. +1D6 Stress, and a small, quiet hit to standing among peers (-1D4 Fame)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "A standard academic term. Classes, exams, the grind. No effect."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You made a strong showing in a difficult course and caught a professor's attention. +5 to any one skill from your Major."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "Posted the top mark in a competitive course or exam. +1D10 Fame within academic circles, and +10 to any one skill from your Major. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Research & Independent Study",
+   "desc": "",
+   "res": {
+    "scene": "Research & Independent Study",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "Your research went nowhere, and your advisor said so, publicly. More than once. But you didn't listen. -1D6 Fame. -10 to your next Advancement roll. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You spent months on work that ultimately produced an inconclusive result. No mechanical effect, but you're going to remember exactly how much time you lost."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "A standard research term - some findings, nothing groundbreaking. No effect."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "Your project produced a genuinely useful result. +10 to any single skill from your Major."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "Your research was picked up by a working professional in your field of study, cited and built on with your permission, input and help. You were credited in the final paper. +2D10 Fame, and you gain an Ally: the professional who noticed the work. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Campus & Social Life",
+   "desc": "",
+   "res": {
+    "scene": "Campus & Social Life",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "Whatever happened, it followed you out the door. Roll once on the Setbacks section of the Life Events (<- click) Table."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A falling-out with someone you valued made the rest of the term miserable. Roll 1D10: 1-3: A close friend. +1D4 Stress. 4-8: A roommate. +1D6 Stress. 9-10: Romantic partner: +1D10 Stress, -10 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Things went smoothly, with nothing truly standing out."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You fell in with a good group of people. Your new friends helped each other with classes, and split rent amicably. Roll on the Allies Table."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You became a genuinely known figure on campus. Roll 1D10: 1-3: Through Student Government: 1 free roll on the Pre-Law & Political Science Table. 4-6: A club: 1 free roll on the Electives │ Hobbies │ Extracurricular Table. 7-8: A Team: 1 free roll on the Electives │ Hobbies │ Extracurricular Table, +10 Fame. 9-10: You're just popular: +20 to Fame."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Fieldwork, Internships & Travel",
+   "desc": "",
+   "res": {
+    "scene": "Fieldwork, Internships & Travel",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A placement or Internship went badly and the fallout followed you home. -1D6 Fame, and 1D10x50cr owed in restitution and equipment replacement costs. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The trip or placement happened, but it wasn't what you expected, and you came back with little to show for it. +1D6 Stress."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "This ended up being a standard placement. The experience was useful, but nothing remarkable."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "Your internship sent you somewhere you would never have gone otherwise. Gain one [Survival] Skill of your choice. Roll 1D10: 1-5: Another World 6-8: A belt station 9-10: A Rim colony"
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The Internship turned into a standing offer. You gain an Ally (1-4: Supervisor 5-7: Professor 8-10: Corporate Contact) from the Internship, and a onetime Contact connection to the organization itself for an entry-level position. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "The Unexpected",
+   "desc": "",
+   "res": {
+    "scene": "The Unexpected",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "An academic-integrity board ruled against you, fairly or not, and ended your enrollment on the spot. You leave University now, at the Degree Rank you entered this term with, and make no Advancement roll. A formal disciplinary record follows you. Continue to Graduation (Step 9). Any Sponsorships you earned still need to be repaid. +10 Stress. -10 Fame, +10 Heat. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A roommate or close campus friend turned out to be dealing illegal narcotics out of your shared space, and you got questioned right along with them. +1D10 Heat through association. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Oddly, nothing of note happened."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "A no-obligation scholarship or grant that you forgot you had applied for came through out of nowhere. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "Through a random viral clip or news piece you had nothing to do with, you gained public recognition that has nothing to do with your studies. +2D10 Fame."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Freshman",
+     "bonus": [
+      "+1D10 General Education."
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Bachelor's Degree",
+     "bonus": [
+      "General Education is raised to a minimum of 61%. +5 to any single Primary Skill from the Character's Major. Player's Choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Bachelor's Honors",
+     "bonus": [
+      "General Education is raised to a minimum of 65%. +10 to any single Primary Skill from the Character's Major. Player's Choice. Gain a Professor / Mentor Ally available for one favor only."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Master's Candidate",
+     "bonus": [
+      "General Education is raised to a minimum of 68%. +5 to Intellect."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Master's Degree",
+     "bonus": [
+      "General Education is raised to a minimum of 71%. +5 to any two Skills from the character's Major. Player's Choice."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Master's Honors",
+     "bonus": [
+      "General Education is raised to a minimum of 75%. +10 to Recall."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Doctoral Candidate",
+     "bonus": [
+      "General Education is raised to a minimum of 78%."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Doctorate",
+     "bonus": [
+      "General Education is raised to a minimum of 81%. You may use \"Dr.\" professionally, and you gain +15 to any one Skill from your current Major below 50%."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Postdoctoral Researcher",
+     "bonus": [
+      "General Education is raised to a minimum of 91%. +10 to Intellect."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Senior Postdoctoral Fellow",
+     "bonus": [
+      "General Education is raised to a minimum of 96%. You are a recognized name in your field. +20 to Credibility and Expert rolls related to your Major. Gain a standing Ally within your field's academic or corporate research organization."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Whatever the transcript says, you leave under a cloud caused by a conduct issue, a burned bridge with faculty, or simply as someone nobody wanted to write a recommendation for. You gain an Enemy (a rival, a professor, an administrator), and take -20 Fame and +10 Heat, whether or not any of this was deserved."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "It just didn't go well. No Enemies, and nobody's actively working against you, but there's no warmth left behind either. -10 Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? You kept your head down, and left without much fanfare."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "You had a genuinely good run - friends made, respect earned. You gain an Ally: a fellow graduate or faculty member of standing, and +1D10 Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "You were the kind of student a department remembers. You gain 2 Allies (fellow graduates or faculty, at least one a recognized figure in the field), and +2D10 Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. You leave with exactly what you came in with, and a story you don't tell at parties, plus 1D10x1000cr in debt.",
+    "cash": ""
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "One of your starting items is repossessed for unpaid fees (remove one random item from your inventory that you rolled at the start of University). You also leave with 1D6x1000cr in debt.",
+    "cash": ""
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "You have a formal note in your academic file: Permanent -10 to all Bureaucracy or Legal rolls. 1D10x500cr in debt.",
+    "cash": ""
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "You leave with a single, unglamorous personal item retrieved from the campus lost-and-found on the way out. Roll on the Personal Effects & Items table. Condition is automatically \"Shabby.\"",
+    "cash": ""
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "You leave with a worn, secondhand (\"Worn\" Condition) copy of a required text from your Major. It's heavily annotated by the previous owner, and the notes are occasionally helpful (+3 to Subject/Skill roll). 1D10x250cr in debt.",
+    "cash": ""
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "You leave with a modest amount of personal effects. Roll twice on the Personal Effects & Items table. Condition of each item is automatically \"Worn.\" 1D6x250cr in debt.",
+    "cash": ""
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "You are presented with a generic certificate of attendance in place of any honors you were hoping for. 1D10x100cr in debt.",
+    "cash": ""
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "You leave with a hand-me-down (Shabby Condition) piece of Study gear. Take a Small Backpack or a Digital Survival Guide, your choice. 1D10x100cr in debt.",
+    "cash": ""
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "An employment reference, usable once as a +5 DM to your Recruitment roll in a Career path of your choice. 1D10x50cr in debt.",
+    "cash": ""
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "You leave with a single, Standard Quality Personal Effects & Item, and an employment reference with a one time +10 DM to your Recruitment roll in a Career path of your choice.",
+    "cash": ""
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "You leave with a Handheld (Standard, New), and +1D6x25cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "You find that your childhood collection of collectables (action-figures, cards, chits, player's choice) is actually worth 1D10x20cr to the right buyer. Broker or Trader roll required to find a buyer if the player so wishes. +1D10x25cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "You retain your well-used but well-loved piece of sports gear (player's choice). Worn Condition. +5 DM to selected sports rolls. +1D6x50cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "You receive a letter of recommendation, usable once as a +15 DM to your Recruitment roll for your Career path of choice. +1D10x50cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "You receive a signed, framed copy of your diploma. It's worth more as a social prop than anything, but does give you +5 Credibility or Persuasion when you're in the same room that it is displayed. +1D6x100cr in savings.",
+    "cash": ""
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "You leave with a genuine, if modest, alumni Ally. They're a resource-style connection you can call on once a month for information or a minor favor related to your Major. +1D10x100cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "A musical instrument of your choice (Standard, Good). The Play Instrument skill is required to use it. +1D6x250cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "A medium backpack (Standard, Good). +1D10x250cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "You receive a named scholarship, with your name on a plaque in the Administration Building main hallway. +1D6 Fame. +1D6x500cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "A standing invitation to return as a guest lecturer or alumni mentor. Usable once. +10 to Resource at this institution only. +1D10x500cr in savings.",
+    "cash": ""
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "You retain the working prototype, dataset or portfolio piece from your capstone project, giving you a +10 DM to your Recruitment roll in the Career path of your choice. +1D6x750cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "You are honored with an endowed scholarship, attached to your name permanently. +2D6 Fame, with the scholarship's sponsor becoming an Ally (Ally is Soc 95 or greater). +1D10x750cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "You receive a professional apprenticeship for your Career of choice. You are automatically recruited at Rank 2 instead of 1. +1D6x1000cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "You are awarded a Major relevant piece of equipment at Hi-Tech Quality. Player's choice, so long as it is related to their Major. +1D10x1000cr in savings.",
+    "cash": ""
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "You receive a professional apprenticeship for your Career of choice. You are automatically recruited at Rank 4 instead of 1. +1D10x1000cr in savings.",
+    "cash": ""
+   }
+  ]
+ ],
+ "cards": []
+}

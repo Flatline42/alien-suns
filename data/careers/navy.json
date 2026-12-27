@@ -1,0 +1,906 @@
+{
+ "id": "navy",
+ "name": "Coalition Navy",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "The Coalition Navy is the first defense against extraterrestrial incursions, defending the Core Worlds and responding to threats from the Hub Worlds through to the Outer Rim."
+ ],
+ "recruit": {
+  "text": [
+   "NAVAL ACADEMY / OFFICER TRAINING SCHOOL",
+   "Naval Academy counts as one full term (four years), increasing your age by 4 years.",
+   "Roll [INTELLECT] with a [Challenging -20] DM to enroll.",
+   "Success = Enrolled.",
+   "Use the Officer Rank Table",
+   "Graduation (D10+INT DM)",
+   "Failure = Attempt general recruitment as a Spacer Recruit, or select another Career Path",
+   "SPACER RECRUIT",
+   "Roll [STAMINA] with a [DIFFICULT -10] DM to enlist.",
+   "Success = Enlisted.",
+   "Use the Enlisted Rank Table",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Intellect"
+    ],
+    "dm": -20,
+    "label": "Roll [INTELLECT] with a [Challenging -20] DM to enroll.",
+    "sub": false
+   },
+   {
+    "a": [
+     "Stamina"
+    ],
+    "dm": -10,
+    "label": "Roll [STAMINA] with a [DIFFICULT -10] DM to enlist.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Coalition Naval personnel are hardened against Violence: Space Combat. Shipboard combat, hull breaches and vessel or station emergencies are what they drill for, and conditioned responses take over.\nThey remain fully susceptible to all other Stressors.",
+ "hardened": "Violence: Space Combat",
+ "gear": {
+  "quality": "Standard, Used",
+  "items": [],
+  "auto": [
+   "Zero G Combat",
+   "Zero G Adaptation",
+   "PMFT (Paramilitary Firearms Training)"
+  ],
+  "outfits": [
+   {
+    "name": "Coalition Navy Service Uniform (CNSU)",
+    "quality": "Military , New",
+    "stat": {
+     "class": "1",
+     "hd": "0",
+     "ch": "2",
+     "ab": "2",
+     "arms": "2",
+     "legs": "2",
+     "thrm": "3",
+     "corr": "3",
+     "rads": "3",
+     "wt": "5",
+     "blk": "2",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Coalition Navy Working Uniform (CNWU)",
+    "quality": "Military , New",
+    "stat": {
+     "class": "2",
+     "hd": "(3)",
+     "ch": "7",
+     "ab": "7",
+     "arms": "5",
+     "legs": "5",
+     "thrm": "25",
+     "corr": "25",
+     "rads": "10",
+     "wt": "2",
+     "blk": "2",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Coalition Navy Dress Uniform (CNDU) Military",
+    "quality": "New",
+    "stat": {
+     "class": "2",
+     "hd": "0",
+     "ch": "3",
+     "ab": "3",
+     "arms": "3",
+     "legs": "3",
+     "thrm": "2",
+     "corr": "2",
+     "rads": "2",
+     "wt": "2",
+     "blk": "2",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Coalition Navy Vacc Suit (CNVS) Military",
+    "quality": "New",
+    "stat": {
+     "class": "3",
+     "hd": "15",
+     "ch": "15",
+     "ab": "15",
+     "arms": "15",
+     "legs": "15",
+     "thrm": "25",
+     "corr": "10",
+     "rads": "15",
+     "wt": "4",
+     "blk": "4",
+     "pwr": "12",
+     "air": "8"
+    }
+   }
+  ]
+ },
+ "assign": [
+  {
+   "name": "Engineering",
+   "desc": "Maintenance and operation of a vessel's reactors, drives, and power distribution systems.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Engineer",
+    "Power Core",
+    "Torch Drive",
+    "FTL Drive",
+    "Electronics",
+    "Mechanical",
+    "GyroTech",
+    "Basic Tech",
+    "Life Support",
+    "Zero G Adaptation"
+   ],
+   "adv": [
+    "Engineer",
+    "Power Core",
+    "Torch Drive",
+    "FTL Drive"
+   ]
+  },
+  {
+   "name": "Gunnery",
+   "desc": "Targeting, firing, and maintaining shipboard weapon systems, from point-defense batteries, missiles, torpedoes and main guns.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Gunnery",
+    "Sensors",
+    "Ship Combat Tactics",
+    "Combat Awareness",
+    "Electronics",
+    "Computers",
+    "HWFT",
+    "Mechanical",
+    "Zero G Combat",
+    "Detect Ambush"
+   ],
+   "adv": [
+    "Gunnery",
+    "Sensors",
+    "Ship Combat Tactics",
+    "Combat Awareness"
+   ]
+  },
+  {
+   "name": "Medical",
+   "desc": "Shipboard medical care, from routine sick calls to trauma response in the middle of ship to ship combat.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "MedTech",
+    "Surgery",
+    "Pharmaceuticals",
+    "Psychology",
+    "Cryogenics",
+    "Toxicology",
+    "Cybernetics: Hardware & Wetware"
+   ],
+   "gear": [
+    "Naval First Aid Kit"
+   ],
+   "adv": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "MedTech"
+   ]
+  },
+  {
+   "name": "Electronic Warfare",
+   "desc": "Jamming, spoofing, and disrupting enemy sensors and communications while protecting the ship's own systems.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Sensors",
+    "Electronic Security",
+    "Computer Hacking",
+    "Comms",
+    "Electronics",
+    "AVTech",
+    "Cyberdeck",
+    "AI Hacking",
+    "Interface",
+    "Computer Programming"
+   ],
+   "adv": [
+    "Sensors",
+    "Electronic Security",
+    "Computer Hacking",
+    "Comms"
+   ]
+  },
+  {
+   "name": "Astrometrics",
+   "desc": "Stellar cartography, sensor-based navigation, and the plotting of safe courses and jump solutions.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Astrogation",
+    "Navigation",
+    "Sensors",
+    "Cartography",
+    "Mathematics",
+    "Computers",
+    "Research",
+    "FTL Drive",
+    "Zero G Adaptation",
+    "Comms"
+   ],
+   "adv": [
+    "Astrogation",
+    "Navigation",
+    "Sensors",
+    "Cartography"
+   ]
+  },
+  {
+   "name": "Damage Control",
+   "desc": "Emergency structural, electrical, and life-support repair during combat or crisis situations.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Repair",
+    "Mechanical",
+    "Electronics",
+    "Life Support",
+    "Engineer",
+    "Vacc Suit",
+    "Breaching Ops",
+    "Construction",
+    "Zero G Adaptation",
+    "Combat Awareness"
+   ],
+   "gear": [
+    "Naval Repair Kit"
+   ],
+   "adv": [
+    "Repair",
+    "Mechanical",
+    "Electronics",
+    "Life Support"
+   ]
+  },
+  {
+   "name": "Flight Operations",
+   "desc": "Piloting and coordinating small craft, fighters, and shuttles launched from a Navy vessel.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Small Craft Pilot",
+    "Ship Pilot",
+    "Sensors",
+    "Navigation",
+    "Mechanical",
+    "Electronics",
+    "Computers",
+    "Zero G Adaptation",
+    "Combat Tactics",
+    "GyroTech"
+   ],
+   "adv": [
+    "Small Craft Pilot",
+    "Ship's Pilot",
+    "Sensors",
+    "Navigation"
+   ]
+  },
+  {
+   "name": "Communications",
+   "desc": "Fleet and shipboard signal traffic, encryption, and coordination between vessels and command.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Comms",
+    "Electronic Security",
+    "Language",
+    "Computer Programming",
+    "Electronics",
+    "AVTech",
+    "Computers",
+    "Cyberdeck",
+    "Research",
+    "Interview"
+   ],
+   "adv": [
+    "Comms",
+    "Electronic Security",
+    "Language",
+    "Computer Programming"
+   ]
+  },
+  {
+   "name": "Logistics",
+   "desc": "Supply, cargo, and personnel movement that keeps a vessel or fleet stocked, staffed, and combat-ready.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Logistics",
+    "Administration",
+    "Accounting",
+    "Broker",
+    "Bureaucracy",
+    "Resource",
+    "Computers",
+    "Merchant",
+    "Dock Worker",
+    "Trader"
+   ],
+   "adv": [
+    "Logistics",
+    "Administration",
+    "Accounting",
+    "Broker"
+   ]
+  },
+  {
+   "name": "Security",
+   "desc": "Shipboard law enforcement, boarding actions, and physical defense of the vessel and its crew.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "PMFT",
+    "Hand to Hand",
+    "Combat Awareness",
+    "Detect Concealment",
+    "Interrogation",
+    "Zero G Combat",
+    "Streetwise",
+    "Intimidation",
+    "Recon",
+    "Authority"
+   ],
+   "adv": [
+    "PMFT",
+    "Hand to Hand",
+    "Combat Awareness",
+    "Detect Concealment"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Sing",
+    "Play Instrument",
+    "Gaming"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Basic Repair",
+    "Zero G Adaptation",
+    "Vacc Suit",
+    "Electronics",
+    "Mechanical",
+    "Swimming",
+    "Hand to Hand",
+    "Hand to Hand",
+    "Climbing",
+    "Free Diving"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Gambling",
+    "Streetwise",
+    "Bribery",
+    "Pick Lock",
+    "Fast Talk",
+    "Local Expert",
+    "Broker",
+    "Intimidation",
+    "Body Language",
+    "Forgery"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Combat Leadership",
+    "Ship Combat Tactics",
+    "Administration",
+    "Authority",
+    "Bureaucracy",
+    "Logistics",
+    "Interrogation",
+    "Electronic Security",
+    "Steward",
+    "Astrogation"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Fleet Combat Action",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "Direct engagement against technologically advanced xenos or rebel fleets."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Outer Rim Expedition",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "Responding to distant threats, surveying unknown systems, and operating far from fleet support."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Patrol",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Routine Patrols, protecting vital commercial lanes from piracy and ensuring the flow of goods throughout the Coalition."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Joint Task Force & Covert Operations",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "Detached to Coalition Intelligence or a RECON black-ops unit for specialized, highly classified missions where you are not cleared to talk about your deployment, what you did, or what you saw."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Core Worlds Deployment",
+   "dm": 20,
+   "diff": "Simple (+20)",
+   "desc": "Show of force deep within the Coalition's heart."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "The deployment ended in disaster. Personnel, equipment, and operational assets were lost, objectives were abandoned, and the consequences will extend well beyond this mission.",
+    "Demoted 1 Rank (minimum Rank 1)",
+    "Roll once on the Injuries Table (+2 on the Severity roll). Purple Heart, if the injury came from combat.",
+    "+3D10 Stress (Violence: Mass Death)",
+    "+2D10 Stress (Helplessness: Failure to Save)",
+    "+1D10 Heat",
+    "-1D10 Fame",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "The operation failed to achieve its objectives, and the cost was substantial. Casualties, equipment losses, or strategic setbacks have left the unit considerably worse off than when it deployed.",
+    "You may not roll for Advancement this term",
+    "You were formally reprimanded",
+    "+2D10 Stress (Attrition: Relentless Pressure to Perform)",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "The primary objectives were not achieved, but the deployment was not without value. Personnel returned with useful intelligence, limited gains, or lessons that may prevent greater losses in future operations.",
+    "You may not roll for Advancement this term",
+    "+1D6 Stress (Helplessness: Overruled)"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "The deployment proceeded largely as expected. Objectives were addressed, routine challenges were handled, and personnel returned with nothing particularly remarkable to report.",
+    "You may not roll for Advancement this term",
+    "+1D10x50cr in saved pay"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "The mission objectives were achieved, and the deployment concluded with minimal complications. Personnel and equipment returned in good order, and the operation delivered the expected results.",
+    "You may roll for Advancement (Step 6)",
+    "+10 to one skill on your Assignment Skill Table",
+    "Gain one Military Contact"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "The operation exceeded its objectives through outstanding execution and sound decision-making. Unexpected challenges were overcome, additional gains were secured, and your unit distinguished itself in the field.",
+    "Promoted 1 Rank",
+    "+1D10 Fame",
+    "+1D10x500cr",
+    "Gain one Military Ally",
+    "+1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "The deployment delivered results far beyond anything anticipated in the original briefing. Objectives were surpassed, significant opportunities were secured, and the operation may have consequences well beyond its original scope. This is the sort of deployment that earns citations, promotions, and a place in the history books.",
+    "Promoted 1 Rank",
+    "+2D10 Fame",
+    "+1D10 Social Background",
+    "+2D10x1000cr prize share",
+    "-1D10 Stress",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "",
+   "title": "ENLISTED",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Spacer Recruit",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Spacer",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Spacer First Class",
+     "bonus": [
+      "+5 to Basic Repair or Zero G Adaptation."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Petty Officer Third Class",
+     "bonus": [
+      "+10 Credibility among enlisted crew. Eligible to apply for Officer Candidate School."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Petty Officer Second Class",
+     "bonus": [
+      "+10 to your Assignment's Primary skill group."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Petty Officer First Class",
+     "bonus": [
+      "+15 Credibility."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Chief Petty Officer",
+     "bonus": [
+      "+15 Resource"
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Senior Chief Petty Officer",
+     "bonus": [
+      "+20 Credibility"
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Master Chief Petty Officer",
+     "bonus": [
+      "+20 Resource"
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Command Master Chief",
+     "bonus": [
+      "+25 Credibility and Resource"
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "+10 to Credibility",
+   "title": "OFFICER",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Ensign",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Lieutenant, JG",
+     "bonus": [
+      "+5 to Combat Leadership or Combat Tactics"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Lieutenant",
+     "bonus": [
+      "+5 Credibility, +5 Resource"
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "LIeutenant Commander",
+     "bonus": [
+      "+10 Credibility."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Commander",
+     "bonus": [
+      "+10 Resource. May serve as an Executive Officer of a vessel."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Captain",
+     "bonus": [
+      "+15 Credibility. Command of a vessel."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Commodore",
+     "bonus": [
+      "+15 Resource. Command of a small flotilla."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Rear Admiral",
+     "bonus": [
+      "+20 Credibility. Access to Classified Fleet Operations at GM's Discretion."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Vice Admiral",
+     "bonus": [
+      "+20 Credibility. Command of a fleet."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Admiral of the Fleet",
+     "bonus": [
+      "+25 Credibility & Resource. Sits among the Coalition's highest military command."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Trauma Kit (Reliable (Military), Used). 1D6 uses remaining.",
+   "cash": "200cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Combat Knife (Reliable (Military), Good).",
+   "cash": "500cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Standard Naval Issue Handheld (Reliable (Military), New).",
+   "cash": "1,000cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Flak Vest (Reliable (Military), New).",
+   "cash": "1,500cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "MPAD 9mm V. Hvy Service Pistol (Reliable (Military), Good).",
+   "cash": "2,000cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Universal Data Jack and Counter Security Kit (Reliable (Military), New).",
+   "cash": "3,000cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Tactical Comms Kit (Reliable (Military), Good).",
+   "cash": "4,000cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "MPAD Diagnostic Rig (Reliable (Military), New).",
+   "cash": "5,000cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "PolyCeramic Flak Vest (Reliable (Military), New).",
+   "cash": "7,500cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Recon Drone (Reliable (Military), New).",
+   "cash": "10,000cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Officer's Sidearm: MPAD 9mm V. Hvy Service Pistol (Elite, Mint); chipped and customized to your biosignature.",
+   "cash": "15,000cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Veteran's Commission: Choose any two other Material Benefits from this table at High-End Quality or better, Mint Condition, plus an honorable discharge commendation (+1D10 Fame and Authority in military or security circles, permanent).",
+   "cash": "25,000cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "TACTICAL COMMS KIT",
+   "price": "650cr",
+   "mass": "1.5kg",
+   "size": "C",
+   "uses": "10",
+   "avail": "UnCommon",
+   "desc": "Four encrypted short-range headsets, a belt relay, and a charging cradle for keeping a boarding party or damage control team in contact through bulkheads.",
+   "mech": "+10 to Comms checks made to coordinate a unit within 5km, or within one vessel or station. Intercepting its traffic requires a Hard (-30) Comms check. Each Use is one shift of operation."
+  },
+  {
+   "name": "BREACHING KIT",
+   "price": "800cr",
+   "mass": "5kg",
+   "size": "M",
+   "uses": "6",
+   "avail": "Uncommon",
+   "desc": "Frame charges, bypass leads, a manual door spreader and sealant strips for forcing hatches, airlocks and bulkhead doors.",
+   "mech": "+10 to Breaching Ops checks made to gain entry by explosive or electrical bypass. Each attempt consumes one Use. Does not cut plate; a Breaching Torch is required for that."
+  },
+  {
+   "name": "TARGET DESIGNATOR & OPTICS PACKAGE",
+   "price": "1,800cr",
+   "mass": "1.2kg",
+   "size": "C",
+   "uses": "10",
+   "avail": "Rare",
+   "desc": "A handheld laser designator and rangefinder with a magnified day and thermal optic.",
+   "mech": "+10 to Recon checks made at Long range or beyond. A designated target grants +10 to one Gunnery or indirect fire attack made against it in the same round. Each Use is one hour / one full operation."
+  },
+  {
+   "name": "RECON DRONE",
+   "price": "3,500cr",
+   "mass": "2kg",
+   "size": "C",
+   "uses": "8",
+   "avail": "Rare",
+   "desc": "A hand-launched quadrotor with optical and thermal cameras, flown from a Handheld or Computer.",
+   "mech": "Operated with the Interface skill (Trainee or better). Range 2km from the operator. +10 to Recon checks made using its feed. Each Use is one 40 minute flight. Integrated Standard AI holds position and returns on signal loss."
+  }
+ ]
+}

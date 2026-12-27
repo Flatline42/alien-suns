@@ -1,0 +1,626 @@
+{
+ "ACADEMICS": {
+  "n": "Research Paper",
+  "a": [
+   "Intellect",
+   "Recall"
+  ],
+  "x": "Academic work is judged by what gets published. A career of it teaches you to pick a question, stay on it for years, and write up the answer for readers who are looking for the mistake.\n➤ THE SKILL:\nSelect a Research Topic: a specific field, species, site, technology or question that relates to your Assignment, chosen exactly as for the Expert or Local Expert skill. This becomes your Research Paper. You may work on one at a time.\nOn any question that touches your Topic, you may roll Research Paper in place of Research, Library Search, Expert or a Science skill.\nYour progress towards publication is tracked through 10 Findings. In play, you roll Research Paper once per session to make Findings, when you have direct access to the subject of your Topic (see Field Research, below Mustering Out).\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Own Field: +10 to any roll with this Talent that concerns your current Topic."
+   ],
+   [
+    50,
+    "Read the Literature: After an hour with a library or an archive, you know what has been published on any subject, who disagrees with it, and who paid for the work."
+   ],
+   [
+    65,
+    "Peer Reviewed: You know what reviewers look for. +2 to the Peer Review roll (maximum 10). Topics you have already published on count as your current Topic."
+   ],
+   [
+    75,
+    "Prolific: Each time you make Findings in play, you make one more."
+   ]
+  ],
+  "p": "Affiliation",
+  "px": "An institution still lists you among its researchers. Laboratories, archives and private collections will let you in to work on your Topic, and Dedicated Research needs no Resource check and no fee.\nYou keep this Perk when you Muster Out. If you enter another Career, the institution takes your name down. The Perk is lost, and Research Paper becomes an Enhanced Skill.\n➤ FINDINGS:\nFindings accrue automatically from your Contract Deployments each term, based on the term's outcome.\nTerm Outcomes:\nCritical Failure: -2 Findings (minimum 0)\nBad Failure: -1 Finding\nAcceptable Failure or Average: No progress\nSuccess: +1 Finding\nGreat Success: +2 Findings\nCritical Success: +3 Findings\nA player may sacrifice a Term's Skill Advancement to focus on dedicated research for a guaranteed +1 Finding, at the GM's discretion.\n➤ PEER REVIEW:\nWhen you reach your 10th Finding, your paper is ready for Peer Review. Roll 1D10 to determine how your paper is received:\n1-4: Poorly Received: Your methodology is picked apart in print. Take 1D6 Stress, and 1D6x50cr in modest publication fees.\n5-6: Accepted: Your paper is accepted as solidly researched, and is published in a respected publication. +1D6 Fame and +1D6x100cr.\n7-8: Well Received: Your paper is cited by others working in the field, and you are invited to present it. +1D10 Fame, +1D10x100cr, and one Citation of Merit.\n9-10: Landmark: Your paper becomes a standard reference on its topic. +2D10 Fame, +1D10x500cr, one Citation of Merit, and one Academic Ally.\nAfter Publication, reset your Findings to 0 and either select a new Topic for Research and begin another paper, or set research aside for now and carry on with the reputation you've established with the one you've published.\nSee below for In-Game-Play FINDINGS RESOLUTION & RESEARCH PAPER PUBLISHING (below Mustering Out)."
+ },
+ "BELTERS NATIVE": {
+  "n": "No Horizon",
+  "a": [
+   "Auditory",
+   "Tactile"
+  ],
+  "x": "A lifetime of living on, in, and around artificial structures that your life depends on gives you a keen sense of when something is wrong with your environment.\n➤ THE SKILL:\nRoll to notice that something is wrong with the structure around you: a ship, station, dome, tunnel, sealed vehicle or suit. You go by vibration, sound, smell and the movement of the air, within 10 meters.\nOn a success, you know whether the fault is mechanical, electrical, or in the air or pressure, before an alarm reports it.\nRoll it in place of Awareness / Notice or Perception for this purpose. It finds the fault. It does not repair it.\nOn a Critical Failure, you are certain, and wrong about where it is.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Constant Watch: You get this roll even when you are busy, distracted or asleep. The GM calls for it."
+   ],
+   [
+    50,
+    "Source: You can follow a fault to where it starts, without instruments. +20 to Mechanical, Electronics, Life Support or Repair rolls made to fix it."
+   ],
+   [
+    65,
+    "Through the Deck: With a hand on the deck or a bulkhead, a success tells you what machinery is running on that deck or section, and roughly how many people are moving on it."
+   ],
+   [
+    75,
+    "Time to Failure: A success also tells you how long you have before the fault becomes a failure, in rounds, hours or days."
+   ]
+  ],
+  "p": "Taken at Your Word",
+  "px": "On any Belter ship or station, if you say that something is wrong, people stop and check. They will open any compartment or system you need to look at.\nNative Belters are born to this. They keep the Perk for life, alongside the Talent and Perk of any Career they enter."
+ },
+ "BELTERS CORPORATE": {
+  "n": "Vacuum Work",
+  "a": [
+   "Agility",
+   "Intuition"
+  ],
+  "x": "You were not born out here. You learned it on shift, in a suit, next to people who were. Years of working in open space change how you judge distance, how you move, and how often you look at your air gauge.\n➤ THE SKILL:\nRoll Vacuum Work in place of Vacc Suit, Zero G Adaptation or Zero G Combat.\nYou can also roll it to judge distance, drift and closing speed by eye: whether you can reach something, how long it will take, and whether it is going to hit you.\nIt does not cover piloting a ship or a small craft.\nOn a Critical Failure, you have lost your hold, and are drifting away from the structure.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Suited Up: You can get into a vacc suit, sealed and checked, in one full turn. Its bulk and its gloves give you no penalty."
+   ],
+   [
+    50,
+    "Untethered: You can cross up to 100 meters of open space with no tether and no thrusters. No roll is needed unless the target is tumbling or under thrust."
+   ],
+   [
+    65,
+    "Long Shift: Your suit's air and power last half as long again. The same goes for anyone working beside you who does as you tell them."
+   ],
+   [
+    75,
+    "Outside Job: Any other skill you use in vacuum or zero g is one Difficulty step easier."
+   ]
+  ],
+  "p": "Crew Locker",
+  "px": "At any working claim, yard or station in the belts, you can draw a vacc suit, a tether and full air at no charge.\nYou keep this Perk when you Muster Out. If you enter another Career, you come off the crew lists. The Perk is lost, and Vacuum Work becomes an Enhanced Skill."
+ },
+ "COALITION INTELLIGENCE": {
+  "n": "Need to Know",
+  "a": [
+   "Intellect",
+   "Intuition"
+  ],
+  "x": "Nobody in Coalition Intelligence is told more than the job requires, and nobody mentions what has already been set up. You learn to prepare for things without saying so, and to ask where every piece of information came from.\n➤ THE SKILL:\nPrior Arrangement: Once per game month, roll to have had something relevant to the current situation quietly arranged beforehand: a piece of information, a contact, a document or a minor resource. The GM sets the Difficulty by its size, from Routine (0) for a name or a fact to Hard (-30) for a vehicle, or a person taking a real risk.\nA Prior Arrangement can not reverse a failed roll, conjure major assets (ships, large sums of money, named PCs, etc.), or bypass an active obstacle the party is currently facing.\nSource Check: Roll at any time to judge a piece of information. On a success, the GM tells you whether it was planted, and whether it came from where you were told it did.\nOn a Critical Failure, somebody else knew about the arrangement and got there first, or you trust the wrong source.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Nothing in Writing: Nothing you arrange leads back to you. Tracing it takes a Hard (-30) Investigate check."
+   ],
+   [
+    50,
+    "Cover: You keep one cover identity, with documents that pass a routine check. If it is exposed, the next one takes a game month to build."
+   ],
+   [
+    65,
+    "Contingency: You may make two Prior Arrangements per game month."
+   ],
+   [
+    75,
+    "Compartments: Nobody you work with can give away more than you meant them to know. If one of your group is questioned, searched or followed, what they give up about the rest of you is wrong or out of date."
+   ]
+  ],
+  "p": "Placed Asset",
+  "px": "Once per game month, a Prior Arrangement may be a person who is already inside the place or organization you are dealing with. They will do one thing for you, and then they leave.\nYou keep this Perk when you Muster Out. If you enter another Career, the agency stops lending you its people. The Perk is lost, and Need to Know becomes an Enhanced Skill."
+ },
+ "COALITION MARINES": {
+  "n": "Buddy Team",
+  "a": [
+   "Intuition",
+   "Composure"
+  ],
+  "x": "Marines are drilled in pairs. One moves while the other covers, and neither goes anywhere alone. It works with anyone who will listen, trained or not.\n➤ THE SKILL:\nWhen you and an ally within 10 meters are facing the same threat, spend one action and roll Buddy Team. On a success, the ally takes one immediate move or Routine (0) action out of turn, at no cost to them: reaching cover, reloading, dragging a casualty, sealing a suit breach, etc.\nOne ally, once per round. The ally has to be able to see or hear you.\nIt may not be used to give an ally an attack.\nOn a Critical Failure, you get in each other's way. You both lose your next action.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Covering: Attacks against an ally you have just moved are at -10 until your next turn."
+   ],
+   [
+    50,
+    "Head Count: You know where everyone in your group is, and whether they are still on their feet, as long as they are in sight, in earshot or on comms."
+   ],
+   [
+    65,
+    "One Hand Free: You can drag or carry a casualty at your normal speed, and still use a one-handed weapon."
+   ],
+   [
+    75,
+    "Fire Team: One roll covers up to three allies within 10 meters."
+   ]
+  ],
+  "p": "Reserve Status",
+  "px": "Marine units still count you as one of theirs. Once per game month, at any post or ship with Marines aboard, one off-duty Marine will come with you for 24 hours. Buddy Team rolls with them are at +20.\nYou keep this Perk when you Muster Out. If you enter another Career, your reserve status lapses. The Perk is lost, and Buddy Team becomes an Enhanced Skill."
+ },
+ "COALITION NAVY": {
+  "n": "Battle Stations",
+  "a": [
+   "Recall",
+   "Composure"
+  ],
+  "x": "Everyone aboard a warship is drilled for hull breaches, fires and power loss, whatever their own job is, until they are moving before they have thought about it. The drill works as well on a freighter or in a hab block.\n➤ THE SKILL:\nWhen the ship, station or sealed building you are in is damaged, or in a sudden crisis, roll Battle Stations. On a success, you act at once, out of turn, on one Routine (0) task that stops things from getting worse: sealing a bulkhead, rerouting power, putting out a fire, stabilizing a patient, etc.\nThe roll replaces whatever skill the task would normally need. The result is a stopgap. It holds for 1D10x10 minutes, and does not repair anything.\nOnce per round. It is reactionary only, and may not be used to make an attack.\nOn a Critical Failure, you close the wrong valve. The problem spreads to the next compartment.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "By Feel: Darkness, smoke, alarms and loss of gravity give you no penalty. You can find the nearest mask, hatch and extinguisher on any ship or station."
+   ],
+   [
+    50,
+    "Worst First: When several things fail at once, you know which one will kill people first."
+   ],
+   [
+    65,
+    "Any Station: Until the emergency is over, you may take over any shipboard station except weapons, and roll Battle Stations in place of the skill it needs."
+   ],
+   [
+    75,
+    "Keep It Running: One ship or station system that has been knocked out, but not destroyed, runs at half capacity for as long as you stay with it."
+   ]
+  ],
+  "p": "Emergency Codes",
+  "px": "Every Coalition-registered ship and station has a Navy override for emergencies, and you are still sent the current codes. Until the emergency is over, its hatches, consoles and equipment lockers open for you.\nYou keep this Perk when you Muster Out. If you enter another Career, the codes change, and nobody sends you the new ones. The Perk is lost, and Battle Stations becomes an Enhanced Skill."
+ },
+ "COALITION PEACEKEEPERS": {
+  "n": "Crowd Control",
+  "a": [
+   "Intuition",
+   "Composure"
+  ],
+  "x": "An occupation is mostly crowds: ration queues, curfews, funerals and protests. Peacekeepers learn how a few people handle a few thousand, what makes a crowd move, and what makes it turn. None of it needs the uniform.\n➤ THE SKILL:\nRoll to read, move, split, slow or hold a crowd: any group too large to be spoken to one at a time, usually 20 people or more.\nUse it to get through a riot, clear a building without a stampede, keep a queue from becoming a mob, or put several hundred people between you and whoever is following you.\nThe crowd's mood sets the Difficulty: Routine (0) if calm, Difficult (-10) if angry or frightened, Hard (-30) if already rioting.\nIt works on the crowd, not on any one person in it, and has no effect on organized military units.\nOn a Critical Failure, the crowd turns on you.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Through the Press: You move through any crowd at your normal speed, and are not knocked down or carried along by it. Neither is one person holding on to you."
+   ],
+   [
+    50,
+    "Before It Turns: The GM tells you when a crowd is about to riot or run, 1D10 minutes before it does, and who is pushing it."
+   ],
+   [
+    65,
+    "Funnel: With vehicles, furniture, doors or two or three helpers, you can send a crowd where you want it, and keep it there for an hour."
+   ],
+   [
+    75,
+    "Start or Stop: One roll ends a riot, or starts one in a crowd that is already angry. If you are identified as the one who started it, +2D10 Heat."
+   ]
+  ],
+  "p": "Waved Through",
+  "px": "Peacekeepers holding back a crowd, or running a cordon or a curfew, will let you through the line, with up to three people. It does not work if they have been told to look for you.\nYou keep this Perk when you Muster Out. If you enter another Career, they stop treating you as one of their own. The Perk is lost, and Crowd Control becomes an Enhanced Skill."
+ },
+ "COALITION RECON": {
+  "n": "Trained For This",
+  "a": [
+   "Stamina",
+   "Conviction"
+  ],
+  "x": "Selection finds out what is left of you after no sleep, no food and a broken bone, and training starts from there. When a job goes badly, it is usually something you have already done on purpose, in worse weather.\n➤ THE SKILL:\nBefore you attempt a check that is Challenging (-20) or harder, you may roll Trained For This. On a success, treat that check as two steps easier (for example, Hard (-30) becomes Difficult (-10)).\nThe check must use a Paramilitary, Weapons, Melee, Survival, Athletics or Ship Ops skill.\nThe roll takes no time, and is made once per check. On a failure, the check goes ahead as it stands.\nOn a Critical Failure, the check is one step harder.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "No Sleep, No Food: Hunger, thirst, cold and lack of sleep give you no penalty on checks with those skills."
+   ],
+   [
+    50,
+    "Bad Conditions: Neither do darkness, weather, gravity or atmosphere."
+   ],
+   [
+    65,
+    "Walking Wounded: Neither do your own injuries, up to CAT-3."
+   ],
+   [
+    75,
+    "Whole Team: Up to three people who have spent an hour preparing with you may use the result of your roll for the same check."
+   ]
+  ],
+  "p": "Simulator Time",
+  "px": "Once per game month, a RECON training facility will let you in. Spend a day there rehearsing one specific job, and your first three Trained For This rolls on that job succeed automatically.\nYou keep this Perk when you Muster Out. If you enter another Career, your clearance lapses. The Perk is lost, and Trained For This becomes an Enhanced Skill."
+ },
+ "COLONIALS": {
+  "n": "Make Do",
+  "a": [
+   "Dexterity",
+   "Intuition"
+  ],
+  "x": "The supply ship is late, the part is not in the store, and the job has to be done today. Colonials learn what a thing is for, and what else will do it.\n➤ THE SKILL:\nWhen a Trades, Technical, Domestic or Survival job needs a kit, tool, ingredient or spare part that you do not have, roll Make Do in place of the skill it calls for. There is no penalty for what is missing.\nWhatever you build or repair this way lasts 1D10 days, and then drops one Condition Level.\nYou need something to work with. It does not cover medical treatment, software or explosives.\nOn a Critical Failure, it gives out while somebody is using it.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Good Enough: What you make lasts 1D10 weeks, not 1D10 days."
+   ],
+   [
+    50,
+    "Stretch It: Food, water, air and fuel in your charge last half as long again, for up to ten people."
+   ],
+   [
+    65,
+    "Basic Supply: In 1D4 days, from scrap and whatever the ground offers, you can set up one of the following for up to ten people: drinking water, heat, power or breathable air. It runs as long as somebody looks after it."
+   ],
+   [
+    75,
+    "Permanent Fix: What you make no longer drops a Condition Level on its own. It counts as Cheap Quality."
+   ]
+  ],
+  "p": "Store Credit",
+  "px": "In any colony, the store will lend you one kit, tool or spare part worth up to 500cr. Bring it back or pay for it within a month.\nYou keep this Perk when you Muster Out. If you enter another Career, the account is closed. The Perk is lost, and Make Do becomes an Enhanced Skill."
+ },
+ "CORPORATE": {
+  "n": "Short Selling",
+  "a": [
+   "Intellect",
+   "Intuition"
+  ],
+  "x": "Betting against a company; borrowing its stock, selling it, and buying it back cheaper once the bad news lands. Executives learn when bad news is coming, because they are often the ones making it. Covers reading a company for weakness, timing the trade, and helping the fall along.\n➤ MECHANICS:\nOnce per game month, you may short a company with up to [Talent x 1000]cr. On a success, you gain 1D10% of the stake. On a failure, you lose 1D10%. On a Critical Failure, the price climbs and you lose twice the stake.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Stop Loss: A Critical Failure costs you the stake, not twice the stake."
+   ],
+   [
+    50,
+    "Signs of Trouble: After a day spent on a company's share price and trading, roll to learn whether it has bad news it has not announced, and whether its own insiders are selling."
+   ],
+   [
+    65,
+    "Early Word: If you know the bad news before the public does, including damage you are about to do yourself, a success gains 1D10x10% of the stake. A failure loses half the stake, and +1D10 Heat."
+   ],
+   [
+    75,
+    "Push: A week of short sales and planted rumors takes a company's share price down for 1D10 weeks. Any short you hold in it pays double. On a failure, +2D10 Heat."
+   ]
+  ],
+  "p": "Early Call",
+  "px": "Once per game month, a former colleague tells you about one company with bad news it has not announced. Your roll to short that company is at +20, and it counts as knowing the news before the public does.\nYou keep this Perk when you Muster Out. If you enter another Career, the calls stop. The Perk is lost, and Short Selling becomes an Enhanced Skill."
+ },
+ "CRIMINALS & CARTELS": {
+  "n": "I Know a Guy",
+  "a": [
+   "Social Background",
+   "Composure"
+  ],
+  "x": "Your life is built on transactional relationships. You owe someone, and someone owes you. You need something done? You know who to call.\nFavors and Debt are a ledger system of an untraceable currency of honor and loyalty in the criminal underground. It is an interlocking system that self-supports organizations and prevents an otherwise volatile system from erupting into war. When the Favor system breaks down, as it does, from time to time, it becomes very ugly, very fast.\nFavors you need may be Requested incurring a Debt you Owe, and Debts you are Owed may be Collected.\nRequested Favor: Requested Favors may be made of anyone, regardless of rank. But doing so puts you in their debt. Requested Favors may be refused by the requestee, depending on circumstances.\nCollected Favors / Debt: A Collected Favor or Debt is something that is owed to you. This person owes you, and they may not refuse the debt.\n25% Trainee: Your connections are minor. You know a handful of people, most of them higher ranked than you.\nYou may request 1 Simple Favor a month.\n50% Qualified: You've got some street cred. People know who you are, and you're owed about as many favors as you owe. Each month, you may Call in or Request\nYou may request 2 Simple Favors, or 1 Minor Favor.\nYou may collect a single Simple Favor.\n65% Specialist: You've been around a while, and your reputation has grown. More people come to you for favors than you ask favors of.\nYou may request 3 Simple Favors, 2 Minor, or 1 Major Favor.\nYou may collect 2 Simple Favors, or 1 Minor Favor.\n75% Veteran: The organization doesn't operate without you. Even if you stay in the background, your influence is felt, and people know who you are. Each month, you may Call in or Request\nYou may request 4 Simple Favors, 3 Minor, 2 Major or 1 Impossible Ask.\nYou are owed a total of 3 Simple, 2 Minor or 1 Major Favors.\nEach milestone replaces the one before it.\nSee below Mustering Out for full details of the Favors mechanic.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.\nFor each favor requested, you will owe:\n1 Simple owes 2 Simple or 1 Minor Favor.\n1 Minor  = 4 Simple,  2 Minor or 1 Major Favor.\n1 Major = 8 Simple, 4 Minor, 2 Major Or one Impossible Ask.\nAsking an Impossible Ask is a Life Debt, and can not be repaid. Owing is not the same as Asking. An owed Debt is cleared. An Asked Debt is not.\nFavors come in Four types: Simple Favors, Minor Favors, Major Favors, and the Impossible Ask.\nConditions and specifics for repayment of the Debt incurred by a Favor are set by the person providing the Favor. Failure to fulfill one's obligation is dependent upon the Debt.\nSimple Debt Failure: A beating (Blunt Trauma up to Cat 2), a scar, and +5 heat.\nMinor Debt Failure: A beating (Blunt Trauma up to Cat 3), a broken limb, and +10 heat.\nMajor Debt Failure: If you're captured, expect a very unpleasant time, usually involving torture of some creative sort. Typically ending with a Corrosive or Thermal injury and either Helplessness: Loss of Autonomy or The Final Calculus Condition.\nThe Impossible Ask: Your life is forfeit.\nSimple Favors involve little risk to the person granting it. No blood, no fuss, and little to no heat.",
+  "ms": [],
+  "p": "The Organization's Name",
+  "px": "Once per month, you may make one of your Requests in the organization's name, up to a Major Favor. It needs no roll, and can not be refused. You still owe the Debt.\nYou keep this Perk when you Muster Out. If you enter another Career, the name is no longer yours to use. The Perk is lost, and I Know a Guy becomes an Enhanced Skill."
+ },
+ "ENFORCEMENT": {
+  "n": "Code of Silence",
+  "a": [
+   "Intuition",
+   "Composure"
+  ],
+  "x": "Officers do not testify against officers; Not to an inquiry, a prosecutor or the feeds. An officer who covers for a colleague gives that colleague something to hold over them, and takes something in return. After that, neither can talk without bringing down both. Across a force, every officer who has gone along with the status quo is bound to every other in the same way, and leaving the job does not cut the tie. The force protects its own.\n➤ COMPLICITY:\nComplicity measures how far the character is bound into the force's culture of silence, from 0 (clean) to 100 (owned). It is kept on the character sheet like an Attribute, which measures how deep you are in with the force.\nYou start with 0 when you are hired.\nAt the end of each term (Step 8), you will need to choose to either Go Along, and gain +2D10 Complicity, or Keep Clear, with no change.\n➤ COMPLICITY IN CHARACTER GENERATION:\nWhen you roll for Advancement (Step 6), you may roll against your Complicity score instead of an Assignment Skill. Rank DMs still apply.\nAt Complicity 50% or higher, an Average Term Result also lets you roll for Advancement.\n➤ IN-GAME PLAY:\nYou may roll your Code of Silence as a skill that can make a legal problem go away - such as being hunted by local law enforcement. It does not apply to any other organizations outside of Enforcement. The Milestone you have reached sets how large of a problem you can de-escalate.\nOn a successful roll, the problem goes away.\nOn failure, things get worse - gain heat equal to your margin of failure, and on a critical failure, there are 1D10+5 officers on their way right now to \"arrest\" you.\nCode of Silence has no effect on any other service.\n➤ ADVANCEMENT:\nYour Complicity is your level in this Talent. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for as long as you have the Complicity for them, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "A stop, search or minor charge goes away. Any Heat from the incident is ignored."
+   ],
+   [
+    50,
+    "Someone will cover for you if there were no witnesses to contradict. Minor problems with a department will be glossed over or outright ignored. Heat for theft or battery is removed. A witness can be convinced to keep quiet."
+   ],
+   [
+    65,
+    "You've got someone reliable on the inside, and know the department's movements before anyone outside the department does. Assaults, and non-lethal shootings are generally ignored."
+   ],
+   [
+    75,
+    "You can get away with murder, most of the time."
+   ]
+  ],
+  "p": "Lost Paperwork",
+  "px": "Once per game month, when a Code of Silence roll fails, somebody in Records loses the file. You gain no Heat from the failure. It does not help with a critical failure.\nIt is lost if you testify against another officer.\nYou keep this Perk when you Muster Out. If you enter another Career, nobody in Records will take the risk for you. The Perk is lost, and Code of Silence becomes an Enhanced Skill.\n➤ STANDING:\n•  Unsatisfied at Muster Out: -10 to Code of Silence rolls.\n•  Unacceptable at Muster Out: -20 to Code of Silence rolls.\n•  Testified against another officer, by any result or in play: Complicity drops to 0, and -50 to Code of Silence rolls.\n•  Internal Affairs: -10 to Code of Silence rolls while assigned there."
+ },
+ "ENTERTAINMENT": {
+  "n": "GO VIRAL",
+  "a": [],
+  "x": "Most of what is posted is never found, never seen, never finds an audience. A career in the feeds teaches what gets past the filters: the timing, the framing, the first seconds, and which accounts will pass it on. An entertainer who has learned it can put something in front of billions.\n➤ THE SKILL:\nRoll GO VIRAL to make one piece of content spread: A clip, a face, a name, an event, a song, a request, whatever you post.\nOn a success, people pass it on and it reaches most of the public feeds in your range within 1D10 hours. The Milestones you have reached dictate the range, and what the public does with it.\nA success means people have seen it. It does not mean that they believe it, agree with it, or like it. Any Fame or Heat that follows is yours.\nOn Failure: it sinks into the noise.\nOn a Critical Failure: it goes viral for the wrong reasons, making you the focus and providing a backlash, with +1D10 Heat and -1D10 Fame.\n➤ ADVANCEMENT\nGO VIRAL starts at 25%, and automatically rises 10% for each continued term served in this career. After Mustering Out, Skill advancement uses the standard Skill Advancement rules.\n➤ STANDING\nFaded at Muster Out: -10 to GO VIRAL rolls.\nCancelled at Muster Out: -20 to GO VIRAL rolls.\nDeplatformed by any result or in play: -10 to GO VIRAL rolls until you hold Fame 20 or higher again.",
+  "p": "Promoted",
+  "px": "Once per game month, your Platform pushes one piece of your content to a larger audience. If your GO VIRAL roll succeeds, it spreads as though you were one Milestone higher, and pays 1D10x1000cr.\nAt 75%+ it pays 1D10x5000cr.\nDeplatformed content creators are not Promoted.\nYou keep this Perk after you Muster Out. If you enter another Career, the Platform stops pushing your content, the Perk is lost, and GO VIRAL becomes an Enhanced Skill.",
+  "ms": [
+   [
+    25,
+    "Shared: Your content spreads through one district, station ring, mining camp or ship's crew. The people who see it pass on a name, face or a request for help."
+   ],
+   [
+    50,
+    "Trending: Your content spreads across the public feeds on one settlement or station. Somebody who has seen it answers one question about a person, place or event that is known locally, within 1D10 hours."
+   ],
+   [
+    65,
+    "Viral: Your content spreads to every settlement on one world, or every station in orbit. People repost it and make their own versions, reaction videos, and commentary on your content. At this point, the content can not be taken down.\n+1D10 to Fame each time a new piece of content goes Viral.\nPile-On: If it shows wrongdoing by a named person, organization, or business, they gain Heat equal to your Margin."
+   ],
+   [
+    75,
+    "Mega-Viral: Everyone has seen your content. It has spread through the feeds of the whole system, and has a chance of spreading to other systems (make another GO VIRAL roll, with success or better spreading it farther than your home system). If you've named someone, an organization or business in the content, they have to answer your allegations publicly.\n+2D10 to Fame each time a new piece of content goes Mega-Viral.\nPile-On: as Viral.\nAny Credibility rolls to dismiss are made at Hard (-30)."
+   ]
+  ]
+ },
+ "EXPEDITIONISTS": {
+  "n": "Read the Ground",
+  "a": [
+   "Intuition",
+   "Optical"
+  ],
+  "x": "Expeditionists work in places with no map, no manual and nobody to ask. They learn to get answers out of the place itself.\n➤ THE SKILL:\nUse it in a place that nobody has documented: a wreck, ruin, cave, biome or derelict. Spend ten minutes looking it over, ask the GM one of these questions, and roll. On a success, the answer is true.\nWhat here can hurt me?\nWhat was this place for?\nWhat has been here, and how recently?\nWhat here is worth carrying out?\nEach question may be asked once in each place. The answer names one thing. It does not say that it is the only one.\nIt does not work in a place that is mapped or lived in.\nOn a Critical Failure, the GM gives you a wrong answer.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Look First: Asking what can hurt you takes no time. You may ask it as you enter."
+   ],
+   [
+    50,
+    "Way Out: You can always retrace your route out of a place you walked into. The whole party is at +10 to avoid or deal with a hazard you have named."
+   ],
+   [
+    65,
+    "Sealed Sites: You can work doors, locks and dormant systems that nobody has documented, human or not. Roll Read the Ground in place of the skill they would otherwise need."
+   ],
+   [
+    75,
+    "Second Question: Each success answers two questions."
+   ]
+  ],
+  "p": "Backer's File",
+  "px": "Before you go to an undocumented place, your Backer sends you what it has. You may ask one of the questions before you arrive, with no roll. You may still ask that question again once you are there.\nYou keep this Perk when you Muster Out. If you enter another Career, your Backer funds somebody else. The Perk is lost, and Read the Ground becomes an Enhanced Skill."
+ },
+ "GOVERNMENT": {
+  "n": "Paperwork",
+  "a": [
+   "General Education",
+   "Recall"
+  ],
+  "x": "Every institution runs on forms, and has to answer the ones it is sent. People who have worked inside one know which form can not be ignored, which office has to act on it, and how long it takes somebody to undo. You do not have to hold office to file one.\n➤ THE SKILL:\nRoll to file something that an institution's own rules oblige it to act on: an inspection, a hold, a suspension, a hearing or an exemption. On a success, it takes effect within 1D10 hours, and holds for 24 hours.\nBureaucracy gets you through a system. Paperwork makes the system do something to somebody else, or for them.\nThe target sets the Difficulty: Routine (0) for a person or small business, Difficult (-10) for a ship or mid-sized company, Challenging (-20) for a large corporation or a colonial department, Hard (-30) for a Mega-Corporation or a Coalition body.\nOne filing per target, per game month. It needs an office to file with, and has no effect on military personnel.\nOn a Critical Failure, the inquiry is opened on you.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Right Office: You know which form, office and fee anything needs, with no roll. Your own applications take half the time."
+   ],
+   [
+    50,
+    "On or Off the Record: Choose when you file. On the record, your name is on it and it holds for one week. Off the record, nobody is told who filed, and finding out takes a Hard (-30) Bureaucracy check."
+   ],
+   [
+    65,
+    "Backlog: Lifting your filing takes a Hard (-30) Bureaucracy check. Otherwise it holds until a hearing, in 1D4 weeks."
+   ],
+   [
+    75,
+    "Precedent: You find a clause that nobody has used. One named activity is allowed, or forbidden, to everyone in one settlement for one month."
+   ]
+  ],
+  "p": "Top of the Pile",
+  "px": "Once per game month, somebody who still works there puts your filing on top. It takes effect within one hour, and the roll is one Difficulty step easier.\nYou keep this Perk when you Muster Out. If you enter another Career, your filings wait their turn like everyone else's. The Perk is lost, and Paperwork becomes an Enhanced Skill."
+ },
+ "INCARCERATION": {
+  "n": "Sizing Up",
+  "a": [
+   "Intuition",
+   "Composure"
+  ],
+  "x": "Inside, the first thing you work out about any room is who runs it, who to stay away from, and where that leaves you. You do it every day for years, and it does not switch off at the gate.\n➤ THE SKILL:\nOn entering a room, a crowd or a facility, roll and ask the GM one of these questions. On a success, the answer is true.\nWho here is the most dangerous?\nWho is in charge?\nWho here is on their own?\nOne roll per question. It only covers people you can see.\nIt tells you where people stand with each other. It does not tell you what they are thinking (Body Language).\nOn a Critical Failure, the GM names the wrong person.\n➤ ADVANCEMENT:\nIt is gained on release, at 25%, if you served at least one full Stretch. It is 10% higher for each further full Stretch. After your release, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "One Look: One roll answers all three questions."
+   ],
+   [
+    50,
+    "Head Down: Until you act, nobody in the room picks you to start with. In a fight, you are the last person attacked, as long as there is somebody else to attack."
+   ],
+   [
+    65,
+    "House Rules: After a day among a group, you know the rules it keeps among itself, what breaking them costs, and who collects."
+   ],
+   [
+    75,
+    "Already Watching: The most dangerous person in the room can not surprise you. +20 to your first roll against them."
+   ]
+  ],
+  "p": "Word From Inside",
+  "px": "Once per game month, somebody you served with will tell you about a group or a place that you have not seen yet. You may ask all three questions about it, with no roll.\nYou keep this Perk when you Muster Out. If you enter another Career, they stop talking to you. The Perk is lost, and Sizing Up becomes an Enhanced Skill.\nBeing sent here does not count as entering another Career. If you go back to the career that was interrupted, you keep that career's Perk and lose this one. If you do not go back, you keep this one, and the earlier Talent becomes an Enhanced Skill."
+ },
+ "MEDICAL FIELD": {
+  "n": "Bedside Manner",
+  "a": [
+   "Empathy",
+   "Composure"
+  ],
+  "x": "People let medical staff closer than they let anyone else, usually when they are hurt, scared or ashamed of how it happened. You learn how to get them to hold still, tell you the truth, and listen to what comes next.\n➤ THE SKILL:\nRoll with anyone who is hurt, sick, frightened, grieving, drunk or high. On a success, they settle, and will either answer one question or do one thing you ask that is in their own interest.\nRoll it in place of Persuasion, Charm, Interrogation or Body Language with a person in that state.\nThey have to be able to hear you. It does not work on somebody who is attacking you, or who knows you mean them harm.\nIt is not treatment. It restores no HP and removes no Stress.\nOn a Critical Failure, they panic, and will not let anyone near them for an hour.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Hold Still: +10 to any Medical roll made on a patient you have settled, by you or by anyone else."
+   ],
+   [
+    50,
+    "What Really Happened: You know when a patient is lying about how they were hurt, what they took, or who did it."
+   ],
+   [
+    65,
+    "Bad News: Stress from an injury, a diagnosis or a death is halved for anyone who hears about it from you."
+   ],
+   [
+    75,
+    "Stay With Me: While you stay with a conscious casualty and keep them talking, their Bleed does not progress to the next Level, for up to ten rounds."
+   ]
+  ],
+  "p": "Referral",
+  "px": "Once per game month, a clinic or hospital will take a patient you have settled, on your word. It asks for no payment up front, and does not ask how it happened.\nYou keep this Perk when you Muster Out. If you enter another Career, your name comes off the referral list. The Perk is lost, and Bedside Manner becomes an Enhanced Skill."
+ },
+ "PLANETARY DEFENSE": {
+  "n": "Fortify",
+  "a": [
+   "General Education",
+   "Intuition"
+  ],
+  "x": "A colony militia does not choose where it fights, and most of the people in it have other jobs. Planetary Defense learns to look at a building, a street or a stretch of fence, see how somebody would come at it, and have it ready before they do.\n➤ THE SKILL:\nSpend one hour preparing a place to be defended: a house, a corridor, a cargo bay, a camp or a stretch of street. On a success, anyone attacking it, or trying to get in, does so at -10.\nIt holds until you leave, or until the defenses are destroyed.\nIt covers the place. Combat Tactics covers the people fighting in it. Explosives and mounted weapons need their own skills.\nOn a Critical Failure, there is a way in that you have not seen.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Quick Work: Preparing a place takes ten minutes, not an hour."
+   ],
+   [
+    50,
+    "Everyone Has a Job: Up to ten untrained people can hold the place with you. Give each of them one job, such as watching a door, carrying ammunition or putting out fires. They do it as though they had the skill at 25%."
+   ],
+   [
+    65,
+    "Back Door: Every place you prepare has one way out that the attackers have not found. It works once."
+   ],
+   [
+    75,
+    "Strongpoint: Attackers are at -20, not -10. It also holds against vehicles and large bioforms."
+   ]
+  ],
+  "p": "Alert List",
+  "px": "You are still on the militia's alert list. In any colony with a militia, you hear about an attack, a storm or a breach 1D10x10 minutes before the general alarm.\nYou keep this Perk when you Muster Out. If you enter another Career, you come off the list. The Perk is lost, and Fortify becomes an Enhanced Skill."
+ },
+ "SERVICE INDUSTRIES": {
+  "n": "Staff Only",
+  "a": [
+   "Empathy",
+   "Composure"
+  ],
+  "x": "People see the uniform, the tray or the mop, and not who is holding it. After a few years of that you know how to use it, and you know how most buildings work from the back.\n➤ THE SKILL:\nAnywhere that has staff, roll to pass as one of them: through a staffed door, a checkpoint or a service entrance, or within earshot of a conversation. On a success, nobody questions you.\nRoll it in place of Stealth, Infiltration or Disguise for this purpose. You need something to wear or carry that fits the place.\nIt does not work in a secured area that staff do not enter, or on anyone who is already looking for you.\nOn a Critical Failure, a real supervisor wants to know who you are.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Back of House: In any hotel, office, restaurant, terminal or liner, you can find the staff corridors, service lifts, stores and loading bay without a plan."
+   ],
+   [
+    50,
+    "Not Remembered: Nobody you have served or walked past can describe you afterward. Cameras still can."
+   ],
+   [
+    65,
+    "Overheard: For each hour you spend working a room, the GM tells you one useful thing that was said in it."
+   ],
+   [
+    75,
+    "Extra Hands: Up to three people may go in with you on the same roll, if they carry something and do as they are told."
+   ]
+  ],
+  "p": "On the Books",
+  "px": "A staffing agency still has you on its books. In any Core World or Hub World settlement, it can get you a real shift at one hotel, office, terminal or event within a day, with a uniform and a pass. You need no roll to get in.\nYou keep this Perk when you Muster Out. If you enter another Career, the agency takes you off its books. The Perk is lost, and Staff Only becomes an Enhanced Skill."
+ },
+ "SMUGGLERS, TRAFFICKERS & PIRATES": {
+  "n": "Smuggling",
+  "a": [
+   "Intellect",
+   "Intuition"
+  ],
+  "x": "Cargo gets found because it was put where an inspector would have put it. Smugglers, traffickers and pirates learn where inspectors look, how long they look for, and what they would rather not unpack.\n➤ THE SKILL:\nRoll to hide a cargo, a person or a ship from a scan, patrol or inspection. On a success, a routine check does not find it.\nIt works on anything with an inside: a ship, a vehicle, a crate, a building or a coat.\nIn a deliberate search, the searcher has to succeed at Detect Concealment, Sensors or Investigate with a higher Margin than yours.\nIt does not work on somebody who has been told where to look.\nOn a Critical Failure, it is found, and it is obvious that it was hidden. +1D10 Heat.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Every Panel: In any ship, vehicle or room, you can find a space for something the size of a backpack, with no roll."
+   ],
+   [
+    50,
+    "Cold Ship: You can hide a ship by shutting it down and letting it drift. Sensors rolls to find it are at -20, for up to 24 hours. After that, the heat has to go somewhere."
+   ],
+   [
+    65,
+    "Clean Manifest: The papers, the mass and the seals all agree with each other. Nobody opens the cargo unless they already have a reason to."
+   ],
+   [
+    75,
+    "Open Window: After a day spent watching a port, border or checkpoint, you know when and where nobody will be looking. It is good for one run."
+   ]
+  ],
+  "p": "Paid Inspector",
+  "px": "Once per game month, one routine inspection does not happen. Your crew has already paid for it.\nYou keep this Perk when you Muster Out. If you enter another Career, the crew stops paying for you. The Perk is lost, and Smuggling becomes an Enhanced Skill."
+ },
+ "SPACERS": {
+  "n": "Heavy Machinery",
+  "a": [
+   "Dexterity",
+   "Tactile"
+  ],
+  "x": "Spacers spend their working lives at the controls of large machines: cargo loaders, gantry cranes, winches, drills, hull cutters and powered frames. They learn on worn equipment, in holds without gravity, moving loads that do not stop when the machine does. The Loader and Exo-Suit skills teach safe operation. Heavy Machinery covers what a career operator can do that the manual advises against.\n➤ THE SKILL:\nHeavy Machinery operates any industrial machine that lifts, hauls, drills, cuts or presses. This includes loaders, cranes, winches, conveyors, excavators, industrial frames and industrial mechs. They are found on docks, farms, building sites, mines, rigs, scrapyards and most colonies.\nRoll it in place of Loader, Exo-Suit, Dock Worker or Mining whenever a machine is doing the work. If your level in that skill is higher, roll that skill instead. Your Milestones still apply.\nIt does not cover repairs (Mechanical), passenger vehicles, or military frames (Battle Dress).\nOn a Critical Failure, the load drops or the machine catches someone. The GM decides who takes the Blunt Injury.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Any Controls: You can run a machine you have never seen before, whoever built it and whatever language the labels are in. Ignore up to -20 in DMs from its Quality and Condition."
+   ],
+   [
+    50,
+    "Machine as Weapon: You may attack with a machine you are operating, using Heavy Machinery as the combat skill. It strikes as a Class IV Blunt weapon, or at its own listed Class if that is higher. On a success, you may pin the target in place of doing damage."
+   ],
+   [
+    65,
+    "Fine Work: Ignore the DEXTERITY and AGILITY caps of industrial frames. You can use a machine for work normally done by hand, such as lifting wreckage off a trapped person or opening a sealed container, without damaging what is underneath or inside."
+   ],
+   [
+    75,
+    "Over the Rating: You can run a machine at up to twice its rated load, STRENGTH or speed for 1D10 minutes, without harm to it. You may keep going after that, but the machine drops one Condition level for each further minute."
+   ]
+  ],
+  "p": "Rated Operator",
+  "px": "Your operator's rating is current. Docks, yards, rigs and mines will let you use a machine that is standing idle for up to a day, with no deposit and no questions.\nYou keep this Perk when you Muster Out. If you enter another Career, your rating lapses. The Perk is lost, and Heavy Machinery becomes an Enhanced Skill."
+ },
+ "THE STREETS": {
+  "n": "Get By",
+  "a": [
+   "Risk Profile",
+   "Empathy"
+  ],
+  "x": "With no money and no address, what you have is other people. Living on The Streets teaches you who will help, how to ask, and when to leave. Alley Rats and Socialites do it in different clothes.\n➤ THE SKILL:\nIn any settlement, roll to get one thing from people who owe you nothing: a place to sleep for the night, a meal, a lift, a loan of up to 1D10x10cr, or what is going on in the neighborhood. It takes about an hour.\nRoll it in place of Persuasion, Carousing or Streetwise when you have nothing to offer in return.\nThe same person will not do it twice in one month. It does not work in a place with no people in it.\nOn a Critical Failure, you are robbed, or moved on by security. Lose one item you were carrying.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term served in this career. After you Muster Out, each failed roll raises it by 1D4 points.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Room for One More: What you get also covers up to three people with you."
+   ],
+   [
+    50,
+    "No Fixed Address: You leave no record of where you are living. Anyone tracing you through rent, accounts or bookings finds nothing. They have to find somebody who has seen you."
+   ],
+   [
+    65,
+    "Standing Welcome: In any settlement where you have spent a week, one household will take you in for up to a week, at any hour, with no roll."
+   ],
+   [
+    75,
+    "Bigger Asks: You can ask for more: a room for a month, a berth on a ship, a loan of up to 1D10x100cr, or an introduction to somebody who would not normally see you."
+   ]
+  ],
+  "p": "Lookouts",
+  "px": "People living rough will watch one place or one person for you for up to three days, and tell you what they saw. It costs you 5D10cr a day in meals.\nYou keep this Perk when you Muster Out. If you enter another Career, you are no longer one of them, and they stop telling you things. The Perk is lost, and Get By becomes an Enhanced Skill."
+ },
+ "UNIVERSITY": {
+  "n": "Quick Study",
+  "a": [
+   "Intellect",
+   "Recall"
+  ],
+  "x": "Years of structured, graded learning taught you how to learn quickly. A good deal of it was done the night before.\n➤ THE SKILL:\nChoose one Academic, Science, Professional or Technical skill that you do not have, and spend a full day on it with a library, a manual or somebody who knows the subject. On a success, you may use that skill as though you had it at 25%.\nIt lasts until you study something else. It does not work on another career's Talent.\nOn a Critical Failure, you learned it wrong. Rolls with it are at -20, and you do not know that until you use it.\n➤ ADVANCEMENT:\nIt starts at 25%, and rises 10% for each further term of University. After you leave, each failed roll raises it by 1D4 points. University runs for at most five terms, so the 75% Milestone is only reached in play.\nThe Milestones are yours for good, whatever Career you enter next.",
+  "ms": [
+   [
+    25,
+    "Second Attempt: Once per session, when rolling any skill, you may reroll a failed roll. However, you must keep the second roll."
+   ],
+   [
+    50,
+    "Coursework: When a failed roll raises one of your other skills, and that skill is below 50%, it rises by 2D4 points, not 1D4."
+   ],
+   [
+    65,
+    "Cramming: Studying takes one hour, not a day, and you can hold two subjects at once."
+   ],
+   [
+    75,
+    "Working Knowledge: A skill you have studied this way works as though you had it at 50%, not 25%."
+   ]
+  ],
+  "p": "Office Hours",
+  "px": "Once per game month, one of your old instructors will take you through a subject remotely. It takes one hour, and Quick Study succeeds with no roll.\nUniversity is not a Career, so entering your first Career does not cost you this Perk. If you enter a second one, your instructors have newer students. The Perk is lost, and Quick Study becomes an Enhanced Skill."
+ }
+}

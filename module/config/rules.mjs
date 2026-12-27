@@ -1,7 +1,7 @@
 /**
  * Alien Suns rules tables. Pure data: no Foundry globals, so it can be unit-tested in Node.
- * Source of truth for rolls: "Actions.pdf" (Alien Suns Preliminary Rule Book, "How Actions Work" and "Action Rules").
- * Anything marked ASSUMPTION is a gap in that document, awaiting the rules author.
+ * Source of truth: the rules author's web companion app (see docs/ROADMAP.md). The tests in tests/oracle compare
+ * this engine with the app's own rules code, so a difference shows up as a failing test.
  */
 
 /** Attribute groups, in sheet order. */
@@ -36,10 +36,24 @@ export const ATTRIBUTES = {
   aware: {abbr: "AWARE", group: "awareness", derived: true}
 };
 
+/**
+ * The names the skill and career data (imported from the web companion app) use for attributes, by our key.
+ * Awareness is the average of the four senses; Build is derived.
+ */
+export const ATTRIBUTE_NAMES = {
+  str: "Strength", sta: "Stamina", dex: "Dexterity", agil: "Agility", bld: "Build",
+  int: "Intellect", rec: "Recall", ged: "General Education", intu: "Intuition", conv: "Conviction",
+  emp: "Empathy", risk: "Risk Profile", comp: "Composure", lks: "Physical Looks", soc: "Social Background",
+  opt: "Optical", aud: "Auditory", st: "Smell/Taste", tact: "Tactile", aware: "Awareness"
+};
+
+/** The reverse: our key by the data's attribute name. */
+export const ATTRIBUTE_KEYS = Object.fromEntries(Object.entries(ATTRIBUTE_NAMES).map(([key, name]) => [name, key]));
+
 /** Rolled (stored) attributes, i.e. everything that is not derived. */
 export const STORED_ATTRIBUTES = Object.keys(ATTRIBUTES).filter(k => !ATTRIBUTES[k].derived);
 
-/** Difficulty levels. "Difficulty Levels" table. */
+/** Difficulty levels. */
 export const DIFFICULTIES = [
   {key: "obvious", mod: 30},
   {key: "simple", mod: 20},
@@ -57,63 +71,103 @@ export const DIFFICULTIES = [
 
 export const DEFAULT_DIFFICULTY = "routine";
 
-/** Opposed rolls: target number = OPPOSED_BASE + (your skill - their skill). No difficulty applies. */
+/**
+ * Opposed rolls: target number = OPPOSED_BASE + (your skill + your attribute DM) - their total, plus the usual
+ * difficulty, modifiers, spent points and pain. Their total is typed in by the player.
+ */
 export const OPPOSED_BASE = 50;
 
+/** A skill the character has not trained rolls at this level, plus the DM of the best attribute for it. */
+export const UNTRAINED_SKILL_LEVEL = 10;
+
 /**
- * Result tiers, ordered from best to worst. "Roll Results" table.
- * Margin = target - roll. `min` is the lowest margin that falls in the tier.
+ * Result tiers, ordered from best to worst. Margin = target - roll. `min` is the lowest margin in the tier.
  * `stress` is applied to the character (negative reduces stress).
- * Damage by result is not part of this rule set; combat is a separate section.
+ * `attack` is what the same margin means for an attack: multipliers on the weapon's damage against an unarmored
+ * target, an armored target and an armored target when the damage is blunt; the stress an attack roll adds; the
+ * Condition Levels a weapon or tool loses; and the penalty to fix a jam. Damage itself arrives with the combat phase.
  */
+const attack = (key, unarmored, armored, blunt, stress = 0, wear = 0, jam = 0) =>
+  ({key, unarmored, armored, blunt, stress, wear, jam});
+
 export const RESULT_TIERS = [
-  {key: "legendarySuccess", min: 61, success: true, stress: -4},
-  {key: "greatSuccess", min: 41, success: true, stress: -3},
-  {key: "goodSuccess", min: 31, success: true, stress: -2},
-  {key: "success", min: 21, success: true, stress: -1},
-  {key: "acceptable", min: 11, success: true, stress: 0},
-  {key: "marginal", min: 6, success: true, stress: 0},
-  {key: "pyrrhicVictory", min: 0, success: true, stress: 0},
-  {key: "close", min: -2, success: false, stress: 0},
-  {key: "marginalFailure", min: -4, success: false, stress: 0},
-  {key: "acceptableFailure", min: -9, success: false, stress: 0},
-  {key: "failure", min: -19, success: false, stress: 0},
-  {key: "badFailure", min: -29, success: false, stress: 1},
-  {key: "epicFailure", min: -39, success: false, stress: 2},
-  {key: "legendaryFailure", min: -59, success: false, stress: 3},
-  {key: "catastrophicFailure", min: -Infinity, success: false, stress: 4}
+  {key: "legendarySuccess", min: 61, success: true, stress: -2, attack: attack("devastatingStrike", 2, 1, 0.75)},
+  {key: "greatSuccess", min: 41, success: true, stress: -1, attack: attack("cripplingHit", 1.5, 0.75, 0.5)},
+  {key: "goodSuccess", min: 31, success: true, stress: 0, attack: attack("solidHit", 1, 0.5, 0.25)},
+  {key: "success", min: 21, success: true, stress: 0, attack: attack("cleanHit", 0.75, 0.25, 0.1)},
+  {key: "acceptable", min: 11, success: true, stress: 0, attack: attack("glancingHit", 0.5, 0.1, 0)},
+  {key: "marginal", min: 6, success: true, stress: 0, attack: attack("superficialStrike", 0.25, 0, 0)},
+  {key: "almost", min: 0, success: true, stress: 0, attack: attack("nearContact", 0.1, 0, 0)},
+  {key: "close", min: -2, success: false, stress: 0, attack: attack("nearMiss", 0, 0, 0)},
+  {key: "marginalFailure", min: -4, success: false, stress: 0, attack: attack("offAngleMiss", 0, 0, 0)},
+  {key: "acceptableFailure", min: -9, success: false, stress: 0, attack: attack("clearMiss", 0, 0, 0)},
+  {key: "failure", min: -19, success: false, stress: 0, attack: attack("wideMiss", 0, 0, 0, 1)},
+  {key: "badFailure", min: -29, success: false, stress: 1, attack: attack("compromisedAttack", 0, 0, 0, 2, 1, -10)},
+  {key: "epicFailure", min: -39, success: false, stress: 2, attack: attack("dropOrJam", 0, 0, 0, 3, 2, -20)},
+  {key: "legendaryFailure", min: -59, success: false, stress: 3, attack: attack("tossOrHardJam", 0, 0, 0, 4, 3, -30)},
+  {key: "catastrophicFailure", min: -Infinity, success: false, stress: 4, attack: attack("flingOrMisfire", 0, 0, 0, 5, 4)}
 ];
 
-/** A natural 01 (the D100 alone, before any modifiers) always succeeds. */
-export const CRITICAL_SUCCESS = {key: "criticalSuccess", success: true, stress: -5, critical: true};
-/** A natural 100 always fails and is an automatic Break. */
-export const CRITICAL_FAILURE = {key: "criticalFailure", success: false, stress: 0, critical: true};
-/** The result when a stress Break forces the roll to fail. */
-export const BROKEN_FAILURE = {key: "brokenFailure", success: false, stress: 0};
+/** A natural 01 (the D100 alone, before any modifiers) always succeeds, unless a stress Break forces it not to. */
+export const CRITICAL_SUCCESS = {
+  key: "criticalSuccess", success: true, stress: -3, critical: true, attack: attack("criticalHit", 2, 2, 2)
+};
+/** A natural 100 always fails and is always a Break. */
+export const CRITICAL_FAILURE = {
+  key: "criticalFailure", success: false, stress: 0, critical: true, attack: attack("criticalFailure", 0, 0, 0, 0, 4)
+};
+/** The result when a stress Break forces the roll to fail. It is treated as an ordinary Failure. */
+export const BROKEN_FAILURE_TIER = "failure";
+export const BROKEN_FAILURE_KEY = "brokenFailure";
+
+/** Stress is kept between 0 and this. Reaching it is a Breaking Point. */
+export const STRESS_MAX = 100;
 
 /**
  * Stress categories: how many stress dice are rolled, and which die faces cause a Break.
- * Stress dice are D10s subtracted from the D100.
- * A stress die showing `breakMin` or higher triggers a Break; if `failsOnBreak`, the roll also fails.
- * ASSUMPTION: the stress thresholds (max) are the spreadsheet's. The rulebook does not give them yet.
+ * Stress dice are D10s subtracted from the D100. Each stress die showing `breakMin` or higher is a Break; the more
+ * dice break, the worse the outcome (see BREAK_CONSEQUENCES). From CAT-3 a Break also fails the roll.
+ * `max` is the highest stress value in the category.
  */
 export const STRESS_TIERS = [
-  {key: "cat1", max: 10, dice: 0, breakMin: null, failsOnBreak: false},
-  {key: "cat2", max: 30, dice: 1, breakMin: 10, failsOnBreak: false},
-  {key: "cat3", max: 50, dice: 2, breakMin: 9, failsOnBreak: true},
-  {key: "cat4", max: 80, dice: 3, breakMin: 8, failsOnBreak: true},
+  {key: "cat1", max: 24, dice: 0, breakMin: null, failsOnBreak: false},
+  {key: "cat2", max: 49, dice: 1, breakMin: 10, failsOnBreak: false},
+  {key: "cat3", max: 74, dice: 2, breakMin: 9, failsOnBreak: true},
+  {key: "cat4", max: 99, dice: 3, breakMin: 8, failsOnBreak: true},
   {key: "cat5", max: Infinity, dice: 4, breakMin: 7, failsOnBreak: true}
 ];
 
-/** "Spending Attributes": points per roll, at 1 point per +1 DM. */
-export const SPEND_MAX_PER_ROLL = 10;
+/**
+ * What a Break brings, by the number of dice that broke (a natural 100 with no breaking die counts as one).
+ * Every Break gets a Break Reaction, except four or more, which get a Catastrophic Response instead.
+ * `condition` is the severity of the Condition that comes with it. Reaching 100 stress is a Breaking Point and gives
+ * a Serious Condition without a reaction.
+ */
+export const BREAK_CONSEQUENCES = [
+  {count: 1, reaction: true, catastrophic: false, condition: null},
+  {count: 2, reaction: true, catastrophic: false, condition: "minor"},
+  {count: 3, reaction: true, catastrophic: false, condition: "serious"},
+  {count: 4, reaction: false, catastrophic: true, condition: "serious"}
+];
 
-/** Dice for "Getting Better". Skills add the INT DM; attribute recovery does not. */
+/** Spending attributes: points per roll, at 1 point per +1 to the target number. */
+export const SPEND_MAX_PER_ROLL = 10;
+/** Skills with this attribute may take points from any of the four senses. */
+export const SENSE_ATTRIBUTES = ["opt", "aud", "st", "tact"];
+/** Intuition may be spent on any skill. */
+export const SPEND_ANY_SKILL = "intu";
+/** Conviction may be spent on Social skills. */
+export const SPEND_SOCIAL_SKILL = "conv";
+
+/** Dice for improvement. Skills add the INT DM; attribute recovery does not. */
 export const ADVANCEMENT_DIE = "1d4";
 export const RECOVERY_DIE = "1d4";
 
 /** Highest a skill can go. */
 export const SKILL_MAX = 100;
+
+/** Pain: injuries subtract this much from every roll for each point of hit-location HP lost. */
+export const PAIN_PER_HP_LOST = 2;
 
 /** Skill categories (sheet columns). */
 export const SKILL_CATEGORIES = ["physical", "mental", "social", "awareness"];

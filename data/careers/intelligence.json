@@ -1,0 +1,825 @@
+{
+ "id": "intelligence",
+ "name": "Coalition Intelligence",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [
+  "skill column \"PYSOPS\" read as Psyops"
+ ],
+ "intro": [
+  "Coalition Intelligence is the Terran Coalition's internal and external intelligence arm, responsible for espionage, counter-intelligence, political manipulation, threat assessment, and covert influence operations across Coalition space and beyond. It operates through layered secrecy, compartmentalization, and deniable assets, shaping events quietly rather than confronting them directly, and maintaining stability through surveillance, infiltration, and controlled disruption rather than overt force."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [SKILL] with a [Dice Modifier] DM to enlist.",
+   "Success = Enlisted / Hired.",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Coalition Intelligence operatives walk an ambiguous moral and ethical line. Things that civilians would consider morally or ethically repugnant are a Tuesday morning coffee break for Coalition Intelligence.\nTo this end, Coalition Intelligence operatives are hardened against the following (choose one):\nFighting / Brawling\nCombat\nWitnessing Death\nInflicting Harm\nClose Call\nMass Death\nEntrapment\nSleep Deprivation",
+ "hardened": "",
+ "gear": {
+  "quality": "Standard, Used",
+  "items": [
+   "A Sora 8mm Semi-Auto Pistol (Class II), Standard Quality, New Condition. The sidearm is Compact and unremarkable.",
+   "Secure Comms Handheld (Standard, New)",
+   "Universal Data Jack (Standard, New)",
+   "Disguise Kit (Standard, New)"
+  ],
+  "auto": [],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Field Officer",
+   "desc": "Operates under official or non-official cover to recruit, run, and service human intelligence assets in the field. Handles face-to-face meetings, dead drops, and asset extraction, typically without direct backup.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Disguise",
+    "Streetwise",
+    "Persuasion",
+    "Stealth",
+    "interrogation",
+    "Local Expert",
+    "CQFT",
+    "Hide & Evade",
+    "Body Language",
+    "Fast Talk"
+   ],
+   "adv": [
+    "Disguise",
+    "Streetwise",
+    "Persuasion",
+    "Stealth"
+   ]
+  },
+  {
+   "name": "Counter Intelligence",
+   "desc": "Identifies and neutralizes foreign or corporate intelligence activity within Coalition institutions. Conducts vetting, surveillance detection, and internal investigations to locate infiltrators and compromised personnel.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Investigate",
+    "Detect Concealment",
+    "Interrogation",
+    "Bureaucracy",
+    "Body Language",
+    "Electronic Security",
+    "Streetwise",
+    "Shadow & Track",
+    "Legal",
+    "Research"
+   ],
+   "adv": [
+    "Investigate",
+    "Detect Concealment",
+    "Interrogation",
+    "Bureaucracy"
+   ]
+  },
+  {
+   "name": "Analyst",
+   "desc": "Intercepts, decodes, and interprets electronic communications and data traffic. Works from secure facilities, processing raw signal intelligence into actionable reporting.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Comms",
+    "Computer Hacking",
+    "Sensors",
+    "Research",
+    "Computers",
+    "Electronics",
+    "Interface",
+    "Library Search",
+    "AI (Vibing / Prompting)",
+    "Mathematics"
+   ],
+   "adv": [
+    "Comms",
+    "Computer Hacking",
+    "Sensors",
+    "Research"
+   ]
+  },
+  {
+   "name": "Political Officer",
+   "desc": "Shapes political outcomes on colonial and Coalition worlds through leverage, persuasion, and quiet coercion. Manages relationships with elected officials, bureaucrats, and party structures.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Diplomat",
+    "Bureaucracy",
+    "Persuasion",
+    "Credibility",
+    "Bribery",
+    "Liaison",
+    "Social Media",
+    "Oratory",
+    "Advocate",
+    "Legal"
+   ],
+   "adv": [
+    "Diplomat",
+    "Bureaucracy",
+    "Persuasion",
+    "Credibility"
+   ]
+  },
+  {
+   "name": "Corporate Operative",
+   "desc": "Maintains deniable working relationships with megacorporate security and intelligence divisions. Negotiates information-sharing arrangements and manages joint operations without formal Coalition acknowledgment",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Broker",
+    "Diplomat",
+    "Credibility",
+    "Bureaucracy",
+    "Accounting",
+    "Stock Market",
+    "Bribery",
+    "Liaison",
+    "Resource",
+    "Persuasion"
+   ],
+   "adv": [
+    "Broker",
+    "Diplomat",
+    "Credibility",
+    "Bureaucracy"
+   ]
+  },
+  {
+   "name": "Psyops",
+   "desc": "Designs and executes psychological and information operations intended to shape belief, morale, or behavior among target populations. Produces disinformation, propaganda, and targeted messaging campaigns.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Psychology",
+    "Social Media",
+    "Persuasion",
+    "composition",
+    "Visual Media",
+    "Oratory",
+    "Body Language",
+    "Fast Talk",
+    "Intimidation",
+    "AI (Vibing / Prompting)"
+   ],
+   "adv": [
+    "Psychology",
+    "Social Media",
+    "Persuasion",
+    "Composition"
+   ]
+  },
+  {
+   "name": "Internal Security",
+   "desc": "Vets and monitors Coalition Intelligence's own personnel for loyalty, corruption, or compromise. Conducts internal audits and enforces institutional discipline.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Investigate",
+    "Interrogation",
+    "Bureaucracy",
+    "Authority",
+    "Electronic",
+    "Legal",
+    "Accounting",
+    "Detect Concealment",
+    "Body Language",
+    "Streetwise"
+   ],
+   "adv": [
+    "investigate",
+    "Interrogation",
+    "Bureaucracy",
+    "Authority"
+   ]
+  },
+  {
+   "name": "Black Ops",
+   "desc": "Organizes and directs deniable paramilitary teams for sabotage, extraction, or direct-action tasks the Coalition cannot officially sanction. Manages compartmentalized operational cells.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "CQFT",
+    "Combat Tactics",
+    "Demolitions",
+    "Infiltration",
+    "PMFT",
+    "Breaching Ops",
+    "Stealth",
+    "Streetwise",
+    "Interrogation",
+    "Hand to Hand"
+   ],
+   "gear": [
+    "Demolition Kit (Standard, New)"
+   ],
+   "adv": [
+    "CQFT",
+    "Combat Tactics",
+    "Demolitions",
+    "Infiltration"
+   ]
+  },
+  {
+   "name": "Surveillance",
+   "desc": "Installs, operates, and maintains covert monitoring equipment, including audio, optical, and data intercept devices. Builds and services the physical infrastructure of a surveillance operation.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Electronics",
+    "Electronic Security",
+    "Sensors",
+    "Cyberdeck",
+    "Computers",
+    "Breaking & Entering",
+    "Stealth",
+    "Comms",
+    "Basic Tech",
+    "interface"
+   ],
+   "gear": [
+    "Surveillance Kit (Standard, New)"
+   ],
+   "adv": [
+    "Electronics",
+    "Electronic Security",
+    "Sensors",
+    "Cyberdeck"
+   ]
+  },
+  {
+   "name": "Threat Analyst",
+   "desc": "Synthesizes field reporting, signals data, and open-source material into long-range threat assessments for Coalition leadership. Forecasts geopolitical and corporate risk rather than responding to immediate incidents.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Research",
+    "Investigate",
+    "Administration",
+    "Bureaucracy",
+    "Library Search",
+    "Stock Market",
+    "Anthropology",
+    "Cartogophy",
+    "Legal",
+    "Comms"
+   ],
+   "adv": [
+    "Research",
+    "investigate",
+    "Administration",
+    "Bureaucracy"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "CQFT",
+    "Local Expert",
+    "Electronic Security"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Bureaucracy",
+    "Persuasion",
+    "Investigate",
+    "Computers",
+    "Comms",
+    "Legal",
+    "Credibility",
+    "Research",
+    "Diplomat",
+    "Bribery"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Dress & Style",
+    "Personal Grooming",
+    "Vehicle (Ground)",
+    "Language (select)",
+    "Gambling",
+    "Carousing",
+    "Liaison",
+    "Cooking (Home)",
+    "First Aid",
+    "Aircraft (Cascade)"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Additional roll on your Assignment Skill Table",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    "",
+    ""
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  10,
+  10,
+  10,
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -30,
+  -30
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Black Ops",
+   "dm": -40,
+   "diff": "Impossible (-40)",
+   "desc": "You were sent to [CLASSIFIED] to deal with [CLASSIFIED]. The Coalition will deny any involvement in the operation. The operation did not officially exist or take place, and you were never there."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Corporate Liaison",
+   "dm": -30,
+   "diff": "Hard (-30)",
+   "desc": "Your job was to oversee and facilitate the research of unofficial megacorporate contractors. The arrangement held until it didn't."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Colonial Posting",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "Undercover work on a colonial world, reporting on its government, political factions, labor organizations, and separatists groups."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Station Posting",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "Source handling, reporting and liaison work out of a Coalition Intelligence station or a Core or Hub World."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Internal Security",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Internal surveillance, material review, and InSec facilitation with other departments."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "A bad call led to your cover being blown, an asset selling you out and the operation that you planned went sideways fast. People died, and the whole situation is a political mess that doesn't look like it's going to go away any time soon.",
+    "Demoted 1 Rank (minimum Rank 1)",
+    "Roll once on the Injuries Table (+2 on the Severity roll)",
+    "+3D10 Stress (Helplessness: Betrayal)",
+    "+2D10 Stress (Violence: Witnessing Death)",
+    "+2D10 Heat",
+    "+1D10 Fame, the kind no operative wants",
+    "Gain one Coalition Intelligence Enemy",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "Your operation imploded, your reliable source vanished, and the subject was tipped off. Months of set up ended with months of questions from Oversight.",
+    "You may not roll for Advancement this term",
+    "+2D10 Stress (Helplessness: Failure to Save)",
+    "+1D10 Heat",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "The operation ended up not providing any useful information or any real leads.",
+    "You may not roll for Advancement this term",
+    "+1D10 Stress (Attrition: Relentless Pressure to Perform)"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "Surveillance, reports, dead drops, debriefs, and audits.",
+    "• You may not roll for Advancement this term"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "Your team found a thread that lead to a whole web of underground, illegal and anti-Coalition activity, which moved the case forward substantially.",
+    "• You may roll for Advancement (Step 6)",
+    "• +1D10x100cr performance bonus",
+    "• Gain one Coalition Intelligence Contact"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "The intelligence provided by the source, whose access to the individual in question was established through an intermediary acquainted with a third party possessing connections to an official with familial or otherwise undocumented associations to the individuals affiliated with a known criminal organization, ultimately proved to be of considerable operational value - that is to say, it paid off big time.",
+    "Promoted 1 Rank",
+    "Gain one Sealed Commendation",
+    "+1D10x500cr performance bonus",
+    "Gain one Coalition Intelligence Ally",
+    "+1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "Your work changed history, and no one will ever know except you and your department.",
+    "Promoted 1 Rank",
+    "Gain one Sealed Commendation",
+    "Gain one Cover Identity (Reliable)",
+    "+1D10x1000cr performance bonus",
+    "-1D10 Fame. Your record was scrubbed; you were never there.",
+    "+1D10 Heat (someone on the other side is still looking)",
+    "-1D10 Stress",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "+10 to Credibility",
+   "title": "FIELD",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Asset",
+     "bonus": [
+      "500cr signing bonus; sidearm and cover-identity documentation issued at Reliable (Expeditionary) Quality instead of Standard."
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Officer",
+     "bonus": [
+      "+5 to one Assignment Primary Skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Junior Case Officer",
+     "bonus": [
+      "Authority to independently recruit and run up to 2 assets without Directorate pre-approval."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Case Officer",
+     "bonus": [
+      "+1D6 to Composure"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Senior Case Officer",
+     "bonus": [
+      "Authority to requisition one Rare-tier field or tactical item per session; standing access to a regional safehouse."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Deputy Chief",
+     "bonus": [
+      "+10 to Streetwise or Stealth",
+      "(selected at time of promotion; fixed thereafter)."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Chief",
+     "bonus": [
+      "Command of a 3-5 person field cell;",
+      "+10 Combat Leadership when directing subordinate field personnel."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Director",
+     "bonus": [
+      "Standing authority to call for emergency extraction from Coalition assets once per month."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Director of\nField Operations",
+     "bonus": [
+      "Standing authorization for lethal force and black-bag operations without case-by-case Directorate sign-off",
+      "+15 Credibility within field operations circles."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Director of Services",
+     "bonus": [
+      "System-wide operational authority; may unilaterally authorize Black Ops-tier actions once per month."
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "+10 to Credibility",
+   "title": "DIRECTORAL",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Trainee",
+     "bonus": [
+      "1000cr signing bonus.",
+      "Routine-tier access to Directorate open-file archives."
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Analyst",
+     "bonus": [
+      "+5 to one Assignment Primary Skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Analyst",
+     "bonus": [
+      "Difficult clearance waived for access to Coalition classified archives."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Lead Analyst",
+     "bonus": [
+      "+1D6 to General Education."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Section Chief",
+     "bonus": [
+      "Authority to requisition one Rare-tier analytical or technical item once per month. +1D10 to Resource."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Deputy Division Chief",
+     "bonus": [
+      "+10 to Bureaucracy. +1D10 to Resource."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Division Chief",
+     "bonus": [
+      "Command of a 3-5 person analytical team; +10 Organizational Leadership. +1D10 to Resource."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Deputy Chief Director",
+     "bonus": [
+      "+1D10 to Social Background. +1D10 to Fame. +1D10 to Resource."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Chief Director",
+     "bonus": [
+      "+1D10 to Credibility. +1D10 to Social Background.",
+      "+1D10 to Fame. +1D10 to Resource."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Director",
+     "bonus": [
+      "+1D10 to Credibility. +1D10 to Social Background.",
+      "+1D10 to Fame. +1D10 to Resource.",
+      "System-wide authority, subject only to the local Coalition aligned Colonial governments."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Universal Data Jack (Standard, Worn). Wiped.",
+   "cash": "1D10x10cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Physical Flash Drive / Local Encrypted Storage (Standard, Used). Blank.",
+   "cash": "1D10x20cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Ballistic Cloth Jacket (Standard, Used).",
+   "cash": "1D10x30cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Disguise Kit (Standard, Good).",
+   "cash": "1D10x50cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "Sora 8mm Semi-Auto Pistol (Standard, New).",
+   "cash": "1D6x100cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Secure Comms Handheld (Standard, Good), with the Coalition Intelligence encryption keys revoked.",
+   "cash": "1D10x100cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "A field kit; player's choice of Surveillance Kit or Counter Security Kit (Standard, New).",
+   "cash": "1D6x250cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "One Coalition Intelligence Contact: a former colleague who may be called on once per game month for information or a minor favor.",
+   "cash": "1D10x250cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "Cover Identity (Standard).",
+   "cash": "1D10x350cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "One Coalition Intelligence Ally of equal or greater rank, and one Sealed Commendation.",
+   "cash": "1D10x500cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Cover Identity (Reliable).",
+   "cash": "1D10x750cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Endowment: An T2 Executive Armored Suit (Elite, Mint)\nA Sora 9mm Pistol (Elite, Mint)\nA Service Annuity paying 1D10x100cr once per game year\n+1D10 Social Background.",
+   "cash": "2D10x1000cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "SEALED COMMENDATION",
+   "price": "",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "PRICE: N/A | MASS: 0 | SIZE: Registry entry | USES: Permanent | AVAIL: Issued only\nA classified citation entered in the holder's Coalition Intelligence service file. It does not appear on any public record and can not be displayed or cited openly.",
+   "mech": "+5 to Credibility with Coalition Intelligence personnel and cleared Coalition officials who are able to verify it. Cumulative to a maximum of +15. No effect on anyone without the clearance to check."
+  },
+  {
+   "name": "Cover Identity (Reliable)",
+   "price": "5,000cr",
+   "mass": "0.01kg",
+   "size": "Card",
+   "uses": "Permanent until flagged",
+   "avail": "Very Rare",
+   "desc": "A complete alternate identity: ID, credit history, and employment and residence records entered in colonial registries.",
+   "mech": "Passes routine inspection (port entry, purchases, traffic stops) without a roll. Closer scrutiny, such as a background investigation or biometric cross-check, requires a Disguise or Bureaucracy check at +10 (Standard) or +20 (Reliable). On a failed check the identity is flagged. A Reliable identity survives its first failed check. Using a flagged identity adds +1D10 Heat each time."
+  },
+  {
+   "name": "SERVICE ANNUITY",
+   "price": "",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "PRICE: N/A | MASS: 0 | SIZE: Registry entry | USES: Permanent | AVAIL: Issued only\nA discretionary payment drawn from an unlisted Coalition account and routed through a civilian pension fund.",
+   "mech": "Pays 1D10x100cr once per game year. Not transferable. Payment is suspended if the holder's Heat is 50 or higher."
+  },
+  {
+   "name": "SECURE COMMS HANDHELD",
+   "price": "",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "PRICE: Handheld price for its Quality +400cr | MASS: As Handheld | SIZE: As Handheld | USES: As Handheld | AVAIL: Issued only\nA Handheld of the stated Quality fitted with a Coalition Intelligence encryption module and key set.",
+   "mech": "Uses the Handheld stats for its Quality. Intercepting or decrypting its traffic requires an Impossible (-40) Comms or Computer Hacking check. When the keys are revoked it functions as an ordinary Handheld of the same Quality."
+  },
+  {
+   "name": "DEMOLITION KIT",
+   "price": "",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "PRICE: 1,200cr | MASS: 4kg | SIZE: M | USES: 6 | AVAIL: Rare\nShaped and block charges, detonators, a timer and remote trigger, and a wire and cap tool roll in a padded case.",
+   "mech": "+10 to Demolitions checks made to place, time or disarm a charge. Each Use is one charge, sufficient to breach a standard bulkhead door or destroy an object of Size M or smaller. Possession without a military, mining or Coalition license adds +1D10 Heat if discovered."
+  }
+ ]
+}

@@ -1,0 +1,881 @@
+{
+ "id": "entertainment",
+ "name": "Entertainment",
+ "source": "V4 draft",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Commentary, distraction, titillation, excitement, rage-baiting, and the Cult of Personality. Entertainment is made up of Social Media News, Vloggers, Influencers, Big Media personalities, and Entertainers working in a gig-based economy.",
+  "It is all image, and some content. It runs from corporate-backed investigative reporting to someone posting daily shorts of their life on a colony world. Success is based on popularity, and popularity is based on personality. Not everyone has the chops, and boring content becomes part of the noise, not the signal."
+ ],
+ "recruit": {
+  "text": [
+   "Select or roll 1D10 for your Platform (see 1d. Platform).",
+   "Roll [COMPOSURE], [EMPATHY] or [RISK PROFILE] with the Platform's DM to find an audience.",
+   "+5 if your Physical Looks is 70 or higher.",
+   "+5 if your Fame is 10 or higher.",
+   "+10 with a college education, when applying to a Colony Broadcaster or a Network.",
+   "Success = You have an audience. It follows the Attribute you choose for your Social Media skill, and expects content to match.",
+   "Failure = Noise. You may apply to another Platform with an easier Recruitment DM, or attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Risk Profile",
+     "Empathy",
+     "Composure"
+    ],
+    "dm": 0,
+    "label": "Roll [COMPOSURE], [EMPATHY] or [RISK PROFILE] with the Platform's DM to find an audience.",
+    "sub": true
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "subKind": "Platform",
+ "subs": [
+  {
+   "lo": 1,
+   "hi": 3,
+   "name": "Open Feeds",
+   "recruitment": "Easy (+10)",
+   "description": "Independent. You post to the public feeds and are paid in ad share, tips and subscriptions. Nobody stands behind you, and nobody tells you what to post.",
+   "issue": "Deployment Roll -10. Pay x½. You own everything you make: your Residuals can not be stopped by a Platform.",
+   "dm": 10,
+   "a": [],
+   "pay": 0.5,
+   "roll": -10
+  },
+  {
+   "lo": 4,
+   "hi": 5,
+   "name": "Feed Partner",
+   "recruitment": "Routine (0)",
+   "description": "Signed to one of the large feed platforms. A revenue share, a verified badge, promotion in the feed, and a content policy that changes without notice.",
+   "issue": "+1D10 Fame. Pay x1.",
+   "dm": 0,
+   "a": [],
+   "pay": 1,
+   "deploy": 0
+  },
+  {
+   "lo": 6,
+   "hi": 7,
+   "name": "Talent Agency",
+   "recruitment": "Difficult (-10)",
+   "description": "An agency books your gigs, negotiates your sponsors, and takes twenty percent of everything.",
+   "issue": "One Media Contact (your agent). Deployment Roll +5. Pay x1.",
+   "dm": -10,
+   "a": [],
+   "pay": 1,
+   "roll": 5
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Colony Broadcaster",
+   "recruitment": "Routine (0)",
+   "description": "The settlement's or station's own channel: news, weather, council sessions, the morning show and the local sports. A small audience, a steady paycheck, and everyone in town knows your face.",
+   "issue": "Press Credential. +10 to Local Expert (your colony). Deployment Roll +10. Pay x½.",
+   "dm": 0,
+   "a": [],
+   "pay": 0.5,
+   "roll": 10
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Network",
+   "recruitment": "Challenging (-20)",
+   "description": "A Big Media network on a Core or Hub World, owned by a megacorporation. A studio, a production staff, and a legal department that reads everything before it airs.",
+   "issue": "Press Credential, Corporate Business Attire. Deployment Roll +10. Pay x2. The network owns your work: Residuals from a Network stop if the network drops you.",
+   "dm": -20,
+   "a": [],
+   "pay": 2,
+   "roll": 10
+  }
+ ],
+ "stressMod": "All Entertainers are hardened against Attrition: Contempt. Comment sections, pile-ons and strangers who feel owed are an ordinary condition of the work.\nAll other Stressors remain in effect.",
+ "hardened": "Attrition: Contempt",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [],
+  "auto": [
+   "Social Media",
+   "Visual Media",
+   "Charm",
+   "Gear: All Assignments",
+   "Handheld",
+   "Creator Rig",
+   "1D10x50 in credits.",
+   "+1D10 Fame.",
+   "Outfit: There is no uniform. You wear what your audience expects to see."
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Vlogger",
+   "desc": "Records their own life, usually on a colony world or station, and posts it daily or close to it.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Visual Media",
+    "Social Media",
+    "Photo & Film",
+    "Charm",
+    "Local Expert",
+    "AVTech",
+    "Composition",
+    "Performer",
+    "Expert",
+    "Fast Talk"
+   ],
+   "gear": [
+    "Follow Drone"
+   ],
+   "adv": [
+    "Visual Media",
+    "Social Media",
+    "Photo & Film",
+    "Charm"
+   ]
+  },
+  {
+   "name": "Short-Form Commentator",
+   "desc": "Says something about the day's events in under a minute, several times a day. Most Social Media News is made here.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Social Media",
+    "Fast Talk",
+    "Visual Media",
+    "Oratory",
+    "Research",
+    "Performer",
+    "Persuasion",
+    "Composition",
+    "Expert",
+    "Credibility"
+   ],
+   "gear": [
+    "A second Handheld"
+   ],
+   "adv": [
+    "Social Media",
+    "Fast Talk",
+    "Visual Media",
+    "Oratory"
+   ]
+  },
+  {
+   "name": "Influencer (Lifestyle / Niche)",
+   "desc": "Sells a way of living, or one narrow interest, to an audience that wants to be told what to buy.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Social Media",
+    "Dress & Style",
+    "Charm",
+    "Trader",
+    "Personal Grooming",
+    "Photo & Film",
+    "Persuasion",
+    "Expert",
+    "Liaison",
+    "Visual Media"
+   ],
+   "gear": [
+    "Corporate Business Attire, or one outfit of the same price suited to your niche"
+   ],
+   "adv": [
+    "Social Media",
+    "Dress & Style",
+    "Charm",
+    "Trader"
+   ]
+  },
+  {
+   "name": "Live Streamer",
+   "desc": "Broadcasts in real time for hours at a stretch, with the audience talking back.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Performer",
+    "Social Media",
+    "Gaming",
+    "AVTech",
+    "Charm",
+    "Computers",
+    "Fast Talk",
+    "Visual Media",
+    "Carousing",
+    "Endurance Training"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Performer",
+    "Social Media",
+    "Gaming",
+    "AVTech"
+   ]
+  },
+  {
+   "name": "Reaction Creator",
+   "desc": "Watches other people's content on camera, and has opinions about it.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Social Media",
+    "Performer",
+    "Visual Media",
+    "Expert",
+    "Fast Talk",
+    "Impersonation",
+    "Research",
+    "AVTech",
+    "Body Language",
+    "Composition"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Social Media",
+    "Performer",
+    "Visual Media",
+    "Expert"
+   ]
+  },
+  {
+   "name": "Adult Content Creator",
+   "desc": "Makes sexual content for paying subscribers.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Seduction",
+    "Visual Media",
+    "Social Media",
+    "Personal Grooming",
+    "Dress & Style",
+    "Performer",
+    "Photo & Film",
+    "Dance",
+    "Charm",
+    "Body Language"
+   ],
+   "gear": [
+    "Disguise Kit",
+    "a screen name that is not your legal name"
+   ],
+   "adv": [
+    "Seduction",
+    "Visual Media",
+    "Social Media",
+    "Personal Grooming"
+   ]
+  },
+  {
+   "name": "Podcaster / Talk Host",
+   "desc": "Holds long conversations with guests, for an audience that listens while doing something else.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Interview",
+    "Oratory",
+    "Research",
+    "AVTech",
+    "Social Media",
+    "Persuasion",
+    "Credibility",
+    "Charm",
+    "Expert",
+    "Body Language"
+   ],
+   "gear": [
+    "A second Creator Rig, for a guest"
+   ],
+   "adv": [
+    "Interview",
+    "Oratory",
+    "Research",
+    "AVTech"
+   ]
+  },
+  {
+   "name": "Music Performer / DJ",
+   "desc": "Plays or mixes music, live in venues and recorded on the feeds.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Play Instrument",
+    "Performer",
+    "Sing",
+    "Composition",
+    "AVTech",
+    "Dance",
+    "Social Media",
+    "Carousing",
+    "Busking",
+    "Charm"
+   ],
+   "gear": [
+    "Musical Instrument of your choice"
+   ],
+   "adv": [
+    "Play Instrument",
+    "Performer",
+    "Sing",
+    "Composition"
+   ]
+  },
+  {
+   "name": "Actor / Performer",
+   "desc": "Plays someone else, on a stage, a set or a holo-stage, for whichever production is hiring.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Performer",
+    "Impersonation",
+    "Dance",
+    "Body Language",
+    "Oratory",
+    "Sing",
+    "Disguise",
+    "Acrobatics",
+    "Dress & Style",
+    "Language"
+   ],
+   "gear": [
+    "Disguise Kit"
+   ],
+   "adv": [
+    "Performer",
+    "Impersonation",
+    "Dance",
+    "Body Language"
+   ]
+  },
+  {
+   "name": "Media Personality",
+   "desc": "A face of Big Media: an anchor, a presenter, or a corporate-backed investigative reporter.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Credibility",
+    "Investigate",
+    "Interview",
+    "Visual Media",
+    "Oratory",
+    "Research",
+    "Social Media",
+    "Persuasion",
+    "Liaison",
+    "Legal"
+   ],
+   "gear": [
+    "Press Credential",
+    "Ballistic Mesh Shirt"
+   ],
+   "adv": [
+    "Credibility",
+    "Investigate",
+    "Interview",
+    "Visual Media"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Carousing",
+    "Gaming",
+    "Gambling"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle",
+    "Urban Survival",
+    "Local Expert",
+    "Language",
+    "First Aid",
+    "Repair",
+    "Body Language",
+    "Family / Tribe",
+    "Sewing",
+    "Culinary Arts"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Charm",
+    "Fast Talk",
+    "Seduction",
+    "Streetwise",
+    "Charismatic Leadership",
+    "Persuasion",
+    "Bribery",
+    "Paint & Draw",
+    "Holography",
+    "Graffiti & Tagging"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Composition",
+    "Psychology",
+    "Legal",
+    "Accounting",
+    "Organizational Leadership",
+    "Computers",
+    "Language",
+    "History",
+    "Anthropology",
+    "Trader"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Dead Air",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Dead Air"
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Controversy",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Controversy"
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Content Churn",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Content Churn"
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Sponsored Tour",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Sponsored Tour"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Season Deal",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Season Deal"
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "You screwed up so badly that you became the story, and not in a good way. Whatever you did, it went catastrophically wrong, hurt people, and your career. And it was all on video. Your sponsors, if you had any, bailed, and then your Platform closed your account.",
+    "Demoted 1 Rank (minimum Rank 1).",
+    "Lose all Sponsors.",
+    "Deplatformed.",
+    "Gain one Enemy: an obsessive follower, or a former sponsor.",
+    "+2D10 Stress (Helplessness: Isolation, from the pile-on).",
+    "+1D10 Heat.",
+    "-3D10 Fame.",
+    "+2 Demerits."
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "You tried something to get the numbers up, to regain the fading spotlight, but it just didn't work, and ended up costing you more than you gained.",
+    "You may not roll for Advancement this term.",
+    "Choose or Roll 1D10:",
+    "1-5: The Stunt:",
+    "Take a Blunt Injury.",
+    "+1D10 Stress (Violence: Bodily Trauma).",
+    "6-10: The Feud:",
+    "You picked a fight with a bigger name and lost.",
+    "Gain one Media Enemy.",
+    "+1D6 Stress (Helplessness: Overruled).",
+    "-1D10 Fame.",
+    "+1 Demerit.",
+    "Lose 1 Sponsor, starting with Major. If you have no Major Sponsors, you lose a Regular Sponsor. If you have no Regular Sponsors, you lose a minor Sponsor. If you have no Sponsors at all, skip the next Sponsor gain."
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "A sponsor, an agent, or a network asked you to say something you didn't vibe with. Something about a product, a person, or a company.",
+    "Choose or Roll 1D10:",
+    "1-5: You parrot their line:",
+    "+1D10x3000cr.",
+    "+1D10 Heat.",
+    "+1 Demerit.",
+    "+1 Minor Sponsor",
+    "6-10: You refuse:",
+    "The contract was ended, and the work dried up for a while.",
+    "-1D10 Fame.",
+    "+1D6 Stress (Attrition: Relentless Pressure to Perform).",
+    "Lose 1D10x3000cr from lost ad revenue.",
+    "Lose 1 Sponsor, starting with Major. If you have no Major Sponsors, you lose a Regular Sponsor. If you have no Regular Sponsors, you lose a minor Sponsor. If you have no Sponsors at all, skip the next Sponsor gain."
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "You posted on schedule, and played the dates. Your fans held, more or less, and you made your rent most of the time.",
+    "You may not roll for Advancement this term, unless your Fame is 50 or higher.",
+    "+1D10 x 100cr.",
+    "+1D6 Stress (Attrition: Relentless Pressure to Perform)."
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "You landed better work than what you normally get. A run of pieces built an audience that stayed and a sponsor renewed with a better contract, or the gig turned into steady bookings.",
+    "You may roll for Advancement (Step 6).",
+    "+1D10 x 300cr.",
+    "+1D10 Fame.",
+    "Gain one Media Contact.",
+    "Gain 1 Minor Sponsor."
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "Your content broke out of your usual audience and kept going. For a month, people who never heard of you knew your name, and some of them stayed.",
+    "Promoted 1 Rank.",
+    "Gain 1 Regular Sponsor.",
+    "Gain one Breakout.",
+    "+1D10 x 500cr.",
+    "+1D10 Fame.",
+    "Gain one Media Enemy, who did not like sharing the feed.",
+    "-1D6 Stress.",
+    "+1 Merit."
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "Your content was viewed everywhere in the system, and many places outside of it, and for the right reasons this time. Sponsors called you, other creators copied you, and a network made an offer.",
+    "Promoted 2 Ranks.",
+    "Gain 1 Major Sponsor.",
+    "Gain two Breakouts.",
+    "+1D10 x 1,000cr.",
+    "Gain one Corporate Ally.",
+    "+2D10 Fame.",
+    "+1D10 Heat.",
+    "-1D10 Stress.",
+    "+2 Merits.",
+    "If you continue, you may move to a Network for your next term without a Recruitment roll."
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Noise",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Regular",
+     "bonus": [
+      "+5 to any one Skill on your Assignment Skill Table."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Name",
+     "bonus": [
+      "+1D10 Fame.",
+      "Gain one Media Contact."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Draw",
+     "bonus": [
+      "+5 Credibility.",
+      "Follow Drone (Standard, New)."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Feature",
+     "bonus": [
+      "+10 to your Assignment's Primary Skill.",
+      "Sponsor (Minor)."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Headliner",
+     "bonus": [
+      "+1D10 Fame.",
+      "+1D6 Social Background.",
+      "Gain one Corporate Contact."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Celebrity",
+     "bonus": [
+      "+10 Credibility.",
+      "+1D10 Fame."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Star",
+     "bonus": [
+      "+2D10 Fame.",
+      "Sponsor (Regular), in place of Sponsor (Minor).",
+      "Diplomatic Vest T1 (Standard, New)."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Icon",
+     "bonus": [
+      "+1D10 Social Background.",
+      "+2D10 Fame.",
+      "Residuals (Standard)."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Institution",
+     "bonus": [
+      "+10 Credibility.",
+      "+1D10 Social Background.",
+      "+2D10 Fame.",
+      "Studio.",
+      "Gain one Corporate Ally."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "CANCELLED",
+   "lines": [
+    "Your audience turned on you on the way out, and the feeds made a show of it. Old clips were dug up, a former friend posted their side of it, and your sponsors released statements.",
+    "Gain one Media Enemy of higher Rank, -20 Fame, and +10 Heat.",
+    "You are Deplatformed."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "FADED",
+   "lines": [
+    "The audience moved on before you did. Nobody is against you, and nobody is asking after you either. -10 Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "SIGNED OFF",
+   "lines": [
+    "You posted a goodbye, read the comments, and stopped. A few people asked where you went. The feed filled the space within the week."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Your farewell was watched more than most of your work. People in the business speak well of you, and you are welcome back on any show you appeared on.",
+    "Gain one Media Ally of equal or lesser Rank, and +1D10 Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "You left while the audience still wanted more. Your old work is still being watched, other creators still cite you, and offers still arrive.",
+    "Gain two Media Allies of equal or greater Rank, and +2D10 Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Your archive, and a box of unsold merchandise with your face on it.",
+   "cash": "1D10x10cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Handheld (Standard, Good).",
+   "cash": "1D10x25cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Creator Rig (Standard, Good).",
+   "cash": "1D10x50cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Follow Drone (Standard, Good).",
+   "cash": "1D10x100cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "One Media Contact.",
+   "cash": "1D10x150cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "+1D10 Fame.",
+   "cash": "1D10x250cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Press Credential.",
+   "cash": "1D10x400cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Residuals (Minor).",
+   "cash": "1D10x600cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "One Breakout, and one Media Contact.",
+   "cash": "1D10x800cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Studio.",
+   "cash": "1D10x1000cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Residuals (Standard), and one Media Ally of equal or greater Rank.",
+   "cash": "1D10x2000cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Syndication: Residuals (Standard), a Studio, two Breakouts, and +2D10 Fame.",
+   "cash": "2D10x5000cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "PRESS CREDENTIAL",
+   "price": "",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued",
+   "desc": "A registry entry on the holder's Handheld naming them as working press for a network, a colony broadcaster, or a registered outlet.",
+   "mech": "+10 to Interview, Credibility and Liaison rolls made to get access to a public official, a press area, or an incident scene.\nIt gives no right of entry to private or corporate property.\nIt is revoked if the issuing outlet drops the holder, or if the holder is Deplatformed."
+  },
+  {
+   "name": "BREAKOUT",
+   "price": "",
+   "mass": "0",
+   "size": "Digital",
+   "uses": "Permanent",
+   "avail": "Earned",
+   "desc": "One piece of content that left its usual audience, and was seen by people who had never heard of its maker. It is still on the feeds, with the holder's name on it.",
+   "mech": "Each Breakout gives +5 to Credibility with sponsors, Platforms and media employers (maximum +15).\nA Breakout may be licensed once, for 1D10x500cr. A licensed Breakout no longer gives its bonus."
+  },
+  {
+   "name": "RESIDUALS",
+   "price": "",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Earned",
+   "desc": "Payments for old work that is still being watched.",
+   "mech": "Pays once per game year: Minor 1D10x100cr, Standard 1D10x400cr.\nOn a roll of 1, it pays nothing that year.\nResiduals stop while the holder is Deplatformed by the Platform that carries the work. Residuals earned on Open Feeds are never stopped."
+  },
+  {
+   "name": "SPONSOR",
+   "price": "",
+   "mass": "N/A",
+   "size": "N/A",
+   "uses": "Until Canceled",
+   "avail": "UnCommon",
+   "desc": "A sponsor is an advertiser who supports your work financially in exchange for your endorsements on your channel, and are a valuable source of ongoing income.\nMinor: 1D10x100 per Game Month.\nRegular: 1D10x1000 per Game Month\nMajor: 1D10x10,000 per Game Month.",
+   "mech": "Sponsorships work similar to Perks, in that if you join another Career, the sponsorship is cancelled and you lose the benefits.\nKeep track of your Sponsors, and their type (Minor, Regular, Major).\nEach Game Month roll to determine how much you made in advertising their products and services, and multiply that against the number of sponsors you have. Specific Sponsors may be defined by the GM.\nIf your Heat goes above 50, or you lose 10 or more Fame in one Game Month, lose 1 Sponsor, starting with Major."
+  }
+ ]
+}

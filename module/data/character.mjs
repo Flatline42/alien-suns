@@ -1,4 +1,4 @@
-import {ATTRIBUTES, STORED_ATTRIBUTES} from "../config/rules.mjs";
+import {ATTRIBUTES, STORED_ATTRIBUTES, STRESS_MAX} from "../config/rules.mjs";
 import {attributeDM, stressTier} from "../rolls/engine.mjs";
 
 const {SchemaField, NumberField, StringField, HTMLField} = foundry.data.fields;
@@ -20,12 +20,14 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
         value: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 50}),
         mod: new NumberField({required: true, nullable: false, integer: true, initial: 0}),
         // Points spent as a "Hail Mary" DM. Depleted until recovered. Any attribute can be spent.
-        spent: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
+        spent: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0}),
+        // The running sum of recovery rolls toward the spent points. Once it passes them the attribute is restored.
+        regained: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
       });
     }
     return {
       attributes: new SchemaField(attributes),
-      stress: new SchemaField({value: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})}),
+      stress: new SchemaField({value: new NumberField({required: true, nullable: false, integer: true, min: 0, max: STRESS_MAX, initial: 0})}),
       heat: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0}),
       fame: new NumberField({required: true, nullable: false, integer: true, initial: 0}),
       bio: new SchemaField({

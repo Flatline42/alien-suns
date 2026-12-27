@@ -1,0 +1,943 @@
+{
+ "id": "marines",
+ "name": "Coalition Marines",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [
+  "the Cash column of the Mustering Out table is empty"
+ ],
+ "intro": [
+  "The Coalition Marines are the colonial marines of the Coalition, who perform missions throughout Coalition space from the Core Worlds to the Outer Rim. They use state of the art weaponry and gear, and deal with everything from colonial uprisings to alien incursions. There's not much they can't handle."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [STAMINA] with a [Challenging -20] DM to enlist.",
+   "Success = Enlisted.",
+   "Use the Enlisted Rank Table.",
+   "If your character has a college education, you are commissioned instead. Use the Officer Rank Table.",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Stamina"
+    ],
+    "dm": -20,
+    "label": "Roll [STAMINA] with a [Challenging -20] DM to enlist.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Coalition Marines are hardened against Violence: Combat. Being shot at, taking cover and returning fire is what they are drilled for.\nThey remain fully susceptible to every other Violence stressor (Witnessing Death, Inflicting Harm, Bodily Trauma, Close Call, Mass Death), and to Helplessness, Isolation, Attrition and Alien Stress.",
+ "hardened": "Violence: Combat",
+ "gear": {
+  "quality": "Reliable (Military) Quality, New Condition",
+  "items": [
+   "Marine Combat Environment Suit (MCES).",
+   "Assault Infantry are issued Advanced Combat Armor in its place.",
+   "MPAD 11mm Service Rifle",
+   "MPAD 9mm V. Hvy Service Pistol",
+   "Combat Knife",
+   "Handheld",
+   "First Aid Kit"
+  ],
+  "auto": [
+   "PMFT (Paramilitary Firearms Training)",
+   "Combat Armor (Class IV-V)",
+   "Hand to Hand"
+  ],
+  "outfits": [
+   {
+    "name": "Coalition Marine Utility Uniform (CMUU) [Military",
+    "quality": "New]",
+    "stat": {
+     "class": "2",
+     "hd": "0",
+     "ch": "3",
+     "ab": "3",
+     "arms": "3",
+     "legs": "3",
+     "thrm": "5",
+     "corr": "5",
+     "rads": "3",
+     "wt": "1",
+     "blk": "2",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Coalition Marine Dress Uniform (CMDU) [Military",
+    "quality": "New]",
+    "stat": {
+     "class": "1",
+     "hd": "0",
+     "ch": "2",
+     "ab": "2",
+     "arms": "2",
+     "legs": "2",
+     "thrm": "3",
+     "corr": "3",
+     "rads": "3",
+     "wt": ".5",
+     "blk": "2",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Marine Combat Environment Suit (MCES) [Military",
+    "quality": "New]",
+    "stat": {
+     "class": "5",
+     "hd": "20",
+     "ch": "24",
+     "ab": "22",
+     "arms": "20",
+     "legs": "20",
+     "thrm": "45",
+     "corr": "25",
+     "rads": "35",
+     "wt": "10",
+     "blk": "6",
+     "pwr": "16",
+     "air": "8"
+    }
+   },
+   {
+    "name": "Advanced Combat Armor (ACA) [Military",
+    "quality": "New] (Assault Infantry only)",
+    "stat": {
+     "class": "6",
+     "hd": "40",
+     "ch": "45",
+     "ab": "45",
+     "arms": "40",
+     "legs": "40",
+     "thrm": "55",
+     "corr": "35",
+     "rads": "45",
+     "wt": "160",
+     "blk": "14",
+     "pwr": "48",
+     "air": "18"
+    }
+   }
+  ]
+ },
+ "assign": [
+  {
+   "name": "Assault Infantry",
+   "desc": "Leads boarding actions, landings and assaults on defended positions in Advanced Combat Armor.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "PMFT",
+    "Battle Dress",
+    "Combat Tactics",
+    "Combat Awareness",
+    "Zero G Combat",
+    "HWFT",
+    "Breaching Ops",
+    "Mech Suit",
+    "Detect Ambush",
+    "Combat Armor"
+   ],
+   "gear": [
+    "Advanced Combat Armor",
+    "MPAD 14mm ACR in place of the Service Rifle"
+   ],
+   "adv": [
+    "PMFT",
+    "Battle Dress",
+    "Combat Tactics",
+    "Combat Awareness"
+   ]
+  },
+  {
+   "name": "Corpsman",
+   "desc": "A Navy corpsman on detached duty, trained alongside the Marines they serve with. Treats casualties where they fall and keeps them alive until evacuation..",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "Pharma.",
+    "PMFT",
+    "MedTech",
+    "Surgery",
+    "Combat Awareness",
+    "Trauma Tech",
+    "Counseling"
+   ],
+   "adv": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "Pharmaceuticals"
+   ]
+  },
+  {
+   "name": "Small Craft Pilot",
+   "desc": "Flies the dropships, landers and gunboats that put Marines on the ground and take them off again.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Small Craft Pilot",
+    "Navigation",
+    "Sensors",
+    "VTOL",
+    "Comms",
+    "Gunnery",
+    "Zero G Adaptation",
+    "Aircraft (Cascade)",
+    "Mechanical",
+    "Combat Awareness"
+   ],
+   "gear": [
+    "Pressurized Flight Suit"
+   ],
+   "adv": [
+    "Small Craft Pilot",
+    "Navigation",
+    "Sensors",
+    "VTOL"
+   ]
+  },
+  {
+   "name": "Combat Engineer",
+   "desc": "Clears obstacles, breaches hatches and walls, lays and removes explosives, and builds field defenses.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Demolitions",
+    "Breaching Ops",
+    "Construction & Carpentry",
+    "Detect Traps",
+    "Mechanical",
+    "Electronics",
+    "Loader",
+    "Exo-Suit",
+    "Basic Repair",
+    "PMFT"
+   ],
+   "gear": [
+    "Breaching Kit",
+    "Demolition Kit"
+   ],
+   "adv": [
+    "Demolitions",
+    "Breaching Ops",
+    "Construction & Carpentry",
+    "Detect Traps"
+   ]
+  },
+  {
+   "name": "Comms Specialist",
+   "desc": "Keeps a unit in contact with its ship and with itself, and listens to whoever is on the other side.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Comms",
+    "Electronic Security",
+    "Sensors",
+    "Computers",
+    "Electronics",
+    "AVTEch",
+    "Language (Select)",
+    "Computer Hacking",
+    "interface",
+    "PMFT"
+   ],
+   "gear": [
+    "Tactical Comms Kit"
+   ],
+   "adv": [
+    "Comms",
+    "Electronic Security",
+    "Sensors",
+    "Computers"
+   ]
+  },
+  {
+   "name": "Scout",
+   "desc": "Goes ahead of the unit to find the route, the terrain and the opposition, and reports back without being seen.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Recon",
+    "Stealth",
+    "Land Navigation",
+    "MFT",
+    "Detect Ambush",
+    "Tracking",
+    "Hide & Evade",
+    "[Survival]",
+    "Sensors",
+    "Cartography"
+   ],
+   "gear": [
+    "Motion Tracker",
+    "Dhaval Tech 15mm Marksman Rifle in place of the Service Rifle"
+   ],
+   "adv": [
+    "Recon",
+    "Stealth",
+    "Land Navigation",
+    "MFT"
+   ]
+  },
+  {
+   "name": "Heavy Ordinance Specialist",
+   "desc": "Carries and operates the squad's support weapons: automatic weapons, launchers and anti-armor rifles.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "HWFT",
+    "Demolitions",
+    "Combat Awareness",
+    "Weaponsmith",
+    "Sensors",
+    "Combat Tactics",
+    "Battle Dress",
+    "Mechanical",
+    "Detect Ambush",
+    "PMFT"
+   ],
+   "gear": [
+    "MPAD 13mm Squad Automatic Weapon in place of the Service Rifle"
+   ],
+   "adv": [
+    "HWFT",
+    "Demolitions",
+    "Combat Awareness",
+    "Weaponsmith"
+   ]
+  },
+  {
+   "name": "Military Police",
+   "desc": "Enforces military law, guards prisoners and installations, and controls crowds and checkpoints.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Authority",
+    "Investigate",
+    "PMFT",
+    "Hand to Hand",
+    "Interrogation",
+    "Legal",
+    "Detect Concealment",
+    "Intimidation",
+    "Body Language",
+    "Vehicle (Ground)"
+   ],
+   "gear": [
+    "Riot Control Gear",
+    "Security Kit"
+   ],
+   "adv": [
+    "Authority",
+    "Investigate",
+    "PMFT",
+    "Hand to Hand"
+   ]
+  },
+  {
+   "name": "HALOB",
+   "desc": "High Altitude / Low Orbit & Breaching. Enters from orbit or across open vacuum and forces entry to ships and stations.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Parachuting",
+    "Zero G Combat",
+    "Breaching Ops",
+    "CQFT",
+    "Vacc Suit",
+    "Infiltration",
+    "Zero G Adaptation",
+    "Combat Awareness",
+    "Hand to Hand",
+    "Demolitions"
+   ],
+   "gear": [
+    "Light Boarding Carapace in place of the MCES",
+    "Breaching Torch"
+   ],
+   "adv": [
+    "Parachuting",
+    "Zero G Combat",
+    "Breaching Ops",
+    "CQFT"
+   ]
+  },
+  {
+   "name": "Logistics",
+   "desc": "Moves ammunition, rations, air, water and spare parts to where the unit is, and accounts for all of it.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Logistics",
+    "Administration",
+    "Dock Worker",
+    "Loader",
+    "Accounting",
+    "Vehicle (Ground)",
+    "Broker",
+    "Computers",
+    "Bureaucracy",
+    "Resource"
+   ],
+   "gear": [
+    "MPAD Diagnostic Rig"
+   ],
+   "adv": [
+    "Logistics",
+    "Administration",
+    "Dock Worker",
+    "Loader"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Endurance Training",
+    "Strength Training",
+    "Gaming"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Basic Repair",
+    "First Aid",
+    "Vacc Suit",
+    "Zero G Adaptation",
+    "Swimming",
+    "Climbing",
+    "Land Navigation",
+    "Vehicle (Ground)",
+    "[Survival]",
+    "Hand to Hand"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Gambling",
+    "Carousing",
+    "Streetwise",
+    "Card Shark",
+    "Intimidation",
+    "Fast Talk",
+    "Body Language",
+    "Knife Fighting",
+    "Charismatic Leadership",
+    "Local Expert"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Combat Leadership",
+    "Combat Tactics",
+    "Administration",
+    "Authority",
+    "Bureaucracy",
+    "Logistics",
+    "Legal",
+    "Liaison",
+    "Interrogation",
+    "Recon"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  10,
+  10,
+  10,
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -30,
+  -30
+ ],
+ "issued": true,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Xenological Incursion",
+   "dm": -40,
+   "diff": "Impossible (-40)",
+   "desc": "You were deployed to investigate the sudden loss of communication with the colony"
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Colonial Uprising",
+   "dm": -30,
+   "diff": "Hard (-30)",
+   "desc": "Restoring order on a colonial world where Coalition citizens have taken up arms."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Boarding & Interdiction",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "Embarked on a Navy vessel, boarding ships and taking names along the trade lanes."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Garrison Duty",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "Guard, patrol and drill at a garrison on a Rim colony."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Core World Security Detail",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Embassy, headquarters and ceremonial duty in the Core Worlds."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "The screams still haunt you.",
+    "Demoted 1 Rank (minimum Rank 1)",
+    "Roll once on the Injuries Table (+2 on the Severity roll). Purple Heart.",
+    "+4D10 Stress (Violence: Mass Death)",
+    "+3D10 Stress (Helplessness: Failure to Save)",
+    "+1D10 Heat",
+    "Gain one Marine Enemy, a survivor who blames you",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "The whole thing went sideways faster than anyone expected or could predict. Several Marines, including you, were hurt, gear was lost, and the AAR was a mess of conflicting details.",
+    "You may not roll for Advancement this term",
+    "Roll once on the Injuries Table (-2 on the Severity roll). Purple Heart.",
+    "+3D10 Stress (Violence: Close Call)",
+    "You were formally reprimanded",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "Bad intel led to bad outcomes. Your unit did the best with what they had. Admittedly could have been better, but.",
+    "You may not roll for Advancement this term",
+    "+2D10 Stress (Attrition: Relentless Pressure to Perform)"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "Things went about as well as could be expected with what you had to work with. Could have been a lot better.",
+    "Could have been a lot worse.",
+    "• You may not roll for Advancement this term",
+    "• +1D10 to Gambling",
+    "• +1D10x50cr in saved pay"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "You went. You saw. You kicked ass. Oorah.",
+    "• You may roll for Advancement (Step 6)",
+    "• +1D10x200cr hazard pay",
+    "• Gain one Military Contact"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "It could have gone bad. It really could have gone very, very bad.",
+    "But it didn't. Have a crayon.",
+    "• Promoted 1 Rank",
+    "• Gain one Combat Action Citation",
+    "• +1D10x500cr hazard pay",
+    "• Gain one Marine Ally",
+    "• +1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "This was legendary. Hell, you were legendary. The AAR reads like the script for an action movie, and your unit was in the middle of it.",
+    "• Promoted 1 Rank",
+    "• Gain one Combat Action Citation",
+    "• +2D10 Fame",
+    "• +1D10 Heat (someone on the other side put a price on you)",
+    "• Gain one RECON Contact",
+    "• -1D10 Stress",
+    "• +2 Merits"
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "+10 to Credibility",
+   "title": "ENLISTED",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Private",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Private First Class",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Lance Corporal",
+     "bonus": [
+      "+5 to PMFT or Hand to Hand."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Corporal",
+     "bonus": [
+      "+10 Credibility among enlisted Marines.",
+      "Leads a fire team of 4.",
+      "Eligible to apply for Officer Candidate School"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Sergeant",
+     "bonus": [
+      "+10 to your Assignment's Primary skill.",
+      "Leads a squad of 8-12."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Staff Sergeant",
+     "bonus": [
+      "+15 Credibility"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Gunner Sergeant",
+     "bonus": [
+      "+15 Resource",
+      "+10 Combat Leadership when directing enlisted Marines."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Master Sergeant",
+     "bonus": [
+      "+20 Credibility"
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Master Gunnery Sergeant",
+     "bonus": [
+      "+20 Resource"
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Sergeant Major",
+     "bonus": [
+      "+25 Credibility and Resource"
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "+10 to Credibility",
+   "title": "OFFICER",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Second Lieutenant",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "First Lieutenant",
+     "bonus": [
+      "+5 to Combat Leadership or Combat Tactics"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Captain",
+     "bonus": [
+      "+5 Credibility",
+      "+5 Resource",
+      "Command of a company."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Major",
+     "bonus": [
+      "+10 Credibility"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Lieutenant Colonel",
+     "bonus": [
+      "+10 Resource",
+      "Command of a battalion or a ship's Marine detachment."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Colonel",
+     "bonus": [
+      "+15 Credibility",
+      "Command of a regiment."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Brigadier General",
+     "bonus": [
+      "+15 Resource"
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Major General",
+     "bonus": [
+      "+20 Credibility",
+      "Access to Classified Fleet Operations at GM's Discretion."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Lieutenant General",
+     "bonus": [
+      "+20 Credibility",
+      "Command of all Marine forces in a sector."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "General",
+     "bonus": [
+      "+25 Credibility & Resource",
+      "Sits among the Coalition's highest military command."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Combat Knife (Reliable (Military), Used).",
+   "cash": ""
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Trauma Kit (Reliable (Military), Used). 1D6 uses remaining.",
+   "cash": ""
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Handheld (Reliable (Military), New).",
+   "cash": ""
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Flak Jacket (Reliable (Military), New).",
+   "cash": ""
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "MPAD 9mm V. Hvy Service Pistol (Reliable (Military), Good).",
+   "cash": ""
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Motion Tracker (Reliable (Military), Good).",
+   "cash": ""
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Marine Veterans' Association (Member).",
+   "cash": ""
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "MPAD 11mm Service Rifle (Reliable (Military), Good)",
+   "cash": ""
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "+1D10 Strength or +1D10 Stamina (player's choice).",
+   "cash": ""
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Marine Combat Environment Suit (Reliable (Military), Good).",
+   "cash": ""
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Presentation Sidearm: MPAD 9mm V. Hvy Service Pistol (Elite, Mint); engraved with your unit and chipped to your biosignature.",
+   "cash": ""
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Veteran's Endowment:\nMarine Combat Environment Suit (Elite, Mint)\nMPAD 14mm ACR (Elite, Mint)\nMarine Veterans' Association (Life Member),\nan honorable discharge commendation (+1D10 Fame and Authorit).",
+   "cash": ""
+  }
+ ],
+ "cards": [
+  {
+   "name": "MARINE COMBAT ENVIRONMENT SUIT (MCES)",
+   "price": "6,500cr",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "Very Rare",
+   "desc": "The standard Marine field armor: rigid plate over a sealed pressure suit, with a load-bearing frame at the hips and legs. Stats and features are listed under Starting Gear (1c). A suit kept after Mustering Out has its Marine encryption keys revoked.",
+   "mech": ""
+  },
+  {
+   "name": "ADVANCED COMBAT ARMOR (ACA)",
+   "price": "48,000cr",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "Very Rare",
+   "desc": "Powered armor issued to Assault Infantry. Lighter and faster than the Marine Assault Frame in the catalogue, with one fewer heavy weapon mount. Stats and features are listed under Starting Gear (1c). Manufacturer: Vickers-Armstrong Transstellar. Dimensions: 2.1m (H) x 1.2m (W). Power Supply: High-Output Fusion Micro-Core.",
+   "mech": ""
+  },
+  {
+   "name": "COMBAT ACTION CITATION",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A unit or individual citation for conduct under fire, entered in the holder's service record and worn as a ribbon on the Dress Uniform.",
+   "mech": "+5 to Credibility with military, paramilitary and security personnel. Cumulative to a maximum of +15."
+  },
+  {
+   "name": "Life Member",
+   "price": "Dues waived",
+   "mass": "N/A",
+   "size": "N/A",
+   "uses": "Ongoing",
+   "avail": "Former Marines",
+   "desc": "An association of former Marines with halls on most Core and Hub Worlds and a few Rim colonies. Membership from Mustering Out has dues paid for ten years.\nMember: A berth at any Association hall for up to 14 days per year. Pays 25% of treatment costs at military clinics. Once per game month, a member at a hall will provide information or a minor favor, as a Contact.\nLife Member: A berth at any Association hall for up to 30 days per year. Pays 50% of treatment costs at military clinics. Once per game year, one space-available passage on a Coalition military transport between any two ports it serves. Favors as for a Member.\nA second Member result becomes Life Member.",
+   "mech": ""
+  }
+ ]
+}

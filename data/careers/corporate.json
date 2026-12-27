@@ -1,0 +1,877 @@
+{
+ "id": "corporate",
+ "name": "Corporate",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [
+  "skill column \"MAPS\" read as MPAD",
+  "skill column \"TUẤN\" read as TUẤN",
+  "the Cash column of the Mustering Out table is empty"
+ ],
+ "intro": [
+  "The Mega-Corporations are the beating heart of the Coalition and the Terran Environs, providing an economic lifeblood to the worlds under the Coalition Umbrella, and a lifeline to those outside. No colony exists without the continued funding or backing from at least one Terran Mega-Corp.",
+  "This message is brought to you by MPAD - \"Building a better tomorrow today, one colony at a time.\"",
+  "This career is management. You direct the people who do the work, and answer for the results to the people above you."
+ ],
+ "recruit": {
+  "text": [
+   "Requirements: Corporations hire managers, not staff. To apply, you will need at least one of the following:",
+   "At least a Bachelor's Degree or higher from University.",
+   "Or a Social Background of 75 or higher. Your family's connections open the door.",
+   "Select which level of corporation you wish to work for. If you have a successful interview, this becomes your Assignment.",
+   "Success = Hired.",
+   "Failure = You may apply to another company with an easier Recruitment Difficulty, and roll again. You may attempt different levels as many times as you wish, but only once per level. If you fail all attempts, select a different Career path.",
+   "Corporate Sponsorship: If your University Funding as a Corporate Sponsorship, you are hired by your sponsor with no Recruitment roll"
+  ],
+  "options": [],
+  "none": true
+ },
+ "termYears": 5,
+ "stressMod": "Corporates are hardened against either (choose one):\nRelentless Pressure to Perform: High intensity deadlines, extreme expectations from superiors.\nContempt: Sustained verbal abuse, humiliation, emotional degradation, and being treated as less than a person by those you are required to work with or obey.\nIn both instances, the Stress Modifier only applies to office, corporate or performance review type situations. Corporates are still fully susceptible to Relentless Pressure to Perform in Combat Operations, and all other Stressors.",
+ "hardened": "",
+ "gear": {
+  "quality": "Standard, Used",
+  "items": [],
+  "auto": [
+   "Empathy: -2D10",
+   "Bureaucracy",
+   "Credibility",
+   "Dress & Style"
+  ],
+  "outfits": [
+   {
+    "name": "Corporate Business Attire [Standard",
+    "quality": "New]",
+    "stat": {
+     "class": "1",
+     "hd": "0",
+     "ch": "1",
+     "ab": "1",
+     "arms": "1",
+     "legs": "1",
+     "thrm": "2",
+     "corr": "1",
+     "rads": "0",
+     "wt": "0.5",
+     "blk": "1",
+     "pwr": "0",
+     "air": "0"
+    }
+   }
+  ]
+ },
+ "assign": [
+  {
+   "name": "Private",
+   "desc": "A small sized firm of fewer than 100 people. Often family owned, dealers, scrappers, repair shops, clinics or bodegas. One district or small colony.",
+   "lo": 1,
+   "hi": 1,
+   "dm": 10,
+   "a": [
+    "Social Background",
+    "Empathy"
+   ],
+   "pay": 0.5,
+   "skills": [
+    "Organizational Leadership",
+    "Accounting",
+    "Merchant",
+    "Local Expert",
+    "Administration",
+    "Persuasion",
+    "Trader",
+    "Bribery",
+    "Interview",
+    "Charismatic Leadership"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Accounting",
+    "Merchant",
+    "Local Expert"
+   ]
+  },
+  {
+   "name": "Small",
+   "desc": "100 to 5000 people. Local to one settlement and its region. Not yet off planet.",
+   "lo": 2,
+   "hi": 2,
+   "dm": 0,
+   "a": [
+    "General Education",
+    "Social Background"
+   ],
+   "pay": 1,
+   "skills": [
+    "Organizational Leadership",
+    "Administration",
+    "Accounting",
+    "Persuasion",
+    "Legal (Corporate)",
+    "Liaison",
+    "Interview",
+    "Broker",
+    "Bureaucracy",
+    "Local Expert"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Administration",
+    "Accounting",
+    "Persuasion"
+   ]
+  },
+  {
+   "name": "Mid-sized",
+   "desc": "5000 to 10000 people. Localized to one world. Has off world contacts, but no franchises or offices yet.",
+   "lo": 3,
+   "hi": 3,
+   "dm": -10,
+   "a": [
+    "General Education",
+    "Social Background"
+   ],
+   "pay": 2,
+   "skills": [
+    "Organizational Leadership",
+    "Administration",
+    "Bureaucracy",
+    "Legal (Corporate)",
+    "Stock Market",
+    "Liaison",
+    "Resource",
+    "Body Language",
+    "Oratory",
+    "Accounting"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Administration",
+    "Bureaucracy",
+    "Legal (Corporate)"
+   ]
+  },
+  {
+   "name": "Large",
+   "desc": "10000 to 10,0000+ people. Large Corporations operate on several worlds and stations in a single star system.",
+   "lo": 4,
+   "hi": 4,
+   "dm": -10,
+   "a": [
+    "General Education",
+    "Composure"
+   ],
+   "pay": 3,
+   "skills": [
+    "Organizational Leadership",
+    "Diplomat",
+    "Stock Market",
+    "Administration",
+    "Legal (Corporate)",
+    "Resource",
+    "Liaison",
+    "Oratory",
+    "Bribery",
+    "Credibility"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Diplomat",
+    "Stock Market",
+    "Administration"
+   ]
+  },
+  {
+   "name": "Small Mega-Corp",
+   "desc": "Small mega-Corporations operate in a handful of local star systems. Compared to large corporations, a small mega-corporation is massive, but nowhere near as large as one of the Big Five. Roll on the Small Mega-Corporation Table to determine which Corporation you have hired on with.",
+   "lo": 5,
+   "hi": 5,
+   "dm": -20,
+   "a": [
+    "General Education",
+    "Social Background"
+   ],
+   "pay": 4,
+   "skills": [
+    "Organizational Leadership",
+    "Stock Market",
+    "Broker",
+    "Legal (Corporate)",
+    "Diplomat",
+    "Research",
+    "Resource",
+    "Administration",
+    "Persuasion",
+    "Language (select)"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Stock Market",
+    "Broker",
+    "Legal (Corporate)"
+   ]
+  },
+  {
+   "name": "MPAD",
+   "desc": "McNally Planetary Agriculture & Development. MPAD is the Terran Environ's largest employer, with over a billion employees Coalition wide.",
+   "lo": 1,
+   "hi": 1,
+   "dm": -10,
+   "a": [
+    "General Education",
+    "Conviction"
+   ],
+   "pay": 6,
+   "skills": [
+    "Administration",
+    "Organizational Leadership",
+    "Bureaucracy",
+    "Legal (Colonial)",
+    "Liaison",
+    "Resource",
+    "Diplomat",
+    "Prospecting",
+    "Oratory",
+    "Accounting"
+   ],
+   "gear": [
+    "MPAD Issue Personal Tablet"
+   ],
+   "adv": [
+    "Administration",
+    "Organizational Leadership",
+    "Bureaucracy",
+    "Legal (Colonial)"
+   ]
+  },
+  {
+   "name": "NOVA",
+   "desc": "NOVA Industries. Weapons, battle armors, ship ordinances, and general weapons research and development. Paramilitary in nature, and closely tied to RECON. RECON fields NOVA tech, and NOVA hires RECON's veterans.",
+   "lo": 2,
+   "hi": 2,
+   "dm": -50,
+   "a": [
+    "Conviction",
+    "Composure"
+   ],
+   "pay": 7,
+   "skills": [
+    "Combat Leadership",
+    "Organizational Leadership",
+    "Combat Tactics",
+    "Authority",
+    "Research",
+    "Electronic Security",
+    "Combat Awareness",
+    "PMFT",
+    "Interrogation",
+    "Intimidation"
+   ],
+   "gear": [
+    "T1 Executive Armored Suit"
+   ],
+   "adv": [
+    "Combat Leadership",
+    "Organizational Leadership",
+    "Combat Tactics",
+    "Authority"
+   ]
+  },
+  {
+   "name": "KSENIA",
+   "desc": "Ksenia Organic Systems. Synthetic humans. A pan-Asian conglomerate based in Shanghai, Terra.",
+   "lo": 3,
+   "hi": 3,
+   "dm": -20,
+   "a": [
+    "Intellect",
+    "Composure"
+   ],
+   "pay": 5,
+   "skills": [
+    "Organizational Leadership",
+    "Legal (Corporate)",
+    "Persuasion",
+    "Diplomat",
+    "Genetics",
+    "Research",
+    "Body Language",
+    "Language (select)",
+    "Advocate",
+    "Social Media"
+   ],
+   "gear": [
+    "Personal Tables, external flash drive / local encrypted storage"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Legal (Corporate)",
+    "Persuasion",
+    "Diplomat"
+   ]
+  },
+  {
+   "name": "TUẤN",
+   "desc": "TUẤN Industries. High End Ship hulls, FTL, Torch and maneuver drives.",
+   "lo": 4,
+   "hi": 4,
+   "dm": -20,
+   "a": [
+    "General Education",
+    "Intellect"
+   ],
+   "pay": 4,
+   "skills": [
+    "Organizational Leadership",
+    "Engineer",
+    "Administration",
+    "Legal (Corporate)",
+    "FTL Drive",
+    "Torch Drive",
+    "Research",
+    "Broker",
+    "Liaison",
+    "Accounting"
+   ],
+   "gear": [
+    "T1"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Engineer",
+    "Administration",
+    "Legal (Corporate)"
+   ]
+  },
+  {
+   "name": "CERBERUS",
+   "desc": "Cerebus Artificial AI, AGIs, Synthetic Intelligences, cybertech, and next generation genetic augmentations: Bodymods, limb, organ, full body regrowth and deaging regeneration.",
+   "lo": 5,
+   "hi": 5,
+   "dm": -20,
+   "a": [
+    "Intellect",
+    "Intuition"
+   ],
+   "pay": 6,
+   "skills": [
+    "Organizational Leadership",
+    "Research",
+    "AI Training",
+    "Legal (Corporate)",
+    "Genetics",
+    "CyberTech",
+    "AI (Vibing / Prompting)",
+    "Electronic Security",
+    "Computers",
+    "Persuasion"
+   ],
+   "adv": [
+    "Organizational Leadership",
+    "Research",
+    "AI Training",
+    "Legal (Corporate)"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Your Assignment is the company that hired you. Unless noted otherwise, each term is assumed to be five years.",
+  "Every company, whatever its size, has a president, and a public one has a board. What changes with size is reach: how far the company's money and influence carry, and how far your title carries with it. A small firm may have more political pull in its own district than MPAD does, but it will never have the money."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Credibility",
+    "Carousing",
+    "Social Media"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Bureaucracy",
+    "Persuasion",
+    "Computers",
+    "Accounting",
+    "Liaison",
+    "Body Language",
+    "Vehicle (Ground)",
+    "Language (select)",
+    "Local Expert",
+    "Stock Market"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Bribery",
+    "Fast Talk",
+    "Gambling",
+    "Seduction",
+    "Intimidation",
+    "Charm",
+    "Street Deal",
+    "Forgery",
+    "Charismatic Leadership",
+    "Card Shark"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Organizational Leadership",
+    "Legal",
+    "Administration",
+    "Diplomat",
+    "Advocate",
+    "Research",
+    "Science: Academic",
+    "Computer Programming",
+    "Psychology",
+    "Oratory"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Hostile Acquisition",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "Working against a rival corporation's contracts, staff and facilities. The rival was doing the same to yours."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Rim Colony Operation",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "Sent out to a Company colony on the Rim to make it pay. The colonists had been promised things by people who no longer worked there."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Product Division",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "Getting a product to market against targets, launch dates and a budget that shrank each quarter."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Regulatory Exposure",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "Your division under a Coalition inquiry. Everyone in the building knew what it would find if it looked in the right place."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Head Office",
+   "dm": 20,
+   "diff": "Simple (+20)",
+   "desc": "Posted to headquarters, in the same building as the people who decide careers. Everyone there was pleasant, and nobody was your friend."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "A major corporate initiative under your authority resulted in substantial financial loss, regulatory exposure, or reputational damage. The subsequent internal investigation assigned direct responsibility to your office. Executive management declined to challenge the findings.",
+    "Demoted 1 Rank. If you were already Rank 1, you are let go: Muster Out at Unsatisfied, with a Non-Compete Order.",
+    "+2D10 Stress (Helplessness: Betrayal)",
+    "+2D10 Heat",
+    "-1D10 Fame",
+    "-1D10 Social Standing",
+    "Lose 1D10x500cr in legal fees",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "Performance targets were missed across consecutive reporting periods. Remedial reviews, revised forecasts, and management interventions failed to produce an acceptable recovery. Your performance rating has been formally downgraded.",
+    "You may not roll for Advancement this term",
+    "+1D10 Stress (Attrition: Relentless Pressure to Perform)",
+    "Gain one Corporate Enemy of greater rank",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "An organizational restructuring resulted in the reassignment of your position, responsibilities, and reporting structure. Your new placement carries reduced departmental visibility and no immediate prospect of advancement.",
+    "You may not roll for Advancement this term",
+    "+1D4 Stress (Helplessness: Overruled)"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "Routine departmental operations proceeded within established parameters. Required reporting, interdepartmental reviews, and scheduled deliverables were completed. Quarterly revenue and performance projections were met.",
+    "You may not roll for Advancement this term",
+    "+1D10x100cr bonus"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "Your professional standing improved following several successful executive engagements and favorable internal evaluations. A departmental initiative attributed to your office received senior management approval and recognition.",
+    "You may roll for Advancement (Step 6)",
+    "+1D10x300cr bonus",
+    "Gain one Corporate Contact",
+    "Gain one Corporate Enemy (the colleague)"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "Performance metrics substantially exceeded corporate targets. Your department delivered measurable returns beyond projected expectations, while identifying additional opportunities for operational growth and revenue generation.",
+    "Promoted 1 Rank",
+    "Gain one Board Citation",
+    "+1D10x1000cr bonus",
+    "+1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "A significant commercial opportunity, competitive advantage, or strategic acquisition delivered exceptional returns to the Company. The results received direct Board recognition, and your contribution was formally entered into the corporate record.",
+    "Promoted 1 Rank",
+    "Gain one Board Citation",
+    "Gain one Company Stock (Minor)",
+    "+2D10 Fame",
+    "+1D10 Social Standing",
+    "-1D10 Stress",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Assistant Manager",
+     "bonus": [
+      "1D10x Tier cr signing bonus.",
+      "Professional References: A documented employment record and positive corporate references."
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Manager",
+     "bonus": [
+      "Professional Credentials: A recognized management qualification or industry certification.",
+      "+5 to any one skill on your Assignment Skill Table.",
+      "1D4x Tier cr bonus."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Manager",
+     "bonus": [
+      "Industry Standing: Membership in an appropriate professional association or industry organization.",
+      "+5 Credibility.",
+      "1D4+1 x Tier cr bonus."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Director",
+     "bonus": [
+      "Corporate Alumni Status: Retained access to the corporation's alumni network and selected networking functions.",
+      "+1D10 to your Assignment's Primary skill.",
+      "1D6 x Tier cr bonus."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Senior Director",
+     "bonus": [
+      "Executive Network: Established contacts among senior managers and directors, including former colleagues.",
+      "+1D10 Resource.",
+      "+1D4 Social Background.",
+      "Executive Armored Suit T1 (Standard | New)."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Associate Vice President",
+     "bonus": [
+      "Former Executive Recognition: Recognized as a former corporate officer, with the professional standing that entails.",
+      "+1D10 Credibility.",
+      "+1D10 Fame.",
+      "Company Stock (Minor)."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Department\nVice President",
+     "bonus": [
+      "Corporate Sponsor: A personal relationship with an influential executive who remains willing to advocate for the character.",
+      "+1D6 Social Background.",
+      "Gain one Corporate Ally of equal or greater Rank.",
+      "Handheld (Elite, New).",
+      "Company Stock (Standard)."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Department\nSenior Vice President",
+     "bonus": [
+      "Senior Executive Network: Established connections with executives across multiple departments and corporate divisions.",
+      "+1D10 Resource.",
+      "Company Stock (Standard).",
+      "Executive Armored Suit T2 (High-End, New)."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Department\nExecutive VP",
+     "bonus": [
+      "Industry Influence: Recognized within the industry, with access to senior corporate figures and important professional networks.",
+      "+1D10 Social Background.",
+      "+2D10 Fame.",
+      "Corporate Insurance (Full) (Retained after departure).",
+      "Personal Vehicle and Driver (Retained after Departure)."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Department President",
+     "bonus": [
+      "Executive Legacy: Retains the distinction of having formerly headed a major corporate department, with the reputation and connections associated with that position.",
+      "+1D10 Credibility.",
+      "+1D10 Social Background.",
+      "+2D10 Fame.",
+      "Company Stock (Major).",
+      "Personal Residence.",
+      "Personal Assistant (NPC, retained after departure)."
+     ]
+    }
+   ]
+  }
+ ],
+ "startBySoc": [
+  {
+   "min": -999,
+   "rank": 1
+  },
+  {
+   "min": 80,
+   "rank": 2
+  },
+  {
+   "min": 85,
+   "rank": 3
+  },
+  {
+   "min": 90,
+   "rank": 4
+  },
+  {
+   "min": 95,
+   "rank": 5
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Personal Effects. A box containing the personal contents of your former office. Roll once on the Personal Effects and Items Table.",
+   "cash": ""
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Corporate Business Attire (Standard, Good).",
+   "cash": ""
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Professional Portfolio. A verified record of your employment history, qualifications, certifications, and professional accomplishments. +5 to Recruitment rolls when applying to another company in the same industry or professional field.",
+   "cash": ""
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Personal Workstation. Computer (Standard, Good) and Local Encrypted Storage (Standard, New).",
+   "cash": ""
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "Vested Corporate Pension. A personal retirement benefit providing an annual payment of 1D10 x 50cr, multiplied by the employer's Cash value.",
+   "cash": ""
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Corporate Insurance (Associate).",
+   "cash": ""
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Corporate Alumni Membership. Membership in the former employer's alumni network, including one Corporate Contact.",
+   "cash": ""
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Executive Reference. A formal recommendation from a senior executive, usable once as a +10 DM to a Recruitment roll with another company.",
+   "cash": ""
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "Company Stock (Minor).",
+   "cash": ""
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Corporate Ally and Board Citation. One Corporate Ally of equal or greater Rank, and one Board Citation.",
+   "cash": ""
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Executive Compensation Package. Company Stock (Standard) and Corporate Insurance (Full).",
+   "cash": ""
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "GOLDEN PARACHUTE. Company Stock (Major), Corporate Insurance (Full), Executive Armored Suit T2 (Elite, Mint), one Board Citation, +1D10 Social Background, and Executive Legal Retainer.",
+   "cash": ""
+  }
+ ],
+ "cards": [
+  {
+   "name": "COMPANY STOCK",
+   "price": "",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "A registered holding in the holder's company. Price is the sale value.",
+   "mech": ""
+  },
+  {
+   "name": "Company Stock (Major)",
+   "price": "75,000cr",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Very Rare",
+   "desc": "",
+   "mech": "Pays a dividend once per game year: Minor 1D10x50cr, Standard 1D10x200cr, Major 1D10x750cr. A roll of 1 pays nothing. May be sold through a broker at the listed price (a Stock Market check; failure returns 80%). The Company may freeze a holding while the holder's Heat is 50 or higher. Prices and dividends as listed are for a Small Mega-Corporation or one of the Big Five. Stock in a Larger Corporation or a Corporation is worth half, and in a Mid-sized or Private company a quarter, in both price and dividend."
+  },
+  {
+   "name": "BOARD CITATION",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A letter of recognition from the Company's board, entered in the holder's personnel file. It names the result achieved and nothing about how.",
+   "mech": "+5 to Credibility and Resource rolls with personnel of the holder's company, and +5 to Credibility with any other corporation. Cumulative to a maximum of +15."
+  },
+  {
+   "name": "NON-COMPETE ORDER",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Lasts 4 years post employment",
+   "avail": "Issued only",
+   "desc": "A legal order barring a former employee from working for a competitor.",
+   "mech": "-20 DM to any Recruitment roll with another company in the same business for one term (four years). Ignoring it by working for a competitor through a third party adds +1D10 Heat."
+  }
+ ]
+}

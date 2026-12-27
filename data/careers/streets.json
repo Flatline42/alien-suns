@@ -1,0 +1,1116 @@
+{
+ "id": "streets",
+ "name": "The Streets",
+ "source": "older layout",
+ "kind": "streets",
+ "warn": [],
+ "intro": [
+  "The Streets are where you end up when all else fails. If you are unable to hire on with a corporation or enlist in some sort of military service, your options are severely limited, and your choices are few. You do what you have to to survive. No one holds that against you.",
+  "While The Streets as a vocation may be entered into willingly, leaving them can be difficult. Once you fall into a Street role (Assignment), you are locked in until you get out by a Stroke of Luck, are arrested, or, if all else fails, fall back into The Streets."
+ ],
+ "recruit": {
+  "text": [
+   "There is no Recruitment roll. The Streets take anyone.",
+   "You enter this career by choice, or because every other Recruitment roll you were willing to attempt has failed.",
+   "Trustafarian requires a Social Background of 70 or higher.",
+   "Socialite requires a Social Background of 80 or higher.",
+   "You may not leave by choice. See Getting Out (Step 8)."
+  ],
+  "options": [],
+  "none": true
+ },
+ "termYears": 4,
+ "stressMod": "Those who have lived on The Streets are hardened against Helplessness: Abandonment. Nobody was coming, and they stopped expecting it.\nThey remain fully susceptible to every other Helplessness stressor, and to Violence, Isolation, Attrition and Alien Stress.",
+ "hardened": "Helplessness: Abandonment",
+ "gear": {
+  "quality": "Cheap Quality, Worn Condition",
+  "items": [
+   "The clothes you stand in",
+   "Handheld",
+   "1D10x5cr in cash",
+   "1 roll on the Personal Effects and Items Table"
+  ],
+  "auto": [
+   "Streetwise",
+   "Urban Survival"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Couch Surfer",
+   "desc": "Couch Surfers live off the goodwill of friends, acquaintances or strangers. They move from place to place, rarely having a home of their own. They maintain a network of contacts to ensure they always have somewhere to stay.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Charm",
+    "Family / Tribe",
+    "Fast Talk",
+    "Carousing",
+    "Cooking (Home)",
+    "Body Language",
+    "Local Expert",
+    "Persuasion",
+    "Social Media",
+    "Gaming"
+   ],
+   "gear": [
+    "Small Backpack",
+    "someone else's spare key"
+   ],
+   "adv": [
+    "Charm",
+    "Family / Tribe",
+    "Fast Talk",
+    "Carousing"
+   ]
+  },
+  {
+   "name": "Alley Rat",
+   "desc": "Alley Rats are hustlers navigating the back alleys and colonial fringes. They pick up odd jobs, scavenge, and survive from day to day. They may dabble in petty crime, but are not fully immersed in the criminal underworld.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Scavenging",
+    "Streetwise",
+    "Urban Survival",
+    "Hide & Evade",
+    "Basic Repair",
+    "Pick Pocket",
+    "Streetfighting",
+    "Local Expert",
+    "Awareness / Notice",
+    "Street Deal"
+   ],
+   "gear": [
+    "General Tool Kit",
+    "Tire Iron"
+   ],
+   "adv": [
+    "Scavenging",
+    "Streetwise",
+    "Urban Survival",
+    "Hide & Evade"
+   ]
+  },
+  {
+   "name": "Hikikomori",
+   "desc": "Isolated from society, Hikikomori withdraw into a single space, often a small room, surviving off deliveries or donations, avoiding most human contact while retreating into an online world or other solitary activity. This is the most difficult arc to break free from.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Gaming",
+    "Computers",
+    "Social Media",
+    "Computer Programming",
+    "Research",
+    "Library Search",
+    "Computer Hacking",
+    "Paint & Draw",
+    "Composition",
+    "Interface"
+   ],
+   "gear": [
+    "Computer (Standard, Used)",
+    "one room, paid for by someone else"
+   ],
+   "adv": [
+    "Gaming",
+    "Computers",
+    "Social Media",
+    "Computer Programming"
+   ]
+  },
+  {
+   "name": "Squatter",
+   "desc": "Squatters occupy abandoned buildings and unused spaces. They survive by finding temporary shelter in buildings, drains, service tunnels or whatever space they can that is no longer in use. They will viciously defend their holes, or flee when discovered.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Urban Survival",
+    "Construction & Carpentry",
+    "Breaking & Entering",
+    "Basic Repair",
+    "Scavenging",
+    "Improvised Weapons",
+    "Hide & Evade",
+    "Pick Lock",
+    "Life Support",
+    "Detect Concealment"
+   ],
+   "gear": [
+    "Repair Kit",
+    "Filter Mask",
+    "a padlock"
+   ],
+   "adv": [
+    "Urban Survival",
+    "Construction & Carpentry",
+    "Breaking & Entering",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Hustler",
+   "desc": "Hustlers are always looking for ways to make a quick credit. They engage in grey-market trades, minor cons and schemes to get by without fully descending into a life of violent crime. Mostly.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Street Deal",
+    "Fast Talk",
+    "Streetwise",
+    "Trader",
+    "Gambling",
+    "Card Shark",
+    "Sleight of Hand",
+    "Bribery",
+    "Persuasion",
+    "Counterfeiting"
+   ],
+   "gear": [
+    "Burner Handheld",
+    "goods worth 1D10x20cr"
+   ],
+   "adv": [
+    "Street Deal",
+    "Fast Talk",
+    "Streetwise",
+    "Trader"
+   ]
+  },
+  {
+   "name": "Freeter",
+   "desc": "Freeters work short-term, low-paying gigs, frequently in part-time or temporary positions that offer no security. They bounce between various jobs, surviving paycheck to paycheck.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Dock Worker",
+    "Cooking (Home)",
+    "Vehicle (Ground)",
+    "Basic Repair",
+    "Steward",
+    "Logistics",
+    "Loader",
+    "Computers",
+    "Endurance Training",
+    "Local Expert"
+   ],
+   "gear": [
+    "Colonial Workwear",
+    "a further 1D10x20cr"
+   ],
+   "adv": [
+    "Dock Worker",
+    "Cooking (Home)",
+    "Vehicle (Ground)",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Busker",
+   "desc": "Buskers use their artistic or musical talents to make money from passersby, entertaining in public spaces. Though they may enjoy the freedom, survival is tough, and competition for prime spots can be fierce.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Busking",
+    "Play Instrument",
+    "Sing",
+    "Performer",
+    "Dance",
+    "Juggling",
+    "Composition",
+    "Charm",
+    "Local Expert",
+    "Graffiti & Tagging"
+   ],
+   "gear": [
+    "Musical Instrument, or the props of your act"
+   ],
+   "adv": [
+    "Busking",
+    "Play Instrument",
+    "Sing",
+    "Performer"
+   ]
+  },
+  {
+   "name": "Con Artist",
+   "desc": "Con Artists make their living by conning others through deception, charm and manipulation. They are always looking for an easy mark, operating on the fringes of legality but not quite fully integrated into the criminal underworld.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Fast Talk",
+    "Impersonation",
+    "Charm",
+    "Forgery",
+    "Body Language",
+    "Disguise",
+    "Persuasion",
+    "Seduction",
+    "Credibility",
+    "Sleight of Hand"
+   ],
+   "gear": [
+    "Disguise Kit",
+    "one decent outfit (Standard, Used)"
+   ],
+   "adv": [
+    "Fast Talk",
+    "Impersonation",
+    "Charm",
+    "Forgery"
+   ]
+  },
+  {
+   "name": "Vagabond",
+   "desc": "Vagabonds move from place to place, never settling down, surviving off the land, stowing away on cargo cruisers and transports, or moving through urban sprawls without a permanent home. They are adept at living off minimal resources, and adapting to new environments.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Urban Survival",
+    "[Survival]",
+    "Hide & Evade",
+    "Scavenging",
+    "Foraging",
+    "Stealth",
+    "Land Navigation",
+    "Language (select)",
+    "Zero G Adaptation",
+    "Firecraft"
+   ],
+   "gear": [
+    "Survival Kit",
+    "Small Backpack"
+   ],
+   "adv": [
+    "Urban Survival",
+    "[Survival]",
+    "Hide & Evade",
+    "Scavenging"
+   ]
+  },
+  {
+   "name": "Back-Alley Doc",
+   "desc": "Back-Alley Docs, also known as Blackhands, are underground medical service providers. They do not provide traditional medical care, and generally have no official certifications or qualifications. They deal in drugs, other illicit substances and addictions, as well as hack-job medical procedures, cybertech implants, and apothecary cures for various ailments (usually ones they have induced). A Blackhand may be anyone from an apothecary grandmother to a disgraced field medic.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "First Aid",
+    "Pharmaceuticals",
+    "Street Deal",
+    "Surgery",
+    "Diagnose",
+    "Cybernetics: Hardware & Wetware",
+    "Toxicology",
+    "Use Poison",
+    "Trauma Response",
+    "Streetwise"
+   ],
+   "gear": [
+    "Back-Alley Kit"
+   ],
+   "adv": [
+    "First Aid",
+    "Pharmaceuticals",
+    "Street Deal",
+    "Surgery"
+   ]
+  },
+  {
+   "name": "Trustafarian",
+   "desc": "Trustafarians rely on their family's immense wealth to live a bohemian life of poverty and travel. Not always immediately distinguishable from individuals in genuine poverty, there are signs. They are generally healthier, and their clothes have brand-name labels.",
+   "skills": [
+    "Carousing",
+    "Dress & Style",
+    "Language (select)",
+    "Resource",
+    "Social Media",
+    "Play Instrument",
+    "Paint & Draw",
+    "Charm",
+    "Local Expert",
+    "Culinary Arts"
+   ],
+   "gear": [
+    "Clothes of High-End Quality, worn to look Cheap",
+    "an Allowance"
+   ],
+   "adv": [
+    "Carousing",
+    "Dress & Style",
+    "Language (select)",
+    "Resource"
+   ]
+  },
+  {
+   "name": "Socialite",
+   "desc": "Socialites are always at the next gala, charity event or elite party, never settling into a formal role or responsibility. They are well connected in high society, but generally lack ambition, relying on charm and the family name. Relationships are transactional, luv.",
+   "skills": [
+    "Charm",
+    "Dress & Style",
+    "Credibility",
+    "Liaison",
+    "Carousing",
+    "Seduction",
+    "Resource",
+    "Body Language",
+    "Dance",
+    "Persuasion"
+   ],
+   "gear": [
+    "Corporate Business Attire (High-End, New)",
+    "an Allowance"
+   ],
+   "adv": [
+    "Charm",
+    "Dress & Style",
+    "Credibility",
+    "Liaison"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Street role. Trustafarian and Socialite are not rolled: they may be chosen by a character who meets the Social Background requirement.",
+  "At the start of any later term you may roll again for a new role, and must take the result. A Hikikomori may not."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Carousing",
+    "Gambling",
+    "Gaming",
+    "Endurance Training",
+    "Sewing"
+   ]
+  },
+  {
+   "name": "Street Life 1",
+   "rows": [
+    "Streetwise",
+    "Urban Survival",
+    "Local Expert",
+    "Awareness / Notice",
+    "Hide & Evade",
+    "Scavenging",
+    "Language (select)",
+    "First Aid",
+    "Family / Tribe",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Street Life 2",
+   "rows": [
+    "Fast Talk",
+    "Street Deal",
+    "Pick Pocket",
+    "Sleight of Hand",
+    "Bribery",
+    "Streetfighting",
+    "Improvised Weapons",
+    "Stealth",
+    "Resist Torture / Drugs",
+    "Graffiti & Tagging"
+   ]
+  },
+  {
+   "name": "Self-Taught (INT 70+)",
+   "rows": [
+    "Computers",
+    "Research",
+    "Library Search",
+    "Legal",
+    "Accounting",
+    "Language (select)",
+    "Psychology",
+    "History",
+    "Composition",
+    "Basic Tech"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Sweep",
+   "desc": "Enforcement clears the district.",
+   "res": {
+    "scene": "Enforcement cleared the district: a checkpoint at each end, vans in the middle, and a quota. It did not matter much what anyone had been doing.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You were taken in the sweep, and charged with whatever fitted. Enter Incarceration. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You were beaten and let go. Everything you had was in the van. Take a Blunt Injury (-2 on the Severity roll). Lose all of your cash, and your most valuable item."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You were somewhere else that week."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You knew a way out that was not on their map. +5 to your next Advancement roll. +10 to Hide & Evade or Local Expert."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You got other people out too, and they have not forgotten. +10 to your next Advancement roll. Gain two Street Contacts. Gain one Good Turn. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Bad Season",
+   "desc": "Everything that was just enough stops being enough.",
+   "res": {
+    "scene": "The work dried up, the shelter closed, or the weather turned. Everything that had been just enough stopped being enough.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You were sick for most of it, and no clinic would take you. Take a Toxic Injury. +2D10 Stress."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Someone offered you a way through it. Choose one: Carry for a crew: +1D10x100cr, +1D10 Heat, Gain one Cartel Contact, +1 Demerit. Go without: +2D10 Stress (Starvation & Rationing)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You got through it. +1D10 Stress (Starvation & Rationing)."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "Someone took you in for the worst of it. Gain one Street Ally."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You kept a few others going as well as yourself. +10 to your next Advancement roll. Gain one Good Turn. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Getting By",
+   "desc": "Nothing changes.",
+   "res": {
+    "scene": "Nothing changed. You woke up, found what the day needed, and went to sleep having found it.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You were robbed by someone who had less than you did. Lose all of your cash. +1D10 Stress."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A debt came due. You owe 1D10x100cr to someone who collects."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Another year."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You found one steady thing. +5 to your next Advancement roll. +1D10x50cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You got good at what you do. +10 to your next Advancement roll. +10 to your Assignment's Primary skill. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Good Patch",
+   "desc": "For a while, it works.",
+   "res": {
+    "scene": "For a while it worked: a place that stayed yours, people who were glad to see you, money left over at the end of the week.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "It ended when someone you trusted took all of it. Lose all of your cash. +2D10 Stress (Loss of a Companion)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "It drew attention. +1D10 Heat. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "It lasted the term. +1D10x50cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You put something aside. +5 to your next Advancement roll. +1D10x200cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "People started coming to you. Promoted 1 Rank. Gain one Good Turn. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "A Break",
+   "desc": "Something comes along from outside.",
+   "res": {
+    "scene": "Something came along from outside: a person, an offer, an accident. Most of these come to nothing.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "It was a con, and you were the mark. Lose all of your cash. +1D10 Stress."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "It was real, and you missed it. +1D10 Stress. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "It came to nothing."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "It came to something small. +1D10x300cr. +2 to your Getting Out roll this term."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "It was real, and you took it. Stroke of Luck. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to Streetwise",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Stray",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Scrapper",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Local",
+     "bonus": [
+      "+5 to Urban Survival or Local Expert."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Fixture",
+     "bonus": [
+      "+5 Credibility on the street."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Name",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Stalwart",
+     "bonus": [
+      "+10 to Resource (the street). Gain one Good Turn."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Elder",
+     "bonus": [
+      "+10 Credibility on the street."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Patron",
+     "bonus": [
+      "+15 to Resource. Gain one Good Turn."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Legend",
+     "bonus": [
+      "+15 Credibility on the street. +1D10 Fame."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Landmark",
+     "bonus": [
+      "+20 Credibility and Resource. The district would not be the same without you, and knows it."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. You owe 1D10x50cr.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "The clothes you stand in.",
+    "cash": "1D10cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "Small Backpack (Cheap, Worn).",
+    "cash": "1D10x2cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "Handheld (Cheap, Worn).",
+    "cash": "1D10x5cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "One Street Contact.",
+    "cash": "1D10x5cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Nothing.",
+    "cash": "1D10x5cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Small Backpack (Cheap, Used).",
+    "cash": "1D10x5cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Handheld (Cheap, Used).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "First Aid Kit (Cheap, Used).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "General Tool Kit (Cheap, Used).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Goods worth 1D10x20cr. A Street Deal roll is required to sell them.",
+    "cash": "1D10x15cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Burner Handheld.",
+    "cash": "1D10x15cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "One Street Contact.",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Survival Kit (Standard, Worn).",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x25cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Handheld (Standard, Used).",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Street Contact.",
+    "cash": "1D10x25cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Goods worth 1D10x50cr. A Street Deal roll is required to sell them.",
+    "cash": "1D10x30cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x40cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Clean clothes and somewhere to wash: +5 to your next Recruitment roll.",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Good Turn.",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Disguise Kit (Standard, Used).",
+    "cash": "1D10x60cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Paid Lease.",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Street Ally.",
+    "cash": "1D10x90cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Good Turn, and one Street Contact.",
+    "cash": "1D10x100cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Computer (Standard, Used).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Good Turn.",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Paid Lease.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "One Street Ally.",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Written Reference.",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Blank.",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Two Good Turns.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Safehouse.",
+    "cash": "1D10x225cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Written Reference, and a Paid Lease.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Concession (Minor).",
+    "cash": "1D10x300cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Two Good Turns.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Written Reference, and a Paid Lease.",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Two Street Allies.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Concession (Minor).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Safehouse.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Cover Identity (Standard).",
+    "cash": "1D10x350cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Three Good Turns.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Concession (Minor), and a Paid Lease.",
+    "cash": "1D10x450cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "A windfall: +1D10x1000cr.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Clean Start: a Concession (Minor), a Paid Lease, a Written Reference, three Good Turns, and your Heat is reduced to 0.",
+    "cash": "2D10x500cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "GOOD TURN",
+   "price": "N/A",
+   "mass": "0",
+   "size": "A debt",
+   "uses": "Permanent",
+   "avail": "Earned only",
+   "desc": "Something done for someone on the street when it cost something to do. Nothing is written down. The person knows, and so do the people who know them.",
+   "mech": "Each Good Turn gives +5 to Credibility on the street (maximum +15). A Good Turn may be called in once, for one of the following from the people of that district: a bed and meals for a week, a warning before a sweep or a visit, an introduction to one named local, or someone to stand beside you. A Good Turn that has been called in no longer gives its bonus."
+  },
+  {
+   "name": "ALLOWANCE",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Account",
+   "uses": "Per term",
+   "avail": "Trustafarian and Socialite only",
+   "desc": "Money from the family, paid for as long as the family's patience and standing last.",
+   "mech": "Trustafarian 1D10x200cr per term; Socialite 1D10x500cr per term. It ends if the character's Social Background falls below 70 (Trustafarian) or 80 (Socialite), or when the character leaves this career."
+  }
+ ]
+}

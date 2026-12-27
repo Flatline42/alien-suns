@@ -1,0 +1,1077 @@
+{
+ "id": "incarceration",
+ "name": "Incarceration",
+ "source": "older layout",
+ "kind": "incarceration",
+ "warn": [],
+ "intro": [
+  "The Incarceration Vocation may not be entered into willingly. It can only happen through either Life or Career Events. Incarceration in the Coalition is hard, and often deadly. If you survive your time, you come out a different person."
+ ],
+ "recruit": {
+  "text": [
+   "There is no Recruitment roll. You enter this career when a Life Event or a Contract Deployment result says \"Enter Incarceration.\" The career you were in is interrupted at the end of its current term.",
+   "Roll 1D10 for your Sentence, unless the result that sent you here gives one.",
+   "-1 for every full 25 Heat you hold.",
+   "+1 if your Social Background is 70 or higher, or if you have a Contact or Ally with the Legal skill.",
+   "Any modifier given by the result that sent you here.",
+   "A Sentence may never be less than 1 year or more than 20 years.",
+   "On sentencing, your Heat is halved. The authorities have what they wanted.",
+   "Stretches. A Sentence is served in Stretches. A Stretch is this career's term: 4 years, or whatever is left of the Sentence if that is less. Each Stretch is one pass through Steps 4 to 8."
+  ],
+  "options": [],
+  "none": true
+ },
+ "termYears": 4,
+ "stressMod": "Those who have served at least one full Stretch are hardened against Helplessness: Loss of Autonomy. Being held, searched, moved and told when to eat is how every day went.\nThey remain fully susceptible to every other Helplessness stressor, and to Violence, Isolation, Attrition and Alien Stress.",
+ "hardened": "Helplessness: Loss of Autonomy",
+ "gear": {
+  "quality": "Standard, Used",
+  "items": [
+   "Everything you own is taken at the gate and held in Property. You have no access to it, or to your credits, until release.",
+   "On release, roll 1D10 for each item in Property worth more than 100cr. On a 1-3, it is missing."
+  ],
+  "auto": [
+   "Streetwise",
+   "Awareness / Notice",
+   "Prison Coveralls",
+   "Tracker Tag",
+   "A number"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Test Subject",
+   "desc": "Signed over to a corporate medical or pharmaceutical trial, in return for time off the Sentence that may or may not be given.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Resist Torture / Drugs",
+    "Pharmaceuticals",
+    "Endurance Training",
+    "Body Language",
+    "Toxicology",
+    "First Aid",
+    "Hide & Evade",
+    "Streetwise",
+    "Diagnose",
+    "Bribery"
+   ],
+   "adv": [
+    "Resist Torture / Drugs",
+    "Pharmaceuticals",
+    "Endurance Training",
+    "Body Language"
+   ]
+  },
+  {
+   "name": "Hazard Crew",
+   "desc": "Does the work nobody is paid enough to do: reactor spaces, hull breaches, toxic spills.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Vacc Suit",
+    "Enviro Suit",
+    "Zero G Adaptation",
+    "Basic Repair",
+    "Scavenging",
+    "Exo-Suit",
+    "Mechanical",
+    "First Aid",
+    "Life Support",
+    "Streetwise"
+   ],
+   "adv": [
+    "Vacc Suit",
+    "Enviro Suit",
+    "Zero G Adaptation",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Work Gang",
+   "desc": "Hard labor. A mine face, a breaker's yard or a road.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Mining",
+    "Strength Training",
+    "Endurance Training",
+    "Loader",
+    "Construction & Carpentry",
+    "Brawling",
+    "Dock Worker",
+    "Basic Repair",
+    "Staffwork",
+    "Improvised Weapons"
+   ],
+   "adv": [
+    "Mining",
+    "Strength Training",
+    "Endurance Training",
+    "Loader"
+   ]
+  },
+  {
+   "name": "Kitchen Hand",
+   "desc": "Cooks for the block. Close to food, knives and everyone's good opinion.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Cooking (Home)",
+    "Culinary Arts",
+    "Scavenging",
+    "Sleight of Hand",
+    "Knife Fighting",
+    "Street Deal",
+    "Logistics",
+    "Streetwise",
+    "Bribery",
+    "Use Poison"
+   ],
+   "adv": [
+    "Cooking (Home)",
+    "Culinary Arts",
+    "Scavenging",
+    "Sleight of Hand"
+   ]
+  },
+  {
+   "name": "Workshop Hand",
+   "desc": "Works the prison's industry: fabrication, repair and assembly for an outside contractor.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Basic Tech",
+    "Mechanical",
+    "Electronics",
+    "Basic Repair",
+    "Weaponsmith",
+    "Improvised Weapons",
+    "Tailoring",
+    "Pick Lock",
+    "Scavenging",
+    "Hotwiring"
+   ],
+   "adv": [
+    "Basic Tech",
+    "Mechanical",
+    "Electronics",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Orderly",
+   "desc": "Cleans, carries and assists in the infirmary.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "First Aid",
+    "Nursing",
+    "Diagnose",
+    "Pharmaceuticals",
+    "Trauma Response",
+    "Counseling",
+    "Body Language",
+    "Sleight of Hand",
+    "Street Deal",
+    "MedTech"
+   ],
+   "adv": [
+    "First Aid",
+    "Nursing",
+    "Diagnose",
+    "Pharmaceuticals"
+   ]
+  },
+  {
+   "name": "Muscle",
+   "desc": "Stands behind someone who matters inside, and does what they need done.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Streetfighting",
+    "Intimidation",
+    "Brawling",
+    "Improvised Weapons",
+    "Knife Fighting",
+    "Combat Awareness",
+    "Strength Training",
+    "Streetwise",
+    "Interrogation",
+    "Detect Ambush"
+   ],
+   "adv": [
+    "Streetfighting",
+    "Intimidation",
+    "Brawling",
+    "Improvised Weapons"
+   ]
+  },
+  {
+   "name": "Hustler",
+   "desc": "Runs the trade in what is not allowed: stims, handhelds, favors and debt.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Street Deal",
+    "Streetwise",
+    "Sleight of Hand",
+    "Bribery",
+    "Trader",
+    "Gambling",
+    "Card Shark",
+    "Fast Talk",
+    "Counterfeiting",
+    "Persuasion"
+   ],
+   "adv": [
+    "Street Deal",
+    "Streetwise",
+    "Sleight of Hand",
+    "Bribery"
+   ]
+  },
+  {
+   "name": "Writ-Writer",
+   "desc": "Drafts appeals, complaints and parole submissions for other inmates, for a price.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Legal",
+    "Advocate",
+    "Research",
+    "Bureaucracy",
+    "Library Search",
+    "Persuasion",
+    "Composition",
+    "Interview",
+    "Credibility",
+    "Forgery"
+   ],
+   "adv": [
+    "Legal",
+    "Advocate",
+    "Research",
+    "Bureaucracy"
+   ]
+  },
+  {
+   "name": "Trustee",
+   "desc": "Trusted by the administration with a desk, a library trolley or a set of keys. Trusted by nobody else.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Administration",
+    "Bureaucracy",
+    "Computers",
+    "Liaison",
+    "Library Search",
+    "Body Language",
+    "Bribery",
+    "Fast Talk",
+    "Accounting",
+    "Awareness / Notice"
+   ],
+   "adv": [
+    "Administration",
+    "Bureaucracy",
+    "Computers",
+    "Liaison"
+   ]
+  }
+ ],
+ "assignNote": [
+  "At the start of any later Stretch you may roll again, and must take the new result."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Strength Training",
+    "Endurance Training",
+    "Gambling",
+    "Gaming",
+    "Paint & Draw",
+    "Whittling & Sculpture",
+    "Play Instrument"
+   ]
+  },
+  {
+   "name": "Inside 1",
+   "rows": [
+    "Streetwise",
+    "Awareness / Notice",
+    "Body Language",
+    "Hide & Evade",
+    "Urban Survival",
+    "Language (select)",
+    "Resist Torture / Drugs",
+    "Improvised Weapons",
+    "Sleight of Hand",
+    "Family / Tribe"
+   ]
+  },
+  {
+   "name": "Inside 2",
+   "rows": [
+    "Intimidation",
+    "Street Deal",
+    "Bribery",
+    "Fast Talk",
+    "Card Shark",
+    "Streetfighting",
+    "Pick Lock",
+    "Stealth",
+    "Charismatic Leadership",
+    "Graffiti & Tagging"
+   ]
+  },
+  {
+   "name": "Prison Education (INT 70+)",
+   "rows": [
+    "Legal",
+    "Research",
+    "History",
+    "Accounting",
+    "Computers",
+    "Basic Tech",
+    "Counseling",
+    "Teach",
+    "Composition",
+    "Library Search"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Riot",
+   "desc": "The block went up.",
+   "res": {
+    "scene": "The block went up. For some days nobody was in charge of it, and afterward the institution decided who had been.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You were between two groups when the doors opened. Take a Cut / Slash Injury (+2 on the Severity roll). +2D10 Stress (Close Call)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The institution named you as a participant. Whether you had been did not matter. +1D10 Stress. +2 years to your Sentence. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You stayed in your cell with the door wedged shut, and listened. +1D10 Stress (Witnessing Death)."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You got an injured guard to a locked corridor, and it was seen by both sides. Commended. -1 year from your Sentence. Gain one Inmate Enemy. +1 Merit."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You kept your wing out of it, and nobody on it was hurt. Promoted 1 Rank. Gain one Inmate Ally."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Segregation",
+   "desc": "A single cell with the light on.",
+   "res": {
+    "scene": "You were moved to a single cell with the light on, for a reason that was given once. Time there was counted differently.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "Months passed without a voice that did not come from a speaker. +3D10 Stress (Sensory Deprivation)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The staff on that unit were not watched either. Take a Blunt Injury (-2 on the Severity roll). +1D10 Stress."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You counted days, and did push-ups. +5 to Strength Training or Endurance Training."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You read everything the trolley brought. +10 to Literacy, or to any one Advanced Education skill."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The segregation order was found to have been unlawful. Remove one Demerit. -1 year from your Sentence."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "General Population",
+   "desc": "Ordinary time.",
+   "res": {
+    "scene": "Ordinary time: count, meals, yard, count. The rules that mattered were not the posted ones.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You owed someone, and could not pay. Take a Puncture Injury. +1D10 Stress. Gain one Inmate Enemy."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Contraband was found in your cell. It may have been yours. -5 to your next Advancement roll. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Nothing happened to you, which took some care."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You found people worth standing next to. +5 to your next Advancement roll. Gain one Inmate Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "A dispute was brought to you to settle, and both sides kept to what you said. Promoted 1 Rank. Gain one Inmate Ally."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Work Detail",
+   "desc": "Labor that leaves the block, and counts toward release.",
+   "res": {
+    "scene": "You were put on a detail that left the block: a mine face, a hull, a road, the staff kitchen. It paid a few credits a day, and counted toward release.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "The equipment had been maintained by the lowest bidder. Roll once on the Injuries Tables (+1 on the Severity roll)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A guard asked you to carry something back in. Choose one: Carry it: +1D10x100cr, Gain one Guard Contact, +1 Demerit. Refuse: You are taken off the detail. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You worked the hours. +1D10x20cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You learned the job properly. +10 to any one Assignment Skill Table skill. +1D10x50cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The detail supervisor wrote you up, for the right reasons. Commended. -1 year from your Sentence. Gain one Trade Certificate. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Good Time",
+   "desc": "A settled wing, and a place on a program.",
+   "res": {
+    "scene": "A quiet Stretch on a settled wing, with a place on a program: classes, a counselor, and a visiting room that was open.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "The visits stopped, and no reason was sent. +2D10 Stress (Abandonment)."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Someone on the wing decided you were informing, because of the time you spent in the office. -5 to your next Advancement roll. Gain one Inmate Enemy."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You attended."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You finished the course. +10 to any one Advanced Education skill, whatever your Intellect. -1D10 Stress."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The board read your file, and noted it. Commended. -2 years from your Sentence. Gain one Contact outside. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to Streetwise",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Fish",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Resident",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Regular",
+     "bonus": [
+      "+5 to Awareness / Notice or Intimidation."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Known",
+     "bonus": [
+      "+5 Credibility within criminal circles."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Solid",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Old Hand",
+     "bonus": [
+      "+10 to Resource (inside). Gain one Blank."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Keyholder",
+     "bonus": [
+      "+10 Credibility within criminal circles."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Shot-Caller",
+     "bonus": [
+      "+15 to Resource. Gain one Blank. Speaks for a crew of 4-8."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Block Boss",
+     "bonus": [
+      "+15 Credibility within criminal circles."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Yard Boss",
+     "bonus": [
+      "+20 Credibility and Resource. Nothing moves in the facility without their knowing."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. Released at the gate in Prison Coveralls.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "A transit chit to the nearest settlement.",
+    "cash": "1D10x5cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "A set of donated clothes (Cheap, Worn).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "Handheld (Cheap, Worn), with a tracking program you were told about.",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "One Inmate Contact.",
+    "cash": "1D10x20cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Gate money only.",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "A set of donated clothes (Cheap, Used).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "A transit chit to a settlement of your choice on this world.",
+    "cash": "1D10x15cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Handheld (Cheap, Used).",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Inmate Contact.",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "General Tool Kit (Cheap, Used).",
+    "cash": "1D10x25cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Prison tattoos: +5 Credibility within criminal circles.",
+    "cash": "1D10x25cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "A letter from the counselor: +5 to one Recruitment roll.",
+    "cash": "1D10x30cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Cartel Contact.",
+    "cash": "1D10x40cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x50cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Handheld (Standard, Used).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Trade Certificate.",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "One Cartel Contact.",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Work pay held on account: +1D10x50cr.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "General Tool Kit (Standard, Used).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "One Blank.",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Halfway House.",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Trade Certificate, and one Inmate Contact.",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Inmate Ally.",
+    "cash": "1D10x200cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Trade Certificate.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "One Blank.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Halfway House.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Cartel Contact, and one Inmate Ally.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Mechanical Kit (Standard, Used).",
+    "cash": "1D10x350cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Sponsor.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Two Blanks.",
+    "cash": "1D10x450cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Guard Contact, who owes you.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Your Record is Sealed.",
+    "cash": "1D10x600cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Trade Certificate, and a Sponsor.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Two Blanks.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "One Cartel Ally of greater rank.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Halfway House, and a Sponsor.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Your Record is Sealed.",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Enforcement Ally.",
+    "cash": "1D10x700cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "A settlement for ill treatment: +1D10x500cr.",
+    "cash": "1D10x800cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Your Record is Sealed, and a Trade Certificate.",
+    "cash": "1D10x900cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Cut Key. You did the time for someone who remembers it.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Pardon: the conviction is overturned. Your Record is removed, you are no longer on Parole, and you gain one Legal Ally.",
+    "cash": "2D10x1000cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "RECORD",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Everyone released",
+   "desc": "A conviction and sentence, held in the colonial and Coalition registries and visible to any employer that checks.",
+   "mech": "-10 to Credibility with government, corporate and enforcement employers. -10 to the Recruitment roll for any Coalition career, Government, Corporate, and Enforcement under a colonial government. +10 to Credibility within criminal circles. +5 to the Recruitment roll for Criminals & Cartels."
+  },
+  {
+   "name": "PAROLE",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Until the Sentence ends",
+   "avail": "Issued only",
+   "desc": "Release on conditions, for the unserved years of the Sentence.",
+   "mech": "The Tracker Tag stays in. The holder reports to a parole office once a month, and may not leave the world or carry a weapon without permission. A breach that is noticed returns the holder to Incarceration for the unserved years, with no Sentence roll. Noticing a breach is the GM's decision; any gain of 10 or more Heat is always noticed."
+  },
+  {
+   "name": "TRACKER TAG",
+   "price": "200cr",
+   "mass": "0",
+   "size": "T",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A locator the size of a rice grain, set under the skin between the shoulder blades.",
+   "mech": "It reports the wearer's position to the facility, or to a parole office, whenever it is in range of a public network. It is removed on release without Parole. Removing it otherwise takes a Surgery or Cybernetics: Hardware check at Difficult (-10), and its silence is noticed within 1D10 hours."
+  },
+  {
+   "name": "PRISON COVERALLS",
+   "price": "10cr",
+   "mass": "0.5kg",
+   "size": "M",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "One-piece, one color, with the number on the back.",
+   "mech": "No armor value. -20 to Stealth and Disguise checks made to pass as anything other than an inmate."
+  },
+  {
+   "name": "TRADE CERTIFICATE",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Registry entry",
+   "uses": "Permanent",
+   "avail": "Issued only",
+   "desc": "A recognized qualification earned inside, in a trade the facility had a use for.",
+   "mech": "+10 to any one Trades or Technical skill the holder already has. Each certificate applies to a different skill. It does not say where it was earned."
+  },
+  {
+   "name": "HALFWAY HOUSE",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Premises",
+   "uses": "6 months",
+   "avail": "Issued only",
+   "desc": "A bed in a supervised hostel in the settlement nearest the facility.",
+   "mech": "Free lodging and one meal a day for six months. There is a curfew, and rooms are searched."
+  },
+  {
+   "name": "SPONSOR",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Letter",
+   "uses": "1",
+   "avail": "Issued only",
+   "desc": "An employer that has agreed, in writing, to take someone on release.",
+   "mech": "+10 to the Recruitment roll for one civilian Career of the holder's choice. The Record's penalty does not apply to that roll."
+  }
+ ]
+}

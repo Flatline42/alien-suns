@@ -1,0 +1,92 @@
+[
+ {
+  "lo": 1,
+  "hi": 1,
+  "c": [
+   "Post-Traumatic Stress",
+   "Choose the trigger that did the most damage in your history. Composure saves against it are at -10.",
+   "Saves against that trigger are at -20, and it can no longer be saved against three times."
+  ]
+ },
+ {
+  "lo": 2,
+  "hi": 2,
+  "c": [
+   "Depressive Episode",
+   "-5 to Conviction.",
+   "-10 to Conviction. Time with a Companion or Bond reduces Stress by 1, not 1D4."
+  ]
+ },
+ {
+  "lo": 3,
+  "hi": 3,
+  "c": [
+   "Panic Response",
+   "Your Break Reactions last twice as long.",
+   "On any failed Composure save, you also lose your next action."
+  ]
+ },
+ {
+  "lo": 4,
+  "hi": 4,
+  "c": [
+   "Dissociation",
+   "-5 to Awareness / Notice and Perception.",
+   "-10 to Awareness / Notice and Perception."
+  ]
+ },
+ {
+  "lo": 5,
+  "hi": 5,
+  "c": [
+   "Insomnia",
+   "You count as Sleep Deprived at the start of every week.",
+   "As Minor, and you fail the Composure save against it automatically."
+  ]
+ },
+ {
+  "lo": 6,
+  "hi": 6,
+  "c": [
+   "Dependence",
+   "Roll on the Random Addictions Table. The Addiction starts at CAT-2.",
+   "Roll on the Random Addictions Table. The Addiction starts at CAT-3, or at its Cap if that is lower."
+  ]
+ },
+ {
+  "lo": 7,
+  "hi": 7,
+  "c": [
+   "Hypervigilance",
+   "+1 to Initiative. -5 to all Social skill rolls.",
+   "+2 to Initiative. -10 to all Social skill rolls."
+  ]
+ },
+ {
+  "lo": 8,
+  "hi": 8,
+  "c": [
+   "Avoidance",
+   "You must pass a Routine (0) Composure check to go near the place, kind of person or situation where it happened.",
+   "The check is Difficult (-10)."
+  ]
+ },
+ {
+  "lo": 9,
+  "hi": 9,
+  "c": [
+   "Emotional Numbing",
+   "-1D10 to Empathy. The maximum of every Bond falls with it.",
+   "-2D10 to Empathy. The maximum of every Bond falls with it."
+  ]
+ },
+ {
+  "lo": 10,
+  "hi": 10,
+  "c": [
+   "It Passes",
+   "No lasting Condition.",
+   "Roll again, and take the Minor form."
+  ]
+ }
+]

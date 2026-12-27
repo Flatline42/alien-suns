@@ -1,0 +1,3018 @@
+[
+ {
+  "n": "History",
+  "a": [
+   "Recall",
+   "Conviction"
+  ],
+  "d": "In-depth knowledge of a specific period, culture or civilization: what happened, who recorded it, and what they left out. Includes the archives, collections and dig sites where the evidence is kept. Select an era or focus.",
+  "at": "Mental: Recall or Conviction",
+  "c": "Academic"
+ },
+ {
+  "n": "Investigate",
+  "a": [
+   "Intuition"
+  ],
+  "d": "Gathering and analyzing evidence to work out the facts, the causes, and who was involved. Covers interviews, fieldwork, data tracing and forensic examination, as well as reading a person's motives and predicting what they will do next.",
+  "x": "The quality of what you learn depends on the quality of your roll.",
+  "at": "Mental: Intuition",
+  "c": "Academic"
+ },
+ {
+  "n": "Language",
+  "sel": true,
+  "a": [
+   "Recall"
+  ],
+  "d": "Fluency in an additional spoken and written language. At lower levels you can ask for directions and read the signs. Higher levels bring real conversation, regional dialects, and the slang nobody teaches. Select a language. Each is a separate skill.",
+  "x": "At Skill Level 50% and above, everyday conversation needs no roll.",
+  "at": "Mental: Recall",
+  "c": "Academic"
+ },
+ {
+  "n": "Library Search",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Locating specific data or references within organized archives, academic databases, or research libraries, using systematic search methods.",
+  "x": "A search takes 1D4 hours. A successful roll finds what you asked for, if it is there. A Great Success or better takes half the time.\nSupports Research.",
+  "at": "Mental: Intellect",
+  "c": "Academic"
+ },
+ {
+  "n": "Literacy",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Your ability to read, write, and interpret written material fluently, in any language you already speak. It covers everything from street signs and handheld menus to contracts and technical manuals.",
+  "x": "Automatic Skill.\nEveryday reading needs no roll. Roll to work through contracts, technical manuals or badly damaged text, and to notice what a document is careful not to say.",
+  "at": "Mental: Intellect",
+  "c": "Academic"
+ },
+ {
+  "n": "Mathematics",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Your understanding and application of mathematical principles, from basic arithmetic and algebra to applied physics. Used whenever the numbers have to be right and there is nothing around to work them out for you.",
+  "x": "Automatic Skill.\nSupports Accounting, Astrogation, Navigation or Gambling when you can work the numbers through by hand.",
+  "at": "Mental: Intellect",
+  "c": "Academic"
+ },
+ {
+  "n": "Research",
+  "a": [
+   "Recall"
+  ],
+  "d": "The systematic study of materials and sources to establish facts and reach new conclusions. Library Search finds the data. Research works out what it means.",
+  "x": "One day of work answers one specific question. A Great Success or better also turns up something you did not ask about.",
+  "at": "Mental: Recall",
+  "c": "Academic"
+ },
+ {
+  "n": "Science",
+  "a": [
+   "General Education"
+  ],
+  "d": "General scientific knowledge, covering physics, chemistry, biology and related fields. How much of it you have depends on your Skill Level. Below 50% it is basic science: what everyone is taught, and what sits behind troubleshooting, checking an environment, and cooking. At 50% and above it is advanced science: formal training in theory, method, modeling and critical evaluation.",
+  "x": "Automatic Skill.\nBasic (below 50%): Tells you whether something is safe to touch, breathe, mix or switch on, within the limits of common knowledge. Anything more advanced needs the specific skill, such as Chemistry or Geology.\nAdvanced (50% and above): Everything above. You may also roll Science in place of any skill in the Science category, one Difficulty step harder.",
+  "at": "Mental: General Education",
+  "c": "Academic"
+ },
+ {
+  "n": "Teach",
+  "a": [
+   "General Education"
+  ],
+  "d": "Instructing others through structured lessons, demonstration and practice. Knowing a subject and being able to explain it are two different skills, as anyone who has sat through a bad lecture can confirm.",
+  "x": "Choose a skill in which you have a higher Skill Level than your student. After a week of lessons, roll Teach. If you succeed, the student raises that skill by 1D4 points. They may gain from this once per skill per month, and never past your own level.",
+  "at": "Mental: General Education",
+  "c": "Academic"
+ },
+ {
+  "n": "Busking",
+  "a": [
+   "Empathy"
+  ],
+  "d": "Performing in the street for money. Includes finding the best locations, and engaging a crowd that was on its way somewhere else.",
+  "x": "An evening's work earns 1D10cr for every full 10% of Skill Level. On a failure you earn nothing, and may be moved on.",
+  "at": "Social: Empathy",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Composition",
+  "a": [
+   "General Education"
+  ],
+  "d": "Creating original works in music, art, or writing, from a first idea to a finished piece that somebody else can perform, publish or display. Select a focus when the skill is gained.",
+  "x": "Supports any other Art & Culture skill used to perform or produce your own work.",
+  "at": "Mental: General Education",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Dance",
+  "a": [
+   "Agility"
+  ],
+  "d": "The rhythmic movement of one's body to music. Covers formal styles, club dancing and stage work, alone or with a partner. Knowing the steps is the smaller part of it.",
+  "x": "Supports Carousing, Seduction or Performer where there is music.",
+  "at": "Physical: Agility",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Gaming",
+  "a": [
+   "Dexterity",
+   "Composure"
+  ],
+  "d": "Video, holographic and analog games, played alone or with a group. Covers the reflexes, the strategy and the patience needed to play well, as well as the etiquette of losing.",
+  "x": "Reduces up to 4 pts of Stress a day, whatever your Skill Level.\nYou may enter competitive matches for prizes. This is an opposed roll against each opponent.",
+  "at": "Physical: Dexterity or Social: Composure",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Graffiti & Tagging",
+  "a": [
+   "Risk Profile"
+  ],
+  "d": "Visual street art, not always accepted or appreciated. Higher skill brings a better reputation within a given community.",
+  "x": "You can read other people's tags: who left them, how long ago, and whether they are a warning.\nOn a failure, somebody saw you.",
+  "at": "Social: Risk Profile",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Holography",
+  "a": [
+   "Empathy",
+   "Composure"
+  ],
+  "d": "The production of static or motion holographic images for the arts and entertainment. Includes staging, lighting, projector setup, and the editing that makes a projection look solid.",
+  "x": "A finished piece may be sold. The quality of the roll sets the quality of the work, and so its price.",
+  "at": "Social: Empathy or Composure",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Impersonation",
+  "a": [
+   "Empathy"
+  ],
+  "d": "Pretending to be someone else in a convincing manner, by copying their voice, gestures and habits of speech. Usually done for entertainment purposes. Usually.",
+  "x": "Voice and manner only. Changing how you look is Disguise.\nRolled against the Awareness of anyone who knows the person. Strangers are fooled on a success.",
+  "at": "Social: Empathy",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Juggling",
+  "a": [
+   "Dexterity"
+  ],
+  "d": "Tossing, tracking and catching several objects at once, for the entertainment of yourself and others. It takes timing, soft hands, and a willingness to drop things in public.",
+  "x": "Supports Busking, Performer or Sleight of Hand.",
+  "at": "Physical: Dexterity",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Oratory",
+  "a": [
+   "Composure"
+  ],
+  "d": "Delivering persuasive or motivational speech to command attention and influence groups. Covers speeches, sermons, rallies and briefings, whether they are written in advance or made up on the spot.",
+  "x": "Moves a crowd one step towards what you want: hostile to wary, wary to willing to listen, or willing to act. One attempt per crowd.",
+  "at": "Social: Composure",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Paint & Draw",
+  "a": [
+   "Intuition",
+   "Empathy"
+  ],
+  "d": "Illustrations, doodles, sketches and paintings, in physical or digital media. Covers composition, color and technique, along with the ability to put down what you actually saw.",
+  "x": "A finished piece may be sold. The quality of the roll sets the quality of the work, and so its price.\nYou can draw a likeness of someone you have seen that is good enough to be recognized from.",
+  "at": "Social: Empathy or Mental: Intuition",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Photo & Film",
+  "a": [
+   "Intuition",
+   "Empathy"
+  ],
+  "d": "Capturing and processing analog, digital, or holographic images, for evidence, research, or artistic expression.",
+  "x": "Supports Investigate, Recon or any Science skill when the images are used as a record.\nYou can usually tell when an image has been altered.",
+  "at": "Social: Empathy or Mental: Intuition",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Play Instrument",
+  "sel": true,
+  "a": [
+   "Intuition",
+   "Empathy"
+  ],
+  "d": "Performing music on a chosen instrument, whether from sheet music, by ear, or by improvising with others. Includes tuning and basic care. Select an instrument. Each is a separate skill.",
+  "x": "Supports Busking, Performer or Sing.",
+  "at": "Social: Empathy or Mental: Intuition",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Sing",
+  "a": [
+   "Intuition",
+   "Empathy"
+  ],
+  "d": "Singing in a pleasing manner, alone or with others. Covers pitch, breath control and stage delivery. The higher the Skill Level, the more polished and professional the voice.",
+  "x": "Supports Busking, Performer or Carousing.",
+  "at": "Social: Empathy or Mental: Intuition",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Social Media",
+  "a": [
+   "*"
+  ],
+  "d": "Using social networks to communicate, share and retrieve information, and influence others. The higher the skill, the more influence (and followers) you have.",
+  "x": "Your chosen Attribute dictates your audience. Followers of a Risk Profile account expect risk. Followers of an Empathy account expect heartfelt content.\nOn a success, a question put to your followers is answered within 1D10 hours. It may even be right.",
+  "at": "Attribute of Choice",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Visual Media",
+  "a": [
+   "*"
+  ],
+  "d": "The production, editing, and narrowcast of audio and visual pieces for specific audiences, or reports to employers.",
+  "x": "Your chosen Attribute dictates the audience you attract, as for Social Media.\nSupports Social Media, Oratory or Credibility when the piece has been released first.",
+  "at": "Social: Attribute of Choice",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Whittling & Sculpture",
+  "a": [
+   "Dexterity"
+  ],
+  "d": "Sculpting or carving something from various types of material, such as wood, stone, clay, bone or scrap metal. Covers everything from a figure made to pass the time to a commissioned piece.",
+  "x": "A finished piece may be sold. The quality of the roll sets the quality of the work, and so its price.\nYou can shape simple parts, handles and models from wood, plastic or soft metal.",
+  "at": "Physical: Dexterity",
+  "c": "Art & Culture"
+ },
+ {
+  "n": "Acrobatics",
+  "a": [
+   "Agility"
+  ],
+  "d": "Training in controlled movement, flexibility and balance. Includes rolls, flips, dives and recoveries, to reduce an impact or regain orientation after a fall.",
+  "x": "Conditioning: Agility\nMay be used as a Downtime Skill to reduce up to 5 pts of Stress.",
+  "at": "Physical: Agility",
+  "c": "Athletics"
+ },
+ {
+  "n": "Agility Training",
+  "a": [
+   "Agility"
+  ],
+  "d": "Exercises that improve balance, speed, and bodily coordination, such as footwork drills, obstacle courses and reaction training. The aim is to have your whole body arrive where you meant it to.",
+  "x": "Conditioning: Agility",
+  "at": "Physical: Agility",
+  "c": "Athletics"
+ },
+ {
+  "n": "Climbing",
+  "a": [
+   "Strength",
+   "Agility"
+  ],
+  "d": "Ascending or descending vertical or near-vertical surfaces using natural holds, tools, or equipment. Includes rope work, anchors, and judging whether a hold will take your weight. This skill is not Parkour.",
+  "x": "Conditioning: Strength or Agility",
+  "at": "Physical: Strength or Agility",
+  "c": "Athletics"
+ },
+ {
+  "n": "Dexterity Training",
+  "a": [
+   "Dexterity"
+  ],
+  "d": "Precision and fine-motor skill, developed through practice and repetitive manipulation tasks. Covers grip work, hand-eye drills, and doing the same small movement several thousand times.",
+  "x": "Conditioning: Dexterity",
+  "at": "Physical: Dexterity",
+  "c": "Athletics"
+ },
+ {
+  "n": "Endurance Training",
+  "a": [
+   "Stamina"
+  ],
+  "d": "Structured conditioning, such as running, rowing or cycling, to build stamina and physical resilience. It is slow, repetitive work, and there is no shortcut that doesn't come in a syringe.",
+  "x": "Conditioning: Stamina\nWhen used as a Downtime Skill, reduces up to 2 pts of Stress per day. You must spend at least one full shift on it to benefit.",
+  "at": "Physical: Stamina",
+  "c": "Athletics"
+ },
+ {
+  "n": "Free Diving",
+  "a": [
+   "Stamina"
+  ],
+  "d": "Diving on a single breath, without breathing gear. Good for salvage, exploration or stealth. Covers breath control, equalizing pressure, and knowing when to turn back, which becomes more important the deeper you go.",
+  "x": "On a success, a dive lasts up to (STA ÷ 10) minutes. The GM sets the Difficulty by depth.",
+  "at": "Physical: Stamina",
+  "c": "Athletics"
+ },
+ {
+  "n": "Parkour",
+  "a": [
+   "Strength",
+   "Stamina",
+   "Agility"
+  ],
+  "d": "Running, jumping, climbing and swinging from one location to another at speed, using whatever the surroundings offer. It takes strength, timing, and an honest opinion of how far you can jump.",
+  "x": "Conditioning: Agility\nWhen used as a Downtime Skill, reduces up to 2 pts of Stress per day.\nA failed roll results in a trip or fall, and an injury.",
+  "at": "Physical: Strength, Stamina, or Agility",
+  "c": "Athletics"
+ },
+ {
+  "n": "Strength Training",
+  "a": [
+   "Stamina"
+  ],
+  "d": "Progressive resistance training to increase raw physical power, using weights, machines, or your own body. Includes correct form, which matters most on the day you decide to skip it.",
+  "x": "Conditioning: Strength\nWhen used as a Downtime Skill, reduces up to 2 pts of Stress per day.",
+  "at": "Physical: Stamina",
+  "c": "Athletics"
+ },
+ {
+  "n": "Swimming",
+  "a": [
+   "Stamina"
+  ],
+  "d": "The ability to move efficiently in water, maintain buoyancy, and survive aquatic conditions. Covers distance and speed, currents and cold water, and keeping someone else afloat.",
+  "x": "When used as a Downtime Skill, reduces up to 2 pts of Stress per day.",
+  "at": "Physical: Stamina",
+  "c": "Athletics"
+ },
+ {
+  "n": "Animal Handling",
+  "a": [
+   "Empathy"
+  ],
+  "d": "Working safely with both domestic animals and local wildlife. Covers approaching, calming, restraining and moving them, and reading the signs that they have had enough of you.",
+  "x": "Calms a frightened or aggressive animal, or keeps it calm while someone else works on it. An alien species you have not met before is Challenging (-20) or harder.",
+  "at": "Social: Empathy",
+  "c": "Domestic"
+ },
+ {
+  "n": "Animal Training",
+  "a": [
+   "Empathy"
+  ],
+  "d": "Training animals or alien bioforms to perform tasks, follow commands, or respond predictably, through repetition and reward.",
+  "x": "Each command takes a week of training and a successful roll. A trained animal follows it without a roll from you, unless it is hurt or frightened.",
+  "at": "Social: Empathy",
+  "c": "Domestic"
+ },
+ {
+  "n": "Cooking (Home)",
+  "a": [
+   "Smell/Taste"
+  ],
+  "d": "Preparing everyday meals from limited or rationed ingredients. Covers planning, preserving, and making the same six things taste different. Professional cooking is Culinary Arts.",
+  "x": "A shared meal reduces Stress by up to 1 pt per day for every full 25% of Skill Level, for everyone who eats it.\nOn a successful roll, rations for four feed five.",
+  "at": "Sensory: Smell/Taste",
+  "c": "Domestic"
+ },
+ {
+  "n": "Family / Tribe",
+  "a": [
+   "Empathy"
+  ],
+  "d": "The strength of your connection to your family, clan, tribe, or close personal friends, and your reputation among them. Covers calling on them for aid, shelter and resources in a time of need, and what it costs you to ask.",
+  "x": "The GM sets the Difficulty by what you ask for. Whatever the result, they will remember that you asked.",
+  "at": "Social: Empathy",
+  "c": "Domestic"
+ },
+ {
+  "n": "Sewing",
+  "a": [
+   "Dexterity"
+  ],
+  "d": "Stitching, mending, and altering clothing or fabric goods. This focuses on utility, not design. Tailoring makes a garment from nothing.",
+  "x": "A successful repair restores a fabric item by one Condition Level. No item may be repaired above Good.",
+  "at": "Physical: Dexterity",
+  "c": "Domestic"
+ },
+ {
+  "n": "Animals: Veterinary",
+  "enh": true,
+  "a": [
+   "General Education"
+  ],
+  "d": "The medical treatment and care of terrestrial animals. At higher levels, this knowledge may be used to treat species with a similar biology.",
+  "at": "Mental: General Education",
+  "ms": [
+   [
+    25,
+    "Check-ups, well-being examinations and basic care. You may treat CAT-1 injuries and illnesses."
+   ],
+   [
+    50,
+    "You may treat up to CAT-3 injuries and illnesses.\nYou may treat biologically similar alien bioforms at Trainee."
+   ],
+   [
+    65,
+    "You may treat up to CAT-4 injuries and illnesses.\nYou may treat biologically similar alien bioforms at Qualified, and dissimilar ones at Trainee."
+   ],
+   [
+    75,
+    "You may treat up to CAT-5 injuries and illnesses.\nYou may treat biologically similar alien bioforms at Specialist, and dissimilar ones at Qualified."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Counseling",
+  "enh": true,
+  "a": [
+   "Empathy",
+   "Composure"
+  ],
+  "d": "An approachable professional to speak to about non-clinical issues and stressors. It is the first line of professional support beyond simply talking things out with a friend.",
+  "x": "Treats CAT-1 and CAT-2 Stress. Anything worse needs Psychology or Therapy.",
+  "at": "Social: Empathy or Composure",
+  "ms": [
+   [
+    25,
+    "CAT-1 requires 1 session. CAT-2 requires 2 sessions."
+   ],
+   [
+    50,
+    "1 roll per session, per Stress Category, in sequence."
+   ],
+   [
+    65,
+    "1 roll per session resolves CAT-1 and CAT-2 together."
+   ],
+   [
+    75,
+    "1 roll per session resolves CAT-1 or CAT-2 outright. For a patient at CAT-3, it doubles the Response Window, delaying further escalation while they wait for a Psychologist or Therapist."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Cryogenics",
+  "enh": true,
+  "a": [
+   "Intellect"
+  ],
+  "d": "Operating, monitoring and maintaining cryopods (hyper-sleep units), and the passengers and patients inside them. Electrical or mechanical faults need someone with the applicable skill.",
+  "x": "Note: The quality of the roll decides the condition of the subject. A Critical Success revives them with no lasting effects. Any failure causes both physical and mental damage, and a Critical Failure kills them.",
+  "at": "Mental: Intellect",
+  "ms": [
+   [
+    25,
+    "You may monitor cryopods for anomalies."
+   ],
+   [
+    50,
+    "You may safely put passengers and non-critical patients (up to CAT-3) into standard cryopods, and bring them out again."
+   ],
+   [
+    65,
+    "You can identify and address potential issues before they develop. You may preserve severed limbs, and put critically injured patients (CAT-4 and CAT-5) into stasis for transport."
+   ],
+   [
+    75,
+    "You may attempt to revive passengers or patients from damaged units, or from exceptionally long hyper-sleep."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Cybernetics: Hardware",
+  "enh": true,
+  "a": [
+   "Strength",
+   "Intellect"
+  ],
+  "d": "The installation, integration and repair of mechanical prosthetics on an organic subject. This covers everything attached to the subject, such as limbs and dermal armor. If it goes inside the body, or replaces an organ (including eyes and ears), it falls under Cybernetics: Wetware.",
+  "x": "Note: This is not a surgical skill. In an emergency, it may be used as Surgery at two Milestones below your own (a Veteran becomes Qualified). Situational modifiers still apply.",
+  "at": "Mental: Intellect or Physical: Strength",
+  "ms": [
+   [
+    25,
+    "You can replace hardware that already has sockets installed, making sure that all physical, electrical and neurological connections are completed correctly."
+   ],
+   [
+    50,
+    "You can repair and calibrate hardware, and identify malfunctions."
+   ],
+   [
+    65,
+    "You can install sockets for limbs that have already been removed by a Veteran or a surgeon, and then install the hardware."
+   ],
+   [
+    75,
+    "You may surgically remove limbs, eyes, ears, noses, or throats in preparation for cybernetic hardware, and then install it."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Cybernetics: Wetware",
+  "enh": true,
+  "a": [
+   "Dexterity",
+   "Intellect"
+  ],
+  "d": "Hardware's gorier sister-skill. The installation, replacement, and calibration of anything that goes inside the body, replaces an organ, or provides biochemical enhancement: organ replacements, neural links, nerve-enhancers, and sub-dermal armor.",
+  "x": "Note: In an emergency, this skill may be used as Surgery at one Milestone below your own. Situational modifiers still apply.",
+  "at": "Physical: Dexterity or Mental: Intellect",
+  "ms": [
+   [
+    25,
+    "You may calibrate wetware that has an external jack (most does, so you're probably good). Anything inside a body cavity is beyond you, unless the cavity has an access panel."
+   ],
+   [
+    50,
+    "You can upgrade, replace and recalibrate any standard wetware, inside or outside the body."
+   ],
+   [
+    65,
+    "You may install any major organ or organ group replacement. Deep cranial upgrades, such as memory-banks, are still out of reach. Wafer-jacks are doable."
+   ],
+   [
+    75,
+    "You can install, replace, upgrade and recalibrate pretty much any piece of wetware, in the body or the cranium. The more time you take, the better the outcome."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Diagnose",
+  "enh": true,
+  "a": [
+   "General Education"
+  ],
+  "d": "Low level triage: identifying injuries and illnesses, and recommending or assessing treatment. A successful roll gives a bonus to whoever provides the treatment, including yourself.",
+  "x": "A failed roll means a missed injury, an incorrect assessment, or someone else's chart, and gives a penalty to treatment instead.",
+  "at": "Mental: General Education",
+  "ms": [
+   [
+    25,
+    "A basic examination. You can identify CAT-1 to CAT-3 injuries and illnesses.\nSuccess: +5 to treatment. Failure: -20."
+   ],
+   [
+    50,
+    "A full examination. You can identify CAT-1 to CAT-4 injuries and illnesses.\nSuccess: +10 to treatment. Failure: -15."
+   ],
+   [
+    65,
+    "You've seen this before. You can identify any injury or illness.\nSuccess: +15 to treatment. Failure: -10."
+   ],
+   [
+    75,
+    "You've definitely seen this before.\nSuccess: +20 to treatment. Failure: -5."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "First Aid",
+  "enh": true,
+  "a": [
+   "General Education",
+   "Composure"
+  ],
+  "d": "Civilian first response care. It is used to stem Bleeds, provide basic pharmaceuticals, and stabilize a patient for transport. Anything beyond CAT-2 is a job for Trauma Response.",
+  "x": "Treats CAT-1 and CAT-2 injuries. On anything higher, it only stalls the worsening of the condition.\nUntrained: 1 roll and 1 med-unit per Bleed box.",
+  "at": "Mental: General Education or Social: Composure",
+  "ms": [
+   [
+    25,
+    "1 roll per Bleed Level. Each costs med-units equal to that Level: 1 for Bleed 1, up to 4 for Bleed 4."
+   ],
+   [
+    50,
+    "1 roll per Bleed Level. Each costs 1 med-unit."
+   ],
+   [
+    65,
+    "1 roll per 2 Bleed Levels. Each costs 1 med-unit."
+   ],
+   [
+    75,
+    "1 roll, and 1 med-unit, stops all Bleed Levels."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "MedTech",
+  "enh": true,
+  "a": [
+   "General Education"
+  ],
+  "d": "The use, operation, and general maintenance of medical technology, including scanners, autodocs, medical cryopods (as opposed to commercial), and surgical aids. The primary focus is reading the data they give you.",
+  "x": "May be stacked with Diagnose, to give additional bonuses to the attending doctor.\nA failed roll means muddied results, the wrong scan, or someone else's chart, and gives a penalty to treatment instead.",
+  "at": "Mental: General Education",
+  "ms": [
+   [
+    25,
+    "You can read and relay information to the attending doctor.\nSuccess: +5 to treatment. Failure: -20."
+   ],
+   [
+    50,
+    "You assist in medical procedures regularly, and can replace basic components.\nSuccess: +10 to treatment. Failure: -15."
+   ],
+   [
+    65,
+    "This is routine for you.\nSuccess: +15 to treatment. Failure: -10."
+   ],
+   [
+    75,
+    "The data doesn't lie, and you are experienced enough to argue with the doctor about it.\nSuccess: +20 to treatment. Failure: -5."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Nursing",
+  "enh": true,
+  "a": [
+   "Empathy",
+   "Composure"
+  ],
+  "d": "Routine patient care, combining elements of Administration, Cryogenics, Cybernetics, Diagnose, First Aid, MedTech, Trauma Response, Pharmaceuticals, and Psychology. Under competent Nursing care, a patient's pain may be kept to a minimum.",
+  "at": "Social: Empathy or Composure",
+  "ms": [
+   [
+    25,
+    "You may perform administrative tasks at Qualified, and give medication for pain."
+   ],
+   [
+    50,
+    "You may diagnose and triage injuries, and perform MedTech duties.\nYou may perform Trauma Response duties at Trainee."
+   ],
+   [
+    65,
+    "You may put patients into cryo-sleep and bring them out.\nYou may perform basic repairs on cybernetics (hardware and wetware), but not installations.\nYou may perform Trauma Response duties at Qualified."
+   ],
+   [
+    75,
+    "You may perform Trauma Response duties at Specialist."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Pharmaceuticals",
+  "enh": true,
+  "a": [
+   "General Education"
+  ],
+  "d": "Preparation, synthesis, and administration of chemical and biological treatments, including their interactions and side effects.",
+  "at": "Mental: General Education",
+  "ms": [
+   [
+    25,
+    "You may identify and administer standard drugs and narcotics, such as those in a First Aid Kit.\nYou know the effects, side-effects and duration of most commercial and street drugs.\nWhen you administer a drug, the patient gets +5 to their Substance Tolerance roll."
+   ],
+   [
+    50,
+    "Given lab equipment and supplies, you can create standard and restricted pharmaceuticals.\nYou can administer counter-agents and antidotes, to negate side-effects, poisons and venoms."
+   ],
+   [
+    65,
+    "Given a field kit, you can identify alien toxins once they've entered a body (at least 3 turns).\nYou can change how a drug is delivered (injection or stim), with only a slight loss of effect, based on the roll."
+   ],
+   [
+    75,
+    "Given lab equipment, you can create experimental, if unstable, compounds. How well they work depends on the roll.\nYou can clinically manage an addiction, reducing the time needed to break it from two weeks to one, without a detox facility."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Psychology",
+  "enh": true,
+  "a": [
+   "Intuition",
+   "Empathy",
+   "Composure"
+  ],
+  "d": "Professional treatment and clinical management of mental health injuries, psychological trauma, and stress-related conditions.",
+  "x": "A patient may have no more than one mental health session per week, whoever provides it.",
+  "at": "Mental: Intuition or Social: Empathy or Composure",
+  "ms": [
+   [
+    25,
+    "Treats CAT-2 Stress. Reduces Stress by up to 5 pts per session."
+   ],
+   [
+    50,
+    "Treats CAT-3 Stress. Reduces Stress by up to 10 pts per session."
+   ],
+   [
+    65,
+    "Treats CAT-4 Stress. Reduces Stress by up to 15 pts per session."
+   ],
+   [
+    75,
+    "Treats CAT-5 Stress. Reduces Stress by up to 20 pts per session."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Surgery",
+  "enh": true,
+  "a": [
+   "Dexterity"
+  ],
+  "d": "Invasive procedures to repair internal injuries, remove foreign objects, or replace damaged tissue and organs, using both conventional and advanced medical tools.",
+  "at": "Physical: Dexterity",
+  "ms": [
+   [
+    25,
+    "You may suture a Bleed 1, treat CAT-2 injuries, and heal up to 2 pts."
+   ],
+   [
+    50,
+    "You may suture a Bleed 2, treat CAT-3 injuries, and heal up to 4 pts."
+   ],
+   [
+    65,
+    "You may suture a Bleed 3, treat CAT-4 injuries, and heal up to 6 pts."
+   ],
+   [
+    75,
+    "You may suture a Bleed 4, treat injuries of any Category, and heal up to 8 pts."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Therapy",
+  "sel": true,
+  "enh": true,
+  "a": [
+   "Intuition",
+   "Conviction",
+   "Empathy",
+   "Composure"
+  ],
+  "d": "Long-term rehabilitation and recovery. Select Physical or Psychological when the skill is gained. Each is a separate skill.",
+  "x": "Psychological: Reduces Stress, once per patient per week.\nPhysical: Restores Attribute points that were permanently lost to an injury. Treatment takes four weeks, with one roll each week. After that, no further points can be restored for that injury, even by a different therapist.",
+  "at": "Mental: Intuition or Conviction, or Social: Empathy or Composure",
+  "ms": [
+   [
+    25,
+    "Up to 2 pts of Stress per week: CAT-2 injuries. Up to 2 points per week"
+   ],
+   [
+    50,
+    "Up to 4 pts of Stress per week: CAT-3 injuries. Up to 4 points per week"
+   ],
+   [
+    65,
+    "Up to 6 pts of Stress per week: CAT-4 injuries. Up to 6 points per week"
+   ],
+   [
+    75,
+    "Up to 8 pts of Stress per week: CAT-5 injuries. Up to 8 points per week"
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Toxicology",
+  "enh": true,
+  "a": [
+   "Conviction"
+  ],
+  "d": "Identifying toxins, venoms and poisons, so that the right treatment can be given. Often used alongside Diagnose or Chemistry. It needs a Toxin Kit, a science field kit, or a lab.",
+  "at": "Mental: Any except Conviction",
+  "ms": [
+   [
+    25,
+    "You can identify most common venoms and toxins.\n+5 when assisting in the treatment of poison or venom.\nYou may create Routine (0) synthetic poisons and their antidotes."
+   ],
+   [
+    50,
+    "You can identify industrial and most military toxins.\n+10 when assisting in treatment.\nYou may create Difficult (-10) synthetic poisons and their antidotes."
+   ],
+   [
+    65,
+    "You can identify exotic or alien toxins, up to Hard (-30), as if they were Routine (0).\n+15 when assisting in treatment.\nYou may create Challenging (-20) synthetic poisons and their antidotes."
+   ],
+   [
+    75,
+    "You can identify exotic or alien toxins, up to Impossible (-40), as if they were Routine (0).\n+20 when assisting in treatment.\nYou may create Hard (-30) synthetic poisons and their antidotes."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Trauma Response",
+  "enh": true,
+  "a": [
+   "General Education",
+   "Stamina",
+   "Dexterity",
+   "Composure"
+  ],
+  "d": "Emergency first response and triage, as practiced by Medics, EMTs, and Corpsmen. It stabilizes injuries of any Category, and treats up to CAT-4. After that, the patient needs a medical staff and a surgical team.",
+  "x": "You may treat all Bleed Levels per the First Aid rules, at the same Milestone.\nYou may reduce a Bleed instead of stopping it, to buy the patient time. The quality of the roll decides how many boxes are cleared, up to the limit below. This uses med-units per the First Aid rules. Without supplies, it can not be done.\nYou may perform emergency cryo procedures, if an Emergency Cryopod (\"bodybag\") is available.",
+  "at": "Physical: Stamina or Dexterity, Mental: General Education, or Social: Composure",
+  "ms": [
+   [
+    25,
+    "Reduce a Bleed by up to 4 boxes."
+   ],
+   [
+    50,
+    "Reduce a Bleed by up to 6 boxes.\nTreat CAT-2 injuries, healing up to 2 pts."
+   ],
+   [
+    65,
+    "Reduce a Bleed by up to 8 boxes.\nTreat CAT-3 injuries, healing up to 4 pts."
+   ],
+   [
+    75,
+    "Reduce a Bleed by up to 10 boxes.\nTreat CAT-4 injuries, healing up to 6 pts."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Trauma Tech",
+  "enh": true,
+  "a": [
+   "Risk Profile",
+   "Dexterity"
+  ],
+  "d": "Cybernetic stabilization. A specialized combat medical skill combining field surgery, cybernetic stabilization, and emergency organ or limb replacement under fire.",
+  "x": "A component may be hot-fixed only once. If it is brought to 0 HP or below again, it is a total loss.",
+  "at": "Physical: Dexterity or Social: Risk Profile",
+  "ms": [
+   [
+    25,
+    "You may hot-wire or hot-patch cybernetic hardware at 0 HP or below, restoring base operation (up to 4 pts)."
+   ],
+   [
+    50,
+    "You may do the same for wetware, stabilizing both the unit and the person."
+   ],
+   [
+    65,
+    "You may perform minor surgery on CAT-2 injuries, as Surgery at Trainee."
+   ],
+   [
+    75,
+    "You may perform minor surgery on CAT-3 injuries, as Surgery at Qualified."
+   ]
+  ],
+  "c": "Medical"
+ },
+ {
+  "n": "Boxing",
+  "enh": true,
+  "a": [
+   "Strength"
+  ],
+  "d": "Boxing is a combat sport where combatants use either bare-fisted or padded gloves, focusing on upper body and head strikes.",
+  "at": "Physical: Strength",
+  "ms": [
+   [
+    25,
+    "Combination: After a successful strike, throw a second at the same Target at Difficult (-10). It costs no AP. Once per round."
+   ],
+   [
+    50,
+    "Slip: Once per round, roll Boxing to avoid an unarmed or melee attack. If you succeed, your next strike is at +10."
+   ],
+   [
+    65,
+    "Body Shot: A strike to the chest or abdomen. CAT-2 injury. The Target makes a Difficult (-10) STA check, or loses their next round getting their breath back."
+   ],
+   [
+    75,
+    "Knockout: A strike to the head. CAT-3 injury. The Target makes a Hard (-30) STA check, or is unconscious for 1D10 minutes."
+   ]
+  ],
+  "c": "Melee"
+ },
+ {
+  "n": "Brawling",
+  "a": [
+   "Strength"
+  ],
+  "d": "The default unstructured fighting style for those without formal training, favoring brutal force over form. It covers punching, kicking, shoving, headbutts and hanging on, usually in that order.",
+  "at": "Physical: Strength",
+  "c": "Melee"
+ },
+ {
+  "n": "Capoeira",
+  "enh": true,
+  "a": [
+   "Agility"
+  ],
+  "d": "Originating in 16th century Brazil, Capoeira has become popular in many colonies for its sweeping dance-like movements combining legsweeps and strikes into an effective and brutal unarmed combat style.",
+  "at": "Physical: Agility",
+  "ms": [
+   [
+    25,
+    "Ginga: You are never standing where they aimed. If you have 2m of clear floor to move in, unarmed and melee attacks against you are at -10 until your next turn."
+   ],
+   [
+    50,
+    "Rasteira: A leg sweep. The Target is knocked prone. Works against any armor below Class VI."
+   ],
+   [
+    65,
+    "Aú: A cartwheel out of trouble. Move up to 4m past or between opponents. None of them may strike at you as you go, and your next strike is at +10."
+   ],
+   [
+    75,
+    "Meia Lua de Compasso: A spinning heel to the head, with one hand on the floor. CAT-3 injury. The Target is knocked prone, and makes a Hard (-30) STA check, or is unconscious for 1D10 minutes."
+   ]
+  ],
+  "c": "Melee"
+ },
+ {
+  "n": "Dambe",
+  "enh": true,
+  "a": [
+   "Strength"
+  ],
+  "d": "Originating in West Africa, this style utilizes a heavily weighted leaded fist and arm wrap to deliver knockout blows. Requires the leaded hand-wrap known as the Spear; without it, the moves at 50% and above can not be used.",
+  "at": "Physical: Strength",
+  "ms": [
+   [
+    25,
+    "Shield: The open lead hand. Once per round, roll Dambe to turn aside an unarmed or melee attack."
+   ],
+   [
+    50,
+    "Spear: A strike with the wrapped fist. CAT-2 injury. Damage follows the rules for Blunt weapons, not bare hands, so the armor and the wearer both take the excess."
+   ],
+   [
+    65,
+    "Shin: A kick to the leg. CAT-2 injury. The Target is at -10 to all Agility rolls, and moves at half speed, until the injury is treated."
+   ],
+   [
+    75,
+    "Kill: The style's own word for putting an opponent on the ground. A Spear strike to the head or body. CAT-3 injury. The Target makes a Hard (-30) STA check, or is unconscious for 1D10 minutes. Works against Class III or less."
+   ]
+  ],
+  "c": "Melee"
+ },
+ {
+  "n": "Hand to Hand",
+  "enh": true,
+  "a": [
+   "Strength"
+  ],
+  "d": "Compact, repeatable combat moves used by military and security forces, putting more emphasis on subduing than killing.",
+  "at": "Physical: Strength",
+  "ms": [
+   [
+    25,
+    "Control: You have an arm, and the Target is in a hold. Works against any armor below Class VI."
+   ],
+   [
+    50,
+    "Disarm: You take the weapon out of the Target's hand. You may keep it or throw it clear. Works against any armor below Class VI."
+   ],
+   [
+    65,
+    "Restrain: A Target who is prone or in your hold is cuffed or tied in a single action, with no further roll."
+   ],
+   [
+    75,
+    "Subdue: The Target makes a Hard (-30) STA check, or is unconscious for 1D10 minutes. The injury is never worse than CAT-1. Works against Class III or less."
+   ]
+  ],
+  "c": "Melee"
+ },
+ {
+  "n": "Jiu-Jitsu",
+  "enh": true,
+  "a": [
+   "Agility"
+  ],
+  "d": "Uses an opponent's energy against them through throws, joint locks, and grapples. Most of it happens on the ground, where size and strength count for less than they think.",
+  "at": "Physical: Agility",
+  "ms": [
+   [
+    25,
+    "Throw: The Target is knocked prone. You may go down with them, and have them in a hold. Works against any armor below Class VI."
+   ],
+   [
+    50,
+    "Joint Lock: On a Target in your hold. Each time they fail to break it, or try to use the limb, they take a CAT-1 injury and are at -10 to their next attempt."
+   ],
+   [
+    65,
+    "Choke: On a Target in your hold, unless they are wearing a sealed helmet. They make a STA check each round: Routine (0), then Difficult (-10), then one step harder every round. When they fail, they are unconscious for 1D10 minutes."
+   ],
+   [
+    75,
+    "Break: From a Joint Lock, you finish the movement. CAT-3 injury, and the limb can not be used until it is treated. Works against Class IV or less, since a joint has to bend."
+   ]
+  ],
+  "c": "Melee"
+ },
+ {
+  "n": "Karate",
+  "enh": true,
+  "a": [
+   "Agility"
+  ],
+  "d": "A Japanese martial art focusing on hand and foot attacks to disarm or disable an opponent. It teaches a solid defense first, and then an answer that should only be needed once.",
+  "at": "Physical: Agility",
+  "ms": [
+   [
+    25,
+    "Block: Once per round, roll Karate to stop an unarmed or melee attack."
+   ],
+   [
+    50,
+    "Counter: After a successful Block, strike the attacker at once, at +10. It costs no AP."
+   ],
+   [
+    65,
+    "Kick: A strike to the weapon hand or the knee. Either the Target drops what they are holding, or they are knocked prone."
+   ],
+   [
+    75,
+    "One Strike: Everything into a single blow. CAT-3 injury. The Target makes a Hard (-30) STA check, or is incapacitated for 1D4 rounds. You may make no other strike that round."
+   ]
+  ],
+  "c": "Melee"
+ },
+ {
+  "n": "Street Fighting",
+  "enh": true,
+  "a": [
+   "Risk Profile",
+   "Strength",
+   "Conviction"
+  ],
+  "d": "Fighting to finish. A Street Fighter goes for the eyes, the throat, the groin and the knees, with whatever is within reach, and is looking for the next one before the first has landed.",
+  "x": "WHATEVER IS WITHIN REACH:\nAny improvised weapon may be used with Street Fighting, in place of Improvised Weapons. The injury becomes the weapon's type: Blunt, Puncture or Slash.\nHARDENED:\nThe skill hardens you against Violence, whether you wanted it to or not. No Composure roll is made for a trigger you are Hardened against, and you take the lowest Stress listed. You are Hardened against Fighting / Brawling at 25%, Gore at 50%, Inflicting Harm at 65%, and every Violence trigger at 75%.\nTHE COST:\nAt the end of any fight in which you put someone down, lose 1 Empathy. If anyone died by your hand, lose 1D4 instead. The loss is permanent. A Bond can not exceed your Empathy, so your Bonds fall with it.\nTHE LEASH:\nIf your Empathy is 30 or less, make a Routine (0) Conviction check each time you put a Target down. If you fail, you did not stop: the injury becomes one Category worse, and you may not use Next that round.",
+  "at": "Physical: Strength, Mental: Conviction, or Social: Risk Profile",
+  "ms": [
+   [
+    25,
+    "Put Down: CAT-3 injury. The Target makes a Hard (-30) STA check, or is incapacitated: on the ground, and out of the fight."
+   ],
+   [
+    50,
+    "Next: When you put a Target down, move up to 2m and strike at another. It costs no AP, and may be done once per round."
+   ],
+   [
+    65,
+    "Find the Gap: You strike where the armor is not: under the visor, the armpit, the back of the knee. Roll at Difficult (-10) against Class III, Challenging (-20) against Class IV, or Hard (-30) against Class V. If you succeed, ignore the armor, and the strike counts as a Put Down. Powered armor (Class VI and above) has no gaps to find."
+   ],
+   [
+    75,
+    "Stay Down: Put Down is now a CAT-4 injury, and the Target gets no STA check."
+   ]
+  ],
+  "c": "Melee"
+ },
+ {
+  "n": "Armor Smith",
+  "a": [
+   "General Education"
+  ],
+  "d": "The repair, fabrication, modification and design of protective body gear, including ballistic, environmental, and exo-suit armor. Mechs are handled as vehicles, and do not fall under this skill.",
+  "x": "Requires an Armor Kit. Repairs and mods are covered in Armor and Weapon Work, under Weapons Skills.",
+  "at": "Mental: General Education",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Authority",
+  "a": [
+   "Social Background",
+   "Composure"
+  ],
+  "d": "Institutionalized intimidation, used to assert control over civilians by security, military, or paramilitary organizations.",
+  "x": "Civilians do as they are told for as long as you are present. It needs a uniform, a badge, or something that passes for one.\nDoes not work on people who outrank you, or who have nothing left to lose.",
+  "at": "Social: Social Background or Composure",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Battle Dress (Class VI-VII)",
+  "a": [
+   "Stamina"
+  ],
+  "d": "The operation of powered military armor and combat frames: movement, weapons integration, basic servo maintenance, power management, and getting out in an emergency. Industrial frames use Exo-Suit or Loader.",
+  "x": "Rolled for any physical maneuver made while wearing Class VI-VII armor.",
+  "at": "Physical: Stamina",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Body Armor (Class I-III)",
+  "a": [
+   "Strength"
+  ],
+  "d": "Basic worn protection such as kevlar vests and plated rigs. Covers correct fitting, field repair, maintenance, and choosing between mobility and protection.",
+  "x": "On a success, a field repair restores 1D4 AR to a damaged piece, once per piece, without a kit.",
+  "at": "Physical: Strength",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Combat Armor (Class IV-V)",
+  "a": [
+   "Strength"
+  ],
+  "d": "Advanced personal armor with integrated systems: targeting assists, limited environmental sealing, and an internal power source.",
+  "x": "Rolled to use the armor's systems under pressure, and to diagnose or repair its electronics.",
+  "at": "Physical: Strength",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Combat Awareness",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Reading subtle behavioral and environmental threats: a hand that moves, a room that goes quiet, the person who has stopped pretending to read. Usually right before the shooting and stabbing starts.",
+  "x": "Roll when violence is about to break out. If you succeed, you are not surprised, and gain +2 to Initiative.",
+  "at": "Sensory: Awareness",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Combat Leadership",
+  "a": [
+   "Social Background",
+   "Empathy",
+   "Composure"
+  ],
+  "d": "Directing others under fire, or in any situation where there is no time to discuss it. Covers giving clear orders, keeping people moving, and being believed when you say it will be fine.",
+  "x": "Once per round, give an order to one person who can hear you. If you succeed, they are at +10 to carry it out.",
+  "at": "Social: Empathy, Composure or Social Background",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Combat Tactics",
+  "a": [
+   "General Education"
+  ],
+  "d": "Small-unit and individual combat doctrine: cover and movement, fire-and-maneuver, suppression, ambush, and coordinated team tactics.",
+  "x": "Roll before a fight you have had time to plan for. If you succeed, everyone following the plan gains +2 to Initiative in the first round.",
+  "at": "Mental: General Education",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Detect Ambush",
+  "a": [
+   "Optical",
+   "Auditory"
+  ],
+  "d": "Spotting the signs that an ambush is set to be sprung: terrain advantages, areas of cover, likely fields of fire.",
+  "x": "Rolled against the Stealth or Combat Tactics of whoever set it. If you succeed, you know before you walk into it.",
+  "at": "Sensory: Optical or Auditory",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Detect Concealment",
+  "a": [
+   "Optical",
+   "Auditory",
+   "Tactile"
+  ],
+  "d": "Finding hidden entrances, items or people in natural, urban and ship or station settings. You are trained to know where people are most likely to hide things, or themselves.",
+  "x": "Searching a room takes about ten minutes. For a quick look in passing, use Awareness / Notice.",
+  "at": "Sensory: Optical, Tactile or Auditory",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Detect Traps",
+  "a": [
+   "Optical"
+  ],
+  "d": "Spotting trip wires, triggers, pressure plates, disturbed earth and other cues that may escape the untrained eye. Covers both professional work and whatever somebody rigged up in a hurry.",
+  "x": "On a success you find it, and can see what sets it off. Disarming it is Demolitions, Electronics or Mechanical.",
+  "at": "Sensory: Optical",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Infiltration",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Penetrating secured perimeters, whether industrial, corporate, or military. Stealth is staying unseen, and Breaking & Entering is getting past the lock. Infiltration is knowing the gaps, the patrols, and the blind spots.",
+  "x": "After an hour of watching a site, a successful roll finds one way in, and when to use it.\nSupports Stealth or Breaking & Entering at a site you have watched.",
+  "at": "Sensory: Awareness",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Recon",
+  "a": [
+   "Optical",
+   "Auditory"
+  ],
+  "d": "Gathering information on enemy positions, numbers, terrain, or hazards, through direct observation, drones, or sensor data.",
+  "x": "On a success, you learn numbers, positions and heavy weapons. A Great Success or better also gives you their routine.\nSupports Combat Tactics.",
+  "at": "Sensory: Optical or Auditory",
+  "c": "Paramilitary"
+ },
+ {
+  "n": "Accounting",
+  "a": [
+   "General Education"
+  ],
+  "d": "Tracking and managing financial records, budgets, and transactions, personal or business. Includes audits, taxes, and working out from the books what somebody hoped you would not notice.",
+  "x": "With access to the books, you can find money that has gone missing, or hide money that should not be there. Hiding it is one Difficulty step harder.",
+  "at": "Mental: General Education",
+  "c": "Professional"
+ },
+ {
+  "n": "Administration",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Organizing personnel, logistics, and operations across departments or facilities, so that procedures run efficiently.",
+  "x": "You know who actually handles a thing, and what form they want. A successful roll halves the time a routine request takes.",
+  "at": "Mental: Intellect",
+  "c": "Professional"
+ },
+ {
+  "n": "Advocate",
+  "a": [
+   "Conviction",
+   "Composure"
+  ],
+  "d": "Representing another's interests through formal argument, negotiation, or structured appeal. Covers arbitration, mediation, and policy representation.",
+  "x": "An opposed roll against the other side's Advocate or Legal. Success reduces a charge, a fine or a penalty by one step.",
+  "at": "Mental: Conviction or Social: Composure",
+  "c": "Professional"
+ },
+ {
+  "n": "Broker",
+  "a": [
+   "General Education"
+  ],
+  "d": "Bringing a buyer and a seller together, and taking a cut. Involves market analysis, negotiation, and pricing. A Broker does not own the goods. A Trader does.",
+  "x": "Finds a buyer or a seller for a cargo in 1D4 days. On a Great Success or better, the price is 10% in your favor.\nThe usual commission is 5% to 10%.",
+  "at": "Mental: General Education",
+  "c": "Professional"
+ },
+ {
+  "n": "Bureaucracy",
+  "a": [
+   "Intuition"
+  ],
+  "d": "Using rules, permits, filings, and procedure to speed something up, hold it back, or make it legitimate after the fact. Administration makes the system work. Bureaucracy makes it work for you.",
+  "x": "On a success, a permit or filing takes days instead of weeks, or weeks instead of days. Your choice.",
+  "at": "Mental: Intuition",
+  "c": "Professional"
+ },
+ {
+  "n": "Culinary Arts",
+  "a": [
+   "Smell/Taste"
+  ],
+  "d": "Professional cooking: high-quality or specialty meals that can impress patrons, sponsors or a head of state. Covers menus, presentation and running a kitchen. Everyday meals are Cooking (Home).",
+  "x": "Once a week, a proper meal reduces Stress by up to 5 pts for everyone at the table.\nSupports any Social or Professional skill used on a guest during the meal.",
+  "at": "Sensory: Smell/Taste",
+  "c": "Professional"
+ },
+ {
+  "n": "Diplomat",
+  "a": [
+   "Empathy"
+  ],
+  "d": "Negotiating and mediating between factions, organizations, or individuals, to resolve disputes, form alliances, or reach an objective without resorting to force.",
+  "x": "Keeps both sides talking. While you are succeeding, nobody leaves the table or draws a weapon. An agreement takes as many successful rolls as there are parties.",
+  "at": "Social: Empathy",
+  "c": "Professional"
+ },
+ {
+  "n": "Interview",
+  "a": [
+   "Composure"
+  ],
+  "d": "Structuring questions to gather facts or testimony from willing subjects, and listening properly to the answers. Used by journalists, investigators and employers. This is not Interrogation.",
+  "x": "On a success, the subject remembers one detail they had not thought to mention.",
+  "at": "Social: Composure",
+  "c": "Professional"
+ },
+ {
+  "n": "Legal",
+  "sel": true,
+  "a": [
+   "General Education",
+   "Intellect"
+  ],
+  "d": "The interpretation and practical application of codified law. Select a field: Military, Naval, Colonial, Corporate or Criminal. Each is a separate skill.",
+  "x": "You know whether something is legal here, and what happens if you are caught.\nOutside your own field, rolls are at Challenging (-20).",
+  "at": "Mental: Intellect or General Education",
+  "c": "Professional"
+ },
+ {
+  "n": "Liaison",
+  "a": [
+   "Composure"
+  ],
+  "d": "Communication and coordination between individuals, groups, or organizations that do not usually speak to each other.",
+  "x": "On a success, you have a named person on the other side who will take your call.\nSupports Diplomat or Resource.",
+  "at": "Social: Composure",
+  "c": "Professional"
+ },
+ {
+  "n": "Organizational Leadership",
+  "a": [
+   "Social Background",
+   "Empathy",
+   "Composure"
+  ],
+  "d": "Modern management: directing personnel, scaling corporate structures, and keeping an organization running smoothly.",
+  "x": "With a team and a day to organize it, a successful roll gives everyone on the team +10 to one task.",
+  "at": "Social: Empathy, Composure or Social Background",
+  "c": "Professional"
+ },
+ {
+  "n": "Resource",
+  "a": [
+   "Composure"
+  ],
+  "d": "Institutional connections within corporations, governments, militaries, or syndicates, and how effectively you can use their assets and influence.",
+  "x": "Works with organizations that you have a connection with. If you have no direct connection, the roll is one Difficulty step harder.\nThe GM sets the Difficulty by what you ask for. Information is cheap. People, and anything they would rather not admit to having, are not.",
+  "at": "Social: Composure",
+  "c": "Professional"
+ },
+ {
+  "n": "Steward",
+  "a": [
+   "Composure"
+  ],
+  "d": "Professional hospitality for guests on board a starship, station, or colonial hotel: room service, food, laundry, points of interest at layovers, and any other needs they may have.",
+  "x": "Passengers in your care reduce Stress by 1 pt per day.\nGuests talk in front of staff. A successful roll means you overheard something useful.",
+  "at": "Social: Composure",
+  "c": "Professional"
+ },
+ {
+  "n": "Stock Market",
+  "a": [
+   "General Education",
+   "Intellect",
+   "Intuition"
+  ],
+  "d": "Market dynamics, portfolio management, and financial speculation across corporate and intercolonial exchanges. Covers reading trends, timing a trade, and knowing which rumors were started on purpose.",
+  "x": "Once a month, roll on money you have invested. A success returns 1D10% of it, and a failure loses 1D10%.",
+  "at": "Mental: Intellect, General Education or Intuition",
+  "c": "Professional"
+ },
+ {
+  "n": "Tailoring",
+  "a": [
+   "General Education",
+   "Dexterity",
+   "Intuition"
+  ],
+  "d": "Designing and making garments, armor coverings, and concealment pockets from raw material. Covers measuring, cutting and fitting. Mending what already exists is Sewing.",
+  "x": "Supports Disguise or Dress & Style with a garment you have made or altered.",
+  "at": "Physical: Dexterity or Mental: General Education or Intuition",
+  "c": "Professional"
+ },
+ {
+  "n": "Trader",
+  "a": [
+   "Social Background",
+   "Physical Looks",
+   "Composure"
+  ],
+  "d": "Buying and selling goods or services for yourself, whether through barter, credit, or formal markets. Covers haggling, judging value, and walking away at the right moment.",
+  "x": "An opposed roll against the other party. Each Difficulty step you give yourself moves the price by 10%, to a maximum of 30%.\nYou can tell when a price is wrong. Sometimes it is the goods.",
+  "at": "Social: Composure, Physical Looks or Social Background",
+  "c": "Professional"
+ },
+ {
+  "n": "Anthropology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study of cultures, societies, and sentient behaviors, human or alien. Covers customs, belief, kinship and taboo, usually learned by living among people and asking a lot of questions.",
+  "x": "After a day among a people, a successful roll tells you one thing you must do, and one you must not.\nSupports Diplomat with a culture you have studied.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Archaeology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study and recovery of past civilizations' structures, artifacts, and cultural remnants. Covers excavation, documentation, and the analysis of ruins.",
+  "x": "Recovers an artifact without lowering its Condition. On a failure, it drops one Condition Level.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Biology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study of living organisms, their structures, and biological processes, from cells and microbes to complete ecosystems. Life that did not begin on Earth is Xenobiology.",
+  "x": "Supports any Medical skill used on an illness or infection.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Botany",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study of plant life and ecological systems, including growth, disease, soil and cultivation. Covers terrestrial species, on Earth and wherever they have been planted since.",
+  "x": "Supports Agriculture (Colonial) or Foraging with terrestrial species.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Chemistry",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study of substances, reactions, and compounds. Covers analysis, synthesis and safe handling, along with a working knowledge of what should never be stored on the same shelf.",
+  "x": "Identifies an unknown substance from a sample. This takes 1D4 hours with a kit, or minutes in a lab.\nSupports Toxicology, Pharmaceuticals or Demolitions.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Genetics",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study, identification, and manipulation of human or alien genetic material, specifically as used in gene-splicing.",
+  "x": "Identifies a person, a species or an altered genome from a sample. Altering one needs a lab, and Surgery or Pharmaceuticals to deliver it.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Geology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study of planetary crusts, minerals, and geological formations. Covers reading strata, identifying samples, and working out what the ground has done before and may do again.",
+  "x": "You can tell whether the ground will hold, slide or collapse.\nSupports Prospecting or Mining.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Paleontology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The identification and analysis of ancient lifeforms, including fossils and trace evidence. Includes excavation and reconstruction.",
+  "x": "From partial remains, you can work out what an organism ate, how it moved, and what killed it.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Xenobiology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study of alien life forms and their biology, where little that you learned about terrestrial life can be taken for granted. Covers chemistry, structure, life cycle and disease.",
+  "x": "Without it, Medical skills used on alien life are at -20. With a successful roll, that penalty is ignored.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Xenobotany",
+  "a": [
+   "General Education"
+  ],
+  "d": "The study of alien plant life and ecological systems, including species that only look like plants. Covers growth, reproduction, toxins, and how they interact with the life around them.",
+  "x": "Identifies whether an alien plant is edible, medicinal, toxic, or hunting you.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Xenozoology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The identification of alien fauna, their behavior, and any toxins or hazards they carry. Applies with penalties to unknown biosystems.",
+  "x": "On a success, you know what will provoke it, and what will drive it off.\nSupports Hunting, Tracking or Animal Handling with alien species.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Zoology",
+  "a": [
+   "General Education"
+  ],
+  "d": "The identification of terrestrial animal species, their behavior, and their ecology. Covers feeding, breeding, territory and social structure, both in the wild and in captivity.",
+  "x": "Supports Hunting, Tracking or Animal Handling with terrestrial species.",
+  "at": "Mental: General Education",
+  "c": "Science"
+ },
+ {
+  "n": "Astrogation",
+  "a": [
+   "General Education",
+   "Intellect"
+  ],
+  "d": "Plotting safe FTL or Jump courses through interstellar space, relying on current stellar charts and AI projections of where the destination system will be.",
+  "x": "A plot takes 1D4 hours. Halving the time makes it one Difficulty step harder, and so does using charts more than a year out of date.\nOn a failure, the ship arrives in the right system and the wrong place.",
+  "at": "Mental: Intellect or General Education",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Breaching Ops",
+  "a": [
+   "Agility",
+   "Intuition"
+  ],
+  "d": "Gaining entry to ships, stations, or habitats using explosives, cutting tools or electrical bypasses. Used by Belters for ship breaking, and by paramilitaries, pirates, and smugglers for other reasons.",
+  "x": "Opens a sealed hatch or a bulkhead in 1D4 rounds.\nOn a failure, you are through, but the compartment behind it is losing air.",
+  "at": "Physical: Agility or Mental: Intuition",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Engineer",
+  "a": [
+   "General Education",
+   "Intellect"
+  ],
+  "d": "Maintenance and operation of a ship's core systems as a whole. Power Core, Torch Drive and FTL Drive each cover one system in depth.",
+  "x": "May be rolled in place of Power Core, Torch Drive, FTL Drive or Life Support, one Difficulty step harder.",
+  "at": "Mental: Intellect or General Education",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "FTL Drive",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Calibration, synchronization, and operation of faster-than-light drives, and maintaining core stability during transit.",
+  "x": "Roll before each jump. On a failure, the drive does not engage, and must be recalibrated for 1D4 hours.",
+  "at": "Mental: Intellect",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Gunnery",
+  "a": [
+   "Intuition",
+   "Optical"
+  ],
+  "d": "Targeting and operating starship-mounted weapons, such as point-defense cannons, missile arrays, and torpedo launchers.",
+  "x": "Rolled to hit with any ship-mounted weapon, or to intercept an incoming missile with point defense at Difficult (-10).",
+  "at": "Sensory: Optical or Mental: Intuition",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Life Support",
+  "a": [
+   "General Education"
+  ],
+  "d": "Maintenance and repair of the atmospheric, thermal, water and septic systems that keep ships, stations, and colonies habitable.",
+  "x": "You notice bad air before the alarms do.",
+  "at": "Mental: General Education",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Navigation",
+  "a": [
+   "Intellect",
+   "Awareness"
+  ],
+  "d": "Plotting safe, efficient courses within a star system, using sensor input, navigational maps and projected orbital data. Between systems is Astrogation.",
+  "x": "On a Great Success or better, transit takes 10% less time, or 10% less fuel.",
+  "at": "Mental: Intellect or Sensory: Awareness",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Power Core",
+  "a": [
+   "Dexterity",
+   "Intuition"
+  ],
+  "d": "Operation, regulation, and repair of ship, station or colonial power generation, including fusion cores and micro-reactors.",
+  "x": "On a success, a failed or damaged core is brought back online or shut down safely. On a failure, it drops one Condition Level.",
+  "at": "Physical: Dexterity or Mental: Intuition",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Sensors",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "Operation and interpretation of active and passive sensors for navigation, targeting, reconnaissance, or environmental monitoring.",
+  "x": "Active sensors reach further, and tell everyone where you are. Passive sensors are one Difficulty step harder, and do not.\nSupports Gunnery or Navigation.",
+  "at": "Mental: General Education or Physical: Dexterity",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Ship Combat Tactics",
+  "a": [
+   "Intellect",
+   "Intuition"
+  ],
+  "d": "Planning and executing ship combat maneuvers, weapon coordination, and formation flying. Covers range, closing speed, and firing arcs in fights decided long before anyone sees the other ship.",
+  "x": "Roll once at the start of an engagement. If you succeed, your ship or squadron gains +2 to Initiative, and chooses the range.",
+  "at": "Mental: Intellect or Intuition",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Ship's Pilot",
+  "sel": true,
+  "a": [
+   "Intellect",
+   "Optical"
+  ],
+  "d": "Manual and assisted control of spacecraft under sublight propulsion, during takeoff, landing, docking, maneuvers and pre-FTL operation. Select Small (100-1,000 tons), Medium (1,000-10,000 tons) or Large (10,000+ tons). Each is a separate skill.",
+  "x": "Docking and landing at a proper port is Easy (+10), and usually needs no roll. Without one, it is Difficult (-10) or harder.\nA size you are not trained for is one Difficulty step harder for each step away.",
+  "at": "Mental: Intellect or Sensory: Optical",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Small Craft Pilot",
+  "a": [
+   "Dexterity",
+   "Agility"
+  ],
+  "d": "Piloting craft under 100 tons, such as shuttles, skiffs, rock hoppers, and personnel transports. Covers launch, docking, landing and close maneuvering, in atmosphere and out of it.",
+  "x": "Rolled in place of a dodge when the craft is under fire. A success puts the next attack against it at -10.",
+  "at": "Physical: Agility or Dexterity",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Torch Drive",
+  "a": [
+   "General Education",
+   "Intellect"
+  ],
+  "d": "The operation, maintenance and tuning of sublight propulsion, including main engines and maneuvering thrusters. Covers fuel feed, thrust balance and reactor output, and getting a little more out of all three.",
+  "x": "On a success, a drive you have tuned gives 10% more thrust, or uses 10% less fuel, until the next port.",
+  "at": "Mental: Intellect or General Education",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Zero G Adaptation",
+  "a": [
+   "Agility"
+  ],
+  "d": "Familiarity with movement and orientation in weightlessness; the bone-deep instinct of someone born and raised off-world.",
+  "x": "Automatic Skill for Belters.\nWithout this skill, all physical actions in zero g are at -20. With it, there is no penalty, and a roll is needed only for something difficult.",
+  "at": "Physical: Agility",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Zero G Combat",
+  "a": [
+   "Agility"
+  ],
+  "d": "Fighting in microgravity. The higher the skill, the less chance you'll injure yourself by bouncing off the walls. Literally.",
+  "x": "In zero g, no combat skill may be rolled at a higher level than your Zero G Combat.\nOn a failed attack, you drift 1D4 meters away from whatever you were aiming at.",
+  "at": "Physical: Agility",
+  "c": "Ship Ops"
+ },
+ {
+  "n": "Body Language",
+  "a": [
+   "Empathy"
+  ],
+  "d": "Reading the unspoken: micro-expressions, movement, posture and positioning. People are careful about what they say, and much less careful about what their hands are doing while they say it.",
+  "x": "On a success, you know what somebody is feeling, and whether it matches what they are saying. A failed roll gives a false positive.\nSupports any other Social Skill, Interview, Interrogation or Gambling.",
+  "at": "Social: Empathy",
+  "c": "Social"
+ },
+ {
+  "n": "Carousing",
+  "a": [
+   "Risk Profile"
+  ],
+  "d": "Socializing, drinking, and mingling to gather information, make allies, or ease tensions. Covers keeping pace, keeping your wits, and remembering in the morning what you were told.",
+  "x": "Reduces Stress by up to 1 pt for every 10 points of Risk Profile, based on the quality of the roll.\nOn a success, you also pick up one piece of local gossip.",
+  "at": "Social: Risk Profile",
+  "c": "Social"
+ },
+ {
+  "n": "Charismatic Leadership",
+  "a": [
+   "Empathy",
+   "Composure"
+  ],
+  "d": "Getting others to follow your instructions willingly, because they like you and want you to think well of them. It needs no rank and no title, and it is a powerful motivator.",
+  "x": "Add half your Charismatic Leadership, rounded up, to any Combat Leadership or Organizational Leadership roll. For example, 67% gives +34. No separate roll is needed.",
+  "at": "Social: Empathy or Composure",
+  "c": "Social"
+ },
+ {
+  "n": "Charm",
+  "a": [
+   "Social Background"
+  ],
+  "d": "Using warmth, confidence and humor to endear yourself to someone. Good for low to medium risk: convincing someone to accompany you, talking your way out of trouble, shifting blame, or getting away with something you are obviously guilty of.",
+  "x": "A success does not guarantee that you'll get away with it, but the consequences are one step softer.",
+  "at": "Social: Any except Social Background",
+  "c": "Social"
+ },
+ {
+  "n": "Credibility",
+  "a": [
+   "Conviction",
+   "Composure"
+  ],
+  "d": "A soft-authority skill: a public image that people in political, corporate or public life take seriously. It is built on your record, your manner, and the company you are seen in.",
+  "x": "On a success, what you say is accepted as true until someone checks. On a Great Success or better, nobody checks.",
+  "at": "Mental: Conviction or Social: Composure",
+  "c": "Social"
+ },
+ {
+  "n": "Dress & Style",
+  "a": [
+   "Physical Looks"
+  ],
+  "d": "What you wear says a lot about you as a person. This skill covers how well you communicate your personality, position, and outlook to the rest of the world.",
+  "x": "Automatic Skill.\nOn a success, you pass for someone who belongs in the room. A room more than 20 points above your Social Background is Difficult (-10).",
+  "at": "Social: Physical Looks",
+  "c": "Social"
+ },
+ {
+  "n": "Expert",
+  "sel": true,
+  "a": [
+   "General Education"
+  ],
+  "d": "Specialized knowledge of any topic or activity that is not covered by another skill, such as collectables, folklore, regional cuisine or obscure customs. Select a subject. Each is a separate skill.",
+  "x": "You can answer questions on your subject, value an example of it, and spot a fake.",
+  "at": "Mental: General Education",
+  "c": "Social"
+ },
+ {
+  "n": "Fast Talk",
+  "a": [
+   "Risk Profile",
+   "Composure"
+  ],
+  "d": "Okay, so, Fast Talk, and stop me if you've heard this, is your standard verbal throughput skill, by which I mean it's the accredited practice of delivering plausible, technical and above all continuous information to a second party (that's you) at a rate slightly above the rate at which the second party can check it, which is fine, nobody checks it, it's been looked at. Now, people confuse it with Persuasion. Persuasion is where you end up agreeing with me. This isn't that. You don't have to agree with anything, you just have to be nodding, which you are, so that's the whole compliance side taken care of. The jargon is load-bearing, the paperwork is implied, and the confidence is, for regulatory purposes, the same thing as a credential. Does it hold up afterward? Great question, and exactly the sort of question the skill is designed to get out in front of, because by the time you've thought of it, I've thanked you by name, you've opened the door, and I'm on the other side of it. So that's Fast Talk. You've basically already signed off on it. Initial here. And here. Perfect.",
+  "x": "The Target is stunned by the \"logic\" of your argument for up to 4 rounds, which is long enough to walk past a checkpoint before they realize they haven't actually checked your credentials.\nIt works once on any one person. They will remember you.",
+  "at": "Social: Risk Profile or Composure",
+  "c": "Social"
+ },
+ {
+  "n": "Intimidation",
+  "a": [
+   "Strength",
+   "Composure"
+  ],
+  "d": "Intimidation is when I ask you once, politely, and you picture what happens if I have to ask again.",
+  "x": "An opposed roll against the Target's Composure or Conviction. If you succeed, they back down.",
+  "at": "Physical: Strength or Social: Composure",
+  "c": "Social"
+ },
+ {
+  "n": "Local Expert",
+  "sel": true,
+  "a": [
+   "General Education"
+  ],
+  "d": "In-depth knowledge of a specific area: its history, geography, laws, customs, key figures and points of interest. Select an inhabited region. Its size is up to the GM, from a single district to an entire colony. Each is a separate skill.",
+  "x": "You know where to find most things, who runs them, and when to stay away.\nSupports Streetwise, Urban Survival or Land Navigation in your region.",
+  "at": "Mental: General Education",
+  "c": "Social"
+ },
+ {
+  "n": "Performer",
+  "a": [
+   "Composure"
+  ],
+  "d": "Entertaining people with your antics, stories, or actions. You may use another skill, such as Play Instrument, Holography, Culinary Arts or even Legal, to impress them.",
+  "x": "A successful performance holds a room's attention for as long as it lasts. Everyone in it is at -10 to notice anything else.",
+  "at": "Social: Composure",
+  "c": "Social"
+ },
+ {
+  "n": "Personal Grooming",
+  "a": [
+   "Physical Looks"
+  ],
+  "d": "Maintaining your personal hygiene and basic appearance (shaving, combing hair, washing, brushing teeth) to meet socially or professionally acceptable standards.",
+  "x": "Supports the first Social skill you use on a stranger. After days without water or a change of clothes, a roll is needed to look presentable at all.",
+  "at": "Social: Physical Looks",
+  "c": "Social"
+ },
+ {
+  "n": "Persuasion",
+  "a": [
+   "Intuition",
+   "Empathy"
+  ],
+  "d": "Influencing others through structured logic, empathy, facts and an appeal to shared interest. It is an honest argument, made well, to somebody who is prepared to hear it.",
+  "x": "Slower than Charm or Fast Talk, and it lasts. On a success, the Target has genuinely changed their mind.",
+  "at": "Mental: Intuition or Social: Empathy",
+  "c": "Social"
+ },
+ {
+  "n": "Aquatic Navigation",
+  "a": [
+   "General Education",
+   "Optical"
+  ],
+  "d": "Crossing large bodies of water, on or below the surface, using currents, landmarks, sonar, and celestial or digital aids.",
+  "x": "Roll once per day of travel. On a failure, you are off course, and lose 1D10 hours finding out.",
+  "at": "Mental: General Education or Sensory: Optical",
+  "c": "Survival"
+ },
+ {
+  "n": "Awareness / Notice",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Noticing what is around you at a glance: a change in the mood of a room, a movement, an object that has been shifted, a door that should not be there.",
+  "x": "The GM may ask for this roll at any time. It takes no action.\nRolled against the Stealth, Pick Pocket or Shadow & Track of anyone trying to get past you.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Ecology",
+  "a": [
+   "General Education"
+  ],
+  "d": "Recognizing and classifying flora and fauna, and understanding the role each plays in an environment, whether terrestrial, aquatic, or alien.",
+  "x": "On a success, you can tell what is missing from a place, and what drove it away.\nSupports [Survival], Foraging, Hunting or Fishing.",
+  "at": "Mental: General Education",
+  "c": "Survival"
+ },
+ {
+  "n": "Enviro Suit",
+  "a": [
+   "Awareness"
+  ],
+  "d": "The use and maintenance of suits for toxic, contaminated and extreme environments. Includes filtration, bio-monitors, sealing up in a hurry, and decontamination afterward. Vacuum is Vacc Suit.",
+  "x": "On a success, you suit up in one round, instead of five minutes.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Firecraft",
+  "a": [
+   "Optical",
+   "Tactile"
+  ],
+  "d": "Starting a fire in the most dire of circumstances. It depends upon atmosphere (or lack thereof), wind, and fuel.",
+  "x": "Routine (0) with dry fuel, Challenging (-20) with wet. Without oxygen, it is not possible.\nIn a high-oxygen atmosphere, a failure means that you succeeded too well.",
+  "at": "Sensory: Optical or Tactile",
+  "c": "Survival"
+ },
+ {
+  "n": "Fishing",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Catching fish or other aquatic bioforms by angling, trapping or netting. Covers bait, tackle, knowing where they will be and when, and sitting still for a very long time.",
+  "x": "Half a day feeds one person for every full 25% of Skill Level, if there is something to catch.\nWhen used as a Downtime Skill, reduces up to 2 pts of Stress per day.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Foraging",
+  "sel": true,
+  "a": [
+   "Awareness"
+  ],
+  "d": "Identifying edible plants, fungi, and natural remedies. Select a world with a compatible biosphere. Each is a separate skill.",
+  "x": "Half a day feeds one person for every full 25% of Skill Level.\nOn a Critical Failure, it was not edible.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Hide & Evade",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Concealing yourself from, or escaping, someone who is already looking for you. Moving without being noticed in the first place is Stealth.",
+  "x": "An opposed roll against the pursuer's Tracking or Awareness / Notice. If you succeed, they have lost you.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Hunting",
+  "a": [
+   "Optical",
+   "Auditory",
+   "Smell/Taste"
+  ],
+  "d": "Animal (or sophont) hunting. Covers choosing the ground, staying downwind, placing the shot, and dressing the kill afterward. Usually for food. Typically.",
+  "x": "A day's hunt feeds 1D6 people for a day, if there is something to hunt.\nOn a success, your first shot at an animal that has not seen you is at +10.",
+  "at": "Sensory: Optical, Auditory or Smell/Taste",
+  "c": "Survival"
+ },
+ {
+  "n": "Land Navigation",
+  "a": [
+   "Optical"
+  ],
+  "d": "Finding and following a route across unfamiliar terrain, using maps, compasses, landmarks, and environmental cues.",
+  "x": "Roll once per day of travel. On a failure, you lose 1D4 hours. On a Bad Failure or worse, you do not know that you are lost.",
+  "at": "Sensory: Optical",
+  "c": "Survival"
+ },
+ {
+  "n": "Parachuting",
+  "a": [
+   "Agility"
+  ],
+  "d": "Using parachutes and other descent systems from aircraft or orbit. Includes deployment, steering, landing, and emergency procedures under varying atmospheres, weather, and gravity.",
+  "x": "A jump in good conditions is Easy (+10). At night, in high wind or under fire it is Difficult (-10), and from orbit it is Hard (-30).\nOn a failure, you land in the wrong place, or badly. On a Critical Failure, the canopy does not open. Deploying the reserve is another roll.",
+  "at": "Physical: Agility",
+  "c": "Survival"
+ },
+ {
+  "n": "Perception",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Studying something closely with all of your senses, when you have the time to do it. A glance in passing is Awareness / Notice.",
+  "x": "Takes at least a full round. On a success, you pick out one detail that matters, and which sense told you.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Shelter Building",
+  "a": [
+   "General Education"
+  ],
+  "d": "Building temporary or semi-permanent shelters from local materials, to keep out weather, radiation or wildlife. Covers choosing the site, insulation, drainage and camouflage.",
+  "x": "Takes 1D4 hours. While inside, everyone is at +10 to [Survival] rolls against the weather, and a night's rest counts as one.",
+  "at": "Mental: General Education",
+  "c": "Survival"
+ },
+ {
+  "n": "[Survival]",
+  "sel": true,
+  "a": [
+   "Awareness"
+  ],
+  "d": "Staying alive in a specific environment, such as Arctic, Desert, Temperate, Tropical or Vacuum. Select an environment. Each is a separate skill.",
+  "x": "Roll once per day without shelter or supplies. On a success, you find enough to get through the day. On a failure, lose 1 pt of Health.\nYou may look after one other person for every full 25% of Skill Level.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Tracking",
+  "a": [
+   "Optical",
+   "Auditory",
+   "Smell/Taste",
+   "Tactile"
+  ],
+  "d": "Following the signs left behind by animals, people, or vehicles, to work out their movements, location, or activity.",
+  "x": "Fresh tracks on soft ground are Easy (+10). Each day of age, or each change to harder ground, is one Difficulty step harder.\nOn a success, you also know how many there are, and how fast they are moving.",
+  "at": "Sensory: Optical, Auditory, Smell/Taste or Tactile",
+  "c": "Survival"
+ },
+ {
+  "n": "Urban Survival",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Getting by in densely populated or deteriorating urban colonies: which alleys are safe, where to find food and water, and where to rest, sleep or hole up. It is separate from [Survival].",
+  "x": "On a success, you eat and sleep somewhere safe tonight, at no cost.\nSupports Streetwise or Hide & Evade.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Vacc Suit",
+  "a": [
+   "Awareness"
+  ],
+  "d": "The operation, emergency procedures, and life-support maintenance of vacuum suits. Includes sealing up under pressure, patching a breach, and managing tethers and propulsion.",
+  "x": "Automatic Skill for Belters.\nOn a success, you suit up in one round, instead of five minutes, or seal a breach.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "Water Procurement",
+  "a": [
+   "Awareness"
+  ],
+  "d": "Finding, purifying, and storing potable water in harsh or arid environments. Covers ground water, condensation, ice and reclamation, and telling clean water from water that only looks clean.",
+  "x": "Half a day finds enough water for one person for every full 25% of Skill Level. On a failure there is water, but it is not safe, and you may not know that.",
+  "at": "Sensory: Awareness",
+  "c": "Survival"
+ },
+ {
+  "n": "AI (Vibing / Prompting)",
+  "a": [
+   "Intuition"
+  ],
+  "d": "Working with sentient or semi-sentient AIs through adaptive prompts and feedback: persuading, manipulating, or harmonizing with an AI's personality to get what you want.",
+  "x": "On a success, the AI does what you ask, within its limits. Asking it to bend them is Hard (-30).\nOn a failure, it does what you said.",
+  "at": "Mental: Intuition",
+  "c": "Technical"
+ },
+ {
+  "n": "AI Hacking",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Attacking autonomous agents and AI systems: altering behavior, corrupting models, injecting adversarial prompts, or seizing the subsystems they govern.",
+  "x": "An opposed roll against the AI's own skill. If you succeed, you control one of its subsystems for 1D10 minutes.\nOn a failure, it knows that you are there.",
+  "at": "Mental: Intellect",
+  "c": "Technical"
+ },
+ {
+  "n": "AI Training",
+  "a": [
+   "General Education"
+  ],
+  "d": "Developing, refining, and reprogramming artificial intelligences, including reinforcement learning, ethical constraints, and cognitive frameworks.",
+  "x": "A week of training and a successful roll raises one of the AI's skills by 1D4 points.",
+  "at": "Mental: General Education",
+  "c": "Technical"
+ },
+ {
+  "n": "AVTech",
+  "a": [
+   "Optical",
+   "Auditory"
+  ],
+  "d": "Installing and optimizing audio, visual and broadcast equipment, including keeping a signal clear in high interference.",
+  "x": "Supports Visual Media, Photo & Film, Holography or Performer.\nYou can clean up a damaged recording. What is recovered depends on the roll.",
+  "at": "Sensory: Auditory or Optical",
+  "c": "Technical"
+ },
+ {
+  "n": "Cartography",
+  "a": [
+   "General Education",
+   "Optical"
+  ],
+  "d": "Mapping territory for settlement, trade, or exploration, using sensor data and physical observation. Covers surveying, elevation and hazards, and turning all of it into something another person can follow.",
+  "x": "A day's survey maps the ground you have covered. Anyone using your map is at +10 to Land Navigation there.\nA map of somewhere unrecorded can be sold.",
+  "at": "Mental: General Education or Sensory: Optical",
+  "c": "Technical"
+ },
+ {
+  "n": "Comms",
+  "a": [
+   "General Education",
+   "Auditory"
+  ],
+  "d": "Operating, maintaining, and troubleshooting ship, station, or colonial communication systems. Covers signal routing, encryption, getting a message through interference, and jamming or intercepting somebody else's.",
+  "x": "Supports Interface or Sensors over a signal you have cleaned up.",
+  "at": "Mental: General Education or Sensory: Auditory",
+  "c": "Technical"
+ },
+ {
+  "n": "Computer Hacking",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Offensive intrusion into computers, networks, and embedded systems, to escalate privileges, take data, plant payloads, or erase traces. For AIs, use AI Hacking.",
+  "x": "The Difficulty is set by the system: Routine (0) for personal devices, Challenging (-20) for corporate networks, Impossible (-40) for military ones.\nOn a Bad Failure or worse, you are traced: +1D4 Heat.",
+  "at": "Mental: Intellect",
+  "c": "Technical"
+ },
+ {
+  "n": "Computer Programming",
+  "a": [
+   "Intellect"
+  ],
+  "d": "Writing, modifying, and debugging code for autonomous or semi-autonomous systems. Covers design, testing, and working out what the last programmer was thinking. Breaking in is Computer Hacking.",
+  "x": "With a week's work, you can write a program with its own skill, at up to half your Skill Level. See Items With Their Own Skill.",
+  "at": "Mental: Intellect",
+  "c": "Technical"
+ },
+ {
+  "n": "Computers",
+  "a": [
+   "General Education"
+  ],
+  "d": "Use and maintenance of standard digital (dumb) systems, terminals, and networks. Covers setup, searches, file recovery and everyday faults, including turning it off and on again.",
+  "x": "Everyday use needs no roll. Roll to recover lost files, get an old system running, or find something that was put in the wrong place.",
+  "at": "Mental: General Education",
+  "c": "Technical"
+ },
+ {
+  "n": "Cyberdeck",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "Building and customizing hacking rigs for intrusion speed, and for resilience against defensive \"ice\" and feedback loops.",
+  "x": "On a success, a deck you have tuned gives +5 to Computer Hacking and AI Hacking, until it is damaged.",
+  "at": "Mental: General Education or Physical: Dexterity",
+  "c": "Technical"
+ },
+ {
+  "n": "CyberTech",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "Building, repairing and calibrating cybernetic implants on the bench, before they go into a person. Fitting them to one is Cybernetics: Hardware or Cybernetics: Wetware.",
+  "x": "On a success, a damaged implant is restored by one Condition Level.\nSupports Cybernetics: Hardware, Cybernetics: Wetware or Trauma Tech.",
+  "at": "Mental: General Education or Physical: Dexterity",
+  "c": "Technical"
+ },
+ {
+  "n": "Demolitions",
+  "a": [
+   "General Education",
+   "Intuition"
+  ],
+  "d": "Safe handling, placement, and detonation of explosives. Includes breaching, controlled demolition, and disarming or repurposing existing devices. The word \"safe\" is doing a lot of work here.",
+  "x": "On a success, the charge does what you wanted, and nothing else. On a Bad Failure or worse, it goes off early.",
+  "at": "Mental: General Education or Mental: Intuition",
+  "c": "Technical"
+ },
+ {
+  "n": "Electronic Security",
+  "a": [
+   "Intellect",
+   "Intuition"
+  ],
+  "d": "Breaking and hardening the electronic side of a security system: the software, the sensors, and the network behind the lock. The same knowledge will blind a camera, or stop someone else from doing it.",
+  "x": "On a success, a system you have bypassed reports that everything is normal for 1D10 minutes.",
+  "at": "Mental: Intellect or Intuition",
+  "c": "Technical"
+ },
+ {
+  "n": "Electronics",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "Repair and modification of complex circuitry, including sensors, instruments, and control modules. Covers fault finding, board-level work, and stripping dead devices for usable parts.",
+  "x": "A successful repair restores the device one Condition Level.",
+  "at": "Mental: General Education or Physical: Dexterity",
+  "c": "Technical"
+ },
+ {
+  "n": "GyroTech",
+  "a": [
+   "General Education"
+  ],
+  "d": "Repairing and tuning inertial platforms, gyros, and stabilization systems for vehicles, mechs and sensor suites. When it is done well, nobody notices. When it isn't, everybody is sick.",
+  "x": "A vehicle, mech or turret you have tuned is at +5 to all handling or Gunnery rolls until it is next damaged.",
+  "at": "Mental: General Education",
+  "c": "Technical"
+ },
+ {
+  "n": "Interface",
+  "a": [
+   "General Education",
+   "Intuition",
+   "Conviction"
+  ],
+  "d": "Remote operation of drones, vehicles, and ships over an available network, and breaching hardened computer and AI systems from the inside. The larger or better protected the system, the harder the roll.",
+  "x": "A roll is required for each new action.",
+  "at": "Mental: General Education, Intuition or Conviction",
+  "c": "Technical"
+ },
+ {
+  "n": "SecurityTech",
+  "a": [
+   "Intellect",
+   "Awareness"
+  ],
+  "d": "Installing, maintaining and assessing physical security: standard and digital locks, swipe-cards, fingerprint and retina scanners, surveillance, alarms and traps.",
+  "x": "On a success, you can look over a site and know what protects it, and what does not.\nSupports Electronic Security, Pick Lock or Breaking & Entering on a system you have looked over.",
+  "at": "Mental: Intellect or Sensory: Awareness",
+  "c": "Technical"
+ },
+ {
+  "n": "Tech",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "The diagnosis, maintenance and repair of everyday technology, by the book, with the right tools and parts: handhelds, terminals, kits, appliances and environmental units. Mechanical and Electronics cover larger or more complex systems. Making do without the parts is Repair.",
+  "x": "The device sets the Difficulty: Routine (0) for simple devices, Difficult (-10) for standard equipment, and Challenging (-20) or harder for complex or unfamiliar systems. Unfamiliar or unknown alien tech is at Impossible (-40) or Hopeless (-50).\nA successful repair restores the device one Condition Level. A Great Success or better restores two.\nWithout the correct part, the repair is one Difficulty step harder, and the device drops back one Condition Level after 1D10 days.",
+  "at": "Physical: Dexterity or Mental: General Education",
+  "c": "Technical"
+ },
+ {
+  "n": "Agriculture (Colonial)",
+  "a": [
+   "General Education",
+   "Stamina"
+  ],
+  "d": "Growing food and industrial crops off-world, in soil-based, hydroponic, aeroponic, and hybrid systems adapted to local conditions.",
+  "x": "Roll once per growing season. A success is a normal harvest, and each result above that adds 10%. A failure loses half.",
+  "at": "Mental: General Education or Physical: Stamina",
+  "c": "Trades"
+ },
+ {
+  "n": "Animal Husbandry",
+  "a": [
+   "General Education",
+   "Intuition"
+  ],
+  "d": "Raising, breeding, and managing livestock for food, labor, or biological byproducts, both terrestrial stock and domesticated alien bioforms.",
+  "x": "You notice illness in a herd before it spreads.\nSupports Animal Handling or Animals: Veterinary with livestock.",
+  "at": "Mental: General Education or Mental: Intuition",
+  "c": "Trades"
+ },
+ {
+  "n": "Aquaculture (Colonial)",
+  "a": [
+   "General Education"
+  ],
+  "d": "Managing and harvesting aquatic life in controlled environments, including pressurized oceanic domes, hydro-tanks, and microgravity water habitats.",
+  "x": "Roll once per growing season, as for Agriculture (Colonial).",
+  "at": "Mental: General Education",
+  "c": "Trades"
+ },
+ {
+  "n": "Construction",
+  "a": [
+   "Strength",
+   "Dexterity"
+  ],
+  "d": "Building, repairing, shoring up and demolishing physical structures, using composite plastics, bulkheads, raw timber, and concrete. Includes reading plans, and knowing which walls are holding the building up.",
+  "x": "On a success, a damaged structure holds for 1D10 days, or until it is repaired properly.",
+  "at": "Physical: Strength or Dexterity",
+  "c": "Trades"
+ },
+ {
+  "n": "Dock Worker",
+  "a": [
+   "Strength",
+   "Stamina"
+  ],
+  "d": "Handling, securing, and transferring bulk cargo in ports, stations, and loading bays, in varying gravity and under time pressure.",
+  "x": "On a success, a ship is loaded or unloaded in half the time.\nYou can tell when a container does not weigh what its manifest says.",
+  "at": "Physical: Strength or Stamina",
+  "c": "Trades"
+ },
+ {
+  "n": "Exo-Suit",
+  "a": [
+   "Agility",
+   "Tactile"
+  ],
+  "d": "Operation, movement, and basic maintenance of powered industrial work suits (Class VI), used for heavy lifting, hazardous materials, and deep-space construction.",
+  "x": "Rolled for any physical maneuver made while wearing one. Military powered armor uses Battle Dress.",
+  "at": "Physical: Agility or Sensory: Tactile",
+  "c": "Trades"
+ },
+ {
+  "n": "Loader",
+  "a": [
+   "Dexterity",
+   "Intuition"
+  ],
+  "d": "Operating heavy industrial machinery and industrial mechs, for mass cargo movement, excavation, and large-scale construction.",
+  "x": "Rolled for any maneuver made in an industrial mech or heavy machine.\nUsed against a person, it is rolled at Difficult (-10), and one hit is usually enough.",
+  "at": "Physical: Dexterity or Mental: Intuition",
+  "c": "Trades"
+ },
+ {
+  "n": "Logistics",
+  "a": [
+   "General Education",
+   "Intellect"
+  ],
+  "d": "Moving goods, equipment, and supplies through docks, warehouses, and transit yards. Covers manifests, load balancing, storage and customs, and finding or redirecting a shipment that is already on its way.",
+  "x": "Supports Broker, Merchant or Administration.",
+  "at": "Mental: Intellect or General Education",
+  "c": "Trades"
+ },
+ {
+  "n": "Mechanical",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "Diagnosing, repairing, and maintaining complex moving systems, such as engines, turbines, hydraulic lifters, and pressurized bulkhead mechanisms.",
+  "x": "A successful repair restores the machine one Condition Level. A Great Success or better restores two.\nWithout the correct part, the repair is one Difficulty step harder.",
+  "at": "Mental: General Education or Physical: Dexterity",
+  "c": "Trades"
+ },
+ {
+  "n": "Merchant",
+  "a": [
+   "Recall",
+   "Empathy"
+  ],
+  "d": "Running a trading business over time: appraising cargo, negotiating freight contracts, and finding what one colony has that another needs. A Trader makes a deal. A Merchant makes a living.",
+  "x": "Roll once a month for a business or a trade route. A success covers its costs, and each result above that adds 10% profit. A failure loses 10%.",
+  "at": "Social: Empathy or Mental: Recall",
+  "c": "Trades"
+ },
+ {
+  "n": "Mining",
+  "a": [
+   "General Education",
+   "Stamina"
+  ],
+  "d": "Extracting minerals, ore, and ice from planetary surfaces or asteroids, with drills, acoustic cutters, chemical leaching, and remote systems.",
+  "x": "Roll once per shift. The quality of the roll decides the yield. On a Bad Failure or worse, somebody is hurt.",
+  "at": "Mental: General Education or Physical: Stamina",
+  "c": "Trades"
+ },
+ {
+  "n": "Prospecting",
+  "a": [
+   "General Education",
+   "Optical"
+  ],
+  "d": "Locating and assessing mineral or resource deposits, using geological sampling, seismic scanning, and spectrographic analysis.",
+  "x": "On a success, you know what is there, roughly how much, and whether it is worth digging.\nSupports Mining at a site you have assessed.",
+  "at": "Mental: General Education or Sensory: Optical",
+  "c": "Trades"
+ },
+ {
+  "n": "Repair",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "Keeping machinery running with whatever is to hand: field fixes, patch jobs, salvaged parts, and a well-placed kick. Tech repairs a device properly. Repair keeps it going until somebody can.",
+  "x": "On a success, the device works again for 1D10 days, and then drops one Condition Level. A salvaged part may stand in for a missing one.\nA device built from scrap is never better than Knock-Off Quality.",
+  "at": "Physical: Dexterity or Mental: General Education",
+  "c": "Trades"
+ },
+ {
+  "n": "Scavenging",
+  "a": [
+   "Intuition",
+   "Optical"
+  ],
+  "d": "Searching abandoned, destroyed, or discarded sites for usable materials, electronics, and scrap. Covers knowing where to look, what is worth carrying, and what is still live.",
+  "x": "An hour's search finds one useful item or part of Shabby Condition or worse. Its Quality depends on the roll.\nOn a failure, whatever made the place abandoned is still there.",
+  "at": "Sensory: Optical or Mental: Intuition",
+  "c": "Trades"
+ },
+ {
+  "n": "Aircraft",
+  "sel": true,
+  "a": [
+   "Dexterity",
+   "Intuition"
+  ],
+  "d": "Operating atmospheric and near-atmospheric aircraft, including takeoff, landing, bad weather and loss of power. Select fixed-wing, rotary, tilt-rotor or atmospheric shuttle. Each is a separate skill.",
+  "x": "A type you are not trained for is Challenging (-20).",
+  "at": "Physical: Dexterity or Mental: Intuition",
+  "c": "Vehicle"
+ },
+ {
+  "n": "Mech Suit",
+  "a": [
+   "Agility",
+   "Intellect"
+  ],
+  "d": "Walking a mech over ground it was not built for: balance, ballast, load management, and staying upright on broken or treacherous terrain. It is used with any industrial or military mech.",
+  "x": "Supports Loader or Battle Dress.\nRolled when the mech is hit, overloaded, or on ground that gives way. On a failure, it falls.",
+  "at": "Physical: Agility or Mental: Intellect",
+  "c": "Vehicle"
+ },
+ {
+  "n": "Vehicle (Ground)",
+  "a": [
+   "Dexterity",
+   "Optical"
+  ],
+  "d": "Operating wheeled, tracked, or ground-effect vehicles, from colonial buggies to cargo haulers. Covers rough terrain, pursuit, hard maneuvers under fire, and basic roadside maintenance.",
+  "x": "Rolled in place of a dodge when the vehicle is under fire. A success puts the next attack against it at -10.",
+  "at": "Physical: Dexterity or Sensory: Optical",
+  "c": "Vehicle"
+ },
+ {
+  "n": "VTOL",
+  "a": [
+   "Dexterity",
+   "Recall"
+  ],
+  "d": "Operating Vertical Takeoff and Landing vehicles, which rely entirely on directed thrust instead of aerodynamic lift. Covers hovering, tight landings and crosswinds. Without power it does not glide.",
+  "x": "Rolled in place of a dodge when the vehicle is under fire. A success puts the next attack against it at -10.",
+  "at": "Physical: Dexterity or Mental: Recall",
+  "c": "Vehicle"
+ },
+ {
+  "n": "Watercraft",
+  "sel": true,
+  "a": [
+   "General Education",
+   "Optical"
+  ],
+  "d": "Operating water-going vessels, on worlds with surface oceans or subterranean aquifers. Covers seamanship, docking, and emergency procedures. Select surface craft, hydrofoil, submersible or bulk freighter. Each is a separate skill.",
+  "x": "A type you are not trained for is Challenging (-20).\nIn a storm, roll once per hour. On a failure, the vessel drops one Condition Level.",
+  "at": "Sensory: Optical or Mental: General Education",
+  "c": "Vehicle"
+ },
+ {
+  "n": "Breaking & Entering",
+  "a": [
+   "Dexterity",
+   "Optical"
+  ],
+  "d": "Gaining unauthorized access to residences, shops, warehouses, and industrial sites. This is the fast way in, and it shows afterward. Pick Lock leaves no trace.",
+  "x": "Takes 1D4 rounds. On a failure you are in, but it was heard.",
+  "at": "Physical: Dexterity or Sensory: Optical",
+  "c": "Vice"
+ },
+ {
+  "n": "Bribery",
+  "a": [
+   "Social Background",
+   "Empathy"
+  ],
+  "d": "Influencing officials, regulators, or corporate agents through the exchange of currency, favors, or illicit goods.",
+  "x": "On a success, you know how much, and how to offer it so that it was never a bribe.\nOffering twice the going rate makes the roll one Difficulty step easier.",
+  "at": "Social: Empathy or Social Background",
+  "c": "Vice"
+ },
+ {
+  "n": "Card Shark",
+  "a": [
+   "Recall",
+   "Optical"
+  ],
+  "d": "Cheating at games of chance, through psychology, sleight of hand, and compromised equipment (marked cards, rigged tokens, or loaded dice).",
+  "x": "An opposed roll against the Awareness of the other players. If you succeed, you win the hand. If you fail, they know.",
+  "at": "Sensory: Optical or Mental: Recall",
+  "c": "Vice"
+ },
+ {
+  "n": "Counterfeiting",
+  "a": [
+   "General Education",
+   "Tactile"
+  ],
+  "d": "The production of fraudulent physical goods, currency, and identification, from disposable credit-chits and work permits to replicas of high-value artifacts. Digital records are Forgery.",
+  "x": "The better the check it has to pass, the harder the roll. On a failure, it does not pass, and you may not find out until you use it.",
+  "at": "Mental: General Education or Sensory: Tactile",
+  "c": "Vice"
+ },
+ {
+  "n": "Disguise",
+  "a": [
+   "Physical Looks",
+   "Recall"
+  ],
+  "d": "Changing your appearance, mannerisms, and surface identity to evade recognition during short interactions. Covers makeup, prosthetics, clothing, posture, and choosing somebody forgettable to be.",
+  "x": "Takes 1D4 x 10 minutes. It passes at a glance without a roll. Someone who looks closely makes an opposed roll with Awareness / Notice.\nPassing as a specific person also needs Impersonation.",
+  "at": "Social: Physical Looks or Mental: Recall",
+  "c": "Vice"
+ },
+ {
+  "n": "Forgery",
+  "a": [
+   "Dexterity",
+   "Intellect"
+  ],
+  "d": "Creating and altering digital credentials, identities, and official records to get past high-level verification. Changing an existing record is easier than inventing a person from nothing.",
+  "x": "On a success, the record holds until somebody runs a background investigation. A complete new identity takes 1D10 days.",
+  "at": "Mental: Intellect or Physical: Dexterity",
+  "c": "Vice"
+ },
+ {
+  "n": "Gambling",
+  "a": [
+   "Intellect",
+   "Intuition"
+  ],
+  "d": "Understanding odds, reading opponents, and managing risk in games of chance. Unlike Card Shark, this is legitimate play.",
+  "x": "Against other players, make an opposed roll for the stake. Against the house, roll at Difficult (-10).\nYou can tell when a game is rigged.",
+  "at": "Mental: Intellect or Intuition",
+  "c": "Vice"
+ },
+ {
+  "n": "Hotwiring",
+  "a": [
+   "General Education",
+   "Dexterity"
+  ],
+  "d": "Bypassing a vehicle's ignition and security to start it without a key or an authorized digital handshake. Covers ground vehicles, small craft, and anything else left unattended.",
+  "x": "Takes 1D4 rounds. A military or corporate vehicle is Challenging (-20).\nAn electrical tool set gives +5 to the roll.",
+  "at": "Physical: Dexterity or Mental: General Education",
+  "c": "Vice"
+ },
+ {
+  "n": "Interrogation",
+  "a": [
+   "Intellect",
+   "Composure"
+  ],
+  "d": "Extracting information from someone unwilling, through psychological pressure, manipulative dialogue, or controlled physical discomfort.",
+  "x": "An opposed roll against the subject's Conviction, or Resist Torture / Drugs. Each success gets one true answer.\nIf you use pain, the roll is at +10, but on a failure they will say anything, and you will believe it.",
+  "at": "Social: Composure or Mental: Intellect",
+  "c": "Vice"
+ },
+ {
+  "n": "Pick Lock",
+  "a": [
+   "Dexterity",
+   "Tactile"
+  ],
+  "d": "The non-destructive bypass of mechanical locks, lockboxes, and simple safes. It takes the right tools, a light touch and some quiet. Electronic locks are Electronic Security.",
+  "x": "Takes 1D4 minutes, or one round at Challenging (-20). It leaves no sign that you were there.",
+  "at": "Physical: Dexterity or Sensory: Tactile",
+  "c": "Vice"
+ },
+ {
+  "n": "Pick Pocket",
+  "a": [
+   "Dexterity",
+   "Tactile"
+  ],
+  "d": "Stealing small items from a person's clothing or bags without being noticed, typically in crowded places. Covers distraction, timing, and being somewhere else by the time they check.",
+  "x": "An opposed roll against the Target's Awareness / Notice. A crowd gives you +10.\nIt also works in reverse, to put something there.",
+  "at": "Physical: Dexterity or Sensory: Tactile",
+  "c": "Vice"
+ },
+ {
+  "n": "Resist Torture / Drugs",
+  "a": [
+   "Stamina",
+   "Conviction"
+  ],
+  "d": "Withstanding coercion, physical pain, or chemical interrogation without revealing sensitive information. It is taught by people who are thorough, and remembered by everyone who took the course.",
+  "x": "Rolled against Interrogation. On a Great Success or better, you may give them a false answer, and they will believe it.",
+  "at": "Mental: Conviction or Physical: Stamina",
+  "c": "Vice"
+ },
+ {
+  "n": "Seduction",
+  "a": [
+   "Physical Looks",
+   "Empathy"
+  ],
+  "d": "Using charm, attraction, and psychological tactics to get information, access, or favors. Covers reading what somebody wants, and letting them believe that they thought of it.",
+  "x": "An opposed roll against the Target's Composure. If you succeed, their judgment where you are concerned is poor until they have a reason to think about it.",
+  "at": "Social: Physical Looks or Empathy",
+  "c": "Vice"
+ },
+ {
+  "n": "Shadow & Track",
+  "a": [
+   "Agility",
+   "Optical"
+  ],
+  "d": "Following a target through various environments without alerting them to your presence. Covers distance, blending in, changing your look, and guessing the next turn before they take it.",
+  "x": "An opposed roll against the Target's Awareness / Notice, once per change of place. If you fail, you have lost them, or they have seen you.",
+  "at": "Sensory: Optical or Physical: Agility",
+  "c": "Vice"
+ },
+ {
+  "n": "Sleight of Hand",
+  "a": [
+   "Dexterity"
+  ],
+  "d": "Palming objects, quick swaps, and minor deceptions, often used in entertainment. It depends less on fast hands than on making sure everyone is looking at the other one.",
+  "x": "An opposed roll against the Awareness / Notice of anyone watching. If you succeed, nobody saw you take, hide or swap a small object.\nSupports Card Shark, Pick Pocket or Performer.",
+  "at": "Physical: Dexterity",
+  "c": "Vice"
+ },
+ {
+  "n": "Stealth",
+  "a": [
+   "Agility",
+   "Auditory"
+  ],
+  "d": "Moving silently and using cover to avoid being noticed, in urban, natural, or shipboard environments. Losing someone who is already after you is Hide & Evade.",
+  "x": "An opposed roll against the Awareness / Notice of anyone who might detect you.\nYour first strike or shot from hiding is at +10.",
+  "at": "Physical: Agility or Sensory: Auditory",
+  "c": "Vice"
+ },
+ {
+  "n": "Street Deal",
+  "a": [
+   "Conviction",
+   "Composure"
+  ],
+  "d": "Negotiating and brokering contraband, illegal services, and restricted goods through criminal, cartel, syndicate or gang channels.",
+  "x": "On a success, you find a buyer or a seller for something illegal within 1D4 days, and the deal goes as agreed.\nOn a failure, there is a buyer, and a problem.",
+  "at": "Social: Composure or Mental: Conviction",
+  "c": "Vice"
+ },
+ {
+  "n": "Streetwise",
+  "a": [
+   "Social Background",
+   "Intuition"
+  ],
+  "d": "How the underworld works: its organizations, territory markers and social cues. Covers whose street you are on, where the grey and black markets are held, and who is in charge without being introduced.",
+  "x": "Supports Street Deal, Urban Survival or Shadow & Track in a settlement you know.",
+  "at": "Mental: Intuition or Social: Social Background",
+  "c": "Vice"
+ },
+ {
+  "n": "Use Poison",
+  "a": [
+   "General Education"
+  ],
+  "d": "Preparing, handling, and applying toxic substances, whether bought, brewed from industrial components, or taken from local wildlife. Covers dosage, delivery and onset. Identifying and treating them is Toxicology.",
+  "x": "On a success, you decide the onset, the trigger, and whether it kills or incapacitates. On a Critical Failure, you have tested it on yourself.",
+  "at": "Mental: General Education",
+  "c": "Vice"
+ },
+ {
+  "n": "Archery",
+  "a": [
+   "Dexterity",
+   "Optical"
+  ],
+  "d": "The use, maintenance, and consistent firing of bows, crossbows, and similar ranged weapons. Includes an understanding of draw strength, projectile flight, and field upkeep of traditional or compound systems.",
+  "x": "A shot makes almost no noise, and does not give away your position. Half of all spent arrows and bolts can be recovered and used again.",
+  "at": "Physical: Dexterity or Sensory: Optical",
+  "c": "Weapons"
+ },
+ {
+  "n": "Knife Fighting",
+  "enh": true,
+  "a": [
+   "Dexterity"
+  ],
+  "d": "Knife Fighting focuses on smaller blades, short knives, including tactical knives, folding blades and improvised shivs. It emphasizes rapid strikes, concealment, and aiming for gaps in gear and clothing.",
+  "at": "Physical: Dexterity",
+  "ms": [
+   [
+    25,
+    "Shank: Several rapid stabs into the chest or abdomen. Roll damage twice, and add the two together. If the weapon is a shiv, there is a 20% chance of it breaking off inside the wound, adding a -30 treatment penalty."
+   ],
+   [
+    50,
+    "Concealed Strike: The weapon stays hidden until the moment of attack. CAT-2 Puncture injury.\nFeint: Roll at Difficult (-10). A false attack that does no damage. The Target is at -20 to their next defense roll, and you gain +10 to your next attack."
+   ],
+   [
+    65,
+    "Neck Slash: CAT-4 Slash injury (Head). The Target is incapacitated, and dies in 1D4 rounds without medical attention.\nGut Stab & Twist: CAT-4 Puncture injury (Abdomen). The Target makes a Hard (-30) STA check, or is incapacitated by internal bleeding."
+   ],
+   [
+    75,
+    "Skull Stab: Roll at Difficult (-10). A strike to the eye or the base of the skull. CAT-5 Puncture injury, and the Target is incapacitated.\nHand Switch: Used in place of a block. Roll at Challenging (-20). You dodge the attack, swap the blade to the other hand, and strike for full damage plus STR DM.\nJaw Stab: Roll at Hard (-30). The blade goes up under the jaw and into the brain. The Target may not Dodge, Parry or Counter, and is killed instantly."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Blade Weapons",
+  "enh": true,
+  "a": [
+   "Agility"
+  ],
+  "d": "The Blade skill focuses on the use of medium length, single edged weapons and tools, like machetes, industrial cleavers and kukris.",
+  "at": "Physical: Agility",
+  "ms": [
+   [
+    25,
+    "Cleave: The weight of the blade ignores 2 points of Armor Rating. Works against Class III or less."
+   ],
+   [
+    50,
+    "Deep Gash: Roll at Difficult (-10). The blade bites into muscle and connective tissue. CAT-2 Slash injury.\nFeint: Roll at Difficult (-10). A false attack that does no damage. The Target is at -20 to their next defense roll, and you gain +10 to your next attack."
+   ],
+   [
+    65,
+    "Evisceration: Roll at Challenging (-20). A wide horizontal sweep through the midsection. CAT-4 Slash injury.\nShoulder Strike: Roll at Difficult (-10). A heavy downward chop to the collarbone or shoulder joint. CAT-3 Blunt injury (Fracture) and CAT-2 Slash injury."
+   ],
+   [
+    75,
+    "Jaw Stab: Roll at Hard (-30). The blade goes up under the jaw and into the brain. The Target may not Dodge, Parry or Counter, and is killed instantly.\nLimb Severance: Roll at Hard (-30) to sever the limb at the joint (CAT-4 Slash), or Impossible (-40) to sever it above the joint (CAT-5 Slash)."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Blunt Weapons",
+  "enh": true,
+  "a": [
+   "Strength"
+  ],
+  "d": "The Blunt Weapons skill focuses on the use of clubs, rebar, wrenches and tactical batons. This skill relies on kinetic impact to shatter bone and cause internal trauma through armor. Because of this, damage is not always delegated in points, but rather in trauma.",
+  "x": "If the Target is wearing armor, HP damage is halved. Moves work through Class III or less, unless they say otherwise.",
+  "at": "Physical: Strength",
+  "ms": [
+   [
+    25,
+    "Staggering Blow: Roll at Difficult (-10). CAT-3 Blunt injury. The Target makes a Hard (-30) STA check, or is knocked prone and stunned for 1D4 rounds."
+   ],
+   [
+    50,
+    "Bone Breaker: Roll at Difficult (-10). A strike to a limb. CAT-2 Blunt injury, and the Target is at -10 to all actions until it is treated."
+   ],
+   [
+    65,
+    "Shatter Joint: Roll at Challenging (-20). A strike to the knee or elbow, your choice. CAT-4 Blunt injury. The joint is destroyed, and the limb can not be used again unless it is replaced.\nChest Crush: Roll at Challenging (-20). A thrust to the center of the chest. Against Class II or less, the Target makes a Hard (-30) STA check, or suffers a CAT-4 Blunt injury (Internal Trauma)."
+   ],
+   [
+    75,
+    "Skull Crush: Roll at Challenging (-20). An overhead strike to the head. The Target makes a Dismal (-60) STA check, or suffers a CAT-5 Blunt injury."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Axe & Hatchet",
+  "enh": true,
+  "a": [
+   "Strength"
+  ],
+  "d": "The Axe & Hatchet skill focuses on top-heavy, wedge shaped tools, from survival hatchets to fire axes and heavy industrial axes. Their mass is centered at the head, and powerful swings use that leverage to combine crushing force with deep cuts.",
+  "at": "Physical: Strength",
+  "ms": [
+   [
+    25,
+    "Hook & Pull: The heel of the axe head snags the Target's limb, neck or gear. They are knocked prone, and you make a follow-up strike at once, at Routine (0)."
+   ],
+   [
+    50,
+    "Amputation: Roll at Hard (-30). A horizontal swing at a limb joint. CAT-4 Slash injury. The limb is severed, and the Target is incapacitated."
+   ],
+   [
+    65,
+    "Neck Hack: Roll at Hard (-30). The same swing, aimed at the neck. The Target is decapitated."
+   ],
+   [
+    75,
+    "Skull Splitter: Roll at Difficult (-10). A vertical strike to the crown of the head. Works against Class III or less. The Target makes a Dismal (-60) STA check. If they fail, CAT-5 Slash injury (Cranial Collapse). If they succeed, CAT-4 Blunt injury, and they are unconscious."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Piercing Weapons",
+  "enh": true,
+  "a": [
+   "Dexterity",
+   "Agility"
+  ],
+  "d": "Skill with narrow, thrust-focused weapons (rapiers, stilettos, daggers) emphasizing targeted lunges, targeting gaps in armor, and exploitative thrusts.",
+  "at": "Physical: Dexterity or Agility",
+  "ms": [
+   [
+    25,
+    "Lunge: Strike a Target up to 2m beyond your normal reach, and step back out. They may not Counter."
+   ],
+   [
+    50,
+    "Seams: You aim for seals and joints. Works against Class III or less. The armor takes 1D4 extra damage."
+   ],
+   [
+    65,
+    "Weak Point: Works against Class III or less. The armor and the wearer each take 1D4 extra damage."
+   ],
+   [
+    75,
+    "Run Through: As Weak Point, and the Target also takes a Bleed 1."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Pole Weapons",
+  "enh": true,
+  "a": [
+   "Strength",
+   "Agility"
+  ],
+  "d": "Handling and tactics for polearms and long-shafted weapons (halberds, glaives, spears) for reach control, sweeping defense, and trip/hook maneuvers.",
+  "at": "Physical: Agility or Strength",
+  "ms": [
+   [
+    25,
+    "Parry: Roll Pole Weapons to deflect an incoming melee attack."
+   ],
+   [
+    50,
+    "Keep Back: When an opponent moves in to strike you, you may strike first. It costs no AP. Once per round."
+   ],
+   [
+    65,
+    "Trip: The Target is knocked prone, and loses their next round. Works against any armor below Class VI."
+   ],
+   [
+    75,
+    "Sweep: One swing, one roll, against up to three opponents in front of you and within reach."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Staffwork",
+  "enh": true,
+  "a": [
+   "Dexterity",
+   "Agility"
+  ],
+  "d": "The use, control, and maintenance of staves and long-handled striking tools for reach, blocking, and leverage in close combat; emphasizes sweeping strikes and disarms.",
+  "at": "Physical: Dexterity or Agility",
+  "ms": [
+   [
+    25,
+    "Parry: Roll Staffwork to deflect an incoming melee attack."
+   ],
+   [
+    50,
+    "Leg Sweep: The Target is knocked prone. Works against any armor below Class VI."
+   ],
+   [
+    65,
+    "Disarm: The weapon is knocked out of the Target's hands. Works against any armor below Class VI."
+   ],
+   [
+    75,
+    "Deflection: Roll Staffwork to deflect a thrown weapon or an arrow. Ineffective against ballistics."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "CFT: Civilian Firearms Training",
+  "enh": true,
+  "a": [
+   "Dexterity",
+   "Optical"
+  ],
+  "d": "Civilian and colonial training, for one person on their own with whatever gun they could afford. It covers self-defense and colonial survival. Includes printed firearms, sidearms, rifles, and shotguns.",
+  "at": "Physical: Dexterity or Sensory: Optical",
+  "ms": [
+   [
+    25,
+    "Fundamentals: Stance, grip, breath. This shot is at +5 to hit."
+   ],
+   [
+    50,
+    "Clear a Jam: You can clear a jam without a toolkit, and it costs no AP."
+   ],
+   [
+    65,
+    "Stance Control: If you have not moved this round, reduce the range penalty on this shot by 10."
+   ],
+   [
+    75,
+    "Own Gun: With a firearm you have carried and maintained for at least a month, ignore any penalty from its Quality or Condition on this shot. If it is your first shot of the fight, it is also at +10."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "CQFT: Close Quarters Firearms Training",
+  "enh": true,
+  "a": [
+   "Dexterity",
+   "Agility"
+  ],
+  "d": "Training for rooms, corridors and boarding actions, where the opponent may be close enough to grab the weapon. Includes printed firearms, sidearms, automatic, and combat rifles.",
+  "at": "Physical: Dexterity or Agility",
+  "ms": [
+   [
+    25,
+    "Close Engagement: This shot is at +10 to hit a Target inside 1 meter."
+   ],
+   [
+    50,
+    "Point Blank: Roll CQFT, at +5, to strike with the weapon itself in melee."
+   ],
+   [
+    65,
+    "Room Clearance: Called as you enter a room or compartment. +1 to Initiative, and this round you act before anyone in it who was not already waiting for you."
+   ],
+   [
+    75,
+    "Two Targets: Fire at two Targets at Close range or nearer in a single action. Roll for each."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "HWFT: Heavy Weapons Firearms Training",
+  "enh": true,
+  "a": [
+   "Strength",
+   "Dexterity"
+  ],
+  "d": "Training in heavy weapons, and in using them to decide where other people can go. Includes sidearms, automatic, HMGs, combat rifles, Gauss, RPGs, and shotguns.",
+  "x": "If STR is 70+, you may fire HMGs without the need for a bipod.",
+  "at": "Physical: Strength or Dexterity",
+  "ms": [
+   [
+    25,
+    "Trained Operator: This shot or burst is at +5 to hit."
+   ],
+   [
+    50,
+    "Set Up: You can deploy or pack up a heavy weapon at no AP cost. While it is braced, halve any penalty for automatic fire."
+   ],
+   [
+    65,
+    "Suppress: Empty the magazine or belt into an area up to 5m wide, instead of at a Target. Until your next turn, roll to hit anyone who moves or fires from inside it. Anyone in the area makes a Composure check, or stays down and does nothing."
+   ],
+   [
+    75,
+    "Weak Side: Against a vehicle, a Mech or powered armor (Class VI and above), choose the location you hit, at +10."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "MFT: Marksman Firearms Training",
+  "enh": true,
+  "a": [
+   "Composure",
+   "Optical"
+  ],
+  "d": "Sniper training from military or mercenary organizations, for hitting unsuspecting targets at extreme ranges. Includes sidearms, DMRs, combat rifles, and gauss weapons.",
+  "at": "Sensory: Optical or Social: Composure",
+  "ms": [
+   [
+    25,
+    "Long Shot: This shot is at +5 to hit, at Long Range and above with rifles."
+   ],
+   [
+    50,
+    "Read the Wind: This shot is at +5 to hit, and ignores any light wind penalties or other disturbances such as rain. Not applicable to fog, smoke or other vision obscuring events."
+   ],
+   [
+    65,
+    "Patience: Each full round spent doing nothing but aiming at one Target gives +10 to the shot, up to +30. It is lost if you move or are hit."
+   ],
+   [
+    75,
+    "Placed Shot: If this shot hits, it is a Critical Hit."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "PMFT: Paramilitary Firearms Training",
+  "enh": true,
+  "a": [
+   "Dexterity",
+   "Composure"
+  ],
+  "d": "Professional training from law enforcement, military, or corporate police, for people who fight as a team: street to street, room clearing, and boarding actions. Includes printed firearms, sidearms, automatic, and combat rifles.",
+  "at": "Physical: Dexterity or Social: Composure",
+  "ms": [
+   [
+    25,
+    "Tactical Reloading: You reload at 0 AP, and your next shot is at +5 to hit."
+   ],
+   [
+    50,
+    "Target Acquisition: You can draw and fire a sidearm or compact rifle as a single fluid action, with a +15 on the first shot."
+   ],
+   [
+    65,
+    "Fire Discipline: You manage ammunition expenditure, allowing one extra attack before a required reload."
+   ],
+   [
+    75,
+    "Call Target: When you fire at a Target, call it out. Until your next turn, every ally who can hear you is at +10 to hit that Target."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Spray & Pray",
+  "enh": true,
+  "a": [
+   "Agility",
+   "Intuition"
+  ],
+  "d": "Not so much a doctrine as a habit, born out of fear and desperation and refined on the streets. It is common among gangs and criminal organizations. Includes printed firearms, shotguns, sidearms, and PDWs.",
+  "at": "Mental: Intuition or Physical: Agility",
+  "ms": [
+   [
+    25,
+    "Hair Trigger: Called when Initiative is rolled. +3 to your Initiative, and you must spend your first action shooting at somebody."
+   ],
+   [
+    50,
+    "Mad Dog: You may roll this skill as Intimidation when carrying a firearm."
+   ],
+   [
+    65,
+    "Spray & Pray: Empty a full magazine in a single action to hit multiple targets in a narrow cone (GM's discretion). -15 to hit, but +10 to damage for those who are struck. Roll for everyone in the cone, including bystanders and friends."
+   ],
+   [
+    75,
+    "Heads Down: When you use Spray & Pray, everyone in the cone who is not hit makes a Composure check, or dives for cover and loses their next action."
+   ]
+  ],
+  "c": "Weapons"
+ },
+ {
+  "n": "Improvised Weapons",
+  "a": [
+   "Dexterity",
+   "Intuition"
+  ],
+  "d": "Practical application of everyday objects (pipes, bottles, chairs, tools, pencils) as weapons. Covers seeing the weapon in the object, using it before it breaks, and looking like you mean it.",
+  "x": "May be rolled as Intimidation while you are holding one.",
+  "at": "Physical: Dexterity or Mental: Intuition",
+  "c": "Weapons"
+ },
+ {
+  "n": "Weaponsmith",
+  "a": [
+   "Dexterity",
+   "Intellect"
+  ],
+  "d": "Forging, printing, repairing or modifying melee weapons and small arms, whether to spec or as a jury-rigged upgrade. Covers machining, fitting, tolerances and test firing, in that order.",
+  "x": "Requires a Weaponsmith Kit. Repairs and mods are covered in Armor and Weapon Work, below.",
+  "at": "Mental: Intellect or Physical: Dexterity",
+  "c": "Weapons"
+ }
+]

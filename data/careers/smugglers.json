@@ -1,0 +1,1147 @@
+{
+ "id": "smugglers",
+ "name": "Smugglers, Traffickers & Pirates",
+ "source": "older layout",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Similar to Criminals and Cartels, Pirates, Traffickers and Smugglers are the criminal organizations found in the interplanetary expanse between worlds. They live desperate, hard and dangerous lives. Ship and colonial raids are made out of necessity just as frequently as they are made for profit, though credits are always a bonus.",
+  "The three are sides of the same die, and the line between them is fuzzy. Solidly anti-Coalition and very insular, they prey on the trade lines and the belts, and move in the sensor shadows of the systems they inhabit. They call that life the Dark."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [RISK PROFILE] or [CONVICTION] with a [Difficult -10] DM to be allowed to sign a crew's Articles.",
+   "+10 if you were born a Belter, or have served a term in the Belter career.",
+   "+5 if you hold a Record.",
+   "-10 if you have ever served in a Coalition career, unless you Mustered Out of it as Unacceptable.",
+   "Success = Signed. Name your ship and crew with your GM, then choose your Trade (1d).",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Risk Profile",
+     "Conviction"
+    ],
+    "dm": -10,
+    "label": "Roll [RISK PROFILE] or [CONVICTION] with a [Difficult -10] DM to be allowed to sign a crew's Articles.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "subKind": "Trade",
+ "subs": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Smuggler",
+   "description": "Carries cargo that can not be declared past people paid to find it.",
+   "effect": "No modifier.",
+   "pay": 1,
+   "deploy": 0
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "name": "Trafficker",
+   "description": "Carries cargo that should not be carried at all: people, weapons, restricted technology.",
+   "effect": "Cash from deployment results and Shares is doubled. +2D10 Stress (Inflicting Harm) each term. -2 on any Sentence roll.",
+   "pay": 2,
+   "deploy": 0
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "name": "Pirate",
+   "description": "Takes cargo, and sometimes ships, from those carrying them.",
+   "effect": "+5 to every Advancement roll. +1 on every Injury Severity roll in this career. -1 on any Sentence roll.",
+   "pay": 1,
+   "deploy": 0
+  }
+ ],
+ "stressMod": "Those who live in the Dark are hardened against Isolation: The Long Transit. Weeks awake in a cold ship, waiting for a patrol to move on, are part of every run.\nThey remain fully susceptible to every other Isolation stressor, and to Violence, Helplessness, Attrition and Alien Stress.",
+ "hardened": "Isolation: The Long Transit",
+ "gear": {
+  "quality": "Standard Quality, Worn Condition",
+  "items": [
+   "Articles, signed",
+   "Vacc Suit",
+   "Tadashi 6mm Printed Pistol",
+   "Combat Knife",
+   "Burner Handheld",
+   "1D10x20cr in cash"
+  ],
+  "auto": [
+   "Zero G Adaptation",
+   "Vacc Suit",
+   "Streetwise"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Deckhand",
+   "desc": "General crew. Hauls, patches, stands watch, and goes across with the boarders when numbers are needed.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Zero G Adaptation",
+    "Vacc Suit",
+    "Basic Repair",
+    "Streetfighting",
+    "Dock Worker",
+    "Scavenging",
+    "Spray & Pray",
+    "Life Support",
+    "Brawling",
+    "Streetwise"
+   ],
+   "gear": [
+    "Repair Kit",
+    "Grav-Boots"
+   ],
+   "adv": [
+    "Zero G Adaptation",
+    "Vacc Suit",
+    "Basic Repair",
+    "Streetfighting"
+   ]
+  },
+  {
+   "name": "Boarder",
+   "desc": "First through the lock of someone else's ship.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Breaching Ops",
+    "Zero G Combat",
+    "CQFT",
+    "Combat Awareness",
+    "Vacc Suit",
+    "Knife Fighting",
+    "Intimidation",
+    "Demolitions",
+    "Body Armor (Class I-III)",
+    "Detect Ambush"
+   ],
+   "gear": [
+    "Breaching Kit",
+    "Tadashi 12-Gauge Riot Shotgun"
+   ],
+   "adv": [
+    "Breaching Ops",
+    "Zero G Combat",
+    "CQFT",
+    "Combat Awareness"
+   ]
+  },
+  {
+   "name": "Pilot",
+   "desc": "Flies the ship through the places patrols do not look, and out of the places they do.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Pilot",
+    "Small Craft Pilot",
+    "Navigation",
+    "Sensors",
+    "Astrogation",
+    "Zero G Adaptation",
+    "Ship Combat Tactics",
+    "Comms",
+    "FTL Drive",
+    "Hide & Evade"
+   ],
+   "gear": [
+    "Pressurized Flight Suit"
+   ],
+   "adv": [
+    "Pilot",
+    "Small Craft Pilot",
+    "Navigation",
+    "Sensors"
+   ]
+  },
+  {
+   "name": "Engineer",
+   "desc": "Keeps an unregistered ship running on parts that were made for something else.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Engineer",
+    "Torch Drive",
+    "Power Core",
+    "Mechanical",
+    "FTL Drive",
+    "Electronics",
+    "Life Support",
+    "Basic Repair",
+    "Scavenging",
+    "Vacc Suit"
+   ],
+   "gear": [
+    "Mechanical Kit",
+    "Electrical Kit"
+   ],
+   "adv": [
+    "Engineer",
+    "Torch Drive",
+    "Power Core",
+    "Mechanical"
+   ]
+  },
+  {
+   "name": "Gunner",
+   "desc": "Works the ship's weapons. Mostly to disable, since a wreck carries nothing worth taking.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Gunnery",
+    "Sensors",
+    "Ship Combat Tactics",
+    "Weaponsmith",
+    "HWFT",
+    "Electronics",
+    "Zero G Combat",
+    "Demolitions",
+    "Spray & Pray",
+    "Combat Awareness"
+   ],
+   "gear": [
+    "Target Designator & Optics Package"
+   ],
+   "adv": [
+    "Gunnery",
+    "Sensors",
+    "Ship Combat Tactics",
+    "Weaponsmith"
+   ]
+  },
+  {
+   "name": "Spoofer",
+   "desc": "Makes the ship look like another ship, or like nothing: transponders, sensor returns and port records.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Sensors",
+    "Comms",
+    "Computer Hacking",
+    "Electronic Security",
+    "Interface",
+    "Forgery",
+    "Computers",
+    "Cyberdeck",
+    "AI Hacking",
+    "Electronics"
+   ],
+   "gear": [
+    "Counter Security Kit",
+    "Computer"
+   ],
+   "adv": [
+    "Sensors",
+    "Comms",
+    "Computer Hacking",
+    "Electronic Security"
+   ]
+  },
+  {
+   "name": "Quartermaster",
+   "desc": "Elected by the crew to keep the stores, divide the take and enforce the Articles. Speaks for the crew to the Captain.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Logistics",
+    "Accounting",
+    "Charismatic Leadership",
+    "Intimidation",
+    "Trader",
+    "Street Deal",
+    "Body Language",
+    "First Aid",
+    "Interrogation",
+    "Liaison"
+   ],
+   "gear": [
+    "Shichiro 9mm Semi-Auto Pistol",
+    "the crew's ledger, on a Physical Flash Drive / Local Encrypted Storage"
+   ],
+   "adv": [
+    "Logistics",
+    "Accounting",
+    "Charismatic Leadership",
+    "Intimidation"
+   ]
+  },
+  {
+   "name": "Stower",
+   "desc": "Loads and hides the cargo, in a hold that will be searched by people who know where to look.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Dock Worker",
+    "Loader",
+    "Detect Concealment",
+    "Forgery",
+    "Logistics",
+    "Sleight of Hand",
+    "Hide & Evade",
+    "Bribery",
+    "Cryogenics",
+    "Exo-Suit"
+   ],
+   "gear": [
+    "Hard Case with a Concealed False-Bottom Lining",
+    "General Tool Kit"
+   ],
+   "adv": [
+    "Dock Worker",
+    "Loader",
+    "Detect Concealment",
+    "Forgery"
+   ]
+  },
+  {
+   "name": "Factor",
+   "desc": "The crew's contact with the settled worlds. Sells the take, buys the papers, and pays the port officials.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Street Deal",
+    "Broker",
+    "Forgery",
+    "Bribery",
+    "Streetwise",
+    "Fast Talk",
+    "Counterfeiting",
+    "Trader",
+    "Liaison",
+    "Disguise"
+   ],
+   "gear": [
+    "Corporate Business Attire",
+    "forged ship's papers for one vessel"
+   ],
+   "adv": [
+    "Street Deal",
+    "Broker",
+    "Forgery",
+    "Bribery"
+   ]
+  },
+  {
+   "name": "Captain",
+   "desc": "Elected by the crew to command the ship, and removable by it.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Charismatic Leadership",
+    "Ship Combat Tactics",
+    "Navigation",
+    "Intimidation",
+    "Oratory",
+    "Streetwise",
+    "Resource",
+    "Pilot",
+    "Persuasion",
+    "Body Language"
+   ],
+   "gear": [
+    "Sora 9mm Pistol",
+    "Ballistic Mesh Shirt"
+   ],
+   "adv": [
+    "Charismatic Leadership",
+    "Ship Combat Tactics",
+    "Navigation",
+    "Intimidation"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Gambling",
+    "Carousing",
+    "Strength Training",
+    "Gaming",
+    "Play Instrument"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Zero G Adaptation",
+    "Vacc Suit",
+    "Basic Repair",
+    "First Aid",
+    "Language (select)",
+    "Awareness / Notice",
+    "Scavenging",
+    "Family / Tribe",
+    "Urban Survival",
+    "Sewing"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Streetwise",
+    "Street Deal",
+    "Bribery",
+    "Fast Talk",
+    "Intimidation",
+    "Card Shark",
+    "Hide & Evade",
+    "Resist Torture / Drugs",
+    "Spray & Pray",
+    "Knife Fighting"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Astrogation",
+    "Navigation",
+    "Legal",
+    "Accounting",
+    "Computers",
+    "Engineer",
+    "Trauma Response",
+    "Broker",
+    "Language (select)",
+    "Ship Combat Tactics"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Hunted",
+   "desc": "A Navy squadron working through the system's sensor shadows.",
+   "res": {
+    "scene": "The Coalition Navy put a squadron into the system and worked through the sensor shadows one at a time. For most of the term the ship ran cold, and the crew breathed quietly.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "They found the ship, and boarded it. Enter Incarceration. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The ship was holed getting away. Roll once on the Injuries Tables (+2 on the Severity roll). +3D10 Stress (Close Call)."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Four months adrift with the drive cold. They passed within a thousand kilometers, twice."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You found the gap in the patrol pattern. +5 to your next Advancement roll. +10 to Sensors or Navigation."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You drew the squadron after your ship and away from the haven, and then lost it. +10 to your next Advancement roll. Gain one Prize. Gain one Ally in the Dark. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Lean Season",
+   "desc": "No cargo, no buyers, and a ship that needs feeding.",
+   "res": {
+    "scene": "No cargo, no buyers, and nothing on the lanes worth the fuel. The ship needed air filters, reaction mass and food, in that order.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "The crew raided a colony's depot for stores, and the people who lived there fought for them. +3D10 Stress (Inflicting Harm). +2D10 Heat. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The crew voted to sell something of yours. Lose your most valuable item, or 1D10x100cr. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Half rations. +2D10 Stress (Starvation & Rationing)."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You stripped a derelict for what the ship needed. +5 to your next Advancement roll. +10 to Scavenging."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You found the crew a contract when there were none. +10 to your next Advancement roll. +1D10x300cr. Gain one Prize. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Contraband Run",
+   "desc": "A cargo that can not be declared, and a port that has to be entered.",
+   "res": {
+    "scene": "A cargo that could not be declared, a port that had to be entered, and a buyer on the other side of customs. Sometimes the cargo was people.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "The inspector opened the right panel. Enter Incarceration. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "Part way through the run, you learned that the people in the hold had not agreed to come. Choose one: Deliver them: +1D10x500cr, +3D10 Stress (Inflicting Harm), +1D10 Heat, +1 Demerit. Let them off at the next port: You owe the shipper 1D10x1000cr. Gain one Cartel Enemy. -5 to your next Advancement roll."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Delivered, paid, gone. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You bought a customs officer who stayed bought. +5 to your next Advancement roll. +1D10x300cr. Gain one Port Authority Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You opened a route nobody was watching, and other crews paid to use it. +10 to your next Advancement roll. +1D10x1000cr. Gain one Prize. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Lane Raid",
+   "desc": "Working a trade line between patrols.",
+   "res": {
+    "scene": "The crew worked a trade line: match course with a freighter in the gap between patrols, board, take what could be carried, and be gone before the distress call was answered.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "The freighter was a Navy decoy. Take a Ballistic Injury (+2 on the Severity roll). Enter Incarceration. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "The freighter's crew fought, and someone died who did not need to. +3D10 Stress (Inflicting Harm). +1D10 Heat. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The hold was full of machine parts. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "The crew surrendered, nobody was hurt, and the hold was worth the trip. +5 to your next Advancement roll. +1D10x500cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You took the ship itself, intact, and the crew voted it into the fleet. Promoted 1 Rank. +1D10x1000cr. Gain one Prize. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Haven",
+   "desc": "Laid up at a station that is on no chart.",
+   "res": {
+    "scene": "The ship laid up at a haven: a station that appeared on no chart, where crews traded, refitted, voted and settled scores.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You lost a dispute in front of the haven's council, and were put off the station. Demoted 1 Rank (minimum Rank 1). Gain one Enemy in the Dark. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You lost your Share at the tables. Lose 1D10x200cr."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "The ship was refitted, and so were you. -1D10 Stress."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You made friends on other crews. +5 to your next Advancement roll. Gain two Contacts in the Dark."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "The crews chose you to speak for them at council. Promoted 1 Rank. Gain one Prize. Gain one Ally in the Dark. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to Streetwise",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Greenhand",
+     "bonus": [
+      "Share: 1D10x20cr per term."
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Hand",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice. Share: 1D10x50cr per term."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Able",
+     "bonus": [
+      "+5 to Zero G Adaptation or Vacc Suit. Share: 1D10x75cr per term."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Leading Hand",
+     "bonus": [
+      "+5 Credibility in the Dark. Share: 1D10x100cr per term."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Mate",
+     "bonus": [
+      "+10 to your Assignment's Primary skill. Share: 1D10x150cr per term."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "First Mate",
+     "bonus": [
+      "+10 to Resource (the Dark). Share: 1D10x200cr per term."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Master",
+     "bonus": [
+      "+10 Credibility in the Dark. Share: 1D10x300cr per term."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Shipowner",
+     "bonus": [
+      "+15 to Resource. Gain a Ship Share (Minor). Share: 1D10x500cr per term."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Commodore",
+     "bonus": [
+      "+15 Credibility in the Dark. Several crews sail under your word. Share: 1D10x750cr per term."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Havenmaster",
+     "bonus": [
+      "+20 Credibility and Resource. Holds a haven, and decides who docks there. Share: 1D10x1000cr per term."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. Put off at the nearest port in what you are wearing.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "Vacc Suit (Cheap, Worn).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "Tadashi 6mm Printed Pistol (Cheap, Worn).",
+    "cash": "1D10x20cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "Burner Handheld (Cheap, Used).",
+    "cash": "1D10x30cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "Combat Knife (Standard, Worn).",
+    "cash": "1D10x50cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Nothing but your kit bag.",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Burner Handheld (Cheap, Good).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Combat Knife (Standard, Used).",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Repair Kit (Standard, Used).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Vacc Suit (Standard, Worn).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "A stash of goods worth 1D10x50cr. A Street Deal roll is required to sell it.",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Tadashi 12-Gauge Riot Shotgun (Standard, Used).",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Contact in the Dark.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Grav-Boots (Standard, Good).",
+    "cash": "1D10x250cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Vacc Suit (Standard, Good).",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Shichiro 9mm Semi-Auto Pistol (Standard, Good).",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "A stash of goods worth 1D10x100cr. A Street Deal roll is required to sell it.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Breaching Kit (Standard, Used).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Contact in the Dark.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Counter Security Kit (Standard, Used).",
+    "cash": "1D10x350cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Forged ship's papers for one vessel.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Haven Berth.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Cover Identity (Standard).",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Prize, and one Contact in the Dark.",
+    "cash": "1D10x750cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Vacc Suit (Reliable (Expeditionary), New).",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Prize.",
+    "cash": "1D10x400cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Sora 9mm Pistol (Standard, New).",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Haven Berth.",
+    "cash": "1D10x600cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Cover Identity (Standard).",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Ally in the Dark of equal or greater rank.",
+    "cash": "1D10x900cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "One Blank.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Ship Share (Minor).",
+    "cash": "1D10x1100cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "A cached cargo worth 1D10x500cr, hidden where only you know. A Street Deal roll is required to sell it.",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Ship Share (Minor), and a Haven Berth.",
+    "cash": "1D10x1500cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Two Prizes.",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Cover Identity (Reliable).",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Haven Berth, and one Ally in the Dark.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Ship Share (Minor).",
+    "cash": "1D10x1250cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Two Allies in the Dark of greater rank.",
+    "cash": "1D10x1500cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "A cached cargo worth 1D10x1000cr, hidden where only you know. A Street Deal roll is required to sell it.",
+    "cash": "1D10x1750cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Ship Share (Standard).",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Ship Share (Standard), and one Prize.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "An unregistered ship's boat: a small craft of under 100 tons, in Worn Condition. Subject to GM approval.",
+    "cash": "1D10x2000cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Paid Off: a Ship Share (Standard), a Haven Berth, a Cover Identity (Reliable), two Prizes, and a cached cargo worth 1D10x1000cr.",
+    "cash": "2D10x2000cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "THE DARK",
+   "price": "",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "What its people call the life, and the places it is lived: the sensor shadows behind moons and inside belts, the cold drifts off the trade lines, and the stations that are on no chart. Someone is \"in the Dark,\" a ship \"runs Dark,\" and a person who has left the life has \"gone into the light.\" The Dark has no single organization. It has crews, and each crew has its Articles.",
+   "mech": ""
+  },
+  {
+   "name": "ARTICLES",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Agreement",
+   "uses": "While signed",
+   "avail": "By vote of the crew",
+   "desc": "The written agreement every crew sails under, signed by each member when they join. No two are the same, and all of them cover the same things.\nShare: Every signatory is paid a Share of the take, set by Rank. It is rolled once per term.\nVote: Every signatory has one vote. The Captain and the Quartermaster are elected, and may be removed by a vote at any time the ship is not in action.\nCompensation: A signatory who takes an injury of CAT-3 or worse in the crew's service is paid 1D10x100cr for each Category above 2, from the common fund, before the Shares are divided.\nBreaking them: Holding back take, deserting in action or informing. The crew votes. The usual result is to be put off at the nearest port, or the nearest rock, and to be named to other crews: gain one Enemy in the Dark, and lose every Prize held.",
+   "mech": ""
+  },
+  {
+   "name": "PRIZE",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Word of mouth",
+   "uses": "Permanent",
+   "avail": "By vote of the crew",
+   "desc": "A ship taken, a run completed or a patrol lost that a crew has voted to credit to one of its own. There is no record of it. Other crews know.",
+   "mech": "Each Prize gives +5 to Credibility in the Dark (maximum +15). A Prize may be called on once: any crew that has heard of it will give the holder passage to the next port or haven, or hide them for up to one week, with no payment and no questions. A Prize that has been called on no longer gives its bonus."
+  },
+  {
+   "name": "HAVEN",
+   "price": "",
+   "mass": "",
+   "size": "",
+   "uses": "",
+   "avail": "",
+   "desc": "A station, a hollowed rock or a hulk that appears on no chart, where crews refit, trade and settle disputes in front of a council of Captains. Its location is passed by word, and never transmitted.",
+   "mech": "At a haven, illegal goods of Uncommon Availability or less may be bought and sold at the listed price, with no Street Deal roll. Anyone who brings a Coalition ship to a haven, knowingly or not, is an Enemy to every crew that used it."
+  },
+  {
+   "name": "HAVEN BERTH",
+   "price": "3,000cr",
+   "mass": "0",
+   "size": "Premises",
+   "uses": "Permanent",
+   "avail": "Rare",
+   "desc": "A cabin and a locker at one haven, held in the owner's name.",
+   "mech": "The holder may live there free of charge, and knows where that haven is. Rolls made to locate the holder while they are there are at -20. It is lost if the haven is found."
+  },
+  {
+   "name": "Ship Share (Standard)",
+   "price": "25,000cr",
+   "mass": "0",
+   "size": "Agreement",
+   "uses": "Permanent",
+   "avail": "Very Rare",
+   "desc": "A part-ownership of a working ship in the Dark, recorded in its Articles and nowhere else.",
+   "mech": "Pays once per game year: Minor 1D10x100cr, Standard 1D10x500cr. On a roll of 1 it pays nothing; roll again, and on a second 1 the ship has been taken or lost, and the Share with it. The holder may take passage on that ship whenever it can be reached. A Share may be sold to another signatory at the listed price."
+  }
+ ]
+}

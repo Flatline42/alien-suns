@@ -49,8 +49,8 @@ export async function rollAdvancement(actor) {
 }
 
 /**
- * "Getting Better" for attributes: roll the recovery die for every depleted attribute and take it off the
- * depleted amount. A roll greater than the depleted amount restores it fully and adds the whole roll.
+ * Recovery for attributes: roll the recovery die for every depleted attribute onto its running sum. Once the sum
+ * is greater than the depleted amount, the attribute is restored and the whole sum is added to it.
  * @param {Actor} actor
  * @returns {Promise<ChatMessage|null>}
  */
@@ -66,16 +66,18 @@ export async function rollRecovery(actor) {
     const roll = new Roll(RECOVERY_DIE);
     await roll.evaluate();
     rolls.push(roll);
-    const r = resolveRecovery({value: attr.value, spent: attr.spent, roll: roll.total});
+    const r = resolveRecovery({value: attr.value, spent: attr.spent, regained: attr.regained, roll: roll.total});
     update[`system.attributes.${key}.value`] = r.value;
     update[`system.attributes.${key}.spent`] = r.spent;
+    update[`system.attributes.${key}.regained`] = r.regained;
     const abbr = ATTRIBUTES[key].abbr;
     rows.push({
       name: `${abbr} (${game.i18n.localize(`ALIENSUN.Attribute.${key}`)})`,
       from: game.i18n.format("ALIENSUN.Advance.Depleted", {n: attr.spent}),
-      to: r.spent ? game.i18n.format("ALIENSUN.Advance.Depleted", {n: r.spent}) : game.i18n.localize("ALIENSUN.Advance.Restored"),
+      to: r.restored ? game.i18n.localize("ALIENSUN.Advance.Restored")
+        : game.i18n.format("ALIENSUN.Advance.RecoverySoFar", {sum: r.sum, spent: r.spent}),
       gain: r.gained, gainLabel: r.gained ? `+${r.gained}` : "",
-      detail: game.i18n.format("ALIENSUN.Advance.RecoveryRoll", {die: roll.total})
+      detail: game.i18n.format("ALIENSUN.Advance.RecoveryRoll", {die: roll.total, sum: r.sum})
     });
   }
   await actor.update(update);

@@ -1,0 +1,967 @@
+{
+ "id": "spacers",
+ "name": "Spacers",
+ "source": "V3 draft",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Spacers are the civilian crews of large commercial haulers. They move ore, fuel, machinery, food and whole refineries between planets and between star systems. The work is long, repetitive and physical, and almost nobody notices it until it stops.",
+  "Most are blue-collar workers, hired by the contract and paid in shares. The same people would be at home on an ocean freighter, an offshore platform or a remote drill site, and many have worked on one. The job is the same in all of them: live with the same few people inside a large machine, keep it running, and get paid when it arrives.",
+  "Colloquially, they are called \"space truckers.\" Spacers use the term themselves, and are less fond of hearing it from passengers."
+ ],
+ "recruit": {
+  "text": [
+   "Select or roll 1D10 for your Operator (see 1d. Operator).",
+   "Roll [STAMINA] or [GENERAL EDUCATION] with the Operator's DM to sign on.",
+   "+5 for each term of prior Navy, Belter or Colonial service (max +20).",
+   "+10 with a college education.",
+   "Success = Signed on. Name your ship, and decide with your GM what it hauls.",
+   "Failure = You may apply to another Operator with an easier Recruitment DM, or attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "General Education",
+     "Stamina"
+    ],
+    "dm": 0,
+    "label": "Roll [STAMINA] or [GENERAL EDUCATION] with the Operator's DM to sign on.",
+    "sub": true
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "subKind": "Operator",
+ "subs": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Open Registry",
+   "recruitment": "Easy (+10)",
+   "description": "A ship registered with whichever colony inspects the least. The hull is older than most of the crew, wages are late, and the maintenance log is mostly fiction.",
+   "livery": "Whatever paint was on it when it was bought.",
+   "terms": "Contract Deployment -2. Pay x½. Gain one Criminal Contact. Your Vacc Suit T1 is Cheap, Worn.",
+   "dm": 10,
+   "a": [],
+   "pay": 0.5,
+   "deploy": -2
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Tramp Freighter",
+   "recruitment": "Routine (0)",
+   "description": "An independent ship with no fixed route. It takes whatever cargo is waiting at the last port and goes wherever that cargo is going. The owner is usually aboard, and usually the Captain.",
+   "livery": "Mismatched. Most crews wear their own clothes.",
+   "terms": "Contract Deployment -1. Pay x1. Gain one Spacer Ally: a former shipmate.",
+   "dm": 0,
+   "a": [],
+   "pay": 1,
+   "deploy": -1
+  },
+  {
+   "lo": 4,
+   "hi": 6,
+   "name": "Freight Line",
+   "recruitment": "Routine (0)",
+   "description": "A contract carrier running scheduled freight for anyone who pays the rate. Solar Shipping is the best known. Average ships, average food, and a printed schedule.",
+   "livery": "Plain work colors, with the line's logo on the back.",
+   "terms": "No modifier. Pay x1. One Berth Voucher.",
+   "dm": 0,
+   "a": [],
+   "pay": 1,
+   "deploy": 0
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Company Fleet",
+   "recruitment": "Difficult (-10)",
+   "description": "Ships owned by a megacorporation to move its own cargo. The largest interstellar tugs, and the refineries they pull, belong to fleets like these. The equipment is good, and the contract contains clauses about company orders that few people read.",
+   "livery": "The company's colors, with a ship's patch.",
+   "terms": "Contract Deployment -1. Pay x2. Gain one Corporate Contact.",
+   "dm": -10,
+   "a": [],
+   "pay": 2,
+   "deploy": -1
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Union Ship",
+   "recruitment": "Difficult (-10)",
+   "description": "Crewed through a hiring hall under a negotiated contract. Rest hours are enforced, safety complaints are answered in writing, and there is a waiting list to get aboard.",
+   "livery": "Any, with a union patch on the shoulder.",
+   "terms": "Contract Deployment +1. Pay x1½. Gain one Union Contact.",
+   "dm": -10,
+   "a": [],
+   "pay": 1.5,
+   "deploy": 1
+  }
+ ],
+ "stressMod": "All Spacers are hardened against Attrition: Sleep Deprivation. Split watches, alarms and double shifts are how ships, rigs and drill sites are run.\nAll other Stressors remain in effect.",
+ "hardened": "Attrition: Sleep Deprivation",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [],
+  "auto": [
+   "Vacc Suit",
+   "Zero G Adaptation",
+   "Repair",
+   "Gear: All Assignments",
+   "Spacer's Ticket",
+   "Ship's Coveralls, with the Operator's patch",
+   "Vacc Suit T1",
+   "Grav-Boots",
+   "MPAD Multi-Tool",
+   "Handheld",
+   "1D10x50 in credits."
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Deckhand",
+   "desc": "Loads, secures and unloads cargo, stands watch, and does whatever cleaning, painting and hauling the ship needs. Most crews have more of these than anything else.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Dock Worker",
+    "Loader",
+    "Vacc Suit",
+    "Repair",
+    "Exo-Suit",
+    "Zero G Adaptation",
+    "Logistics",
+    "Climbing",
+    "Mechanical",
+    "First Aid"
+   ],
+   "gear": [
+    "General Tool Kit",
+    "Repair Kit"
+   ],
+   "adv": [
+    "Dock Worker",
+    "Loader",
+    "Vacc Suit",
+    "Repair"
+   ]
+  },
+  {
+   "name": "Rigger",
+   "desc": "Couples, inspects and releases the tow, and runs the cranes and cable gear. Most of the work is done outside, in a suit, next to something that weighs a great deal.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Exo-Suit",
+    "Vacc Suit",
+    "Zero G Adaptation",
+    "Mechanical",
+    "Loader",
+    "Climbing",
+    "Construction",
+    "Ship's Pilot (Small)",
+    "Demolitions",
+    "Awareness / Notice"
+   ],
+   "gear": [
+    "EVA Tether & Anchor Gun",
+    "Breaching Torch"
+   ],
+   "adv": [
+    "Exo-Suit",
+    "Vacc Suit",
+    "Zero G Adaptation",
+    "Mechanical"
+   ]
+  },
+  {
+   "name": "Cargo Master",
+   "desc": "Answers for the cargo from port to port: load plans, manifests, customs, hazardous materials, and any difference between what was signed for and what is there.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Logistics",
+    "Accounting",
+    "Bureaucracy",
+    "Broker",
+    "Loader",
+    "Liaison",
+    "Legal",
+    "Trader",
+    "Detect Concealment",
+    "Dock Worker"
+   ],
+   "gear": [
+    "Computer",
+    "Universal Data Jack"
+   ],
+   "adv": [
+    "Logistics",
+    "Accounting",
+    "Bureaucracy",
+    "Broker"
+   ]
+  },
+  {
+   "name": "Engineer",
+   "desc": "Runs the reactor, the torch drive and the FTL drive, decides what can wait until port, and argues with the bridge about it.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Engineer",
+    "Power Core",
+    "Torch Drive",
+    "FTL Drive",
+    "Mechanical",
+    "Electronics",
+    "Life Support",
+    "Computers",
+    "Repair",
+    "Organizational Leadership"
+   ],
+   "gear": [
+    "Ship-Systems Diagnostic Kit"
+   ],
+   "adv": [
+    "Engineer",
+    "Power Core",
+    "Torch Drive",
+    "FTL Drive"
+   ]
+  },
+  {
+   "name": "Engineering Tech",
+   "desc": "Fixes everything else: pumps, wiring, air handlers, plumbing, doors and the galley. Works for the Engineer, usually inside a crawlway.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Repair",
+    "Mechanical",
+    "Electronics",
+    "Life Support",
+    "Tech",
+    "Power Core",
+    "Vacc Suit",
+    "Zero G Adaptation",
+    "Construction",
+    "Scavenging"
+   ],
+   "gear": [
+    "Mechanical Kit",
+    "Electrical Kit"
+   ],
+   "adv": [
+    "Repair",
+    "Mechanical",
+    "Electronics",
+    "Life Support"
+   ]
+  },
+  {
+   "name": "Pilot",
+   "desc": "Flies the ship in and out of port, docks it, and lands it or its shuttle where there is no port. Handles routine communications with traffic control.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Ship's Pilot",
+    "Ship's Pilot (Small)",
+    "Navigation",
+    "Sensors",
+    "Comms",
+    "Torch Drive",
+    "Interface",
+    "Computers",
+    "Zero G Adaptation",
+    "Awareness / Notice"
+   ],
+   "gear": [
+    "Pressurized Flight Suit"
+   ],
+   "adv": [
+    "Ship's Pilot",
+    "Ship's Pilot (Small)",
+    "Navigation",
+    "Sensors"
+   ]
+  },
+  {
+   "name": "Navigator",
+   "desc": "Plots the transit, confirms where the ship is when it comes out, and runs the sensors and long-range communications.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Astrogation",
+    "Navigation",
+    "Sensors",
+    "FTL Drive",
+    "Comms",
+    "Computers",
+    "Cartography",
+    "Mathematics",
+    "Research",
+    "Ship's Pilot"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Astrogation",
+    "Navigation",
+    "Sensors",
+    "FTL Drive"
+   ]
+  },
+  {
+   "name": "Medic",
+   "desc": "Puts the crew into cryo and brings them out again. Between those, treats injuries with what is aboard, however far that is from a hospital.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Cryogenics",
+    "First Aid",
+    "Diagnose",
+    "Trauma Response",
+    "MedTech",
+    "Pharmaceuticals",
+    "Life Support",
+    "Nursing",
+    "Counseling",
+    "Toxicology"
+   ],
+   "gear": [
+    "Medical Kit",
+    "Diagnostic Scanner"
+   ],
+   "adv": [
+    "Cryogenics",
+    "First Aid",
+    "Diagnose",
+    "Trauma Response"
+   ]
+  },
+  {
+   "name": "Steward",
+   "desc": "Runs the galley, the stores and the crew quarters. Usually the first to know when someone aboard is not coping.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Steward",
+    "Culinary Arts",
+    "Logistics",
+    "Counseling",
+    "Body Language",
+    "Charm",
+    "First Aid",
+    "Trader",
+    "Sewing",
+    "Carousing"
+   ],
+   "gear": [
+    "Cooking Kit",
+    "First Aid Kit"
+   ],
+   "adv": [
+    "Steward",
+    "Culinary Arts",
+    "Logistics",
+    "Counseling"
+   ]
+  },
+  {
+   "name": "Science Officer",
+   "desc": "Assays cargo, tests samples and advises the Captain on anything the ship was not built to handle. Placed aboard by the company, and files reports with it separately.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Science: Academic",
+    "Research",
+    "Chemistry",
+    "Sensors",
+    "Geology",
+    "Biology",
+    "Xenobiology",
+    "Computers",
+    "Toxicology",
+    "Enviro Suit"
+   ],
+   "gear": [
+    "Field Toxicology Analyzer",
+    "Field Specimen Container"
+   ],
+   "adv": [
+    "Science: Academic",
+    "Research",
+    "Chemistry",
+    "Sensors"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Endurance Training",
+    "Gambling",
+    "Play Instrument"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle",
+    "Watercraft",
+    "Enviro Suit",
+    "Climbing",
+    "First Aid",
+    "Mining",
+    "Construction",
+    "Swimming",
+    "Awareness / Notice",
+    "Strength Training"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Carousing",
+    "Card Shark",
+    "Streetwise",
+    "Fast Talk",
+    "Local Expert",
+    "Bribery",
+    "Language",
+    "Persuasion",
+    "Charismatic Leadership",
+    "Family / Tribe"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Engineer",
+    "Astrogation",
+    "Organizational Leadership",
+    "Legal",
+    "Accounting",
+    "Computers",
+    "Bureaucracy",
+    "Language",
+    "Electronics",
+    "Geology"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Special Order",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "The ship's computer woke the crew early, a long way from the destination. The company had diverted the ship to investigate a signal, a derelict or a site that had stopped reporting, under a contract clause that forfeited all shares on refusal. Nobody aboard was trained or equipped for it.",
+   "run": "Interstellar"
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Frontier Haul",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "Supplies and machinery for a new colony or a remote drill site past the established lanes, where the people waiting could not do without them. There was no yard, no tug and no rescue service at the far end, and every repair was made with what was aboard.",
+   "run": "Interstellar"
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Bulk Haul",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "A refinery, a string of ore barges or a load of hab modules, towed from one system to the next on a schedule with a penalty clause. The crew slept most of the way, and woke to inspect the tow, correct the course and fix whatever had failed since the last time.",
+   "run": "Interstellar"
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "In-System Run",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "Short hauls between planets, stations, belts and offshore platforms. Turnarounds were tight, every port had its own rules, and the ship was always loading or unloading. The crew had a home port, and saw it several times a year.",
+   "run": "In-System"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Yard Term",
+   "dm": 20,
+   "diff": "Simple (+20)",
+   "desc": "The ship was laid up for a refit, and the crew was kept on to strip it, overhaul it and get it past inspection by a fixed date. Regular shifts, quarters ashore, and a list of repairs that grew as each panel came off.",
+   "run": "In-System"
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "A fault you had signed off, or should have reported, became an accident. People were killed, the cargo was lost, and the board of inquiry put your name in its findings.",
+    "Demoted 1 Rank (minimum Rank 1).",
+    "Roll once on the Injuries Tables.",
+    "Your Ticket is suspended.",
+    "No Crew Share this term.",
+    "+2D10 Stress (Helplessness: Failure to Save).",
+    "+1D10 Heat.",
+    "-1D10 Fame.",
+    "+2 Demerits."
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "The job came apart. A load shifted, a coupling let go or a system failed at the worst time, and you were part of the reason. The work was finished late and damaged, and the penalty came out of the crew's shares.",
+    "You may not roll for Advancement this term.",
+    "No Crew Share this term.",
+    "Take a Blunt Injury.",
+    "+1D10 Stress (Violence: Close Call).",
+    "+1 Demerit."
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "An inspection was skipped to keep the schedule. The work was finished on paper, and you were asked to sign the log as though the inspection had been done.",
+    "You may not roll for Advancement this term.",
+    "You are presented with a choice - Sign it, or refuse:",
+    "Sign:",
+    "+1D10 x 300cr.",
+    "+1D10 Heat.",
+    "+1 Demerit.",
+    "Refuse:",
+    "No Crew Share this term.",
+    "+1D4 Stress (Helplessness: Overruled).",
+    "+5 to Credibility. Other crews heard about it.",
+    "Gain one Corporate Enemy."
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "The work was done and the shares were paid. Things broke and were fixed, the coffee ran out before the end, and the paperwork took longer than the docking.",
+    "You may not roll for Advancement this term.",
+    "+1D10 x 100cr in overtime."
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "The contract was finished on schedule with everything intact, and a good part of that was your doing. You caught problems while they were still small, and the crew stopped checking your work.",
+    "You may roll for Advancement (Step 6).",
+    "+5 to any one Skill on your Assignment Skill Table.",
+    "+1D10 x 300cr bonus.",
+    "Gain one Spacer Contact."
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "Something failed that should have cost the job, and possibly the crew. You worked out what to do about it with the parts and the time available, and everybody went home.",
+    "Promoted 1 Rank.",
+    "Gain one Endorsement.",
+    "+1D10 x 500cr bonus.",
+    "Gain one Spacer Ally.",
+    "-1D6 Stress.",
+    "+1 Merit."
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "The term became a story other crews tell. It may have been a distress call answered in time, a wreck that turned out to be worth claiming, or a failing station kept alive until help arrived. People lived because of what you did, and the claim was upheld.",
+    "Promoted 2 Ranks.",
+    "Gain two Endorsements.",
+    "+1D10 x 1,000cr as a salvage or rescue award.",
+    "Gain one Colonial Ally.",
+    "+2D10 Fame.",
+    "-1D10 Stress.",
+    "+2 Merits."
+   ]
+  }
+ ],
+ "scene": "Deployment description",
+ "ranks": [
+  {
+   "auto": "",
+   "title": "Deck",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Greenhorn",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Ordinary Spacer",
+     "bonus": [
+      "+5 to any one Skill on your Assignment Skill Table."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Able Spacer",
+     "bonus": [
+      "+5 to Repair or Vacc Suit.",
+      "Gain one Spacer Contact."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Bosun",
+     "bonus": [
+      "+10 to Charismatic Leadership.",
+      "Mechanical Kit (Reliable (Industrial), Good)."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Warrant Officer",
+     "bonus": [
+      "+10 to your Assignment's Primary Skill.",
+      "Gain one Endorsement."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Third Officer",
+     "bonus": [
+      "+1D6 Social Background.",
+      "Your Ticket becomes an officer's Ticket."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Second Officer",
+     "bonus": [
+      "+10 Credibility.",
+      "Gain one Port Authority Contact."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Executive Officer",
+     "bonus": [
+      "+10 to Organizational Leadership.",
+      "+1D6 Social Background.",
+      "Gain one Corporate Contact."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Captain",
+     "bonus": [
+      "+10 Credibility.",
+      "+1D10 Social Background.",
+      "Hull Share (Minor)."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Port Captain",
+     "bonus": [
+      "+10 Resource.",
+      "+1D10 Social Background.",
+      "Hull Share (Standard), in place of the Minor.",
+      "Gain one Corporate Ally."
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "",
+   "title": "Engine",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Greenhorn",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Wiper",
+     "bonus": [
+      "+5 to any one Skill on your Assignment Skill Table."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Oiler",
+     "bonus": [
+      "+5 to Repair or Vacc Suit.",
+      "Gain one Spacer Contact."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Machinist",
+     "bonus": [
+      "+10 to Charismatic Leadership.",
+      "Mechanical Kit (Reliable (Industrial), Good)."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Warrant Engineer",
+     "bonus": [
+      "+10 to your Assignment's Primary Skill.",
+      "Gain one Endorsement."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Third Engineer",
+     "bonus": [
+      "+1D6 Social Background.",
+      "Your Ticket becomes an officer's Ticket."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Second Engineer",
+     "bonus": [
+      "+10 Credibility.",
+      "Gain one Port Authority Contact."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "First Engineer",
+     "bonus": [
+      "+10 to Organizational Leadership.",
+      "+1D6 Social Background.",
+      "Gain one Corporate Contact."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Chief Engineer",
+     "bonus": [
+      "+10 Credibility.",
+      "+1D10 Social Background.",
+      "Hull Share (Minor)."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Port Engineer",
+     "bonus": [
+      "+10 Resource.",
+      "+1D10 Social Background.",
+      "Hull Share (Standard), in place of the Minor.",
+      "Gain one Corporate Ally."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned, and your Ticket is suspended."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Ship's Coveralls (Standard, Worn), with somebody else's name on the pocket.",
+   "cash": "1D10x50cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "MPAD Multi-Tool (Standard, Good).",
+   "cash": "1D10x75cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Repair Kit (Reliable (Industrial), Good).",
+   "cash": "1D10x100cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Grav-Boots (Standard, Good).",
+   "cash": "1D10x150cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "One Spacer Contact.",
+   "cash": "1D10x200cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Berth Vouchers, 2.",
+   "cash": "1D10x300cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "Vacc Suit T1 (Reliable (Industrial), Good).",
+   "cash": "1D10x400cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "Corporate Insurance (Full), with dues paid for four years.",
+   "cash": "1D10x500cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "One Endorsement, and one Port Authority Contact.",
+   "cash": "1D10x700cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "Hull Share (Minor).",
+   "cash": "1D10x1000cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "Vacc Suit T2 (Reliable (Industrial), New), and one Spacer Ally of equal or greater Rank.",
+   "cash": "1D10x1500cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Owner-Operator: a Ship's Boat, a Hull Share (Standard), and two Endorsements.",
+   "cash": "2D10x2500cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "SPACER'S TICKET",
+   "price": "Issued Only",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued",
+   "desc": "A registry entry on the holder's Handheld, listing their rating and every ship they have signed on and off. From Rank 6 up it is an officer's Ticket.",
+   "mech": "+10 to Credibility rolls with port authorities, shipping companies, and the crews of ships, rigs and drill sites.\nThe holder may ask for work passage: one berth on a commercial ship already going that way, in exchange for a duty shift. The GM decides which ships are in port.\nOfficer's Ticket: The holder may legally command a registered civilian vessel, and sign its log.\nSuspended: The Ticket gives none of the above until a board reinstates it. In play, this takes a Bureaucracy or Advocate roll at Difficult (-10), and 500cr."
+  },
+  {
+   "name": "ENDORSEMENT",
+   "price": "Earned Only",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "See below",
+   "avail": "Earned",
+   "desc": "A line added to a Ticket by a Captain or a port authority, naming the ship, the date and what the holder did.",
+   "mech": "Each Endorsement gives a further +5 to the Ticket's Credibility bonus (maximum +15).\nAn Endorsement may be cited once, to get the holder hired or carried by any commercial ship, rig or industrial site with a place open. No roll is needed. A cited Endorsement no longer gives its bonus."
+  },
+  {
+   "name": "HULL SHARE",
+   "price": "8,000cr / 30,000cr",
+   "mass": "0",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Rare / V. Rare",
+   "desc": "A registered part-ownership of a working commercial ship, held as Minor or Standard. Name the ship.",
+   "mech": "Pays once per game year: Minor 1D10x150cr, Standard 1D10x600cr. On a roll of 1 it pays nothing, and the ship is laid up for repairs.\nThe holder may travel on that ship without charge, whenever it can be reached.\nMay be sold at the listed price with a Broker roll."
+  },
+  {
+   "name": "SHIP'S BOAT",
+   "price": "Subject to GM approval",
+   "mass": "<100t",
+   "size": "Vessel",
+   "uses": "Permanent",
+   "avail": "V. Rare",
+   "desc": "A small cargo and passenger craft of under 100 tons, in Used Condition, registered in the holder's name. It was built to serve a larger ship, and has been repaired by several owners.",
+   "mech": "Crew of one, with seats for six and a small hold. It can land, dock and cross between nearby worlds. It has no FTL drive and no cryopods.\nRequires Ship's Pilot (Small). Fuel, docking fees and repairs are the holder's to pay."
+  }
+ ]
+}

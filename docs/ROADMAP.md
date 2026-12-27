@@ -2,7 +2,7 @@
 
 Status: **planning** (system skeleton only, no gameplay code yet)
 Target platform: Foundry VTT v14
-Rules source of truth: `Actions.pdf` (Preliminary Rule Book, "How Actions Work" and "Action Rules") for rolls, and `PLAYER CHARGEN.md` for character generation. Where the two disagree, `Actions.pdf` wins. The character sheet spreadsheet is a reference for layout only.
+Rules source of truth (updated 2026-12-27): the author's web companion app, `Alien Suns Material/Character sheet latest/index.html` (latest upload wins; the older `Character Record.html` has identical rules). It supersedes the older sources below wherever they differ. Older sources: `Actions.pdf` (Preliminary Rule Book, "How Actions Work" and "Action Rules") for rolls, and `PLAYER CHARGEN.md` for character generation. Where the two disagree, `Actions.pdf` wins. The character sheet spreadsheet is a reference for layout only.
 
 ---
 
@@ -20,18 +20,18 @@ Rules source of truth: `Actions.pdf` (Preliminary Rule Book, "How Actions Work" 
 
 | Topic | Decision |
 |---|---|
-| Roll | Real Foundry `1d100`, roll at or under the target. A natural 01 (the D100 alone) always succeeds. A natural 100 always fails and is an automatic Break. |
+| Roll | Real Foundry `1d100`, roll at or under the target. A natural 01 (the D100 alone) is a Critical Success (-3 stress) and survives a stress Break. A natural 100 is a Critical Failure and always a Break. |
 | Target number (difficulty roll) | skill level + attribute DM + difficulty + modifiers + spent points - pain. For an attribute check the attribute's score replaces the skill level. |
-| Target number (opposed roll) | 50 + your skill - their skill, + modifiers + spent points - pain. No attribute DM and no difficulty. Chosen from a toggle in the roll dialog. |
+| Target number (opposed roll) | 50 + (your skill + your attribute DM) - their total, + difficulty + modifiers + spent points - pain. "Their total" is typed in. Changed 2026-12-27 to match the web companion app. |
 | Difficulty scale | Obvious +30 down to Hail Mary -80 (12 levels), chosen from a dropdown. No situational-modifier checklist for now. |
 | Attribute DMs | "Attribute DMs" table in `Actions.pdf` (100 is +11, 116-120 is +15, over 120 is +20). |
-| Result tiers | "Roll Results" table: margin 0-5 is Pyrrhic Victory up to Legendary Success at 61+, and Catastrophic Failure at -60 or worse. Successes reduce stress (-1 to -5), failures add it (+1 to +4). |
-| Stress dice | D10s subtracted from the D100: CAT-2 1 die (Break on a 10), CAT-3 2 dice (9-10), CAT-4 3 dice (8-10), CAT-5 4 dice (7-10). From CAT-3 a Break also fails the roll. Natural 01 / 100 are judged on the D100 alone. |
-| Stress thresholds | CAT-1 up to 10, CAT-2 to 30, CAT-3 to 50, CAT-4 to 80, CAT-5 above that. From the spreadsheet; not in the rulebook yet. |
-| Spending attributes | Skill rolls only. The skill's linked attribute is spent: 1 point for +1, up to 10 per roll, before the roll. It stays depleted until recovered. The dialog shows the attribute before and after. |
-| Attribute recovery | Roll 1D4 against the depleted amount. A roll above it restores the attribute and adds the whole roll. |
+| Result tiers | Margin 0-5 is Almost up to Legendary Success at 61+, and Catastrophic Failure at -60 or worse. Stress: Legendary Success -2, Great Success -1, Bad Failure +1, Epic +2, Legendary +3, Catastrophic +4. Each tier also has an attack outcome (damage multipliers, jam and wear), kept as data until combat. |
+| Stress dice | D10s subtracted from the D100 (never below 1): CAT-2 1 die (Break on a 10), CAT-3 2 dice (9-10), CAT-4 3 dice (8-10), CAT-5 4 dice (7-10). From CAT-3 a Break also fails a success, except a natural 01. Broken dice are counted: 2 adds a Minor Condition, 3 a Serious one, 4 or more a Catastrophic Response. |
+| Stress thresholds | CAT-1 0-24, CAT-2 25-49, CAT-3 50-74, CAT-4 75-99, CAT-5 at 100. Stress is capped at 100; reaching it is a Breaking Point (Serious Condition). |
+| Spending attributes | Skill rolls only. Points come from the skill's linked attribute, Intuition (any skill) and Conviction (Social skills); Awareness skills use any of the four senses. 1 point is +1, up to 10 per roll in total, before the roll. Depleted until recovered. |
+| Attribute recovery | Each interval rolls 1D4 onto a running sum. Once the sum passes the depleted amount, the attribute is restored and the whole sum is added. |
 | Skill improvement | A failed skill check marks the skill automatically. Rolling improvements adds 1D4 + INT DM (never below 0), cap 100, and clears the mark. |
-| Pain | Still applies to rolls (subtracts from the target). 0 until injuries exist (Phase 3). The math is not yet written. |
+| Pain | 2 x total hit-location HP lost, subtracted from every roll. 0 until injuries exist (Phase 3). |
 | Roll UI | Clicking any skill or attribute opens a roll dialog (modelled on Cyberpunk Red). A chat card shows the result. |
 | Chat card buttons | Apply buttons on the card. Stress goes to the rolling character, and is live in the first pass. Damage and Pain come with their phases. |
 | Skills | Closed list, modelled as owned Items (attribute link, level). The full list is pending from the author, so the spreadsheet's skills are a proof of concept. |
@@ -40,18 +40,30 @@ Rules source of truth: `Actions.pdf` (Preliminary Rule Book, "How Actions Work" 
 | Scope of first pass | Character sheet and skill checks only. No equipment. Damage and combat rules are a separate section, not yet written. |
 | Repository | Separate git repo rooted at the system folder. System id `alien-suns`. |
 
+## Direction set 2026-12-27 (web companion app is authoritative)
+
+The rules author maintains a standalone web app (`Character Record.html`). It is his own project and stays separate; this system is built in parallel and follows it. Its logic is the executable spec, so we port it into readable modules and test against it with seeded dice (differential tests), not copy its code.
+
+| Topic | Decision |
+|---|---|
+| Rules rebuild | Rewrite `rules.mjs` / `engine.mjs` and tests to the app: new result tiers and attack outcomes, crit rules, stress thresholds 25/50/75/100, Break-forced failure, pain = 2 x HP lost, spend rules, difficulty scale. Do first. |
+| Careers and skills | Plain JSON under `data/`, extracted from the app's data. The DOCX parser stays in the app. How rule and career updates flow from the app into this system later is undecided; we will work out a path when it comes up. |
+| Chargen | A wizard that can run step by step (mostly manual) or in one click, like the app. Uses Foundry's dice. Foundry's own manual-dice option already exists; keep both. |
+| Import | Chargen option "Import from web companion app" reads the app's own character JSON. Separate from Foundry's own export/import. The app's format is outside our control, so the importer is isolated and tolerant. |
+| Ledger | Per-character ledger tab. Seven default currencies with exchange rates; GM system settings can add, remove and tweak them. |
+| Contacts | Bonds, Contacts, Allies, Enemies as embedded entries; may also use ledger-style entries. |
+| Gear | Items with condition, armor layers per location, ammo. |
+| Push policy | Commit `1b9b29f` is not pushed; it will be replaced by the rebuild. The new history goes to GitHub later for accountability. |
+| Data (done 2026-12-27) | `tools/import-app-data.mjs` copies the app's skills (222), careers (22) and reference tables into `data/` as plain JSON. `data/README.md` explains the files. Career pages name skills loosely, so chargen needs a port of the app's skill-name resolver (`Effects.skill`). |
+| Order | 1 rules rebuild, 2 data extraction, 3 data model and sheet (locations, HP, pain, health, bleeds), 4 gear and attacks, 5 chargen, 6 ledger, 7 contacts. |
+
 ## Open questions (waiting on the rules author)
 
-- Break Reaction table (Chapter 8). A stress Break and a Critical Failure currently just flag the card.
-- Does a natural 01 still succeed when a stress Break would otherwise fail the roll? (Built: yes.)
-- Is "spend at any time" really before the roll only? (Built: before the roll.)
-- Can the INT DM improvement ever be below 1? (Built: never below 0.)
-- Is attribute recovery 1D4 with no INT DM? (Built: yes.)
-- Do injuries lower attributes or only location HP?
-- How does pain reduce a roll, exactly?
-- Stress category thresholds (spreadsheet values in use).
-- Full skill list, with each skill's linked attribute.
-- Damage, combat, initiative and weapons rules. Weapons are measured in mm, with 1mm being about 1 point of damage (`message.txt`).
+Answered by the web companion app (2026-12-27): natural 01 under a Break still succeeds; spending is before the roll; improvement gain is never below 0; attribute recovery has no INT DM; stress thresholds; how pain reduces a roll; the Break Reaction and Catastrophic Response tables exist in the app's reference data (not yet ported).
+
+- Do injuries lower attributes, or only location HP? (The app only reduces HP.)
+- Break-forced failure gets no stress relief (the app treats it as a plain Failure with 0 stress). Confirm with the author.
+- Should the attribute DM used for a roll be the one before or after spending? (Built: before.)
 
 ---
 

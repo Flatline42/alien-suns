@@ -1,0 +1,892 @@
+{
+ "id": "peacekeepers",
+ "name": "Coalition Peacekeepers",
+ "source": "uploaded 19 Dec 2026",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "The Coalition Peacekeepers are the Coalition's planetary occupational force. Designed to quell rebellions of member worlds, pacify corporations, and maintain order on smaller colonies, the Peacekeepers are not a combat force like the Coalition Marines, rather they are designed to subjugate civilian populations."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [STAMINA] with a [Routine 0] DM to enlist.",
+   "Success = Enlisted.",
+   "Use the Enlisted Rank Table.",
+   "If your character has a college education, you are commissioned instead. Use the Officer Rank Table.",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Stamina"
+    ],
+    "dm": 0,
+    "label": "Roll [STAMINA] with a [Routine 0] DM to enlist.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Coalition Peacekeepers are hardened against Violence: Inflicting Harm. Using force on people who can not answer it is a routine part of the work.\nThey remain fully susceptible to every other Violence stressor, including Combat, and to Helplessness, Isolation, Attrition and Alien Stress.",
+ "hardened": "Violence: Inflicting Harm",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [
+   "Career Skills:",
+   "Authority",
+   "PMFT (Paramilitary Firearms Training)",
+   "Body Armor (Class I-III)",
+   "Riot Control Gear",
+   "MPAD 5mm PDW",
+   "Riot Baton",
+   "Restraints, 4 sets",
+   "Handheld",
+   "First Aid Kit"
+  ],
+  "auto": [],
+  "outfits": [
+   {
+    "name": "PeaceKeeper Duty Uniform (PKDU). [Standard",
+    "quality": "Used]",
+    "stat": {
+     "class": "2",
+     "hd": "0",
+     "ch": "3",
+     "ab": "3",
+     "arms": "3",
+     "legs": "3",
+     "thrm": "5",
+     "corr": "5",
+     "rads": "2",
+     "wt": "1",
+     "blk": "2",
+     "pwr": "0",
+     "air": "0"
+    }
+   },
+   {
+    "name": "Riot Control Gear [Standard",
+    "quality": "Used]",
+    "stat": {
+     "class": "4",
+     "hd": "15",
+     "ch": "18",
+     "ab": "16",
+     "arms": "15",
+     "legs": "15",
+     "thrm": "8",
+     "corr": "8",
+     "rads": "0",
+     "wt": "6",
+     "blk": "4",
+     "pwr": "0",
+     "air": "0"
+    }
+   }
+  ]
+ },
+ "assign": [
+  {
+   "name": "Trooper",
+   "desc": "Holds ground that has already been taken: strongpoints, convoys and perimeters.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "PMFT",
+    "Combat Awareness",
+    "Detect Ambush",
+    "Combat Armor",
+    "Combat Tactics",
+    "Vehicle (Ground)",
+    "Hand to Hand",
+    "intimidation",
+    "HWFT",
+    "First Aid"
+   ],
+   "gear": [
+    "Flak Jacket",
+    "MPAD 11mm Service Rifle in addition to the PDW"
+   ],
+   "adv": [
+    "PMFT",
+    "Combat Awareness",
+    "Detect Ambush",
+    "Combat Armor"
+   ]
+  },
+  {
+   "name": "Medic",
+   "desc": "Treats the unit's casualties, and civilians when ordered to or when it is useful",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Trauma Response",
+    "First Aid",
+    "Diagnose",
+    "Pharma",
+    "MedTech",
+    "Nursing",
+    "Toxicology",
+    "Counseling",
+    "PMFT",
+    "Surgery"
+   ],
+   "gear": [
+    "Medical Kit"
+   ],
+   "adv": [
+    "Trauma Response",
+    "First aid",
+    "Diagnose",
+    "Pharma."
+   ]
+  },
+  {
+   "name": "Trooper Pilot",
+   "desc": "Flies patrol, transport and overwatch craft in atmosphere and low orbit.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Aircraft (Cascade)",
+    "VTOL",
+    "Small Craft Pilot",
+    "Navigation",
+    "Sensors",
+    "Comms",
+    "Gunnery",
+    "Mechanical",
+    "Recon",
+    "Cartography"
+   ],
+   "gear": [
+    "Pressurized Flight Suit"
+   ],
+   "adv": [
+    "Aircraft (Cascade)",
+    "VTOL",
+    "Small Craft Pilot",
+    "Navigation"
+   ]
+  },
+  {
+   "name": "Civil Affairs Trooper",
+   "desc": "Administers an occupied population: registration, curfews, ration cards, permits and complaints.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Administration",
+    "Bureaucracy",
+    "Legal",
+    "Liaison",
+    "Interview",
+    "Local Expert",
+    "Persuasion",
+    "Accounting",
+    "Language (Select)",
+    "Diplomat"
+   ],
+   "gear": [
+    "Computer"
+   ],
+   "adv": [
+    "Administration",
+    "Bureaucracy",
+    "Legal",
+    "Liaison"
+   ]
+  },
+  {
+   "name": "Quartermaster",
+   "desc": "Controls the unit's stores, rations and fuel, and decides who is issued what.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Logistics",
+    "Accounting",
+    "Broker",
+    "Resource",
+    "Administration",
+    "Dock Worker",
+    "Trader",
+    "Bribery",
+    "Street Deal",
+    "Computers"
+   ],
+   "gear": [
+    "General Tool Kit",
+    "Rotating access codes"
+   ],
+   "adv": [
+    "Logistics",
+    "Accounting",
+    "Broker",
+    "Resource"
+   ]
+  },
+  {
+   "name": "Engineer",
+   "desc": "Builds and maintains the barriers, checkpoints, compounds and utilities an occupation depends on.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Construction & Carpentry",
+    "Mechanical",
+    "Electronics",
+    "Basic Repair",
+    "Loader",
+    "Demolitions",
+    "Life Support",
+    "Power Core",
+    "Detect Traps",
+    "Exo-Suit"
+   ],
+   "gear": [
+    "Mechanical Kit",
+    "Electrical Kit"
+   ],
+   "adv": [
+    "Construction & Carpentry",
+    "Mechanical",
+    "Electronics",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Comms & Surveillance",
+   "desc": "Runs the unit's communications and monitors the colony's networks.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Comms",
+    "Electronic Security",
+    "Sensors",
+    "Security Tech",
+    "AVTech",
+    "Computers",
+    "Computer Hacking",
+    "Shadow & Track",
+    "Social Media",
+    "Interface"
+   ],
+   "gear": [
+    "Surveillance Kit",
+    "Tactical Comms Kit"
+   ],
+   "adv": [
+    "Comms",
+    "Electronic Security",
+    "Sensors",
+    "Security Tech"
+   ]
+  },
+  {
+   "name": "PeaceKeeper",
+   "desc": "Patrols, crews checkpoints, makes arrests and controls crowds. PeaceKeepers are the face of the occupation.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Authority",
+    "PMFT",
+    "Blunt Weapons",
+    "Intimidation",
+    "Hand to Hand",
+    "Detect Concealment",
+    "Body Language",
+    "Vehicle (Ground)",
+    "Legal",
+    "Streetwise"
+   ],
+   "gear": [
+    "Security Kit",
+    "Tadashi 12-Gauge Riot Shotgun in addition to the PDW."
+   ],
+   "adv": [
+    "Authority",
+    "PMFT",
+    "Blunt Weapons",
+    "Intimidation"
+   ]
+  },
+  {
+   "name": "Counter-Insurgency Trooper",
+   "desc": "Identifies, tracks and breaks up insurgent cells through informants, raids, interrogation, and terminations.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Investigate",
+    "Interrogation",
+    "Infiltration",
+    "CQFT",
+    "Streetwise",
+    "Shadow & Track",
+    "Detect Ambush",
+    "Recon",
+    "Breaking & Entering",
+    "Bribery"
+   ],
+   "gear": [
+    "Investigation Kit",
+    "Motion Tracker."
+   ],
+   "adv": [
+    "Investigate",
+    "Interrogation",
+    "Infiltration",
+    "CQFT"
+   ]
+  },
+  {
+   "name": "Auxiliary Trooper",
+   "desc": "Recruits, trains, pays and supervises locally raised auxiliaries, and translates between them and the unit.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Liaison",
+    "Language (Select)",
+    "Local Expert",
+    "Teach",
+    "Persuasion",
+    "Combat Leadership",
+    "Bribery",
+    "Body Language",
+    "Diplomat",
+    "Anthropology"
+   ],
+   "gear": [
+    "Tactical Comms Kit"
+   ],
+   "adv": [
+    "Liaison",
+    "Language (Select)",
+    "Local Expert",
+    "Teach"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Carousing",
+    "Gaming",
+    "Intimidation"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle (Ground)",
+    "First Aid",
+    "Basic Repair",
+    "Bureaucracy",
+    "Local Expert",
+    "Language (select)",
+    "Body Language",
+    "Hand to Hand",
+    "Urban Survival",
+    "Streetwise"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Bribery",
+    "Gambling",
+    "Card Shark",
+    "Street Deal",
+    "Fast Talk",
+    "Blunt Weapons",
+    "Forgery",
+    "Sleight of Hand",
+    "Char. Leadership",
+    "Scavenging"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Combat Leadership",
+    "Administration",
+    "Authority",
+    "Bureaucracy",
+    "Legal",
+    "Logistics",
+    "Liaison",
+    "Diplomat",
+    "Interrogation",
+    "Accounting"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  10,
+  10,
+  10,
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -30,
+  -30
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Insurgency Suppression",
+   "dm": -20,
+   "diff": "Challenging (-20)",
+   "desc": "Your unit was inserted into insurgent held territory. The civilian population knew who you were, and where they were, and they weren't on your side."
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Corporate Pacification",
+   "dm": -10,
+   "diff": "Difficult (-10)",
+   "desc": "A megacorporation made the mistake of publicly challenging the Coalition. Coalition Intelligence dismantled them in the courts, Coalition Navy dismantled their ships and bases, and Coalition Marines dismantled their security forces. And Coalition PeaceKeepers dismantled their spirit."
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Colonial Occupation",
+   "dm": 0,
+   "diff": "Routine (0)",
+   "desc": "The Marines rolled through and took the capital, secured the perimeter, and then were shipped out to another hotspot. Your unit moved in behind to administer the colony until things cooled down. Trouble was, the colony didn't want to be administered."
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Colony Garrison",
+   "dm": 10,
+   "diff": "Easy (+10)",
+   "desc": "Your unit kept order on a small colony that mostly kept order by itself, leaving you and your unit with a lot of time to fill."
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "name": "Hub World Depot Posting",
+   "dm": 20,
+   "diff": "Simple (+20)",
+   "desc": "Your unit was rotated back to a depot in the Core Worlds. The posting was stores, paperwork, planet wide storms and regular meals. Good times."
+  }
+ ],
+ "results": [
+  {
+   "id": "cf",
+   "name": "Critical Failure",
+   "lines": [
+    "Everything went to shit in an instant, and never settled down. Troopers and civilians died on camera.",
+    "Demoted 1 Rank (minimum Rank 1)",
+    "+3D10 Stress (Violence: Mass Death)",
+    "+2D10 Heat",
+    "+1D10 Fame, for all the wrong reasons",
+    "Lose 1D10x100cr in legal fees",
+    "Gain one Local Enemy",
+    "+2 Demerits"
+   ]
+  },
+  {
+   "id": "bf",
+   "name": "Bad Failure",
+   "lines": [
+    "Turns out fencing confiscated goods didn't make good publicity. Neither did charging \"small\" fees for standard permits.",
+    "You may not roll for Advancement this term",
+    "You were formally reprimanded",
+    "+1D10 Heat",
+    "Lose 1D10x100cr in restitution",
+    "Gain one Peacekeeper Enemy",
+    "+1 Demerit"
+   ]
+  },
+  {
+   "id": "af",
+   "name": "Acceptable Failure",
+   "lines": [
+    "Riot Baton negotiations, while effective in the short term, apparently aren't in the long term.",
+    "You may not roll for Advancement this term",
+    "+1D10 Stress (Attrition: Contempt, from colonial derision)",
+    "Gain two Local Enemies"
+   ]
+  },
+  {
+   "id": "av",
+   "name": "Average Deployment",
+   "lines": [
+    "Checkpoints. Curfews. Patrols and paperwork. You kept the population in line most days.",
+    "You may not roll for Advancement this term",
+    "+1D10x50cr in confiscated goods nobody asked about"
+   ]
+  },
+  {
+   "id": "s",
+   "name": "Success",
+   "lines": [
+    "Your section's numbers looked good for the term. Overall incidents were down, arrests were up, quotas met.",
+    "You may roll for Advancement (Step 6)",
+    "+1D10x100cr",
+    "Gain one Informant Contact"
+   ]
+  },
+  {
+   "id": "gs",
+   "name": "Great Success",
+   "lines": [
+    "The posting went quietly. No major incidents or situations. The occupation was proving a success.",
+    "Promoted 1 Rank",
+    "Gain one Compliance Citation",
+    "+1D10x200cr",
+    "+1 Merit"
+   ]
+  },
+  {
+   "id": "cs",
+   "name": "Critical Success",
+   "lines": [
+    "The term was a perfect textbook example of how to keep the peace. The population cooperated with the troopers, and the colony fell in line with their Coalition overseers. The posting is even referred to at the PK College. Most of what's in it even happened mostly the way its depicted in the course materials.",
+    "Promoted 1 Rank",
+    "Gain one Compliance Citation",
+    "Gain one Coalition Administration Ally",
+    "+1D10 Fame",
+    "+1D6 Heat, since the insurgents know your name too",
+    "-1D10 Stress",
+    "+2 Merits"
+   ]
+  }
+ ],
+ "scene": "The term was spent holding ground someone else took. The job was the same regardless of where you were posted: keep the population in line.",
+ "ranks": [
+  {
+   "auto": "+10 to Credibility",
+   "title": "ENLISTED",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Recruit",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Private",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Specialist",
+     "bonus": [
+      "+5 to Authority or Bureaucracy."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Corporal",
+     "bonus": [
+      "+10 Credibility among enlisted Peacekeepers.",
+      "Eligible to apply for Officer Candidate School"
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Sergeant",
+     "bonus": [
+      "+10 to your Assignment's Primary skill.",
+      "Runs a checkpoint or a section of 8-12.",
+      "May collect 1D10x50cr per term in unofficial fees; if taken, +1D6 Heat."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Staff Sergeant",
+     "bonus": [
+      "+15 Credibility"
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Sergeant First Class",
+     "bonus": [
+      "+15 Resource"
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Master Sergeant",
+     "bonus": [
+      "+20 Credibility"
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Sergeant Major",
+     "bonus": [
+      "+20 Resource"
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Command Sergeant Major",
+     "bonus": [
+      "+25 Credibility and Resource"
+     ]
+    }
+   ]
+  },
+  {
+   "auto": "+10 to Credibility",
+   "title": "OFFICER",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Second Lieutenant",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "First Lieutenant",
+     "bonus": [
+      "+5 to Combat Leadership or Administration"
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Captain",
+     "bonus": [
+      "+5 Credibility",
+      "+5 Resource",
+      "Commands a company and administers one district. May collect 1D10x200cr per term in unofficial fees; if taken, +1D6 Heat."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Major",
+     "bonus": [
+      "+10 Credibility",
+      "Garrison commander of a town or small colony."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Lieutenant Colonel",
+     "bonus": [
+      "+10 Resource"
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Colonel",
+     "bonus": [
+      "+15 Credibility",
+      "Military administrator of a province or large colony."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Brigadier General",
+     "bonus": [
+      "+15 Resource"
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Major General",
+     "bonus": [
+      "+20 Credibility",
+      "Military governor of an occupied world."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Lieutenant General",
+     "bonus": [
+      "+20 Credibility"
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "General",
+     "bonus": [
+      "+25 Credibility & Resource",
+      "Sits among the Coalition's highest military command."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "UNACCEPTABLE",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so.",
+    "In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation).",
+    "All Issued gear is to be returned."
+   ],
+   "die": 4
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "UNSATISFIED",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 6
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "ACCEPTABLE",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either.",
+    "This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 8
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "SATISFACTORY",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 10
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "EXCEEDED EXPECTATIONS",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 12
+  }
+ ],
+ "muster": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "item": "Riot Baton (Standard, Used).",
+   "cash": "100cr"
+  },
+  {
+   "lo": 2,
+   "hi": 2,
+   "item": "Handheld (Standard, Used).",
+   "cash": "250cr"
+  },
+  {
+   "lo": 3,
+   "hi": 3,
+   "item": "Sora 8mm Semi-Auto Pistol (Standard, Used).",
+   "cash": "500cr"
+  },
+  {
+   "lo": 4,
+   "hi": 4,
+   "item": "Security Kit (Standard, Worn).",
+   "cash": "750cr"
+  },
+  {
+   "lo": 5,
+   "hi": 5,
+   "item": "Flak Jacket (Standard, Good).",
+   "cash": "1,000cr"
+  },
+  {
+   "lo": 6,
+   "hi": 6,
+   "item": "Confiscated goods worth 1D10x100cr.\nA Broker or Street Deal roll is required to sell them.",
+   "cash": "1,500cr"
+  },
+  {
+   "lo": 7,
+   "hi": 7,
+   "item": "One Informant Contact on a world you served on.",
+   "cash": "2,000cr"
+  },
+  {
+   "lo": 8,
+   "hi": 8,
+   "item": "A reference from your commanding officer, usable once as a +10 DM to your Recruitment roll in a security, police or colonial administration gig, job or career.",
+   "cash": "2,500cr"
+  },
+  {
+   "lo": 9,
+   "hi": 9,
+   "item": "Colonial Land Grant.",
+   "cash": "3,500cr"
+  },
+  {
+   "lo": 10,
+   "hi": 10,
+   "item": "One Compliance Citation, and one Colonial Administration Ally of equal or greater rank.",
+   "cash": "5,000cr"
+  },
+  {
+   "lo": 11,
+   "hi": 11,
+   "item": "A letter of appointment: you are recruited at Rank 3 instead of 1 in a security, police or colonial administration gig, job, or career of your choice.",
+   "cash": "7,500cr"
+  },
+  {
+   "lo": 12,
+   "hi": 12,
+   "item": "Endowment: Colonial Land Grant, one Compliance Citation, an Executive T1 Armored Suit (High-End, Pristine), and +1D10 Social Background.",
+   "cash": "12,500cr"
+  }
+ ],
+ "cards": [
+  {
+   "name": "RESTRAINTS",
+   "price": "15cr per set.",
+   "mass": "0.1kg",
+   "size": "T",
+   "uses": "1",
+   "avail": "Common",
+   "desc": "A single-use locking polymer strap for wrists or ankles.",
+   "mech": "A restrained subject takes -30 to any action needing the bound limbs. Escaping requires a Hard (-30) Dexterity or Strength check, one attempt per 10 minutes. Cutting them off takes one round with any blade."
+  },
+  {
+   "name": "COMPLIANCE CITATION",
+   "price": "",
+   "mass": "N/A",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued Only",
+   "desc": "A citation for meeting or exceeding a unit's incident, arrest and inspection targets, entered in the holder's service record.",
+   "mech": "+5 to Credibility with Peacekeepers and Coalition administrators. Cumulative to a maximum of +15. -5 to Persuasion, Diplomat and Liaison rolls with civilians of any world the holder served on who learn of it."
+  },
+  {
+   "name": "COLONIAL LAND GRANT",
+   "price": "2,000cr",
+   "mass": "N/A",
+   "size": "Registry",
+   "uses": "Permanent",
+   "avail": "Issued Only",
+   "desc": "Title to one hectare, with the right to build, on a colony or member world the holder was stationed on. The plot is usually land nobody else had registered, or land whose previous registration was set aside.",
+   "mech": "The holder may live on the plot free of charge, or lease it for 1D10x20cr once per game year; a roll of 1 pays nothing. It may be sold to a broker for its listed price, or to a local for 50%. A second Grant is an adjoining plot."
+  }
+ ]
+}

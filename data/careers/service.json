@@ -1,0 +1,1088 @@
+{
+ "id": "service",
+ "name": "Service Industries",
+ "source": "older layout",
+ "kind": "career",
+ "warn": [],
+ "intro": [
+  "Service Industries fulfill service needs from food service to delivery services in a colony, and make up the backbone of the non-industrial workforce. Drivers, client representatives, short order cooks, brokers and warehouse supply workers. The work is concentrated in the Core World and Hub World regions, though some form of it is found anywhere there is a human settlement."
+ ],
+ "recruit": {
+  "text": [
+   "Roll [EMPATHY] or [STAMINA] with an [Easy +10] DM to be hired.",
+   "Success = Hired. Name your settlement with your GM.",
+   "Failure = Attempt a different Career / Draft / Drifter."
+  ],
+  "options": [
+   {
+    "a": [
+     "Stamina",
+     "Empathy"
+    ],
+    "dm": 10,
+    "label": "Roll [EMPATHY] or [STAMINA] with an [Easy +10] DM to be hired.",
+    "sub": false
+   }
+  ],
+  "none": false
+ },
+ "termYears": 4,
+ "stressMod": "Service workers are hardened against Attrition: Contempt. Being shouted at by people who will not remember doing it is an ordinary shift.\nThey remain fully susceptible to every other Attrition stressor, and to Violence, Helplessness, Isolation and Alien Stress.\nAttrition: Contempt is a new stressor subcategory: sustained verbal abuse, humiliation, or being treated as less than a person by those you are required to serve or obey. Suggested Stress: 0 | 1D4.",
+ "hardened": "Attrition: Contempt",
+ "gear": {
+  "quality": "Standard Quality, Used Condition",
+  "items": [
+   "Work uniform (use Colonial Workwear)",
+   "Handheld",
+   "1D10x30cr in cash",
+   "2 rolls on the Personal Effects and Items Table"
+  ],
+  "auto": [
+   "Local Expert (your settlement)",
+   "Urban Survival",
+   "Charm"
+  ],
+  "outfits": []
+ },
+ "assign": [
+  {
+   "name": "Courier",
+   "desc": "Carries parcels, meals and documents across a settlement, on foot or on two wheels, against a timer.",
+   "lo": 1,
+   "hi": 1,
+   "skills": [
+    "Local Expert",
+    "Endurance Training",
+    "Parkour",
+    "Vehicle (Ground)",
+    "Urban Survival",
+    "Awareness / Notice",
+    "Streetwise",
+    "Fast Talk",
+    "Hide & Evade",
+    "Basic Repair"
+   ],
+   "gear": [
+    "Small Backpack",
+    "Filter Mask"
+   ],
+   "adv": [
+    "Local Expert",
+    "Endurance Training",
+    "Parkour",
+    "Vehicle (Ground)"
+   ]
+  },
+  {
+   "name": "Driver",
+   "desc": "Cabs, vans and local haulage. Paid by the trip.",
+   "lo": 2,
+   "hi": 2,
+   "skills": [
+    "Vehicle (Ground)",
+    "Local Expert",
+    "Mechanical",
+    "Awareness / Notice",
+    "Basic Repair",
+    "Streetwise",
+    "Charm",
+    "Logistics",
+    "Hotwiring",
+    "First Aid"
+   ],
+   "gear": [
+    "General Tool Kit",
+    "a ground vehicle, leased from the company"
+   ],
+   "adv": [
+    "Vehicle (Ground)",
+    "Local Expert",
+    "Mechanical",
+    "Awareness / Notice"
+   ]
+  },
+  {
+   "name": "Warehouse Hand",
+   "desc": "Picks, packs, stacks and counts, to a rate set by the system.",
+   "lo": 3,
+   "hi": 3,
+   "skills": [
+    "Dock Worker",
+    "Logistics",
+    "Loader",
+    "Strength Training",
+    "Exo-Suit",
+    "Basic Repair",
+    "Computers",
+    "Scavenging",
+    "Detect Concealment",
+    "Administration"
+   ],
+   "gear": [
+    "Repair Kit"
+   ],
+   "adv": [
+    "Dock Worker",
+    "Logistics",
+    "Loader",
+    "Strength Training"
+   ]
+  },
+  {
+   "name": "Line Cook",
+   "desc": "Short order cooking. The same forty dishes, quickly.",
+   "lo": 4,
+   "hi": 4,
+   "skills": [
+    "Cooking (Home)",
+    "Culinary Arts",
+    "Logistics",
+    "Basic Repair",
+    "Knife Fighting",
+    "Endurance Training",
+    "Scavenging",
+    "Trader",
+    "Language (select)",
+    "First Aid"
+   ],
+   "gear": [
+    "A knife roll (one knife counts as a Combat Knife)"
+   ],
+   "adv": [
+    "Cooking (Home)",
+    "Culinary Arts",
+    "Logistics",
+    "Basic Repair"
+   ]
+  },
+  {
+   "name": "Front of House",
+   "desc": "Waits tables, tends bar, takes the order and the complaint.",
+   "lo": 5,
+   "hi": 5,
+   "skills": [
+    "Steward",
+    "Charm",
+    "Body Language",
+    "Carousing",
+    "Persuasion",
+    "Fast Talk",
+    "Awareness / Notice",
+    "Seduction",
+    "Gambling",
+    "Language (select)"
+   ],
+   "gear": [
+    "A second uniform",
+    "1D10x20cr in tips"
+   ],
+   "adv": [
+    "Steward",
+    "Charm",
+    "Body Language",
+    "Carousing"
+   ]
+  },
+  {
+   "name": "Custodian",
+   "desc": "Cleans and maintains a building, and holds most of its keys.",
+   "lo": 6,
+   "hi": 6,
+   "skills": [
+    "Basic Repair",
+    "Basic Tech",
+    "Awareness / Notice",
+    "Scavenging",
+    "Life Support",
+    "Mechanical",
+    "Pick Lock",
+    "SecurityTech",
+    "Local Expert",
+    "Construction & Carpentry"
+   ],
+   "gear": [
+    "General Tool Kit",
+    "a master key card for one building, returned when you leave"
+   ],
+   "adv": [
+    "Basic Repair",
+    "Basic Tech",
+    "Awareness / Notice",
+    "Scavenging"
+   ]
+  },
+  {
+   "name": "Shop Clerk",
+   "desc": "Works a counter, a till and a stockroom.",
+   "lo": 7,
+   "hi": 7,
+   "skills": [
+    "Trader",
+    "Persuasion",
+    "Accounting",
+    "Body Language",
+    "Charm",
+    "Dress & Style",
+    "Detect Concealment",
+    "Computers",
+    "Logistics",
+    "Fast Talk"
+   ],
+   "gear": [
+    "Staff-discount goods worth 1D10x50cr"
+   ],
+   "adv": [
+    "Trader",
+    "Persuasion",
+    "Accounting",
+    "Body Language"
+   ]
+  },
+  {
+   "name": "Client Representative",
+   "desc": "Answers for a company to its customers, by voice or text, from a script.",
+   "lo": 8,
+   "hi": 8,
+   "skills": [
+    "Liaison",
+    "Persuasion",
+    "Computers",
+    "Bureaucracy",
+    "Interview",
+    "Fast Talk",
+    "Counseling",
+    "Administration",
+    "Language (select)",
+    "Social Media"
+   ],
+   "gear": [
+    "Computer, company issue"
+   ],
+   "adv": [
+    "Liaison",
+    "Persuasion",
+    "Computers",
+    "Bureaucracy"
+   ]
+  },
+  {
+   "name": "Host",
+   "desc": "Hotel, liner terminal and concierge work. Looks after guests and their requests.",
+   "lo": 9,
+   "hi": 9,
+   "skills": [
+    "Steward",
+    "Liaison",
+    "Language (select)",
+    "Administration",
+    "Charm",
+    "Personal Grooming",
+    "Dress & Style",
+    "Local Expert",
+    "Culinary Arts",
+    "Body Language"
+   ],
+   "gear": [
+    "Corporate Business Attire"
+   ],
+   "adv": [
+    "Steward",
+    "Liaison",
+    "Language (select)",
+    "Administration"
+   ]
+  },
+  {
+   "name": "Broker",
+   "desc": "Arranges small freight, bookings and services between people who need them and people who provide them, for a percentage.",
+   "lo": 10,
+   "hi": 10,
+   "skills": [
+    "Broker",
+    "Trader",
+    "Logistics",
+    "Persuasion",
+    "Accounting",
+    "Liaison",
+    "Stock Market",
+    "Bribery",
+    "Credibility",
+    "Legal"
+   ],
+   "gear": [
+    "Computer",
+    "Universal Data Jack"
+   ],
+   "adv": [
+    "Broker",
+    "Trader",
+    "Logistics",
+    "Persuasion"
+   ]
+  }
+ ],
+ "assignNote": [
+  "Choose or roll 1D10 for your Department Assignment.",
+  "Unless noted otherwise, each term is assumed to be four years."
+ ],
+ "personal": [
+  {
+   "name": "Personal Development",
+   "rows": [
+    "Brawling",
+    "Literacy",
+    "Mathematics",
+    "Basic Science",
+    "Cooking (Home)",
+    "Personal Grooming",
+    "Dress & Style",
+    "Carousing",
+    "Gaming",
+    "Gambling"
+   ]
+  },
+  {
+   "name": "Life Skills 1",
+   "rows": [
+    "Vehicle (Ground)",
+    "Local Expert",
+    "Urban Survival",
+    "Language (select)",
+    "First Aid",
+    "Basic Repair",
+    "Body Language",
+    "Family / Tribe",
+    "Sewing",
+    "Awareness / Notice"
+   ]
+  },
+  {
+   "name": "Life Skills 2",
+   "rows": [
+    "Charm",
+    "Fast Talk",
+    "Persuasion",
+    "Streetwise",
+    "Bribery",
+    "Social Media",
+    "Sing",
+    "Play Instrument",
+    "Dance",
+    "Street Deal"
+   ]
+  },
+  {
+   "name": "Advanced Education (INT 70+)",
+   "rows": [
+    "Accounting",
+    "Administration",
+    "Organizational Leadership",
+    "Legal",
+    "Computers",
+    "Trader",
+    "Language (select)",
+    "Teach",
+    "Psychology",
+    "Research"
+   ]
+  }
+ ],
+ "askills": [],
+ "advDm": [
+  0,
+  0,
+  0,
+  -15,
+  -15,
+  -15,
+  -30,
+  -30,
+  -45,
+  -45
+ ],
+ "issued": false,
+ "deploy": [
+  {
+   "lo": 1,
+   "hi": 2,
+   "name": "Layoffs",
+   "desc": "The work stopped, and the rent did not.",
+   "res": {
+    "scene": "The contract was lost, the site was automated, or the firm was bought. Whichever it was, the work stopped and the rent did not.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You were evicted. Lose your most valuable item, or 1D10x100cr. +2D10 Stress."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You were dismissed for something the system flagged, and there was nobody to appeal to. Blacklisted by that employer. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "You picked up shifts where you could."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You were kept on when others were not. +5 to your next Advancement roll. +1D10x50cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You got the others together, and the firm paid what it owed before it closed. +10 to your next Advancement roll. Gain one Regular. Gain one Ally among your former co-workers. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 3,
+   "hi": 4,
+   "name": "Night Shift",
+   "desc": "The hours nobody wanted, in the district nobody wanted them in.",
+   "res": {
+    "scene": "The hours nobody wanted, in the part of the settlement nobody wanted them in. The pay was a little better, and the customers were not.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You were robbed at work. Take a Blunt Injury (-2 on the Severity roll). +1D10 Stress (Close Call). Lose 1D10x20cr."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A customer offered to pay you to carry a package on your round, or to leave a door unlocked. Choose one: Do it: +1D10x200cr, +1D10 Heat, Gain one Cartel Contact, +1 Demerit. Refuse: Gain one Enemy, who knows where you work."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Quiet nights, and bad sleep. +1D10 Stress (Sleep Deprivation)."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You learned who was who after dark. +5 to your next Advancement roll. +10 to Streetwise or Local Expert."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You talked down someone with a weapon, and finished the shift. +10 to your next Advancement roll. Gain one Regular. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 5,
+   "hi": 6,
+   "name": "Steady Work",
+   "desc": "The same shift, the same route, the same faces.",
+   "res": {
+    "scene": "The same shift, the same route, the same faces. The pay covered the rent, and a little more.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "You were hurt at work, and the form said it had happened somewhere else. Roll once on the Injuries Tables (-1 on the Severity roll). Lose 1D10x50cr in medical costs."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A customer's complaint was upheld, and nobody asked you about it. Reprimanded. -5 to your next Advancement roll. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Paid on time. +1D10x30cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "You got good at it. +5 to your next Advancement roll. +5 to any one Assignment Skill Table skill."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "A customer asked for you by name, and kept asking. +10 to your next Advancement roll. +1D10x100cr in tips. Gain one Regular. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 7,
+   "hi": 8,
+   "name": "Hub World Concourse",
+   "desc": "Every crew and passenger in the system, with an hour to spend.",
+   "res": {
+    "scene": "A place on a Hub World concourse, where every ship's crew and passenger in the system came through with money and an hour to spend it.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A Port Authority sweep found a discrepancy in your till. +1D10 Heat. Demoted 1 Rank (minimum Rank 1). +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "A liner was delayed for nine days, and its passengers took it out on the staff. +1D10 Stress."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Busy. +1D10x50cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "Crews began recommending you to each other. +5 to your next Advancement roll. +1D10x200cr. Gain one Spacer Contact."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "You were given the concession to run. Promoted 1 Rank. +1D10x500cr. Gain one Regular. +1 Merit."
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "lo": 9,
+   "hi": 10,
+   "name": "Core World Establishment",
+   "desc": "Customers with money, who expect not to notice the staff.",
+   "res": {
+    "scene": "A place on a Core World where the customers had money and expected not to notice the staff: a hotel, a private club, a firm with a name.",
+    "rows": [
+     {
+      "lo": 1,
+      "hi": 2,
+      "lines": [
+       "A guest lost something, and the staff were searched first. It was found later in the guest's luggage. You had been dismissed by then. +1D10 Stress. Blacklisted by that employer. +1 Demerit."
+      ]
+     },
+     {
+      "lo": 3,
+      "hi": 4,
+      "lines": [
+       "You saw something you should not have, and were told what you had not seen. +1D10 Stress. +1D10x200cr."
+      ]
+     },
+     {
+      "lo": 5,
+      "hi": 6,
+      "lines": [
+       "Nobody noticed you, which was the job. +1D10x100cr."
+      ]
+     },
+     {
+      "lo": 7,
+      "hi": 8,
+      "lines": [
+       "The tips were what people had said they would be. +5 to your next Advancement roll. +1D10x500cr."
+      ]
+     },
+     {
+      "lo": 9,
+      "hi": 10,
+      "lines": [
+       "A guest took an interest in your prospects. Promoted 1 Rank. +1D10x1000cr. Gain one Regular, who is someone that matters. +1 Merit."
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "results": [],
+ "oldStyle": true,
+ "ranks": [
+  {
+   "auto": "+5 to Local Expert (your settlement)",
+   "title": "",
+   "rows": [
+    {
+     "rank": 1,
+     "title": "Trainee",
+     "bonus": [
+      "N/A"
+     ]
+    },
+    {
+     "rank": 2,
+     "title": "Hand",
+     "bonus": [
+      "+5 to any single Assignment Skill Table skill of choice."
+     ]
+    },
+    {
+     "rank": 3,
+     "title": "Senior Hand",
+     "bonus": [
+      "+5 to Charm or Awareness / Notice."
+     ]
+    },
+    {
+     "rank": 4,
+     "title": "Shift Lead",
+     "bonus": [
+      "+5 Credibility. Runs a shift of 4-8."
+     ]
+    },
+    {
+     "rank": 5,
+     "title": "Supervisor",
+     "bonus": [
+      "+10 to your Assignment's Primary skill."
+     ]
+    },
+    {
+     "rank": 6,
+     "title": "Assistant Manager",
+     "bonus": [
+      "+10 to Resource (your employer)."
+     ]
+    },
+    {
+     "rank": 7,
+     "title": "Manager",
+     "bonus": [
+      "+10 Credibility. Runs one site."
+     ]
+    },
+    {
+     "rank": 8,
+     "title": "Area Manager",
+     "bonus": [
+      "+15 to Resource."
+     ]
+    },
+    {
+     "rank": 9,
+     "title": "Director",
+     "bonus": [
+      "+15 Credibility."
+     ]
+    },
+    {
+     "rank": 10,
+     "title": "Proprietor",
+     "bonus": [
+      "+20 Credibility and Resource. Owns the business, or a franchise of it."
+     ]
+    }
+   ]
+  }
+ ],
+ "satisfy": [
+  {
+   "lo": 1,
+   "hi": 1,
+   "name": "Unacceptable",
+   "lines": [
+    "Regardless of any accolades you have received, your time here has been viewed very dimly, either because of substandard performance, or because someone just. Did. Not. Like. You. You may have done everything right, but personality conflicts are real, and right now, it's coming home to you how much so. In addition to not having much to show for yourself, you've gained a higher ranking enemy, and -20 to Fame, and +10 to Heat (justified or not, your Enemy is attempting to ruin your reputation)."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 2,
+   "hi": 3,
+   "name": "Unsatisfied",
+   "lines": [
+    "Things could have gone better. Regardless of your promotions and accolades, this wasn't really the fit that you thought it was going to be, leaving a bad feeling with both you and the organization. While you haven't gained an enemy, and no one is actively attempting to sabotage you, you're still not truly welcome. -10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 4,
+   "hi": 7,
+   "name": "Acceptable",
+   "lines": [
+    "Things went … okay? Regardless of your rank and accolades, you weren't a rising star. You got by, largely kept your head down, and did your work, completing assignments as expected. You didn't really draw any attention to yourself, but you also didn't anger anyone either. This wasn't a negative experience, nor was it an overwhelmingly positive one either. You have a few friends and comrades, but you quietly muster out befitting your rank and service and are soon forgotten in the churn of internal bureaucracy."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 8,
+   "hi": 9,
+   "name": "Satisfactory",
+   "lines": [
+    "Things went well for you. While no Hero of the Coalition, your time here has been overall a net positive experience, with friends and comrades, and you are respected and accepted when you visit. You have at least 1 Ally of equal or lesser rank that you can call upon, and +1D10 to Fame."
+   ],
+   "die": 0
+  },
+  {
+   "lo": 10,
+   "hi": 99,
+   "name": "Exceeded Expectations",
+   "lines": [
+    "Your performance exceeded all expectations. Your conduct was perfectly professional, and executed with integrity and competence, creating a net positive experience for you and the organization. Even when things went wrong, you adapted and handled it in the most professional manner possible. Your performance reflected well upon you and your team. You gain at least 2 Allies of equal or greater rank that you may call upon for help or advice, and up to +2D10 in Fame."
+   ],
+   "die": 0
+  }
+ ],
+ "muster": null,
+ "tiers": [
+  [
+   {
+    "lo": 1,
+    "hi": 2,
+    "item": "Nothing. Your final pay is withheld against a uniform deposit.",
+    "cash": "None."
+   },
+   {
+    "lo": 3,
+    "hi": 4,
+    "item": "Colonial Workwear (Standard, Shabby).",
+    "cash": "1D10x5cr"
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "item": "Handheld (Cheap, Worn).",
+    "cash": "1D10x10cr"
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "item": "A bag of whatever was left in your locker.",
+    "cash": "1D10x15cr"
+   },
+   {
+    "lo": 9,
+    "hi": 10,
+    "item": "General Tool Kit (Cheap, Used).",
+    "cash": "1D10x25cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Nothing but your final pay.",
+    "cash": "1D10x25cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Colonial Workwear (Standard, Used).",
+    "cash": "1D10x25cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Handheld (Cheap, Good).",
+    "cash": "1D10x40cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "First Aid Kit (Standard, Used).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "General Tool Kit (Standard, Used).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Staff-discount goods worth 1D10x50cr.",
+    "cash": "1D10x60cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Repair Kit (Standard, Good).",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Handheld (Standard, Good).",
+    "cash": "1D10x90cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Contact among your former co-workers.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x125cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Handheld (Standard, New).",
+    "cash": "1D10x50cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Computer (Standard, Used).",
+    "cash": "1D10x75cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Written Reference.",
+    "cash": "1D10x100cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Standard Berth Voucher.",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "One Contact among your former co-workers.",
+    "cash": "1D10x150cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "Corporate Business Attire (Standard, Good).",
+    "cash": "1D10x175cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Paid Lease.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "A used ground vehicle (Standard, Worn). Subject to GM approval.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "One Regular.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "One Regular, and a Written Reference.",
+    "cash": "1D10x375cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Computer (Standard, New).",
+    "cash": "1D10x125cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "One Regular.",
+    "cash": "1D10x200cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Written Reference.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Paid Lease.",
+    "cash": "1D10x300cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Corporate Business Attire (Standard, New).",
+    "cash": "1D10x375cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "One Ally among your former employers.",
+    "cash": "1D10x450cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Concession (Minor).",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "A used ground vehicle (Standard, Good). Subject to GM approval.",
+    "cash": "1D10x550cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Two Regulars.",
+    "cash": "1D10x625cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Concession (Minor), and a Paid Lease.",
+    "cash": "1D10x750cr"
+   }
+  ],
+  [
+   {
+    "lo": 1,
+    "hi": 1,
+    "item": "Two Regulars.",
+    "cash": "1D10x250cr"
+   },
+   {
+    "lo": 2,
+    "hi": 2,
+    "item": "Written Reference, and a Paid Lease.",
+    "cash": "1D10x375cr"
+   },
+   {
+    "lo": 3,
+    "hi": 3,
+    "item": "Corporate Insurance (Associate).",
+    "cash": "1D10x500cr"
+   },
+   {
+    "lo": 4,
+    "hi": 4,
+    "item": "Concession (Minor).",
+    "cash": "1D10x625cr"
+   },
+   {
+    "lo": 5,
+    "hi": 5,
+    "item": "Two Allies among your former employers.",
+    "cash": "1D10x750cr"
+   },
+   {
+    "lo": 6,
+    "hi": 6,
+    "item": "A ground vehicle (Standard, New). Subject to GM approval.",
+    "cash": "1D10x875cr"
+   },
+   {
+    "lo": 7,
+    "hi": 7,
+    "item": "Concession (Standard).",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 8,
+    "hi": 8,
+    "item": "Concession (Minor), and two Regulars.",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 9,
+    "hi": 9,
+    "item": "Corporate Insurance (Full).",
+    "cash": "1D10x1000cr"
+   },
+   {
+    "lo": 10,
+    "hi": 10,
+    "item": "Name Over the Door: a Concession (Standard), a Paid Lease, a ground vehicle (Standard, New), and three Regulars.",
+    "cash": "2D10x1000cr"
+   }
+  ]
+ ],
+ "cards": [
+  {
+   "name": "REGULAR",
+   "price": "N/A",
+   "mass": "0",
+   "size": "A person",
+   "uses": "Permanent",
+   "avail": "Earned only",
+   "desc": "A customer who comes back, and asks for the same person each time. When a Regular is gained, roll 1D10 for who they are, unless the result says:\n1-3: Another working person. 4-6: The owner of a small business. 7-8: A colonial official. 9: A corporate manager. 10: Someone that matters.",
+   "mech": "Each Regular gives +5 to Credibility with service employers and their customers (maximum +15). Once, a Regular may be asked for one favor in their own line of work. A Regular who has been asked no longer gives the bonus, though they may still come in."
+  },
+  {
+   "name": "WRITTEN REFERENCE",
+   "price": "N/A",
+   "mass": "0",
+   "size": "Letter",
+   "uses": "1",
+   "avail": "Issued only",
+   "desc": "A letter from a former employer, on the firm's heading.",
+   "mech": "+10 to one Recruitment roll for any civilian Career."
+  },
+  {
+   "name": "PAID LEASE",
+   "price": "1,200cr",
+   "mass": "0",
+   "size": "Premises",
+   "uses": "1 year",
+   "avail": "Common",
+   "desc": "One year's rent, paid in advance, on a single room in the settlement of the holder's choice.",
+   "mech": "The holder may live there for one game year at no cost. It is not a safehouse: the address is on a public register."
+  },
+  {
+   "name": "Concession (Standard)",
+   "price": "12,000cr",
+   "mass": "0",
+   "size": "Premises",
+   "uses": "Permanent",
+   "avail": "Rare",
+   "desc": "A licensed pitch for a small business. Minor is a cart, a stall or a single vehicle. Standard is a shopfront, a kitchen or a small depot, with two staff.",
+   "mech": "Pays once per game year while someone is working it: Minor 1D10x100cr, Standard 1D10x300cr. On a roll of 1 it pays nothing, and the license fee has gone up. A Concession may be sold at the listed price, with a Trader or Broker roll."
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+[
+ {
+  "lo": 1,
+  "hi": 3,
+  "c": [
+   "Freeze",
+   "You take no action."
+  ]
+ },
+ {
+  "lo": 4,
+  "hi": 5,
+  "c": [
+   "Flee",
+   "You move away from the source of the Stress by the fastest route."
+  ]
+ },
+ {
+  "lo": 6,
+  "hi": 7,
+  "c": [
+   "Lash Out",
+   "You attack, verbally or physically, whoever is nearest."
+  ]
+ },
+ {
+  "lo": 8,
+  "hi": 9,
+  "c": [
+   "Shut Down",
+   "You can act, but you can not speak to anyone or take instruction. -20 to all Social skill rolls."
+  ]
+ },
+ {
+  "lo": 10,
+  "hi": 10,
+  "c": [
+   "Hold",
+   "You keep it together. +1D4 Stress."
+  ]
+ }
+]
