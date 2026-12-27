@@ -10,6 +10,13 @@ import {
   BREAK_CONSEQUENCES, DIFFICULTIES, RESULT_TIERS, SKILL_RATINGS, SPEND_MAX_PER_ROLL, STRESS_TIERS
 } from "../module/config/rules.mjs";
 import {
+  ATTRIBUTE_DESCRIPTORS, CLOTHING_FEEL, FAME_DESCRIPTORS, HEALTH_DESCRIPTORS, HEAT_DESCRIPTORS, INFAMY_DESCRIPTORS
+} from "../module/config/descriptors.mjs";
+import {LOCATIONS} from "../module/config/rules.mjs";
+import {
+  bleedRound, bleedStage, bodyState, buildValue, derivedStats, describeAttribute, healthMax, hitLocation, rung
+} from "../module/rules/body.mjs";
+import {
   applyStress, attributeDM, breakConsequence, clampSpend, painFromDamage, resolveRecovery, resolveRoll,
   skillImprovement, skillRating, spendableAttributes, stressTier, targetNumber
 } from "../module/rolls/engine.mjs";
@@ -247,5 +254,89 @@ describe("Break consequences", () => {
     assert.equal(breakConsequence(3).condition, "serious");
     assert.equal(breakConsequence(5).catastrophic, true);
     assert.equal(BREAK_CONSEQUENCES.length, 4);
+  });
+});
+
+describe("the body matches the app", options, () => {
+  const {Engine, Play} = app ?? {};
+  const attrKeys = ["str", "sta", "dex", "agil", "conv", "emp"];
+
+  test("hit location by die face", () => {
+    for ( let die = 1; die <= 10; die++ ) assert.equal(hitLocation(die), Engine.locOf(die), `die ${die}`);
+  });
+
+  test("Build, hit location HP, pain bands, Health and the derived figures", () => {
+    const rand = rng(4242);
+    for ( let n = 0; n < 1500; n++ ) {
+      const attr = Object.fromEntries(attrKeys.map(k => [k, between(rand, 1, 120)]));
+      const formula = rand() < 0.5 ? "average" : "formula";
+      const damage = Array.from({length: 7}, () => rand() < 0.5 ? between(rand, 0, 20) : 0);
+      const healthLoss = rand() < 0.3 ? between(rand, 0, 4) : 0;
+      const ch = appCharacter({attr, damage});
+      ch.healthLoss = healthLoss;
+      const theirs = plain(Engine.derive(ch, {build: formula}));
+
+      const build = buildValue(attr, formula);
+      assert.equal(build, theirs.build, `case ${n}: build`);
+      const body = bodyState(build, damage);
+      assert.deepEqual(body.locations.map(l => l.max), theirs.hp, `case ${n}: max HP`);
+      assert.deepEqual(body.locations.map(l => l.left), theirs.left, `case ${n}: HP left`);
+      assert.equal(body.maxTotal, theirs.hpMax, `case ${n}: total HP`);
+      assert.equal(body.lost, theirs.lost, `case ${n}: HP lost`);
+      assert.equal(body.pain, theirs.pain, `case ${n}: pain`);
+      assert.deepEqual(body.locations.map(l => l.painCategory), theirs.cat, `case ${n}: pain category`);
+      assert.equal(healthMax(attr.str, attr.sta, healthLoss), theirs.healthMax, `case ${n}: Health`);
+      const bulk = 0, load = 0;
+      const d = derivedStats({...attr, bulk, load});
+      assert.deepEqual(
+        [d.hth, d.walk, d.tolerance, d.bonds, d.carry, d.actionPoints],
+        [theirs.hth, theirs.walk, theirs.tol, theirs.bonds, theirs.carry, theirs.ap], `case ${n}: derived`
+      );
+    }
+  });
+
+  test("Action Points with worn armor and a heavy load", () => {
+    const worn = bulk => ({armor: {ar: [0, 1, 1, 1, 1, 0, 0], bulk, cl: "I", dmg: []}, worn: true, mass: 0, qty: 1});
+    for ( const bulk of [0, 5, 6, 7, 8, 9, 10, 11, 12, 20] ) {
+      for ( const mass of [0, 20, 80] ) {
+        const ch = appCharacter({attr: {str: 40, sta: 50, agil: 50, conv: 50, emp: 50}});
+        ch.items = [{...worn(bulk), mass, id: "x", name: "Test"}];
+        const theirs = plain(Engine.derive(ch, {}));
+        const ours = derivedStats({str: 40, sta: 50, agil: 50, conv: 50, emp: 50, bulk, load: mass});
+        assert.equal(ours.actionPoints, theirs.ap, `bulk ${bulk}, load ${mass}`);
+      }
+    }
+  });
+
+  test("bleeding over many rounds", () => {
+    const rand = rng(99);
+    for ( let n = 0; n < 200; n++ ) {
+      const bleed = Array.from({length: 7}, () => rand() < 0.4 ? between(rand, 1, 4) : 0);
+      const ch = appCharacter();
+      ch.bleedN = [...bleed];
+      let state = {boxes: 0, bleed: [...bleed], rounds: [0, 0, 0, 0, 0, 0, 0]};
+      for ( let round = 0; round < 8; round++ ) {
+        Play.bleed(ch);
+        state = bleedRound(state);
+        assert.equal(state.boxes, ch.bleed, `case ${n} round ${round}: boxes`);
+        assert.deepEqual(state.bleed, plain(ch.bleedN), `case ${n} round ${round}: bleeds`);
+        assert.equal(bleedStage(state.boxes), Play.stage(ch.bleed).toLowerCase(), `case ${n} round ${round}: stage`);
+      }
+    }
+  });
+
+  test("the sheet's words", () => {
+    const names = Object.fromEntries(Object.entries(APP_NAMES));
+    for ( const key of Object.keys(ATTRIBUTE_DESCRIPTORS) ) {
+      for ( let v = -5; v <= 130; v++ ) assert.equal(describeAttribute(key, v), Engine.describe(names[key], v), `${key} ${v}`);
+    }
+    for ( let p = -130; p <= 130; p++ ) assert.equal(rung(HEALTH_DESCRIPTORS, p), Engine.healthName(p, 100), `health ${p}%`);
+    for ( let v = 0; v <= 150; v++ ) {
+      assert.equal(rung(HEAT_DESCRIPTORS, v), Engine.heatName(v), `heat ${v}`);
+      assert.equal(rung(FAME_DESCRIPTORS, v), Engine.fameName(v), `fame ${v}`);
+      assert.equal(rung(INFAMY_DESCRIPTORS, v), Engine.fameName(-v) , `infamy ${v}`);
+    }
+    for ( let b = 0; b <= 30; b++ ) assert.equal(rung(CLOTHING_FEEL, b), Engine.feel(b), `bulk ${b}`);
+    assert.equal(LOCATIONS.length, Engine.LOCS.length);
   });
 });

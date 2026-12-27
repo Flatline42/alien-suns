@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import {ATTRIBUTE_KEYS} from "../module/config/rules.mjs";
+import {ATTRIBUTE_KEYS, SKILL_ATTRIBUTE_FIXES, SOCIAL_SKILL_CATEGORIES, STARTER_SKILLS} from "../module/config/rules.mjs";
 import {appPath} from "./oracle/load-app.mjs";
 import {readStartArguments} from "../tools/lib/app-html.mjs";
 
@@ -29,6 +29,24 @@ describe("skills", () => {
     for ( const s of skills ) {
       for ( const a of s.a ) assert.ok(a === "*" || ATTRIBUTE_KEYS[a], `${s.n}: unknown attribute ${a}`);
     }
+  });
+});
+
+describe("skills the system refers to by name", () => {
+  const skills = read("skills.json");
+  const byName = new Map(skills.map(s => [s.n, s]));
+
+  test("every starter skill is in the skill list", () => {
+    for ( const name of STARTER_SKILLS ) assert.ok(byName.has(name), name);
+  });
+
+  test("every skill with a fixed attribute is in the list", () => {
+    for ( const name of Object.keys(SKILL_ATTRIBUTE_FIXES) ) assert.ok(byName.has(name), name);
+  });
+
+  test("the Social categories exist", () => {
+    const categories = new Set(skills.map(s => s.c));
+    for ( const c of SOCIAL_SKILL_CATEGORIES ) assert.ok(categories.has(c), c);
   });
 });
 

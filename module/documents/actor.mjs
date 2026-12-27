@@ -1,4 +1,6 @@
-import {STARTER_SKILLS} from "../config/rules.mjs";
+import {LOCATIONS} from "../config/rules.mjs";
+import {starterSkillData} from "../data/library.mjs";
+import {bleedRound} from "../rules/body.mjs";
 import {performCheck} from "../rolls/check.mjs";
 import {rollAdvancement, rollRecovery} from "../rolls/advancement.mjs";
 import {STORED_ATTRIBUTES} from "../config/rules.mjs";
@@ -17,8 +19,7 @@ export default class AlienSunActor extends Actor {
     await super._onCreate(data, options, userId);
     // Only the creating user seeds the starter skills, and not when the actor is imported or duplicated with items.
     if ( game.user.id !== userId || this.items.size || !["character", "npc"].includes(this.type) ) return;
-    const skills = STARTER_SKILLS.map(({name, ...system}) => ({name, type: "skill", img: "icons/svg/d20-grey.svg", system}));
-    await this.createEmbeddedDocuments("Item", skills);
+    await this.createEmbeddedDocuments("Item", await starterSkillData(this));
   }
 
   /**
@@ -61,6 +62,50 @@ export default class AlienSunActor extends Actor {
     const result = applyStress(this.system.stress.value, delta);
     await this.update({"system.stress.value": result.value});
     return result;
+  }
+
+  /**
+   * Take HP damage at a hit location (or, with a negative number, heal it). HP lost never goes below zero.
+   * @param {string} location  A key from LOCATIONS.
+   * @param {number} amount
+   */
+  async damageLocation(location, amount) {
+    const path = `system.damage.${location}`;
+    const lost = Math.max(0, foundry.utils.getProperty(this, path) + amount);
+    await this.update({[path]: lost});
+  }
+
+  /**
+   * One round of bleeding: each location with a Bleed N fills N Bleed Boxes and stops after N rounds.
+   * Posts a chat message saying what happened.
+   * @returns {Promise<ChatMessage|null>}
+   */
+  async rollBleed() {
+    const {bleed} = this.system;
+    const state = {
+      boxes: bleed.boxes,
+      bleed: LOCATIONS.map(key => bleed.rate[key]),
+      rounds: LOCATIONS.map(key => bleed.rounds[key])
+    };
+    const next = bleedRound(state);
+    if ( !next.events.length ) {
+      ui.notifications.info(game.i18n.localize("ALIENSUN.Body.NotBleeding"));
+      return null;
+    }
+    const update = {"system.bleed.boxes": next.boxes};
+    LOCATIONS.forEach((key, i) => {
+      update[`system.bleed.rate.${key}`] = next.bleed[i];
+      update[`system.bleed.rounds.${key}`] = next.rounds[i];
+    });
+    await this.update(update);
+    const lines = next.events.map(e => game.i18n.format(e.stopped ? "ALIENSUN.Body.BleedStopped" : "ALIENSUN.Body.BleedLine", {
+      location: game.i18n.localize(`ALIENSUN.Location.${e.location}`), n: e.n, boxes: e.boxes,
+      stage: game.i18n.localize(`ALIENSUN.Body.Stage.${e.stage}`)
+    }));
+    return ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({actor: this}),
+      content: `<div class="alien-suns bleed-card"><h3>${game.i18n.localize("ALIENSUN.Body.BleedRound")}</h3><ul>${lines.map(l => `<li>${foundry.utils.escapeHTML(l)}</li>`).join("")}</ul></div>`
+    });
   }
 
   /**

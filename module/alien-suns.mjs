@@ -8,6 +8,8 @@ import AlienSunActor from "./documents/actor.mjs";
 import AlienSunActorSheet from "./sheets/actor-sheet.mjs";
 import SkillSheet from "./sheets/skill-sheet.mjs";
 import {activateCardListeners} from "./rolls/roll-card.mjs";
+import {registerSettings} from "./config/settings.mjs";
+import {loadSkills} from "./data/library.mjs";
 
 const {DocumentSheetConfig} = foundry.applications.apps;
 
@@ -25,10 +27,18 @@ Hooks.once("init", () => {
     types: ["skill"], makeDefault: true, label: "ALIENSUN.Sheet.Skill"
   });
 
+  registerSettings();
+
   foundry.applications.handlebars.loadTemplates([
     "systems/alien-suns/templates/chat/roll-card.hbs",
     "systems/alien-suns/templates/dialog/roll-dialog.hbs"
   ]);
+});
+
+Hooks.once("ready", () => {
+  loadSkills();
+  // World settings may not have been readable when actors were first prepared (Build depends on one).
+  for ( const actor of game.actors ) actor.prepareData();
 });
 
 Hooks.on("renderChatMessageHTML", activateCardListeners);

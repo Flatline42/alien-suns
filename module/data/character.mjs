@@ -1,5 +1,8 @@
-import {ATTRIBUTES, STORED_ATTRIBUTES, STRESS_MAX} from "../config/rules.mjs";
+import {ATTRIBUTES, LOCATIONS, STORED_ATTRIBUTES, STRESS_MAX} from "../config/rules.mjs";
+import {FAME_DESCRIPTORS, HEALTH_DESCRIPTORS, HEAT_DESCRIPTORS, INFAMY_DESCRIPTORS} from "../config/descriptors.mjs";
+import {buildFormula} from "../config/settings.mjs";
 import {attributeDM, stressTier} from "../rolls/engine.mjs";
+import {bleedStage, bodyState, buildValue, derivedStats, describeAttribute, healthMax, rung} from "../rules/body.mjs";
 
 const {SchemaField, NumberField, StringField, HTMLField} = foundry.data.fields;
 
@@ -25,8 +28,18 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
         regained: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
       });
     }
+    const perLocation = () => new SchemaField(Object.fromEntries(LOCATIONS.map(key => [key, new NumberField({
+      required: true, nullable: false, integer: true, min: 0, initial: 0
+    })])));
+    const count = () => new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0});
     return {
       attributes: new SchemaField(attributes),
+      // Hit points lost at each location. Pain comes from these.
+      damage: perLocation(),
+      // Health: lost for good (reduces the maximum) and lost for now.
+      health: new SchemaField({loss: count(), damage: count()}),
+      // Bleeding: Bleed Boxes filled (of 16), the Bleed N at each location, and the rounds left at each.
+      bleed: new SchemaField({boxes: count(), rate: perLocation(), rounds: perLocation()}),
       stress: new SchemaField({value: new NumberField({required: true, nullable: false, integer: true, min: 0, max: STRESS_MAX, initial: 0})}),
       heat: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0}),
       fame: new NumberField({required: true, nullable: false, integer: true, initial: 0}),
@@ -48,8 +61,13 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       const a = attrs[key];
       a.active = Math.max(0, a.value + a.mod - a.spent);
     }
-    // Rulebook: Build = (STR + STA) - AGIL. Awareness = average of Optical, Audio, Smell/Taste and Tactile.
-    attrs.bld = {derived: true, active: Math.max(0, attrs.str.active + attrs.sta.active - attrs.agil.active)};
+    // Build comes from the four physical attributes by the formula the GM chose. Awareness is the average of the senses.
+    attrs.bld = {
+      derived: true,
+      active: Math.max(0, buildValue({
+        str: attrs.str.active, sta: attrs.sta.active, dex: attrs.dex.active, agil: attrs.agil.active
+      }, buildFormula()))
+    };
     attrs.aware = {
       derived: true,
       active: Math.round((attrs.opt.active + attrs.aud.active + attrs.st.active + attrs.tact.active) / 4)
@@ -57,9 +75,22 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     for ( const key of Object.keys(ATTRIBUTES) ) {
       attrs[key].value ??= attrs[key].active;
       attrs[key].dm = attributeDM(attrs[key].active);
+      attrs[key].descriptor = describeAttribute(key, attrs[key].active);
     }
     this.stressTier = stressTier(this.stress.value);
-    // Phase 3 will derive pain from injuries. Until then it is always 0.
-    this.pain = 0;
+
+    // The body: hit location HP and pain, Health, bleeding, and the figures worked out from attributes.
+    this.build = attrs.bld.active;
+    this.body = bodyState(this.build, LOCATIONS.map(key => this.damage[key]));
+    this.pain = this.body.pain;
+    const max = healthMax(attrs.str.active, attrs.sta.active, this.health.loss);
+    const value = max - this.health.damage;
+    this.healthState = {max, value, descriptor: rung(HEALTH_DESCRIPTORS, 100 * value / max)};
+    this.bleedStage = bleedStage(this.bleed.boxes);
+    this.derived = derivedStats({
+      str: attrs.str.active, sta: attrs.sta.active, agil: attrs.agil.active, conv: attrs.conv.active, emp: attrs.emp.active
+    });
+    this.heatDescriptor = rung(HEAT_DESCRIPTORS, this.heat);
+    this.fameDescriptor = this.fame < 0 ? rung(INFAMY_DESCRIPTORS, -this.fame) : rung(FAME_DESCRIPTORS, this.fame);
   }
 }

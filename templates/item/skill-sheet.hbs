@@ -4,8 +4,12 @@
     <input type="text" name="name" value="{{document.name}}">
   </div>
   <div class="field">
+    <label>{{localize "ALIENSUN.Skill.Focus"}}</label>
+    <input type="text" name="system.focus" value="{{system.focus}}" placeholder="{{localize 'ALIENSUN.Skill.FocusHint'}}">
+  </div>
+  <div class="field">
     <label>{{localize "ALIENSUN.Skill.Category"}}</label>
-    <select name="system.category">{{selectOptions categories selected=system.category localize=true}}</select>
+    <input type="text" name="system.category" value="{{system.category}}">
   </div>
   <div class="field">
     <label>{{localize "ALIENSUN.Skill.Attribute"}}</label>
@@ -15,12 +19,12 @@
     <label>{{localize "ALIENSUN.Col.Level"}}</label>
     <input type="number" name="system.level" value="{{system.level}}" min="0" max="100">
   </div>
-  <div class="field checkbox">
-    <label><input type="checkbox" name="system.combat" {{checked system.combat}}> {{localize "ALIENSUN.Skill.Combat"}}</label>
-    <p class="hint">{{localize "ALIENSUN.Skill.CombatHint"}}</p>
-  </div>
   <div class="field">
     <label>{{localize "ALIENSUN.Skill.Description"}}</label>
-    <textarea name="system.description" rows="4">{{system.description}}</textarea>
+    <textarea name="system.description" rows="5">{{system.description}}</textarea>
+  </div>
+  <div class="field">
+    <label>{{localize "ALIENSUN.Skill.Rules"}}</label>
+    <textarea name="system.rules" rows="4">{{system.rules}}</textarea>
   </div>
 </div>

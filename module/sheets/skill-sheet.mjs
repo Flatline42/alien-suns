@@ -1,4 +1,4 @@
-import {ATTRIBUTES, SKILL_CATEGORIES} from "../config/rules.mjs";
+import {ATTRIBUTES} from "../config/rules.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ItemSheetV2} = foundry.applications.sheets;
@@ -9,7 +9,7 @@ export default class SkillSheet extends HandlebarsApplicationMixin(ItemSheetV2) 
   /** @inheritDoc */
   static DEFAULT_OPTIONS = {
     classes: ["alien-suns", "item-sheet"],
-    position: {width: 420, height: "auto"},
+    position: {width: 460, height: "auto"},
     form: {submitOnChange: true}
   };
 
@@ -21,9 +21,11 @@ export default class SkillSheet extends HandlebarsApplicationMixin(ItemSheetV2) 
   /** @inheritDoc */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
-    context.system = this.document.system;
-    context.categories = Object.fromEntries(SKILL_CATEGORIES.map(c => [c, `ALIENSUN.Group.${c}`]));
-    context.attributes = Object.fromEntries(Object.keys(ATTRIBUTES).map(k => [k, `ALIENSUN.Attribute.${k}`]));
+    const system = this.document.system;
+    context.system = system;
+    // The attribute can be changed among the ones the skill list offers (any, for a custom skill).
+    context.attributes = Object.fromEntries(system.attributeChoices.map(k => [k, `ALIENSUN.Attribute.${k}`]));
+    context.abbr = ATTRIBUTES[system.attribute]?.abbr;
     return context;
   }
 }

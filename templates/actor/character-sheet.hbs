@@ -31,10 +31,12 @@
       <div class="track">
         <label>{{localize "ALIENSUN.Track.Heat"}}</label>
         <input type="number" name="system.heat" value="{{system.heat}}" min="0">
+        <span class="track-label">{{heatDescriptor}}</span>
       </div>
       <div class="track">
         <label>{{localize "ALIENSUN.Track.Fame"}}</label>
         <input type="number" name="system.fame" value="{{system.fame}}">
+        <span class="track-label">{{fameDescriptor}}</span>
       </div>
       <div class="track pain">
         <label>{{localize "ALIENSUN.Roll.Pain"}}</label>
@@ -68,6 +70,59 @@
     <span class="hint">{{localize "ALIENSUN.Advance.Hint"}}</span>
   </section>
 
+  {{!-- The body: figures worked out from attributes, Health, hit locations and bleeding --}}
+  <section class="body-panel">
+    <div class="vitals">
+      <h2>{{localize "ALIENSUN.Body.Vitals"}}</h2>
+      <div class="vital-grid">
+        <div class="vital"><span class="cap">{{localize "ALIENSUN.Body.AP"}}</span><span class="big">{{derived.actionPoints}}</span></div>
+        <div class="vital"><span class="cap">{{localize "ALIENSUN.Body.HTH"}}</span><span class="big">{{derived.hth}}</span></div>
+        <div class="vital"><span class="cap">{{localize "ALIENSUN.Body.Walk"}}</span><span class="big">{{derived.walk}}</span></div>
+        <div class="vital"><span class="cap">{{localize "ALIENSUN.Body.Carry"}}</span><span class="big">{{carryLabel}}</span></div>
+        <div class="vital"><span class="cap">{{localize "ALIENSUN.Body.Tolerance"}}</span><span class="big">{{derived.tolerance}}</span></div>
+        <div class="vital"><span class="cap">{{localize "ALIENSUN.Body.Bonds"}}</span><span class="big">{{derived.bonds}}</span></div>
+      </div>
+      <div class="health">
+        <label>{{localize "ALIENSUN.Body.Health"}}</label>
+        <span class="health-value">{{healthState.value}} / {{healthState.max}}</span>
+        <label class="small">{{localize "ALIENSUN.Body.HealthDamage"}}<input type="number" name="system.health.damage" value="{{system.health.damage}}" min="0"></label>
+        <label class="small">{{localize "ALIENSUN.Body.HealthLoss"}}<input type="number" name="system.health.loss" value="{{system.health.loss}}" min="0"></label>
+        <span class="health-descriptor">{{healthState.descriptor}}</span>
+      </div>
+    </div>
+
+    <div class="locations">
+      <h2>{{localize "ALIENSUN.Body.Locations"}} <span class="build">{{localize "ALIENSUN.Body.Build"}} {{system.build}}</span>
+        <span class="muted pain-total">{{localize "ALIENSUN.Roll.Pain"}} &minus;{{system.pain}}</span></h2>
+      <table>
+        <thead><tr><th>{{localize "ALIENSUN.Body.Location"}}</th><th>{{localize "ALIENSUN.Body.HP"}}</th><th>{{localize "ALIENSUN.Body.Lost"}}</th><th>{{localize "ALIENSUN.Roll.Pain"}}</th><th>{{localize "ALIENSUN.Body.Bleed"}}</th></tr></thead>
+        <tbody>
+          {{#each locations}}
+          <tr class="{{painClass}}">
+            <td class="loc">{{label}}</td>
+            <td class="hp">{{left}} / {{max}}</td>
+            <td class="lost"><input type="number" name="system.damage.{{key}}" value="{{lost}}" min="0"></td>
+            <td class="pain-text">{{pain}}</td>
+            <td class="rate"><input type="number" name="system.bleed.rate.{{key}}" value="{{rate}}" min="0"></td>
+          </tr>
+          {{/each}}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="bleeding">
+      <h2>{{localize "ALIENSUN.Body.BleedBoxes"}}</h2>
+      <div class="boxes">
+        {{#each bleedBoxes}}<span class="box {{stage}} {{#if filled}}filled{{/if}}"></span>{{/each}}
+      </div>
+      <div class="bleed-controls">
+        <label class="small">{{localize "ALIENSUN.Body.BoxesFilled"}}<input type="number" name="system.bleed.boxes" value="{{system.bleed.boxes}}" min="0" max="16"></label>
+        <span class="stage">{{bleedStageLabel}}</span>
+      </div>
+      <button type="button" data-action="rollBleed" {{#unless bleeding}}disabled{{/unless}}><i class="fa-solid fa-droplet"></i> {{localize "ALIENSUN.Body.BleedRound"}}</button>
+    </div>
+  </section>
+
   {{!-- Four columns: each group has its stats, then its skills --}}
   <div class="columns">
     {{#each groups as |group|}}
@@ -82,14 +137,14 @@
           <tbody>
             {{#each group.attributes as |attr|}}
             <tr class="attribute {{#if attr.derived}}derived{{/if}}">
-              <td class="abbr"><a data-action="rollAttribute" data-attribute="{{attr.key}}" data-tooltip="ALIENSUN.Roll.ClickToRoll">{{attr.abbr}}</a></td>
+              <td class="abbr"><a data-action="rollAttribute" data-attribute="{{attr.key}}" data-tooltip="{{attr.label}}">{{attr.abbr}}</a></td>
               <td class="value">
                 {{#if attr.derived}}<span class="muted">&mdash;</span>
                 {{else}}<input type="number" name="system.attributes.{{attr.key}}.value" value="{{attr.value}}" min="0">{{/if}}
               </td>
               <td class="active {{#if attr.changed}}changed{{/if}}">{{attr.active}}</td>
               <td class="dm">{{attr.dmLabel}}</td>
-              <td class="descriptor">{{attr.label}}{{#if attr.spent}} <span class="spent" data-tooltip="ALIENSUN.Roll.Depleted">(&minus;{{attr.spent}})</span>{{/if}}</td>
+              <td class="descriptor" data-tooltip="{{attr.label}}">{{attr.descriptor}}{{#if attr.spent}} <span class="spent" data-tooltip="ALIENSUN.Roll.Depleted">(&minus;{{attr.spent}})</span>{{/if}}</td>
             </tr>
             {{/each}}
           </tbody>

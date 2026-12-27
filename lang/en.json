@@ -160,15 +160,23 @@
       "Name": "Name",
       "Category": "Category",
       "Attribute": "Linked attribute",
-      "Combat": "Combat skill",
-      "CombatHint": "Conviction may be spent on Social skills and on combat skills.",
       "Description": "Description",
       "DeleteMode": "Delete skills",
       "DeleteSelected": "Delete selected",
       "SelectToDelete": "Select for deletion",
       "NoneSelected": "No skills selected.",
       "DeleteTitle": "Delete skills",
-      "ConfirmDeleteMany": "Delete {count} skill(s)? This cannot be undone."
+      "ConfirmDeleteMany": "Delete {count} skill(s)? This cannot be undone.",
+      "Focus": "Focus",
+      "FocusHint": "A language, place, type of ship...",
+      "Rules": "Rules",
+      "Search": "Search skills",
+      "AllCategories": "All categories",
+      "OnlyGroup": "Only {group} skills",
+      "PickHint": "Hold Ctrl or Shift to choose several.",
+      "AddChosen": "Add chosen",
+      "AddCustom": "Custom skill",
+      "AnyAttribute": "any attribute"
     },
     "Roll": {
       "Title": "Roll: {label}",
@@ -236,6 +244,63 @@
       "Minor": "Take a Minor Condition.",
       "Serious": "Take a Serious Condition.",
       "Catastrophic": "Roll on the Catastrophic Response table (not yet implemented)."
+    },
+    "Location": {
+      "head": "Head",
+      "chest": "Chest",
+      "abdomen": "Abdomen",
+      "rightArm": "Right Arm",
+      "leftArm": "Left Arm",
+      "rightLeg": "Right Leg",
+      "leftLeg": "Left Leg"
+    },
+    "Pain": {
+      "c5": "C5: DOWN. Resuscitation Required.",
+      "c4Down": "C4: Emergency; DOWN. Unconscious.",
+      "c4Extreme": "C4: Emergency; Extreme pain.",
+      "c3Excruciating": "C3: Urgent; Excruciating pain.",
+      "c3Severe": "C3: Urgent; Severe pain.",
+      "c2Undeniable": "C2: Semi-Urgent; Undeniable pain.",
+      "c2Dull": "C2: Semi-Urgent; Dull or sharp pain.",
+      "c1Mild": "C1: Non-Urgent; Mild Pain",
+      "c1Minor": "C1: Non-Urgent; Minor Pain",
+      "none": "No Pain"
+    },
+    "Body": {
+      "Vitals": "Vitals",
+      "AP": "Action Pts",
+      "HTH": "HTH Dmg",
+      "Walk": "Walk",
+      "Carry": "Carry",
+      "Tolerance": "Tolerance",
+      "Bonds": "Bonds",
+      "Health": "Health",
+      "HealthDamage": "Health lost",
+      "HealthLoss": "Permanent loss",
+      "Locations": "Hit Locations",
+      "Build": "Build",
+      "Location": "Location",
+      "HP": "HP",
+      "Lost": "Lost",
+      "Bleed": "Bleed",
+      "BleedBoxes": "Bleed Boxes",
+      "BoxesFilled": "Filled",
+      "BleedRound": "Bleed round",
+      "NotBleeding": "Nothing is bleeding.",
+      "BleedLine": "{location}: Bleed {n} fills {n}. {boxes} of 16 Bleed Boxes, {stage}.",
+      "BleedStopped": "{location}: Bleed {n} fills {n} and then stops. {boxes} of 16 Bleed Boxes, {stage}.",
+      "Stage": {
+        "light": "Light",
+        "serious": "Serious",
+        "critical": "Critical",
+        "mortal": "Mortal"
+      }
+    },
+    "Settings": {
+      "BuildFormula": "Build formula",
+      "BuildFormulaHint": "How Build is worked out. It sets how many hit points each location has.",
+      "BuildFormula_average": "Average of the four Physical attributes",
+      "BuildFormula_formula": "(Strength + Stamina) - Agility"
     }
   }
 }

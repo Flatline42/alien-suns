@@ -34,7 +34,7 @@ Rules source of truth (updated 2026-12-27): the author's web companion app, `Ali
 | Pain | 2 x total hit-location HP lost, subtracted from every roll. 0 until injuries exist (Phase 3). |
 | Roll UI | Clicking any skill or attribute opens a roll dialog (modelled on Cyberpunk Red). A chat card shows the result. |
 | Chat card buttons | Apply buttons on the card. Stress goes to the rolling character, and is live in the first pass. Damage and Pain come with their phases. |
-| Skills | Closed list, modelled as owned Items (attribute link, level). The full list is pending from the author, so the spreadsheet's skills are a proof of concept. |
+| Skills | Owned Items from the 222-skill list in `data/skills.json` (picker on the sheet; custom skills allowed). Each has the list's category, the attributes it can be rolled with (one chosen, changeable on the skill sheet), an optional focus, a level and an improvement mark. New characters get the eight automatic skills at 25%. A skill sits in the column of its chosen attribute's group. |
 | Framework | ApplicationV2 for every window, `TypeDataModel` for data, no legacy patterns. |
 | Look and feel | Close to the spreadsheet (colors, layout, the designer's icons). Tune later with the designer. |
 | Scope of first pass | Character sheet and skill checks only. No equipment. Damage and combat rules are a separate section, not yet written. |
@@ -55,6 +55,7 @@ The rules author maintains a standalone web app (`Character Record.html`). It is
 | Gear | Items with condition, armor layers per location, ammo. |
 | Push policy | Commit `1b9b29f` is not pushed; it will be replaced by the rebuild. The new history goes to GitHub later for accountability. |
 | Data (done 2026-12-27) | `tools/import-app-data.mjs` copies the app's skills (222), careers (22) and reference tables into `data/` as plain JSON. `data/README.md` explains the files. Career pages name skills loosely, so chargen needs a port of the app's skill-name resolver (`Effects.skill`). |
+| Body (done 2026-12-27) | Hit location HP from Build (world setting picks average or (STR+STA)-AGIL; default average, as the app), pain bands per location, Health pool, Bleed Boxes with a bleed round, Action Points, HTH, walk, carry, tolerance, bonds. Attribute, Health, Heat and Fame descriptors come from `module/config/descriptors.mjs`, generated from the app by `tools/generate-descriptors.mjs`. Armor, load and Bulk feed Action Points once gear exists. |
 | Order | 1 rules rebuild, 2 data extraction, 3 data model and sheet (locations, HP, pain, health, bleeds), 4 gear and attacks, 5 chargen, 6 ledger, 7 contacts. |
 
 ## Open questions (waiting on the rules author)

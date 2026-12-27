@@ -162,3 +162,40 @@
 .alien-suns.roll-card .spent-note { text-align: center; font-size: 11px; color: #e66; margin-top: 3px; }
 .alien-suns.roll-card .improvements small { display: block; opacity: .65; font-size: 10px; }
 .advancement-bar { flex-wrap: wrap; }
+
+/* ---------- Body panel ---------- */
+.body-panel { display: grid; grid-template-columns: 1.1fr 2fr 1fr; gap: 8px; align-items: start; }
+.body-panel > div { background: var(--as-panel); border: 1px solid #444; padding: 6px 8px; color: #ddd; }
+.body-panel h2 { margin: 0 0 4px; color: #fff; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; border: 0; display: flex; align-items: baseline; gap: 10px; }
+.body-panel .build, .body-panel .pain-total { font: 11px var(--as-mono); color: var(--as-gold); }
+.body-panel .pain-total { margin-left: auto; color: #e07a70; }
+.vital-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+.vital { background: #3b3b3b; text-align: center; padding: 2px; }
+.vital .cap { display: block; font: 10px var(--as-mono); color: var(--as-gold); text-transform: uppercase; }
+.vital .big { font: bold 20px var(--as-mono); color: #fff; }
+.health { margin-top: 6px; display: grid; grid-template-columns: auto 1fr; gap: 2px 8px; align-items: center; font: 12px var(--as-mono); }
+.health > label:first-child { color: var(--as-gold); text-transform: uppercase; }
+.health .health-value { font: bold 16px var(--as-mono); color: #fff; }
+.health label.small { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 60px; align-items: center; color: #aaa; font-size: 11px; }
+.health .health-descriptor { grid-column: 1 / -1; background: #1a1a1a; padding: 1px 6px; font-size: 11px; color: var(--as-gold); }
+.locations table { width: 100%; border-collapse: collapse; font: 12px var(--as-mono); }
+.locations th { text-align: left; color: var(--as-gold); font-size: 10px; text-transform: uppercase; padding: 1px 4px; }
+.locations td { padding: 1px 4px; }
+.locations input { width: 52px; height: 20px; }
+.locations tr.pain-1 .pain-text { color: #d8c64a; }
+.locations tr.pain-2 .pain-text { color: #e0a040; }
+.locations tr.pain-3 .pain-text { color: #e07a40; }
+.locations tr.pain-4 .pain-text, .locations tr.pain-5 .pain-text { color: #e05050; font-weight: bold; }
+.locations tr.pain-0 .pain-text { color: #777; }
+.bleeding .boxes { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; margin-bottom: 6px; }
+.bleeding .box { height: 16px; border: 1px solid #777; background: #1a1a1a; }
+.bleeding .box.filled.light { background: #8a5a2a; }
+.bleeding .box.filled.serious { background: #b4651e; }
+.bleeding .box.filled.critical { background: #c23a2a; }
+.bleeding .box.filled.mortal { background: #7a0f0f; outline: 1px solid #f33; }
+.bleeding .bleed-controls { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; font: 11px var(--as-mono); }
+.bleeding .bleed-controls input { width: 52px; height: 20px; }
+.bleeding .stage { color: var(--as-gold); text-transform: uppercase; }
+.skill-picker .row { display: grid; grid-template-columns: 1fr 180px; gap: 6px; margin-bottom: 6px; }
+.skill-picker select[multiple] { width: 100%; }
+.alien-suns.bleed-card ul { margin: 0; padding-left: 18px; }

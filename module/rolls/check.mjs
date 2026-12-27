@@ -22,7 +22,7 @@ export async function performCheck(actor, {attributeKey, skill} = {}) {
   const label = isSkill ? skill.name : game.i18n.localize(`ALIENSUN.Attribute.${key}`);
 
   // Attributes the player may spend points from on this roll (skill rolls only).
-  const spendable = !isSkill ? [] : spendableAttributes(key, skill.system.category === "social").map(k => {
+  const spendable = !isSkill ? [] : spendableAttributes(key, skill.system.social).map(k => {
     const a = actor.system.attributes[k];
     return {key: k, abbr: ATTRIBUTES[k].abbr, name: game.i18n.localize(`ALIENSUN.Attribute.${k}`), active: a.active, dm: a.dm};
   });

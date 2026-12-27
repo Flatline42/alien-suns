@@ -169,23 +169,20 @@ export const SKILL_MAX = 100;
 /** Pain: injuries subtract this much from every roll for each point of hit-location HP lost. */
 export const PAIN_PER_HP_LOST = 2;
 
-/** Skill categories (sheet columns). */
-export const SKILL_CATEGORIES = ["physical", "mental", "social", "awareness"];
-
 /**
- * Proof-of-concept skills, from the spreadsheet. The full closed skill list is pending from the rules author.
- * Given to every new character.
+ * Skill categories (from the skill list) whose skills count as Social: Conviction may be spent on them.
+ * Names are as the skill data has them.
  */
+export const SOCIAL_SKILL_CATEGORIES = ["Social", "Art & Culture", "Vice"];
+
+/** Skills every new character has, at this level. Names are as the skill data has them. */
+export const STARTER_SKILL_LEVEL = 25;
 export const STARTER_SKILLS = [
-  {name: "Brawling", category: "physical", attribute: "str", combat: true},
-  {name: "Literacy", category: "mental", attribute: "ged"},
-  {name: "Mathematics", category: "mental", attribute: "ged"},
-  {name: "Basic Science", category: "mental", attribute: "ged"},
-  {name: "Computers", category: "mental", attribute: "ged"},
-  {name: "Cooking", category: "social", attribute: "soc"},
-  {name: "Personal Grooming", category: "social", attribute: "lks"},
-  {name: "Dress & Style", category: "social", attribute: "lks"}
+  "Brawling", "Literacy", "Mathematics", "Science", "Computers", "Cooking (Home)", "Personal Grooming", "Dress & Style"
 ];
+
+/** Skills that list one attribute in the data but are used with another on the character sheet. */
+export const SKILL_ATTRIBUTE_FIXES = {"Cooking (Home)": "soc"};
 
 /** Skill rating labels by level. From the spreadsheet; not yet in the rulebook. */
 export const SKILL_RATINGS = [
@@ -193,3 +190,41 @@ export const SKILL_RATINGS = [
   {key: "apprentice", max: 40}, {key: "qualified", max: 50}, {key: "certified", max: 60}, {key: "specialist", max: 70},
   {key: "veteran", max: 80}, {key: "expert", max: 90}, {key: "authority", max: Infinity}
 ];
+
+/* -------------------------------------------- */
+/*  The body: hit locations, pain, Health, bleeding */
+/* -------------------------------------------- */
+
+/** Hit locations, in sheet order. */
+export const LOCATIONS = ["head", "chest", "abdomen", "rightArm", "leftArm", "rightLeg", "leftLeg"];
+
+/** A location's maximum HP is Build divided by this, rounded, at least 1. */
+export const LOCATION_DIVISORS = [10, 5, 6, 8, 8, 7, 7];
+
+/** Which location a D10 hit-location roll lands on (index into LOCATIONS), by die face 1-10. */
+export const HIT_LOCATION_BY_DIE = [0, 1, 1, 1, 2, 2, 3, 4, 5, 6];
+
+/**
+ * Pain at a location by the percent of its HP left. Each band is [highest percent left, Category, key].
+ * Category 5 is down; 4 is unconscious or in extreme pain.
+ */
+export const PAIN_BANDS = [
+  {max: 10, category: 5, key: "c5"}, {max: 20, category: 4, key: "c4Down"}, {max: 30, category: 4, key: "c4Extreme"},
+  {max: 40, category: 3, key: "c3Excruciating"}, {max: 50, category: 3, key: "c3Severe"},
+  {max: 60, category: 2, key: "c2Undeniable"}, {max: 70, category: 2, key: "c2Dull"},
+  {max: 80, category: 1, key: "c1Mild"}, {max: 90, category: 1, key: "c1Minor"},
+  {max: Infinity, category: 0, key: "none"}
+];
+
+/** Bleed Boxes for the whole body, in four stages of four. */
+export const BLEED_BOXES = 16;
+export const BLEED_STAGES = ["light", "serious", "critical", "mortal"];
+
+/** How Build is worked out. "average" is the mean of the four physical attributes; "formula" is (STR + STA) - AGIL. */
+export const BUILD_FORMULAS = ["average", "formula"];
+export const DEFAULT_BUILD_FORMULA = "average";
+
+/** Action Points: a base, less or more for the Bulk of what is worn, and one less when carrying more than STR allows. */
+export const ACTION_POINT_BASE = 3;
+/** [highest Bulk, Action Point change], first that fits; anything above the last is the final change. */
+export const ACTION_POINT_BULK = [[5, 2], [7, 0], [9, -1], [11, -2], [Infinity, -3]];

@@ -21,7 +21,7 @@ export const pick = (rand, list) => list[Math.floor(rand() * list.length)];
 export const between = (rand, lo, hi) => lo + Math.floor(rand() * (hi - lo + 1));
 
 /** A character in the shape the app expects, with just what the roll code reads. */
-export function appCharacter({attr = {}, skills = [], stress = 0, hpLost = 0, spent = {}, regained = {}} = {}) {
+export function appCharacter({attr = {}, skills = [], stress = 0, hpLost = 0, damage = null, spent = {}, regained = {}} = {}) {
   const ch = {
     attr: Object.fromEntries(STORED.map(n => [n, 50])),
     skills, talents: [], items: [], dmg: [0, 0, 0, 0, 0, 0, 0], stress, spent: {...spent}, regained: {...regained},
@@ -29,6 +29,9 @@ export function appCharacter({attr = {}, skills = [], stress = 0, hpLost = 0, sp
   };
   for ( const [k, v] of Object.entries(attr) ) ch.attr[APP_NAMES[k]] = v;
   ch.dmg[0] = hpLost;
+  if ( damage ) ch.dmg = [...damage];
+  ch.bleed = 0;
+  ch.bleedN = [0, 0, 0, 0, 0, 0, 0];
   return ch;
 }
 
