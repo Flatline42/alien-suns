@@ -42,7 +42,7 @@ export async function pickGear() {
   </tr>`).join("");
 
   const kindOptions = KINDS.map(([, type]) => `<option value="${type}">${t(`ALIENSUN.Gear.Kind.${type}`)}</option>`).join("");
-  const content = `<form class="gear-picker">
+  const content = `<div class="gear-picker">
     <div class="filters">
       <input type="search" name="search" placeholder="${t("ALIENSUN.Gear.Search")}" autocomplete="off" autofocus>
       <select name="kind"><option value="">${t("ALIENSUN.Gear.AllKinds")}</option>${kindOptions}</select>
@@ -60,7 +60,7 @@ export async function pickGear() {
       <p class="none" hidden>${t("ALIENSUN.Gear.NoMatch")}</p>
     </div>
     <p class="hint"><span data-count></span> ${t("ALIENSUN.Gear.PickHint")}</p>
-  </form>`;
+  </div>`;
 
   return DialogV2.wait({
     window: {title: t("ALIENSUN.Gear.Add"), icon: "fa-solid fa-plus", resizable: true},
@@ -69,14 +69,16 @@ export async function pickGear() {
     content,
     rejectClose: false,
     render: (event, dialog) => {
-      const form = dialog.element.querySelector("form");
-      const body = form.querySelector("tbody");
+      // The dialog supplies its own <form>, so this is a plain element and its fields are found by name.
+      const root = dialog.element.querySelector(".gear-picker");
+      const field = name => root.querySelector(`[name="${name}"]`);
+      const body = root.querySelector("tbody");
       const trs = [...body.rows];
-      const count = form.querySelector("[data-count]");
+      const count = root.querySelector("[data-count]");
       const filter = () => {
-        const text = form.elements.search.value.trim().toLowerCase();
-        const kind = form.elements.kind.value;
-        const category = form.elements.category.value;
+        const text = field("search").value.trim().toLowerCase();
+        const kind = field("kind").value;
+        const category = field("category").value;
         let shown = 0;
         for ( const tr of trs ) {
           const show = (!text || tr.dataset.search.includes(text)) && (!kind || tr.dataset.type === kind)
@@ -84,24 +86,24 @@ export async function pickGear() {
           tr.hidden = !show;
           if ( show ) shown++;
         }
-        form.querySelector(".none").hidden = shown > 0;
+        root.querySelector(".none").hidden = shown > 0;
       };
       const tally = () => {
         const n = trs.filter(tr => tr.querySelector("input").checked).length;
         count.textContent = n ? game.i18n.format("ALIENSUN.Gear.Chosen", {n}) : "";
       };
-      form.elements.search.addEventListener("input", filter);
+      field("search").addEventListener("input", filter);
+      field("search").addEventListener("keydown", e => { if ( e.key === "Enter" ) e.preventDefault(); });
       // The category list follows the kind: all of them, or just the ones for that kind.
       const fillCategories = () => {
-        const kind = form.elements.kind.value;
+        const kind = field("kind").value;
         const groups = kind ? [kind] : Object.keys(CATEGORIES);
-        form.elements.category.innerHTML = `<option value="">${t("ALIENSUN.Gear.AllCategories")}</option>`
+        field("category").innerHTML = `<option value="">${t("ALIENSUN.Gear.AllCategories")}</option>`
           + groups.map(g => CATEGORIES[g].map(c => `<option value="${c}">${t(`ALIENSUN.Gear.Category.${c}`)}</option>`).join("")).join("");
       };
       fillCategories();
-      form.elements.kind.addEventListener("change", () => { fillCategories(); filter(); });
-      form.elements.category.addEventListener("change", filter);
-      form.addEventListener("submit", e => e.preventDefault());
+      field("kind").addEventListener("change", () => { fillCategories(); filter(); });
+      field("category").addEventListener("change", filter);
       // A click anywhere on a row ticks it. A double click takes just that item.
       body.addEventListener("click", e => {
         const tr = e.target.closest("tr");
@@ -114,7 +116,7 @@ export async function pickGear() {
       // Sort by clicking a heading; again to reverse.
       const sorters = {name: tr => tr.dataset.name, mass: tr => Number(tr.cells[4].textContent) || 0, price: tr => Number(tr.dataset.price) || 0};
       let last = null, dir = 1;
-      form.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+      root.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
         dir = last === th.dataset.sort ? -dir : 1;
         last = th.dataset.sort;
         const key = sorters[last];
