@@ -1,4 +1,5 @@
 import {loadGear} from "../data/library.mjs";
+import {CATEGORIES, categoryOf} from "../rules/catalogue.mjs";
 
 const {DialogV2} = foundry.applications.api;
 const esc = foundry.utils.escapeHTML;
@@ -29,11 +30,11 @@ function details(type, e) {
 export async function pickGear() {
   const catalogue = await loadGear();
   const all = KINDS.flatMap(([file, type]) => catalogue[file].map(entry => ({type, entry})));
-  const rows = all.map(({type, entry}, i) => `<tr data-index="${i}" data-type="${type}" data-name="${esc(entry.n.toLowerCase())}"
+  const rows = all.map(({type, entry}, i) => `<tr data-index="${i}" data-type="${type}" data-category="${categoryOf(type, entry)}" data-name="${esc(entry.n.toLowerCase())}"
       data-search="${esc(`${entry.n} ${entry.d ?? ""}`.toLowerCase())}" data-price="${entry.price ?? 0}" title="${esc(entry.d ?? "")}">
     <td class="pick"><input type="checkbox" tabindex="-1"></td>
     <td class="name">${esc(entry.n)}</td>
-    <td>${t(`ALIENSUN.Gear.Kind.${type === "weapon" ? (entry.k === "gun" ? "gun" : "melee") : type}`)}</td>
+    <td>${t(`ALIENSUN.Gear.Category.${categoryOf(type, entry)}`)}</td>
     <td class="details">${esc(details(type, entry))}</td>
     <td class="num">${entry.mass ?? ""}</td>
     <td class="num">${entry.price ?? ""}</td>
@@ -45,11 +46,12 @@ export async function pickGear() {
     <div class="filters">
       <input type="search" name="search" placeholder="${t("ALIENSUN.Gear.Search")}" autocomplete="off" autofocus>
       <select name="kind"><option value="">${t("ALIENSUN.Gear.AllKinds")}</option>${kindOptions}</select>
+      <select name="category"></select>
     </div>
     <div class="table-wrap">
       <table>
         <thead><tr>
-          <th></th><th data-sort="name">${t("ALIENSUN.Skill.Name")}</th><th>${t("ALIENSUN.Gear.Kind.label")}</th>
+          <th></th><th data-sort="name">${t("ALIENSUN.Skill.Name")}</th><th>${t("ALIENSUN.Gear.Category.label")}</th>
           <th>${t("ALIENSUN.Gear.Details")}</th><th data-sort="mass" class="num">${t("ALIENSUN.Gear.MassShort")}</th>
           <th data-sort="price" class="num">${t("ALIENSUN.Gear.Price")}</th><th>${t("ALIENSUN.Gear.Availability")}</th>
         </tr></thead>
@@ -74,9 +76,11 @@ export async function pickGear() {
       const filter = () => {
         const text = form.elements.search.value.trim().toLowerCase();
         const kind = form.elements.kind.value;
+        const category = form.elements.category.value;
         let shown = 0;
         for ( const tr of trs ) {
-          const show = (!text || tr.dataset.search.includes(text)) && (!kind || tr.dataset.type === kind);
+          const show = (!text || tr.dataset.search.includes(text)) && (!kind || tr.dataset.type === kind)
+            && (!category || tr.dataset.category === category);
           tr.hidden = !show;
           if ( show ) shown++;
         }
@@ -87,7 +91,16 @@ export async function pickGear() {
         count.textContent = n ? game.i18n.format("ALIENSUN.Gear.Chosen", {n}) : "";
       };
       form.elements.search.addEventListener("input", filter);
-      form.elements.kind.addEventListener("change", filter);
+      // The category list follows the kind: all of them, or just the ones for that kind.
+      const fillCategories = () => {
+        const kind = form.elements.kind.value;
+        const groups = kind ? [kind] : Object.keys(CATEGORIES);
+        form.elements.category.innerHTML = `<option value="">${t("ALIENSUN.Gear.AllCategories")}</option>`
+          + groups.map(g => CATEGORIES[g].map(c => `<option value="${c}">${t(`ALIENSUN.Gear.Category.${c}`)}</option>`).join("")).join("");
+      };
+      fillCategories();
+      form.elements.kind.addEventListener("change", () => { fillCategories(); filter(); });
+      form.elements.category.addEventListener("change", filter);
       form.addEventListener("submit", e => e.preventDefault());
       // A click anywhere on a row ticks it. A double click takes just that item.
       body.addEventListener("click", e => {

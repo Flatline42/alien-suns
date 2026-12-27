@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {parseUses} from "../module/rules/gear.mjs";
 import {CONDITIONS, CRITICAL_FAILURE, CRITICAL_SUCCESS, FIRE_MODES, QUALITIES, RANGE_BANDS, RESULT_TIERS, STARTER_CLOTHES} from "../module/config/rules.mjs";
 import fs from "node:fs";
+import {CATEGORIES, categoryOf} from "../module/rules/catalogue.mjs";
 
 const read = name => JSON.parse(fs.readFileSync(new URL(`../data/reference/${name}.json`, import.meta.url), "utf8"));
 
@@ -58,5 +59,24 @@ describe("attack words", () => {
     for ( const key of ["range", "boatTail", "thrown", "closeQuarters", "weaponCondition"] ) assert.ok(lang.Attack.Part[key], key);
     for ( const key of ["tooFarToReach", "outOfRange", "cannotThrow", "tooFarToThrow", "empty", "burstShort"] ) assert.ok(lang.Attack.Error[key], key);
     for ( const key of ["drop", "toss", "fling"] ) assert.ok(lang.Attack[`Event_${key}`], key);
+  });
+});
+
+describe("catalogue categories", () => {
+  const lang = JSON.parse(fs.readFileSync(new URL("../lang/en.json", import.meta.url), "utf8")).ALIENSUN.Gear.Category;
+
+  test("every entry lands in a known category, and every category has words and entries", () => {
+    for ( const [file, type] of [["weapons", "weapon"], ["armor", "armor"], ["items", "gear"]] ) {
+      const used = new Set();
+      for ( const entry of read(file) ) {
+        const category = categoryOf(type, entry);
+        assert.ok(CATEGORIES[type].includes(category), `${entry.n}: ${category}`);
+        used.add(category);
+      }
+      for ( const category of CATEGORIES[type] ) {
+        assert.ok(lang[category], category);
+        assert.ok(used.has(category) || category === "otherGear", `${type}: nothing is ${category}`);
+      }
+    }
   });
 });
