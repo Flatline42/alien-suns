@@ -32,7 +32,7 @@ export async function pickSkills({owned = new Set(), group = ""} = {}) {
       <input type="search" name="search" placeholder="${t("ALIENSUN.Skill.Search")}" autocomplete="off" autofocus>
       <select name="category"><option value="">${t("ALIENSUN.Skill.AllCategories")}</option>${categories.map(c => `<option>${esc(c)}</option>`).join("")}</select>
     </div>
-    ${group ? `<label class="checkbox"><input type="checkbox" name="onlyGroup" checked> ${game.i18n.format("ALIENSUN.Skill.OnlyGroup", {group: t(`ALIENSUN.Group.${group}`)})}</label>` : ""}
+    ${group ? `<label class="only-group"><input type="checkbox" name="onlyGroup" checked> ${game.i18n.format("ALIENSUN.Skill.OnlyGroup", {group: t(`ALIENSUN.Group.${group}`)})}</label>` : ""}
     <div class="table-wrap">
       <table>
         <thead><tr><th></th><th data-sort="name">${t("ALIENSUN.Skill.Name")}</th><th>${t("ALIENSUN.Skill.Category")}</th><th>${t("ALIENSUN.Skill.Attribute")}</th></tr></thead>
