@@ -2,7 +2,7 @@
 
 ## Open
 
-(none)
+- **UX3** — Personality Traits prompt: three D100 rolls that read off the same table. Show the three entries stacked at the top, with the one roll chart below them (not a copy of the chart under each roll), and highlight the rows for all three rolls. The author likes the current highlighting. *Not fixed yet; the author is batching fixes after the full walk-through.*
 
 ## Done
 
