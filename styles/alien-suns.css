@@ -199,3 +199,33 @@
 .skill-picker .row { display: grid; grid-template-columns: 1fr 180px; gap: 6px; margin-bottom: 6px; }
 .skill-picker select[multiple] { width: 100%; }
 .alien-suns.bleed-card ul { margin: 0; padding-left: 18px; }
+
+/* ---- Gear ---- */
+.locations td.ar { text-align: center; color: var(--as-gold); }
+.gear { background: var(--as-panel); border: 1px solid #444; padding: 6px 8px; color: #ddd; margin-top: 8px; }
+.gear h2 { margin: 0 0 4px; color: #fff; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; border: 0; display: flex; align-items: baseline; gap: 12px; }
+.gear h2 .title { white-space: nowrap; }
+.gear h2 .header-actions { margin-left: auto; font-size: 13px; }
+.gear h2 .header-actions a { color: var(--accent); cursor: pointer; }
+.gear .gear-load { font: 11px var(--as-mono); color: var(--as-gold); text-transform: none; letter-spacing: 0; }
+.gear .gear-load.over { color: #e07a70; }
+.gear-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 8px; }
+.gear-table th { text-align: left; font: 11px var(--as-mono); color: #aaa; padding: 1px 6px; }
+.gear-table td { padding: 1px 6px; }
+.gear-table .carried { width: 24px; text-align: center; }
+.gear-table .qty input { width: 3.2em; }
+.gear-table .condition select { height: 22px; }
+.gear-table .name .summary { font: 11px var(--as-mono); margin-left: 6px; }
+.gear-table .gear-row:not(.carried) .name a { opacity: .6; }
+.gear-table .row-actions { text-align: right; white-space: nowrap; }
+.gear-table .row-actions a { margin-left: 8px; color: #888; cursor: pointer; }
+.gear-table .row-actions a:hover { color: #d44; }
+
+.alien-suns.item-sheet .gear-sheet-body { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.gear-sheet-body .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.gear-sheet-body .field.wide { grid-column: 1 / -1; }
+.gear-sheet-body .field.check { justify-content: end; }
+.gear-sheet-body h3 { margin: 6px 0 0; border-bottom: 1px solid #666; }
+.gear-sheet-body table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.gear-sheet-body table input { width: 100%; text-align: center; }
+.gear-sheet-body .ranges caption { text-align: left; font-size: 11px; opacity: .8; }

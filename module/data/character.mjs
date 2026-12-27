@@ -1,7 +1,8 @@
 import {ATTRIBUTES, LOCATIONS, STORED_ATTRIBUTES, STRESS_MAX} from "../config/rules.mjs";
-import {FAME_DESCRIPTORS, HEALTH_DESCRIPTORS, HEAT_DESCRIPTORS, INFAMY_DESCRIPTORS} from "../config/descriptors.mjs";
+import {CLOTHING_FEEL, FAME_DESCRIPTORS, HEALTH_DESCRIPTORS, HEAT_DESCRIPTORS, INFAMY_DESCRIPTORS} from "../config/descriptors.mjs";
 import {buildFormula} from "../config/settings.mjs";
 import {attributeDM, stressTier} from "../rolls/engine.mjs";
+import {armorState, carriedMass} from "../rules/gear.mjs";
 import {bleedStage, bodyState, buildValue, derivedStats, describeAttribute, healthMax, rung} from "../rules/body.mjs";
 
 const {SchemaField, NumberField, StringField, HTMLField} = foundry.data.fields;
@@ -87,10 +88,27 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     const value = max - this.health.damage;
     this.healthState = {max, value, descriptor: rung(HEALTH_DESCRIPTORS, 100 * value / max)};
     this.bleedStage = bleedStage(this.bleed.boxes);
+    // What is worn and carried: armor layers, Bulk and load feed Action Points.
+    this.armor = armorState(this.parent.items.filter(i => i.type === "armor" && i.system.worn).map(armorPiece));
+    this.load = carriedMass(this.parent.items.filter(i => i.type !== "skill").map(i => ({
+      armor: i.type === "armor", worn: i.system.worn, stored: i.system.stored, mass: i.system.mass, quantity: i.system.quantity
+    })));
     this.derived = derivedStats({
-      str: attrs.str.active, sta: attrs.sta.active, agil: attrs.agil.active, conv: attrs.conv.active, emp: attrs.emp.active
+      str: attrs.str.active, sta: attrs.sta.active, agil: attrs.agil.active, conv: attrs.conv.active, emp: attrs.emp.active,
+      bulk: this.armor.bulk, load: this.load
     });
+    this.clothingFeel = rung(CLOTHING_FEEL, this.armor.bulk);
     this.heatDescriptor = rung(HEAT_DESCRIPTORS, this.heat);
     this.fameDescriptor = this.fame < 0 ? rung(INFAMY_DESCRIPTORS, -this.fame) : rung(FAME_DESCRIPTORS, this.fame);
   }
+}
+
+/** An armor item in the shape the gear rules read. */
+function armorPiece(item) {
+  const s = item.system;
+  return {
+    class: s.class, bulk: s.bulk, ar: LOCATIONS.map(key => s.rating[key]), damage: LOCATIONS.map(key => s.damage[key]),
+    th: s.thermal, co: s.corrosive, ra: s.radiological,
+    reduced: {th: s.reduced.thermal, co: s.reduced.corrosive, ra: s.reduced.radiological}
+  };
 }

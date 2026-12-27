@@ -1,8 +1,9 @@
-import {ATTRIBUTE_GROUPS, ATTRIBUTES, BLEED_BOXES, LOCATIONS, SKILL_MAX} from "../config/rules.mjs";
+import {ATTRIBUTE_GROUPS, ATTRIBUTES, BLEED_BOXES, CONDITIONS, LOCATIONS, SKILL_MAX} from "../config/rules.mjs";
 import {bleedStage} from "../rules/body.mjs";
 import {skillRating} from "../rolls/engine.mjs";
-import {skillItemData} from "../data/library.mjs";
+import {gearItemData, skillItemData} from "../data/library.mjs";
 import {pickSkills} from "./skill-picker.mjs";
+import {pickGear} from "./gear-picker.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
@@ -25,7 +26,11 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       confirmDelete: AlienSunActorSheet.#onConfirmDelete,
       rollAdvancement: AlienSunActorSheet.#onRollAdvancement,
       rollRecovery: AlienSunActorSheet.#onRollRecovery,
-      rollBleed: AlienSunActorSheet.#onRollBleed
+      rollBleed: AlienSunActorSheet.#onRollBleed,
+      addGear: AlienSunActorSheet.#onAddGear,
+      editGear: AlienSunActorSheet.#onEditGear,
+      deleteGear: AlienSunActorSheet.#onDeleteGear,
+      mendArmor: AlienSunActorSheet.#onMendArmor
     }
   };
 
@@ -94,7 +99,43 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     }));
     context.bleedStageLabel = system.bleedStage ? game.i18n.localize(`ALIENSUN.Body.Stage.${system.bleedStage}`) : "";
     context.bleeding = LOCATIONS.some(key => system.bleed.rate[key] > 0);
+    context.locations.forEach((l, i) => { l.armor = system.armor.ar[i]; l.armorLost = system.armor.damaged[i]; });
+
+    // Gear: weapons, armor and everything else, with what is worn and carried.
+    const gearOf = type => actor.items.filter(i => i.type === type).sort((a, b) => a.name.localeCompare(b.name)).map(i => this.#gearRow(i));
+    context.gearGroups = [["weapon", "Weapons"], ["armor", "Armor"], ["gear", "Items"]]
+      .map(([type, label]) => ({type, title: `ALIENSUN.Gear.${label}`, rows: gearOf(type)}))
+      .filter(group => group.rows.length);
+    context.conditionChoices = CONDITIONS.map(c => ({key: c.key, label: game.i18n.localize(`ALIENSUN.Condition.${c.key}`)}));
+    context.load = Math.round(system.load * 100) / 100;
+    context.overloaded = system.load > system.derived.carry;
+    context.bulk = system.armor.bulk;
+    context.clothingFeel = system.clothingFeel;
     return context;
+  }
+
+  /** One row of the gear tables. */
+  #gearRow(item) {
+    const s = item.system;
+    const loc = key => s.rating?.[key] - s.damage?.[key];
+    let summary = "";
+    if ( item.type === "weapon" ) {
+      summary = s.isGun
+        ? `${game.i18n.localize("ALIENSUN.Gear.Class")} ${s.class}, ${s.damage} ${game.i18n.localize("ALIENSUN.Gear.Damage")}, ${s.magazine.value}/${s.magazine.max} ${s.loaded}`
+        : `${s.damageType}, ${s.damage} ${game.i18n.localize("ALIENSUN.Gear.Damage")}`;
+    } else if ( item.type === "armor" ) {
+      summary = `${game.i18n.localize("ALIENSUN.Gear.Class")} ${s.class}, ${game.i18n.localize("ALIENSUN.Gear.AR")} ${LOCATIONS.map(loc).join("/")}, ${game.i18n.localize("ALIENSUN.Gear.Bulk")} ${s.bulk}`;
+    }
+    return {
+      id: item.id, name: item.name, quantity: s.quantity, condition: s.condition,
+      quality: game.i18n.localize(`ALIENSUN.Quality.${s.quality}`),
+      carried: item.type === "armor" ? s.worn : !s.stored,
+      field: item.type === "armor" ? "system.worn" : "system.stored",
+      isArmor: item.type === "armor",
+      damaged: item.type === "armor" && LOCATIONS.some(key => s.damage[key] > 0),
+      uses: s.uses.max ? `${s.uses.value}/${s.uses.max}` : "",
+      summary
+    };
   }
 
   /** @inheritDoc */
@@ -107,6 +148,18 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
         const item = this.document.items.get(input.dataset.skillLevel);
         const level = Math.max(0, Math.min(SKILL_MAX, Math.trunc(Number(input.value) || 0)));
         await item?.update({"system.level": level});
+      });
+    });
+    // Gear fields (worn, put away, quantity, condition) are embedded Item data too.
+    this.element.querySelectorAll("[data-gear-id]").forEach(input => {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        const item = this.document.items.get(input.dataset.gearId);
+        const field = input.dataset.gearField;
+        let value = input.type === "checkbox" ? input.checked : input.value;
+        if ( input.dataset.gearField === "system.stored" ) value = !input.checked; // The box says "on you".
+        if ( input.type === "number" ) value = Math.max(0, Math.trunc(Number(value) || 0));
+        await item?.update({[field]: value});
       });
     });
     this.element.querySelectorAll("input[data-skill-mark]").forEach(input => {
@@ -189,5 +242,43 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** Run one round of bleeding. */
   static #onRollBleed() {
     return this.document.rollBleed();
+  }
+
+  /* -------------------------------------------- */
+  /*  Gear                                        */
+  /* -------------------------------------------- */
+
+  /** Choose gear from the catalogue to add, or add a blank item. */
+  static async #onAddGear() {
+    const choice = await pickGear();
+    if ( !choice ) return;
+    if ( choice === "blank" ) {
+      const [item] = await this.document.createEmbeddedDocuments("Item", [{
+        name: game.i18n.localize("ALIENSUN.Gear.New"), type: "gear", img: "icons/svg/item-bag.svg"
+      }]);
+      return item?.sheet.render({force: true});
+    }
+    const data = await Promise.all(choice.map(({type, entry}) => gearItemData(type, entry)));
+    if ( data.length ) await this.document.createEmbeddedDocuments("Item", data);
+  }
+
+  static #onEditGear(event, target) {
+    this.document.items.get(target.closest("[data-gear-row]").dataset.gearRow)?.sheet.render({force: true});
+  }
+
+  static async #onDeleteGear(event, target) {
+    const item = this.document.items.get(target.closest("[data-gear-row]").dataset.gearRow);
+    if ( !item ) return;
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: {title: game.i18n.localize("ALIENSUN.Gear.DeleteTitle")},
+      content: `<p>${game.i18n.format("ALIENSUN.Gear.ConfirmDelete", {name: foundry.utils.escapeHTML(item.name)})}</p>`
+    });
+    if ( confirmed ) await item.delete();
+  }
+
+  /** Set the damage on a piece of armor back to nothing. */
+  static async #onMendArmor(event, target) {
+    const item = this.document.items.get(target.closest("[data-gear-row]").dataset.gearRow);
+    await item?.update({"system.damage": Object.fromEntries(LOCATIONS.map(key => [key, 0]))});
   }
 }

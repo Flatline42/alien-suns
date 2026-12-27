@@ -1,5 +1,5 @@
 import {LOCATIONS} from "../config/rules.mjs";
-import {starterSkillData} from "../data/library.mjs";
+import {starterGearData, starterSkillData} from "../data/library.mjs";
 import {bleedRound} from "../rules/body.mjs";
 import {performCheck} from "../rolls/check.mjs";
 import {rollAdvancement, rollRecovery} from "../rolls/advancement.mjs";
@@ -19,7 +19,7 @@ export default class AlienSunActor extends Actor {
     await super._onCreate(data, options, userId);
     // Only the creating user seeds the starter skills, and not when the actor is imported or duplicated with items.
     if ( game.user.id !== userId || this.items.size || !["character", "npc"].includes(this.type) ) return;
-    await this.createEmbeddedDocuments("Item", await starterSkillData(this));
+    await this.createEmbeddedDocuments("Item", [...await starterSkillData(this), ...await starterGearData()]);
   }
 
   /**

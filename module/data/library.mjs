@@ -2,8 +2,10 @@
  * The skill list (data/skills.json, imported from the web companion app) and helpers to turn entries into skill items.
  */
 import {
-  ATTRIBUTE_KEYS, SKILL_ATTRIBUTE_FIXES, STARTER_SKILL_LEVEL, STARTER_SKILLS, STORED_ATTRIBUTES
+  ATTRIBUTE_KEYS, DEFAULT_CONDITION, DEFAULT_QUALITY, LOCATIONS, SKILL_ATTRIBUTE_FIXES, STARTER_CLOTHES,
+  STARTER_SKILL_LEVEL, STARTER_SKILLS, STORED_ATTRIBUTES
 } from "../config/rules.mjs";
+import {parseUses} from "../rules/gear.mjs";
 
 const SKILLS_PATH = "systems/alien-suns/data/skills.json";
 let skills = null;
@@ -54,4 +56,87 @@ export async function starterSkillData(actor) {
   const list = await loadSkills();
   return STARTER_SKILLS.map(name => list.find(s => s.n === name)).filter(Boolean)
     .map(entry => skillItemData(entry, actor, STARTER_SKILL_LEVEL));
+}
+
+/* -------------------------------------------- */
+/*  Gear                                        */
+/* -------------------------------------------- */
+
+const GEAR_PATH = name => `systems/alien-suns/data/reference/${name}.json`;
+let gear = null;
+
+/** The weapon, armor and item lists, loaded once: `{weapons, armor, items}`. */
+export async function loadGear() {
+  gear ??= {
+    weapons: await foundry.utils.fetchJsonWithTimeout(GEAR_PATH("weapons")),
+    armor: await foundry.utils.fetchJsonWithTimeout(GEAR_PATH("armor")),
+    items: await foundry.utils.fetchJsonWithTimeout(GEAR_PATH("items"))
+  };
+  return gear;
+}
+
+const paragraph = text => text ? `<p>${foundry.utils.escapeHTML(text)}</p>` : "";
+
+/** The starting Uses for an item: a count, or dice rolled for it. The lists also have items with no Uses. */
+async function startingUses(text) {
+  const uses = parseUses(text);
+  if ( !uses ) return 0;
+  if ( uses.fixed ) return uses.fixed;
+  return Math.max(1, (await new Roll(uses.dice).evaluate()).total);
+}
+
+/** Which armor locations the list's `ar` array (head, chest, abdomen, right arm, left arm, right leg, left leg) means. */
+const perLocation = list => Object.fromEntries(LOCATIONS.map((key, i) => [key, Number(list?.[i]) || 0]));
+
+/**
+ * Item data for a catalogue entry.
+ * @param {"weapon"|"armor"|"gear"} type
+ * @param {object} entry  An entry of weapons.json, armor.json or items.json.
+ * @param {object} [options]  `quality`, `condition`, `quantity`.
+ */
+export async function gearItemData(type, entry, {quality = DEFAULT_QUALITY, condition = DEFAULT_CONDITION, quantity = 1} = {}) {
+  const system = {
+    quantity, quality, condition, mass: entry.mass ?? 0, price: entry.price ?? 0, size: entry.size ?? "",
+    availability: entry.avail ?? "", description: paragraph(entry.d), rules: paragraph(entry.mech)
+  };
+  const uses = await startingUses(entry.uses);
+  if ( uses ) system.uses = {value: uses, max: uses};
+  if ( entry.own ) system.stored = true;
+
+  if ( type === "weapon" ) {
+    Object.assign(system, {
+      kind: entry.k, class: String(entry.cl ?? "0"), damage: entry.dmg ?? 0, skills: entry.k === "gun" ? [] : [...(entry.skill ?? [])]
+    });
+    if ( entry.k === "gun" ) {
+      Object.assign(system, {
+        magazine: {value: entry.mag, max: entry.mag}, ammunition: [...entry.ammo], loaded: entry.ammo[0],
+        ranges: [...entry.rng], rateOfFire: entry.rof ?? 0, recoil: entry.rec ?? "",
+        automatic: /PDW|ACR|Service Rifle|Squad Automatic/.test(entry.n)
+      });
+      if ( /HWFT/.test(entry.d ?? "") || /RPG|Anti-M/.test(entry.n) ) system.skills = ["HWFT: Heavy Weapons Firearms Training"];
+    } else Object.assign(system, {damageType: entry.type ?? "", thrown: !!entry.thr});
+  } else if ( type === "armor" ) {
+    Object.assign(system, {
+      class: String(entry.cl ?? "0"), rating: perLocation(entry.ar), damage: perLocation([]), bulk: entry.bulk ?? 0,
+      thermal: entry.th ?? 0, corrosive: entry.co ?? 0, radiological: entry.ra ?? 0, worn: false, stored: false,
+      power: {value: entry.pow ?? 0, max: entry.pow ?? 0}, air: {value: entry.air ?? 0, max: entry.air ?? 0}
+    });
+  }
+  return {name: entry.n, type, img: GEAR_IMAGES[type], system};
+}
+
+const GEAR_IMAGES = {weapon: "icons/svg/sword.svg", armor: "icons/svg/shield.svg", gear: "icons/svg/item-bag.svg"};
+
+/** Clothes every new character wears: a shirt and jeans, Used, put on. */
+export async function starterGearData() {
+  const list = await loadGear();
+  const made = [];
+  for ( const name of STARTER_CLOTHES ) {
+    const entry = list.armor.find(a => a.n === name);
+    if ( !entry ) continue;
+    const data = await gearItemData("armor", entry, {condition: "used"});
+    data.system.worn = true;
+    made.push(data);
+  }
+  return made;
 }

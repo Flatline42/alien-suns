@@ -4,12 +4,14 @@
  */
 import CharacterData from "./data/character.mjs";
 import SkillData from "./data/skill.mjs";
+import {ArmorData, GearData, WeaponData} from "./data/gear.mjs";
 import AlienSunActor from "./documents/actor.mjs";
 import AlienSunActorSheet from "./sheets/actor-sheet.mjs";
 import SkillSheet from "./sheets/skill-sheet.mjs";
+import GearSheet from "./sheets/gear-sheet.mjs";
 import {activateCardListeners} from "./rolls/roll-card.mjs";
 import {registerSettings} from "./config/settings.mjs";
-import {loadSkills} from "./data/library.mjs";
+import {loadGear, loadSkills} from "./data/library.mjs";
 
 const {DocumentSheetConfig} = foundry.applications.apps;
 
@@ -18,13 +20,16 @@ Hooks.once("init", () => {
 
   CONFIG.Actor.documentClass = AlienSunActor;
   CONFIG.Actor.dataModels = {character: CharacterData, npc: CharacterData};
-  CONFIG.Item.dataModels = {skill: SkillData};
+  CONFIG.Item.dataModels = {skill: SkillData, weapon: WeaponData, armor: ArmorData, gear: GearData};
 
   DocumentSheetConfig.registerSheet(Actor, "alien-suns", AlienSunActorSheet, {
     types: ["character", "npc"], makeDefault: true, label: "ALIENSUN.Sheet.Character"
   });
   DocumentSheetConfig.registerSheet(Item, "alien-suns", SkillSheet, {
     types: ["skill"], makeDefault: true, label: "ALIENSUN.Sheet.Skill"
+  });
+  DocumentSheetConfig.registerSheet(Item, "alien-suns", GearSheet, {
+    types: ["weapon", "armor", "gear"], makeDefault: true, label: "ALIENSUN.Sheet.Gear"
   });
 
   registerSettings();
@@ -37,6 +42,7 @@ Hooks.once("init", () => {
 
 Hooks.once("ready", () => {
   loadSkills();
+  loadGear();
   // World settings may not have been readable when actors were first prepared (Build depends on one).
   for ( const actor of game.actors ) actor.prepareData();
 });

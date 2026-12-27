@@ -31,7 +31,10 @@
       "npc": {}
     },
     "Item": {
-      "skill": {}
+      "skill": {},
+      "weapon": {},
+      "armor": {},
+      "gear": {}
     }
   },
   "grid": {

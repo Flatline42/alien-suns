@@ -228,3 +228,46 @@ export const DEFAULT_BUILD_FORMULA = "average";
 export const ACTION_POINT_BASE = 3;
 /** [highest Bulk, Action Point change], first that fits; anything above the last is the final change. */
 export const ACTION_POINT_BULK = [[5, 2], [7, 0], [9, -1], [11, -2], [Infinity, -3]];
+
+/* -------------------------------------------- */
+/*  Gear: condition, quality, ammunition, armor class */
+/* -------------------------------------------- */
+
+/**
+ * Condition levels, best first. `toHit` is added to an attack roll with a weapon in that condition, `dm` to a roll made
+ * with a tool or other item, and `damage` to the damage a weapon does. Ruined gear is useless.
+ */
+export const CONDITIONS = [
+  {key: "mint", toHit: 10, dm: 40}, {key: "pristine", toHit: 7, dm: 30}, {key: "new", toHit: 3, dm: 20},
+  {key: "good", toHit: 1, dm: 10}, {key: "used", toHit: 0, dm: 0}, {key: "worn", toHit: -1, dm: -10},
+  {key: "shabby", toHit: -3, dm: -20}, {key: "malfunctioning", toHit: -5, dm: -30}, {key: "damaged", toHit: -7, dm: -35},
+  {key: "broken", toHit: -10, dm: -40}, {key: "ruined", toHit: -50, dm: -50}
+];
+export const DEFAULT_CONDITION = "new";
+
+/**
+ * Quality levels, worst first. `damage` is added to a weapon's damage and `dm` to a roll made with the item. The three
+ * "Reliable" lines are the same quality for a different kind of user (expeditionary, industrial, military).
+ */
+export const QUALITIES = [
+  {key: "kludged", damage: 0, dm: -50}, {key: "adHoc", damage: 0, dm: -40}, {key: "inferior", damage: 0, dm: -30},
+  {key: "knockOff", damage: 0, dm: -20}, {key: "cheap", damage: 0, dm: -10}, {key: "standard", damage: 0, dm: 0},
+  {key: "reliableExpeditionary", damage: 1, dm: 10}, {key: "reliableIndustrial", damage: 2, dm: 10},
+  {key: "reliableMilitary", damage: 3, dm: 10}, {key: "reliable", damage: 2, dm: 10}, {key: "highEnd", damage: 3, dm: 20},
+  {key: "elite", damage: 4, dm: 30}, {key: "hiTech", damage: 5, dm: 40}, {key: "experimental", damage: 10, dm: 50}
+];
+export const DEFAULT_QUALITY = "standard";
+
+/** Damage added by the kind of round a gun is loaded with, by the last word of its ammunition name. Others add 0. */
+export const AMMO_DAMAGE = {
+  FMJ: 0, AP: 0, APFSDS: 5, API: 1, APIT: 1, BT: 0, Flechette: -1, FR: -2, Gauss: 2, HP: 2, JHP: 3, LRN: -1, SP: 1
+};
+
+/** Armor Class, from the Roman numeral the lists use. */
+export const ARMOR_CLASS = {0: 0, I: 1, II: 2, III: 3, IV: 4, V: 5, VI: 6, VII: 7};
+
+/** Weapon ranges, nearest first. The lists give a modifier for each, or nothing where the weapon cannot be used. */
+export const RANGE_BANDS = ["PB", "ML", "CL", "SH", "MD", "FR", "L", "VL", "D", "EX"];
+
+/** What a new character is wearing. The lists have both. */
+export const STARTER_CLOTHES = ["T-Shirt / Blouse", "Jeans"];

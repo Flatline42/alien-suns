@@ -1,0 +1,82 @@
+<div class="gear-sheet-body">
+  <div class="field wide">
+    <label>{{localize "ALIENSUN.Skill.Name"}}</label>
+    <input type="text" name="name" value="{{document.name}}">
+  </div>
+
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Quantity"}}</label><input type="number" name="system.quantity" value="{{system.quantity}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Quality"}}</label><select name="system.quality">{{selectOptions qualities selected=system.quality localize=true}}</select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Condition"}}</label><select name="system.condition">{{selectOptions conditions selected=system.condition localize=true}}</select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Mass"}}</label><input type="number" name="system.mass" value="{{system.mass}}" min="0" step="any"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Price"}}</label><input type="number" name="system.price" value="{{system.price}}" min="0" step="any"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Size"}}</label><input type="text" name="system.size" value="{{system.size}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Availability"}}</label><input type="text" name="system.availability" value="{{system.availability}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.UsesLeft"}}</label><input type="number" name="system.uses.value" value="{{system.uses.value}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.UsesMax"}}</label><input type="number" name="system.uses.max" value="{{system.uses.max}}" min="0"></div>
+  </div>
+
+  {{#if isWeapon}}
+  <h3>{{localize "ALIENSUN.Gear.Weapon"}}</h3>
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Kind.label"}}</label>
+      <select name="system.kind"><option value="gun" {{#if isGun}}selected{{/if}}>{{localize "ALIENSUN.Gear.Kind.gun"}}</option><option value="melee" {{#unless isGun}}selected{{/unless}}>{{localize "ALIENSUN.Gear.Kind.melee"}}</option></select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Class"}}</label><select name="system.class">{{selectOptions classes selected=system.class}}</select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Damage"}}</label><input type="number" name="system.damage" value="{{system.damage}}" min="0"></div>
+    <div class="field wide"><label>{{localize "ALIENSUN.Gear.Skills"}}</label><input type="text" name="system.skills" value="{{skills}}"></div>
+  </div>
+  {{#if isMelee}}
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Gear.DamageType"}}</label><input type="text" name="system.damageType" value="{{system.damageType}}"></div>
+    <div class="field check"><label><input type="checkbox" name="system.thrown" {{checked system.thrown}}> {{localize "ALIENSUN.Gear.Thrown"}}</label></div>
+  </div>
+  {{/if}}
+  {{#if isGun}}
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Loaded"}}</label><input type="number" name="system.magazine.value" value="{{system.magazine.value}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Magazine"}}</label><input type="number" name="system.magazine.max" value="{{system.magazine.max}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.RateOfFire"}}</label><input type="number" name="system.rateOfFire" value="{{system.rateOfFire}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Recoil"}}</label><input type="text" name="system.recoil" value="{{system.recoil}}"></div>
+    <div class="field wide"><label>{{localize "ALIENSUN.Gear.Ammunition"}}</label><input type="text" name="system.ammunition" value="{{ammunition}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.LoadedWith"}}</label><input type="text" name="system.loaded" value="{{system.loaded}}"></div>
+    <div class="field check"><label><input type="checkbox" name="system.automatic" {{checked system.automatic}}> {{localize "ALIENSUN.Gear.Automatic"}}</label></div>
+  </div>
+  <table class="ranges">
+    <caption>{{localize "ALIENSUN.Gear.Ranges"}}</caption>
+    <thead><tr>{{#each ranges}}<th>{{band}}</th>{{/each}}</tr></thead>
+    <tbody><tr>{{#each ranges}}<td><input type="number" name="system.ranges.{{i}}" value="{{value}}" step="1" data-tooltip="{{label}}"></td>{{/each}}</tr></tbody>
+  </table>
+  {{/if}}
+  {{/if}}
+
+  {{#if isArmor}}
+  <h3>{{localize "ALIENSUN.Gear.Armor"}}</h3>
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Class"}}</label><select name="system.class">{{selectOptions classes selected=system.class}}</select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Bulk"}}</label><input type="number" name="system.bulk" value="{{system.bulk}}" min="0"></div>
+    <div class="field check"><label><input type="checkbox" name="system.worn" {{checked system.worn}}> {{localize "ALIENSUN.Gear.Worn"}}</label></div>
+  </div>
+  <table class="armor-table">
+    <thead><tr><th></th>{{#each locations}}<th>{{label}}</th>{{/each}}</tr></thead>
+    <tbody>
+      <tr><th>{{localize "ALIENSUN.Gear.AR"}}</th>{{#each locations}}<td><input type="number" name="system.rating.{{key}}" value="{{lookup ../system.rating key}}" min="0"></td>{{/each}}</tr>
+      <tr><th>{{localize "ALIENSUN.Gear.ARLost"}}</th>{{#each locations}}<td><input type="number" name="system.damage.{{key}}" value="{{lookup ../system.damage key}}" min="0"></td>{{/each}}</tr>
+    </tbody>
+  </table>
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Radiological"}}</label><input type="number" name="system.radiological" value="{{system.radiological}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Thermal"}}</label><input type="number" name="system.thermal" value="{{system.thermal}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Corrosive"}}</label><input type="number" name="system.corrosive" value="{{system.corrosive}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.RadiologicalLost"}}</label><input type="number" name="system.reduced.radiological" value="{{system.reduced.radiological}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.ThermalLost"}}</label><input type="number" name="system.reduced.thermal" value="{{system.reduced.thermal}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.CorrosiveLost"}}</label><input type="number" name="system.reduced.corrosive" value="{{system.reduced.corrosive}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Power"}}</label><input type="number" name="system.power.value" value="{{system.power.value}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.PowerMax"}}</label><input type="number" name="system.power.max" value="{{system.power.max}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Air"}}</label><input type="number" name="system.air.value" value="{{system.air.value}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.AirMax"}}</label><input type="number" name="system.air.max" value="{{system.air.max}}" min="0"></div>
+  </div>
+  {{/if}}
+
+  <div class="field wide"><label>{{localize "ALIENSUN.Skill.Description"}}</label><textarea name="system.description" rows="4">{{system.description}}</textarea></div>
+  <div class="field wide"><label>{{localize "ALIENSUN.Skill.Rules"}}</label><textarea name="system.rules" rows="3">{{system.rules}}</textarea></div>
+</div>

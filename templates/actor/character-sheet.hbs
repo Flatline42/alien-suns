@@ -95,7 +95,7 @@
       <h2>{{localize "ALIENSUN.Body.Locations"}} <span class="build">{{localize "ALIENSUN.Body.Build"}} {{system.build}}</span>
         <span class="muted pain-total">{{localize "ALIENSUN.Roll.Pain"}} &minus;{{system.pain}}</span></h2>
       <table>
-        <thead><tr><th>{{localize "ALIENSUN.Body.Location"}}</th><th>{{localize "ALIENSUN.Body.HP"}}</th><th>{{localize "ALIENSUN.Body.Lost"}}</th><th>{{localize "ALIENSUN.Roll.Pain"}}</th><th>{{localize "ALIENSUN.Body.Bleed"}}</th></tr></thead>
+        <thead><tr><th>{{localize "ALIENSUN.Body.Location"}}</th><th>{{localize "ALIENSUN.Body.HP"}}</th><th>{{localize "ALIENSUN.Body.Lost"}}</th><th>{{localize "ALIENSUN.Roll.Pain"}}</th><th>{{localize "ALIENSUN.Gear.AR"}}</th><th>{{localize "ALIENSUN.Body.Bleed"}}</th></tr></thead>
         <tbody>
           {{#each locations}}
           <tr class="{{painClass}}">
@@ -103,6 +103,7 @@
             <td class="hp">{{left}} / {{max}}</td>
             <td class="lost"><input type="number" name="system.damage.{{key}}" value="{{lost}}" min="0"></td>
             <td class="pain-text">{{pain}}</td>
+            <td class="ar" {{#if armorLost}}data-tooltip="-{{armorLost}}"{{/if}}>{{armor}}</td>
             <td class="rate"><input type="number" name="system.bleed.rate.{{key}}" value="{{rate}}" min="0"></td>
           </tr>
           {{/each}}
@@ -187,5 +188,35 @@
     </div>
     {{/each}}
   </div>
+
+  {{!-- Gear: weapons, armor and other items --}}
+  <section class="gear">
+    <h2><span class="title">{{localize "ALIENSUN.Gear.Heading"}}</span>
+      <span class="gear-load {{#if overloaded}}over{{/if}}">{{localize "ALIENSUN.Gear.Carrying" load=load carry=carryLabel}} &middot; {{localize "ALIENSUN.Gear.BulkWorn"}} {{bulk}} &middot; {{localize "ALIENSUN.Gear.Feel"}}: {{clothingFeel}}</span>
+      <span class="header-actions"><a data-action="addGear" data-tooltip="ALIENSUN.Gear.Add"><i class="fa-solid fa-plus"></i></a></span>
+    </h2>
+    {{#unless gearGroups.length}}<p class="muted">{{localize "ALIENSUN.Gear.NoGear"}}</p>{{/unless}}
+    {{#each gearGroups as |group|}}
+    <table class="gear-table">
+      <thead><tr><th class="carried" data-tooltip="ALIENSUN.Gear.Carried"><i class="fa-solid fa-shirt"></i></th><th>{{localize group.title}}</th><th>{{localize "ALIENSUN.Gear.Quantity"}}</th><th>{{localize "ALIENSUN.Gear.Quality"}}</th><th>{{localize "ALIENSUN.Gear.Condition"}}</th><th>{{localize "ALIENSUN.Gear.UsesLeft"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each group.rows as |row|}}
+        <tr class="gear-row {{#if row.carried}}carried{{/if}}" data-gear-row="{{row.id}}">
+          <td class="carried"><input type="checkbox" data-gear-id="{{row.id}}" data-gear-field="{{row.field}}" {{checked row.carried}}></td>
+          <td class="name"><a data-action="editGear">{{row.name}}</a>{{#if row.summary}} <span class="muted summary">{{row.summary}}</span>{{/if}}</td>
+          <td class="qty"><input type="number" data-gear-id="{{row.id}}" data-gear-field="system.quantity" value="{{row.quantity}}" min="0"></td>
+          <td class="quality">{{row.quality}}</td>
+          <td class="condition"><select data-gear-id="{{row.id}}" data-gear-field="system.condition">{{#each @root.conditionChoices as |c|}}<option value="{{c.key}}" {{#if (eq c.key row.condition)}}selected{{/if}}>{{c.label}}</option>{{/each}}</select></td>
+          <td class="uses">{{row.uses}}</td>
+          <td class="row-actions">
+            {{#if row.damaged}}<a data-action="mendArmor" data-tooltip="ALIENSUN.Gear.Mend"><i class="fa-solid fa-screwdriver-wrench"></i></a>{{/if}}
+            <a data-action="deleteGear" data-tooltip="ALIENSUN.Gear.Delete"><i class="fa-solid fa-trash"></i></a>
+          </td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/each}}
+  </section>
 
 </div>
