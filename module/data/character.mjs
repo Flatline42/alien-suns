@@ -47,6 +47,24 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
         rounds: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
       })),
       stress: new SchemaField({value: new NumberField({required: true, nullable: false, integer: true, min: 0, max: STRESS_MAX, initial: 0})}),
+      // What stress has done: Conditions and Addictions, the triggers the character is hardened to, and how many times
+      // each trigger has been saved against (three saves and it can no longer hurt more than the lowest amount).
+      conditions: new ArrayField(new SchemaField({
+        name: new StringField({required: true, blank: false}),
+        form: new StringField({required: true, choices: ["Minor", "Serious"], initial: "Serious"}),
+        effect: new StringField()
+      })),
+      addictions: new ArrayField(new SchemaField({
+        name: new StringField({required: true, blank: false}),
+        cat: new NumberField({required: true, nullable: false, integer: true, min: 1, initial: 1}),
+        cap: new NumberField({required: true, nullable: false, integer: true, min: 1, initial: 5}),
+        potency: new StringField(), withdrawal: new StringField(), cost: new StringField()
+      })),
+      hardened: new ArrayField(new StringField({blank: false})),
+      saves: new ArrayField(new SchemaField({
+        trigger: new StringField({required: true, blank: false}),
+        count: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
+      })),
       heat: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0}),
       fame: new NumberField({required: true, nullable: false, integer: true, initial: 0}),
       bio: new SchemaField({

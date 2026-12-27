@@ -1,4 +1,5 @@
 import {stressTier} from "./engine.mjs";
+import {applyBreak, breakLines, rollBreakingPoint} from "./stress.mjs";
 
 const {renderTemplate} = foundry.applications.handlebars;
 const FLAG = "alien-suns";
@@ -8,7 +9,7 @@ const signed = n => (n > 0 ? `+${n}` : `${n}`);
 const t = key => game.i18n.localize(key);
 
 /** The stress a roll brings. An attack has its own figure for each result. */
-const stressDelta = data => data.attack?.stress ?? data.result.stress;
+const stressDelta = data => data.attack?.stress ?? data.stressOverride ?? data.result.stress;
 
 /** The attack part of a card: what was hit, what it did, and what happened to the weapon. */
 function attackContext(attack, applied) {
@@ -46,7 +47,13 @@ function cardContext(data, applied = {}) {
     parts.push({label: t("ALIENSUN.Roll.DM"), value: target.dm});
     parts.push({label: t("ALIENSUN.Roll.Difficulty"), value: target.difficulty});
   }
-  parts.push({label: t("ALIENSUN.Roll.Mods"), value: target.modifiers});
+  // The tool's modifiers are inside the typed ones; show them on their own lines.
+  const tool = data.toolMod;
+  if ( tool ) {
+    parts.push({label: game.i18n.format("ALIENSUN.Roll.ToolPart", {tool: tool.name}), value: tool.quality});
+    parts.push({label: game.i18n.format("ALIENSUN.Roll.ToolPartCondition", {tool: tool.name}), value: tool.condition});
+  }
+  parts.push({label: t("ALIENSUN.Roll.Mods"), value: target.modifiers - (tool ? tool.quality + tool.condition : 0)});
   parts.push({label: t("ALIENSUN.Roll.Spent"), value: target.spend});
   parts.push({label: t("ALIENSUN.Roll.Pain"), value: -target.pain});
 
@@ -56,13 +63,6 @@ function cardContext(data, applied = {}) {
   else if ( brk.byStress ) breakText = game.i18n.format("ALIENSUN.Break.ByStress", {value: Math.max(...brk.dice)});
   if ( brk.count > 1 ) breakText += ` ${game.i18n.format("ALIENSUN.Break.Count", {count: brk.count})}`;
   if ( brk.forcesFailure ) breakText += ` ${t("ALIENSUN.Break.Fails")}`;
-  const consequence = brk.consequence;
-  const aftermath = !consequence ? "" : [
-    consequence.condition === "minor" ? t("ALIENSUN.Break.Minor") : "",
-    consequence.condition === "serious" ? t("ALIENSUN.Break.Serious") : "",
-    consequence.catastrophic ? t("ALIENSUN.Break.Catastrophic") : t("ALIENSUN.Break.Table")
-  ].filter(Boolean).join(" ");
-
   return {
     ...data,
     resultLabel: t(`ALIENSUN.Result.${result.key}`),
@@ -77,7 +77,11 @@ function cardContext(data, applied = {}) {
     hasStressDice: result.stressDice.length > 0,
     stressDiceText: result.stressDice.join(" + "),
     stressSum: result.stressSum,
-    break: brk.triggered ? {text: breakText.trim(), aftermath, automatic: brk.automatic} : null,
+    break: brk.triggered ? {
+      text: breakText.trim(), automatic: brk.automatic,
+      lines: data.breakResult ? breakLines(data.breakResult.events) : [],
+      applied: !!applied.break, canApply: !!data.breakResult
+    } : null,
     spentList: (data.spentList ?? []).map(s => ({abbr: s.abbr, points: s.points, before: s.before, after: s.before - s.points})),
     stress: stressDelta(data) ? {
       delta: stressDelta(data),
@@ -90,14 +94,14 @@ function cardContext(data, applied = {}) {
 }
 
 /** Post the roll result as a chat message with apply buttons. */
-export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spentList = [], marked = false, attack = null}) {
+export async function postRollCard({actor, roll, result, target, label, attributeKey, isSkill, difficulty, spentList = [], marked = false, attack = null, notes = [], stress = null, toolMod = null, breakResult = null}) {
   const data = {
     actorUuid: actor.uuid, actorName: actor.name, label, attributeKey, isSkill, difficulty, marked,
     attributeLabel: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
     attributeAbbr: t(`ALIENSUN.AttributeAbbr.${attributeKey}`),
     spentList,
     difficultyLabel: t(`ALIENSUN.Difficulty.${difficulty}`),
-    result, target, attack
+    result, target, attack, notes, stressOverride: stress, toolMod, breakResult
   };
   const content = await renderTemplate(TEMPLATE, cardContext(data));
   const chatData = ChatMessage.applyMode({
@@ -131,10 +135,30 @@ async function onApplyStress(message, button) {
   ui.notifications.info(game.i18n.format("ALIENSUN.Roll.StressApplied", {
     name: actor.name, delta: signed(delta), value, tier: t(`ALIENSUN.StressTier.${stressTier(value).key}`)
   }));
-  if ( breakingPoint ) ui.notifications.warn(game.i18n.format("ALIENSUN.Roll.StressBreakingPoint", {name: actor.name}));
+  if ( breakingPoint ) {
+    ui.notifications.warn(game.i18n.format("ALIENSUN.Roll.StressBreakingPoint", {name: actor.name}));
+    await rollBreakingPoint(actor);
+  }
   // The author or a GM can update the message. If neither, the actor update above still stands.
   if ( message.canUserModify(game.user, "update") ) {
     await message.update({[`flags.${FLAG}.applied.stress`]: true});
+    await refreshCard(message);
+  }
+}
+
+/** Handle the "apply break" button: the Conditions, Addictions and Stress a Break brought are put on the actor. */
+async function onApplyBreak(message, button) {
+  const data = message.getFlag(FLAG, "card");
+  const applied = message.getFlag(FLAG, "applied") ?? {};
+  if ( applied.break || !data.breakResult ) return;
+  const actor = await fromUuid(data.actorUuid);
+  if ( !actor?.isOwner ) return ui.notifications.warn(t("ALIENSUN.Roll.NotOwner"));
+  button.disabled = true;
+  const before = actor.system.stress.value;
+  await applyBreak(actor, data.breakResult);
+  if ( before < 100 && actor.system.stress.value >= 100 ) await rollBreakingPoint(actor);
+  if ( message.canUserModify(game.user, "update") ) {
+    await message.update({[`flags.${FLAG}.applied.break`]: true});
     await refreshCard(message);
   }
 }
@@ -164,6 +188,12 @@ export function activateCardListeners(message, html) {
     button.addEventListener("click", event => {
       event.preventDefault();
       onApplyDamage(message, button);
+    });
+  });
+  html.querySelectorAll("[data-action='applyBreak']").forEach(button => {
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      onApplyBreak(message, button);
     });
   });
   html.querySelectorAll("[data-action='applyStress']").forEach(button => {

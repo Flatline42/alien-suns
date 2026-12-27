@@ -1,0 +1,32 @@
+<div class="roll-form save-form">
+  <h3 class="roll-title">{{localize "ALIENSUN.Stress.SaveFor" name=actor.name}}</h3>
+
+  <div class="rows">
+    <div class="row"><span>{{localize "ALIENSUN.Stress.Composure"}}</span><span class="v">{{base}}</span></div>
+    <div class="row"><span>{{localize "ALIENSUN.Roll.DM"}}</span><span class="v">{{dmLabel}}</span></div>
+    <div class="row"><span>{{localize "ALIENSUN.Roll.Pain"}}</span><span class="v">{{#if pain}}&minus;{{pain}}{{else}}0{{/if}}</span></div>
+
+    <div class="row input">
+      <label for="trigger">{{localize "ALIENSUN.Stress.Trigger"}}</label>
+      <select id="trigger" name="trigger">
+        {{#each groups}}<optgroup label="{{label}}">{{#each triggers}}<option value="{{index}}">{{name}}</option>{{/each}}</optgroup>{{/each}}
+      </select>
+    </div>
+    <p class="hint" data-trigger-description></p>
+
+    <div class="row input">
+      <label for="difficulty">{{localize "ALIENSUN.Roll.Difficulty"}}</label>
+      <select id="difficulty" name="difficulty">
+        {{#each difficulties}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+      </select>
+    </div>
+    <div class="row input">
+      <label for="modifiers">{{localize "ALIENSUN.Roll.Mods"}}</label>
+      <input id="modifiers" type="text" name="modifiers" placeholder="e.g. 5, -2" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="row total"><span>{{localize "ALIENSUN.Roll.Target"}}</span><span class="v" data-target>{{base}}</span></div>
+  <p class="hint" data-cost></p>
+  <p class="hint" data-tolerance></p>
+</div>

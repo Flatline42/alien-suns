@@ -125,6 +125,30 @@
     </div>
   </section>
 
+  {{!-- Stress: Composure saves, Conditions, Addictions and hardening --}}
+  <section class="mind-panel">
+    <h2>{{localize "ALIENSUN.Stress.Heading"}}
+      <button type="button" data-action="rollSave"><i class="fa-solid fa-brain"></i> {{localize "ALIENSUN.Stress.Save"}}</button>
+      <button type="button" data-action="addHardened"><i class="fa-solid fa-shield-halved"></i> {{localize "ALIENSUN.Stress.AddHardened"}}</button>
+    </h2>
+    {{#if hasMind}}
+    <div class="mind-lists">
+      {{#if mind.conditions.length}}<div><h4>{{localize "ALIENSUN.Stress.Conditions"}}</h4><ul>
+        {{#each mind.conditions}}<li><b>{{name}}</b> ({{formLabel}}) <span class="muted">{{effect}}</span> <a data-action="removeMind" data-list="conditions" data-index="{{index}}" data-tooltip="ALIENSUN.Stress.Remove"><i class="fa-solid fa-xmark"></i></a></li>{{/each}}
+      </ul></div>{{/if}}
+      {{#if mind.addictions.length}}<div><h4>{{localize "ALIENSUN.Stress.Addictions"}}</h4><ul>
+        {{#each mind.addictions}}<li><b>{{name}}</b> CAT-{{cat}} <span class="muted">{{localize "ALIENSUN.Stress.AddictionCap" cap=cap withdrawal=withdrawal cost=cost}}</span> <a data-action="removeMind" data-list="addictions" data-index="{{index}}" data-tooltip="ALIENSUN.Stress.Remove"><i class="fa-solid fa-xmark"></i></a></li>{{/each}}
+      </ul></div>{{/if}}
+      {{#if mind.hardened.length}}<div><h4>{{localize "ALIENSUN.Stress.Hardened"}}</h4><ul>
+        {{#each mind.hardened}}<li>{{name}} <a data-action="removeMind" data-list="hardened" data-index="{{index}}" data-tooltip="ALIENSUN.Stress.Remove"><i class="fa-solid fa-xmark"></i></a></li>{{/each}}
+      </ul></div>{{/if}}
+      {{#if mind.saves.length}}<div><h4>{{localize "ALIENSUN.Stress.SavesHeading"}}</h4><ul>
+        {{#each mind.saves}}<li>{{trigger}}: {{count}} of 3</li>{{/each}}
+      </ul></div>{{/if}}
+    </div>
+    {{/if}}
+  </section>
+
   {{!-- Four columns: each group has its stats, then its skills --}}
   <div class="columns">
     {{#each groups as |group|}}

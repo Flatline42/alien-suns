@@ -21,6 +21,7 @@ export async function promptRollDialog(ctx) {
       label: `${game.i18n.localize(`ALIENSUN.Difficulty.${d.key}`)} (${signed(d.mod)})`
     })),
     canSpend: ctx.spendable.length > 0,
+    hasTools: (ctx.tools ?? []).length > 0,
     hasStressDice: ctx.stressDice > 0
   });
 
@@ -36,6 +37,7 @@ export async function promptRollDialog(ctx) {
       difficulty: data.difficulty || DEFAULT_DIFFICULTY,
       opposing: Math.max(0, Math.trunc(Number(data.opposing) || 0)),
       modifiers: parseModifiers(data.modifiers),
+      tool: data.tool || "",
       spend: clampSpend(wanted, available)
     };
   };
@@ -44,9 +46,13 @@ export async function promptRollDialog(ctx) {
   const update = form => {
     const c = read(form);
     form.querySelectorAll("[data-mode]").forEach(el => { el.hidden = el.dataset.mode !== c.mode; });
+    const tool = (ctx.tools ?? []).find(x => x.id === c.tool);
+    form.querySelector("[data-tool-note]")?.replaceChildren(tool ? game.i18n.format("ALIENSUN.Roll.ToolNote", {
+      quality: signed(tool.quality), condition: signed(tool.condition)
+    }) : "");
     const t = targetNumber({
       mode: c.mode, base: ctx.base, dm: ctx.dm, difficulty: difficultyMod(c.difficulty), opposing: c.opposing,
-      modifiers: c.modifiers, spend: Object.values(c.spend).reduce((a, b) => a + b, 0), pain: ctx.pain
+      modifiers: c.modifiers + (tool?.total ?? 0), spend: Object.values(c.spend).reduce((a, b) => a + b, 0), pain: ctx.pain
     });
     form.querySelector("[data-target]").textContent = t.total;
     // Each attribute shows what it would drop to. The total is limited to the points allowed per roll.

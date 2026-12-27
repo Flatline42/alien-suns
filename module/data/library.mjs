@@ -16,6 +16,20 @@ export async function loadSkills() {
   return skills;
 }
 
+const reference = {};
+
+/** One of the reference lists in data/reference/ (breaks, catas, conditions, addictions, stressors...), loaded once. */
+export async function loadReference(name) {
+  reference[name] ??= await foundry.utils.fetchJsonWithTimeout(`systems/alien-suns/data/reference/${name}.json`);
+  return reference[name];
+}
+
+/** The tables the Break rules roll on. */
+export async function loadStressTables() {
+  const [breaks, catas, conditions, addictions] = await Promise.all(["breaks", "catas", "conditions", "addictions"].map(loadReference));
+  return {breaks, catas, conditions, addictions};
+}
+
 /** Attribute keys a skill list entry offers. A `*` means any attribute of choice. */
 export function entryAttributes(entry) {
   if ( entry.a.includes("*") ) return [...STORED_ATTRIBUTES];

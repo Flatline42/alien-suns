@@ -8,6 +8,7 @@ import {performCheck} from "../rolls/check.mjs";
 import {rollAdvancement, rollRecovery} from "../rolls/advancement.mjs";
 import {STORED_ATTRIBUTES} from "../config/rules.mjs";
 import {applyStress} from "../rolls/engine.mjs";
+import {performSave} from "../rolls/save.mjs";
 
 /** The Alien Suns Actor document. */
 export default class AlienSunActor extends Actor {
@@ -39,6 +40,11 @@ export default class AlienSunActor extends Actor {
    */
   rollSkill(skill) {
     return performCheck(this, {skill});
+  }
+
+  /** Make a Composure save against a source of stress. */
+  rollSave() {
+    return performSave(this);
   }
 
   /** Roll improvement for every skill marked for advancement, then clear the marks. */

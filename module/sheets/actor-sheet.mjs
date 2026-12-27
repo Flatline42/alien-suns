@@ -4,6 +4,7 @@ import {skillRating} from "../rolls/engine.mjs";
 import {gearItemData, skillItemData} from "../data/library.mjs";
 import {pickSkills} from "./skill-picker.mjs";
 import {pickGear} from "./gear-picker.mjs";
+import {loadReference} from "../data/library.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
@@ -34,7 +35,10 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       attack: AlienSunActorSheet.#onAttack,
       attackUnarmed: AlienSunActorSheet.#onAttackUnarmed,
       reloadWeapon: AlienSunActorSheet.#onReload,
-      takeHit: AlienSunActorSheet.#onTakeHit
+      takeHit: AlienSunActorSheet.#onTakeHit,
+      rollSave: AlienSunActorSheet.#onRollSave,
+      addHardened: AlienSunActorSheet.#onAddHardened,
+      removeMind: AlienSunActorSheet.#onRemoveMind
     }
   };
 
@@ -104,6 +108,15 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     context.bleedStageLabel = system.bleedStage ? game.i18n.localize(`ALIENSUN.Body.Stage.${system.bleedStage}`) : "";
     context.bleeding = LOCATIONS.some(key => system.bleed.rate[key] > 0);
     context.locations.forEach((l, i) => { l.armor = system.armor.ar[i]; l.armorLost = system.armor.damaged[i]; });
+
+    // Stress: Conditions, Addictions, what the character is hardened to and the saves counted toward tolerance.
+    context.mind = {
+      conditions: system.conditions.map((c, index) => ({index, ...c, formLabel: game.i18n.localize(`ALIENSUN.Stress.Form_${c.form}`)})),
+      addictions: system.addictions.map((a, index) => ({index, ...a})),
+      hardened: system.hardened.map((name, index) => ({index, name})),
+      saves: system.saves.filter(x => x.count).map(x => ({trigger: x.trigger, count: Math.min(x.count, 3)}))
+    };
+    context.hasMind = Object.values(context.mind).some(list => list.length);
 
     // Gear: weapons, armor and everything else, with what is worn and carried.
     const gearOf = type => actor.items.filter(i => i.type === type).sort((a, b) => a.name.localeCompare(b.name)).map(i => this.#gearRow(i));
@@ -350,5 +363,37 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       ]
     });
     if ( hit?.amount ) await this.document.takeHit(hit.location, hit.amount, {armor: hit.armor});
+  }
+
+  /** Make a Composure save against a source of stress. */
+  static #onRollSave() {
+    return this.document.rollSave();
+  }
+
+  /** Mark the character as hardened to a kind of stress, or to a whole group of them. */
+  static async #onAddHardened() {
+    const triggers = await loadReference("stressors");
+    const groups = [...new Set(triggers.map(x => x.g))];
+    const options = groups.map(g => `<optgroup label="${g}"><option value="${g}">${game.i18n.format("ALIENSUN.Stress.AllOf", {group: g})}</option>${
+      triggers.filter(x => x.g === g).map(x => `<option value="${g}: ${x.n}">${x.n}</option>`).join("")}</optgroup>`).join("");
+    const chosen = await foundry.applications.api.DialogV2.wait({
+      window: {title: game.i18n.localize("ALIENSUN.Stress.AddHardened"), icon: "fa-solid fa-shield-halved"},
+      classes: ["alien-suns"],
+      content: `<div class="take-hit"><div class="field"><label>${game.i18n.localize("ALIENSUN.Stress.Trigger")}</label><select name="trigger">${options}</select></div></div>`,
+      rejectClose: false,
+      buttons: [
+        {action: "add", label: "ALIENSUN.Stress.AddHardened", icon: "fa-solid fa-plus", default: true, callback: (event, button) => button.form.elements.trigger.value},
+        {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
+      ]
+    });
+    if ( chosen && !this.document.system.hardened.includes(chosen) ) await this.document.update({"system.hardened": [...this.document.system.hardened, chosen]});
+  }
+
+  /** Take a Condition, an Addiction or a hardened trigger off the character. */
+  static async #onRemoveMind(event, target) {
+    const {list, index} = target.dataset;
+    const items = this.document.system[list].map(x => (typeof x === "object" ? {...x} : x));
+    items.splice(Number(index), 1);
+    await this.document.update({[`system.${list}`]: items});
   }
 }

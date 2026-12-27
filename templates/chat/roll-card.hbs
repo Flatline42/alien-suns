@@ -19,9 +19,23 @@
 
   <div class="outcome">{{resultLabel}}{{#if attack}} <span class="attack-outcome">&mdash; {{attack.outcomeLabel}}</span>{{/if}}</div>
   {{#if wouldBe}}<div class="would-be">{{wouldBe}}</div>{{/if}}
-  {{#if break}}<div class="break {{#if break.automatic}}automatic{{/if}}"><i class="fa-solid fa-triangle-exclamation"></i> {{break.text}} {{break.aftermath}}</div>{{/if}}
+  {{#if break}}
+  <div class="break {{#if break.automatic}}automatic{{/if}}">
+    <div><i class="fa-solid fa-triangle-exclamation"></i> {{break.text}}</div>
+    {{#each break.lines}}<div class="break-line">{{this}}</div>{{/each}}
+    {{#if break.canApply}}
+    <div class="apply">
+      <button type="button" data-action="applyBreak" {{#if break.applied}}disabled{{/if}}>
+        <i class="fa-solid fa-bolt"></i> {{#if break.applied}}{{localize "ALIENSUN.Stress.BreakDone"}}{{else}}{{localize "ALIENSUN.Stress.ApplyBreak"}}{{/if}}
+      </button>
+    </div>
+    {{/if}}
+  </div>
+  {{/if}}
   {{#if marked}}<div class="marked-note"><i class="fa-solid fa-arrow-up"></i> {{localize "ALIENSUN.Advance.AutoMarked" label=label}}</div>{{/if}}
   {{#each spentList}}<div class="spent-note"><i class="fa-solid fa-heart-crack"></i> {{localize "ALIENSUN.Roll.SpentNote" abbr=abbr points=points before=before after=after}}</div>{{/each}}
+
+  {{#each notes}}<div class="attack-note">{{this}}</div>{{/each}}
 
   {{#if attack}}
   <div class="attack">

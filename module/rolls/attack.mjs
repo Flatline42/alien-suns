@@ -12,6 +12,8 @@ import {wearCondition} from "../rules/gear.mjs";
 import {difficultyMod, resolveRoll, spendableAttributes, targetNumber} from "./engine.mjs";
 import {rollD100} from "./check.mjs";
 import {promptAttackDialog} from "./attack-dialog.mjs";
+import {rollBreak} from "./stress.mjs";
+import {mishapLines} from "./mishap.mjs";
 import {postRollCard} from "./roll-card.mjs";
 
 const t = key => game.i18n.localize(key);
@@ -116,6 +118,7 @@ export async function performAttack(actor, item = null) {
   const outcome = result.attack;
   const rolls = [roll];
   const lines = [];
+  const breakResult = result.break.count ? await rollBreak(actor, result.break.count, rolls) : null;
 
   // Ammunition.
   if ( gun ) {
@@ -157,17 +160,7 @@ export async function performAttack(actor, item = null) {
       lines.push(f("ALIENSUN.Attack.WeaponWorn", {weapon: item.name, condition: t(`ALIENSUN.Condition.${worn}`)}));
     }
   }
-  if ( mishap.event === "jam" ) lines.push(f("ALIENSUN.Attack.Jams", {penalty: mishap.jam}));
-  else if ( ["drop", "toss", "fling"].includes(mishap.event) ) {
-    lines.push(f(`ALIENSUN.Attack.Event_${mishap.event}`, {
-      jam: mishap.orJams ? f(mishap.hardJam ? "ALIENSUN.Attack.OrJamsHard" : "ALIENSUN.Attack.OrJams", {penalty: mishap.jam}) : mishap.orMisfires ? t("ALIENSUN.Attack.OrMisfires") : ""
-    }).trim());
-  }
-  if ( mishap.misfire ) {
-    const misfire = await new Roll("1d10").evaluate();
-    rolls.push(misfire);
-    lines.push(f("ALIENSUN.Attack.Misfire", {n: misfire.total}));
-  }
+  lines.push(...await mishapLines(mishap, "weapon", rolls));
 
   // A failed attack marks the skill for improvement.
   const real = owned.find(i => i.id === skill.id);
@@ -176,7 +169,7 @@ export async function performAttack(actor, item = null) {
 
   await postRollCard({
     actor, roll: rolls, result, target, label: weaponName, attributeKey: skill.attribute, isSkill: true,
-    difficulty: choice.difficulty, spentList, marked,
+    difficulty: choice.difficulty, spentList, marked, breakResult,
     attack: {
       skill: skill.name, untrained: skill.untrained, parts: mods.parts.map(p => ({label: t(`ALIENSUN.Attack.Part.${p.key}`), value: p.value})),
       outcome: t(`ALIENSUN.Attack.Outcome.${outcome.key}`), lines, damage, apply, stress: outcome.stress, mode: choice.mode

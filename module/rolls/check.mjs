@@ -1,5 +1,8 @@
 import {ATTRIBUTES, SKILL_MAX, SPEND_MAX_PER_ROLL} from "../config/rules.mjs";
 import {clampSpend, difficultyMod, resolveRoll, spendableAttributes, targetNumber} from "./engine.mjs";
+import {isUsableTool, toolError, toolModifier, toolOutcome, useTool} from "../rules/tools.mjs";
+import {rollBreak} from "./stress.mjs";
+import {mishapLines} from "./mishap.mjs";
 import {promptRollDialog} from "./roll-dialog.mjs";
 import {postRollCard} from "./roll-card.mjs";
 
@@ -40,15 +43,33 @@ export async function performCheck(actor, {attributeKey, skill} = {}) {
     return {key: k, abbr: ATTRIBUTES[k].abbr, name: game.i18n.localize(`ALIENSUN.Attribute.${k}`), active: a.active, dm: a.dm};
   });
 
+  // Gear that can be used on a skill roll.
+  const toolInfo = item => ({quantity: item.system.quantity, uses: item.system.uses, quality: item.system.quality, condition: item.system.condition});
+  const tools = !isSkill ? [] : actor.items.filter(isUsableTool).map(item => {
+    const m = toolModifier(toolInfo(item));
+    const uses = item.system.uses.max ? ` (${item.system.uses.value}/${item.system.uses.max})` : "";
+    return {id: item.id, label: item.name + uses, ...m};
+  });
+
   const choice = await promptRollDialog({
     actor, label, attributeKey: key, attributeAbbr: ATTRIBUTES[key].abbr, base, dm: attr.dm, pain: actor.pain,
-    isSkill, attributeActive: attr.active, spendable, spendMax: isSkill ? SPEND_MAX_PER_ROLL : 0,
+    isSkill, tools, attributeActive: attr.active, spendable, spendMax: isSkill ? SPEND_MAX_PER_ROLL : 0,
     stressDice: tier.dice, stressBreakMin: tier.breakMin, stressFails: tier.failsOnBreak,
     stressTierLabel: game.i18n.localize(`ALIENSUN.StressTier.${tier.key}`)
   });
   if ( !choice ) return null;
 
   // Points per attribute, clamped to what each attribute has left and to the limit for the roll.
+  // A tool adds its Quality and Condition modifiers, and must have Uses left.
+  const toolItem = isSkill && choice.tool ? actor.items.get(choice.tool) : null;
+  const tool = toolItem ? toolInfo(toolItem) : null;
+  if ( tool && toolError(tool) ) {
+    ui.notifications.warn(game.i18n.format(`ALIENSUN.Roll.ToolError_${toolError(tool)}`, {tool: toolItem.name}));
+    return null;
+  }
+  const toolMod = tool ? toolModifier(tool) : null;
+  choice.modifiers += toolMod?.total ?? 0;
+
   const spentPoints = clampSpend(choice.spend, Object.fromEntries(spendable.map(s => [s.key, s.active])));
   const spend = Object.values(spentPoints).reduce((a, b) => a + b, 0);
   const target = targetNumber({
@@ -62,14 +83,37 @@ export async function performCheck(actor, {attributeKey, skill} = {}) {
 
   // Stress dice are D10s subtracted from the D100: "1d100 - 2d10". The natural result is the D100 alone.
   const {roll, d100, stressDice} = await rollD100(tier);
+  const rolls = [roll];
   const result = resolveRoll(target.total, d100, {stressDice, tier});
+  const breakResult = result.break.count ? await rollBreak(actor, result.break.count, rolls) : null;
 
   // A failed skill check marks the skill for improvement ("Getting Better").
   const marked = isSkill && !result.success && !skill.system.marked && skill.system.level < SKILL_MAX;
   if ( marked ) await skill.update({"system.marked": true});
 
+  // Using the tool spends a Use (or one of the stack). A failed roll also wears it, and may jam it.
+  const notes = [];
+  let stress = null;
+  if ( tool ) {
+    const spent = useTool(tool);
+    const update = spent.uses !== undefined ? {"system.uses.value": spent.uses} : {"system.quantity": spent.quantity};
+    notes.push(game.i18n.format(spent.of ? "ALIENSUN.Roll.ToolUses" : "ALIENSUN.Roll.ToolLeft", {tool: toolItem.name, left: spent.left, max: spent.of}));
+    if ( spent.of && spent.spent ) notes.push(game.i18n.format("ALIENSUN.Roll.ToolOutOfUses", {tool: toolItem.name}));
+    const outcome = toolOutcome(result, tool.condition);
+    if ( outcome.mishap ) {
+      stress = outcome.stress;
+      if ( outcome.condition !== tool.condition ) {
+        update["system.condition"] = outcome.condition;
+        notes.push(game.i18n.format("ALIENSUN.Attack.WeaponWorn", {weapon: toolItem.name, condition: game.i18n.localize(`ALIENSUN.Condition.${outcome.condition}`)}));
+      }
+      notes.push(...await mishapLines(outcome.mishap, "tool", rolls));
+    }
+    await toolItem.update(update);
+  }
+
   await postRollCard({
-    actor, roll, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty, spentList, marked
+    actor, roll: rolls, result, target, label, attributeKey: key, isSkill, difficulty: choice.difficulty, spentList, marked,
+    notes, stress, breakResult, toolMod: toolMod ? {name: toolItem.name, quality: toolMod.quality, condition: toolMod.condition} : null
   });
   return {roll, result, target};
 }

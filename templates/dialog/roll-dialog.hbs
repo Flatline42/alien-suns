@@ -28,6 +28,17 @@
       <input id="modifiers" type="text" name="modifiers" placeholder="e.g. 5, -2" autocomplete="off">
     </div>
 
+    {{#if hasTools}}
+    <div class="row input">
+      <label for="tool">{{localize "ALIENSUN.Roll.Tool"}}</label>
+      <select id="tool" name="tool">
+        <option value="">{{localize "ALIENSUN.Roll.NoTool"}}</option>
+        {{#each tools}}<option value="{{id}}">{{label}}</option>{{/each}}
+      </select>
+    </div>
+    <p class="hint" data-tool-note></p>
+    {{/if}}
+
     {{#each spendable}}
     <div class="row input spend">
       <label for="spend-{{key}}">{{localize "ALIENSUN.Roll.Spend" abbr=abbr}} <span class="muted">({{name}})</span></label>
