@@ -300,3 +300,10 @@ export const CLOSE_QUARTERS_MODIFIERS = {L: [-10, 0], XL: [-20, -10]};
 /** A Boat Tail round gains this at Far range and beyond (range band 5). */
 export const BOAT_TAIL_BONUS = 10;
 export const BOAT_TAIL_FROM_BAND = 6;
+
+/** The four kinds of people in a character's life. A Bond is someone the character is close to; the others are useful or dangerous. */
+export const CONTACT_KINDS = ["Bond", "Contact", "Ally", "Enemy"];
+/** Whether the person is alive. A person who has died or gone missing stays on the sheet. */
+export const CONTACT_STATES = ["Living", "Deceased", "Missing"];
+/** The six figures the app gives a person it has rolled details for, in its order. */
+export const NPC_ATTRIBUTES = ["PHYS", "INT", "CONV", "LKS", "SOC", "AWAR"];

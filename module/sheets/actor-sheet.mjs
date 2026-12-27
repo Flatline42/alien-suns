@@ -5,6 +5,9 @@ import {gearItemData, skillItemData} from "../data/library.mjs";
 import {pickSkills} from "./skill-picker.mjs";
 import {pickGear} from "./gear-picker.mjs";
 import {loadReference} from "../data/library.mjs";
+import {currencies} from "../config/currency-settings.mjs";
+import {CONTACT_KINDS} from "../config/rules.mjs";
+import {balance, convert, currency, EXCHANGE, CORRECTION, EXPENSES, INCOME, money, opening, signed, total, worth} from "../rules/ledger.mjs";
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
@@ -38,7 +41,13 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       takeHit: AlienSunActorSheet.#onTakeHit,
       rollSave: AlienSunActorSheet.#onRollSave,
       addHardened: AlienSunActorSheet.#onAddHardened,
-      removeMind: AlienSunActorSheet.#onRemoveMind
+      removeMind: AlienSunActorSheet.#onRemoveMind,
+      addEntry: AlienSunActorSheet.#onAddEntry,
+      removeEntry: AlienSunActorSheet.#onRemoveEntry,
+      exchangeMoney: AlienSunActorSheet.#onExchange,
+      addPerson: AlienSunActorSheet.#onAddPerson,
+      editPerson: AlienSunActorSheet.#onEditPerson,
+      deletePerson: AlienSunActorSheet.#onDeletePerson
     }
   };
 
@@ -129,7 +138,60 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     context.overloaded = system.load > system.derived.carry;
     context.bulk = system.armor.bulk;
     context.clothingFeel = system.clothingFeel;
+    context.money = this.#moneyContext();
+    context.people = this.#peopleContext();
     return context;
+  }
+
+  /** The Money section: balances in each currency, the ledger of income and expenses, and the choices for new ones. */
+  #moneyContext() {
+    const list = currencies();
+    const book = this.document.system.money;
+    const show = (amount, key) => money(list, amount, key);
+    const credits = amount => money(list, amount, "cr");
+    const choices = list.map(c => ({key: c.key, label: `${c.name} (${c.symbol})`}));
+    const category = (dir, now) => [...new Set([...(dir === "in" ? INCOME : EXPENSES), ...(now ? [now] : [])])];
+    return {
+      balances: list.map(c => ({
+        key: c.key, name: c.name, symbol: c.symbol, balance: balance(book, c.key), inCredits: credits(balance(book, c.key) * c.rate)
+      })),
+      worth: credits(worth(book, list)),
+      income: credits(total(book, list, "in")),
+      expenses: credits(total(book, list, "out")),
+      debt: book.debt,
+      choices,
+      incomeCategories: INCOME,
+      expenseCategories: EXPENSES,
+      date: this.document.system.date,
+      entries: book.entries.map((e, index) => {
+        const fixed = e.cat === EXCHANGE || e.cat === CORRECTION;
+        return {
+          index, ...e, fixed, negative: e.dir === "out", categories: category(e.dir, e.cat), choices,
+          inCredits: credits(signed(e) * currency(list, e.cur).rate)
+        };
+      }),
+      opening: list.map(c => ({name: c.name, amount: show(opening(book, c.key), c.key), value: opening(book, c.key), inCredits: credits(opening(book, c.key) * c.rate)}))
+        .filter(row => row.value)
+    };
+  }
+
+  /** The People section: Bonds, Contacts, Allies and Enemies, each with its standing and whether they are still alive. */
+  #peopleContext() {
+    const people = this.document.items.filter(i => i.type === "contact");
+    return {
+      kinds: CONTACT_KINDS.map(kind => ({
+        kind, label: game.i18n.localize(`ALIENSUN.Contact.Kind_${kind}`),
+        rows: people.filter(p => p.system.kind === kind).sort((a, b) => a.name.localeCompare(b.name)).map(p => {
+          const s = p.system;
+          return {
+            id: p.id, name: p.name || game.i18n.localize("ALIENSUN.Contact.Unnamed"), relationship: s.relationship,
+            affiliation: s.affiliation, where: s.where, standing: s.standing, score: s.score, bond: kind === "Bond",
+            status: s.status === "Living" ? "" : game.i18n.localize(`ALIENSUN.Contact.State_${s.status}`), lost: s.status !== "Living"
+          };
+        })
+      })),
+      any: people.length > 0
+    };
   }
 
   /** One row of the gear tables. */
@@ -195,6 +257,20 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       input.addEventListener("change", async event => {
         event.stopPropagation();
         await this.document.setAmmoReserve(input.dataset.ammoType, Math.max(0, Math.trunc(Number(input.value) || 0)));
+      });
+    });
+    // Money: a balance typed in by hand, and a change to one field of a ledger entry.
+    this.element.querySelectorAll("input[data-balance]").forEach(input => {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        await this.document.setBalance(input.dataset.balance, Number(input.value) || 0);
+      });
+    });
+    this.element.querySelectorAll("[data-entry-field]").forEach(input => {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        const value = input.type === "number" ? Math.abs(Number(input.value) || 0) : input.value;
+        await this.document.editLedgerEntry(Number(input.dataset.entryIndex), input.dataset.entryField, value);
       });
     });
     this.element.querySelectorAll("input[data-skill-mark]").forEach(input => {
@@ -395,5 +471,63 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     const items = this.document.system[list].map(x => (typeof x === "object" ? {...x} : x));
     items.splice(Number(index), 1);
     await this.document.update({[`system.${list}`]: items});
+  }
+
+  /* -------------------------------------------- */
+  /*  Money and people                            */
+  /* -------------------------------------------- */
+
+  /** Add an income or an expense from the boxes of the "new entry" row. */
+  static async #onAddEntry(event, target) {
+    const row = target.closest("[data-new-entry]");
+    const field = name => row.querySelector(`[data-new="${name}"]`);
+    const amount = Math.abs(Number(field("amount").value) || 0);
+    if ( !amount ) return ui.notifications.warn(game.i18n.localize("ALIENSUN.Money.NoAmount"));
+    await this.document.addLedgerEntry({
+      what: field("what").value, cat: field("cat").value, dir: target.dataset.dir, amount, cur: field("cur").value
+    });
+  }
+
+  /** Remove a ledger entry and give the money back, after one confirmation. */
+  static async #onRemoveEntry(event, target) {
+    const index = Number(target.closest("[data-entry-row]").dataset.entryRow);
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: {title: game.i18n.localize("ALIENSUN.Money.RemoveTitle")},
+      content: `<p>${game.i18n.localize("ALIENSUN.Money.ConfirmRemove")}</p>`
+    });
+    if ( confirmed ) await this.document.removeLedgerEntry(index);
+  }
+
+  /** Change an amount from one currency to another. */
+  static async #onExchange(event, target) {
+    const row = target.closest("[data-exchange]");
+    const field = name => row.querySelector(`[data-exchange-${name}]`);
+    const amount = Math.abs(Number(field("amount").value) || 0), from = field("from").value, to = field("to").value;
+    const got = convert(currencies(), amount, from, to);
+    if ( !amount || from === to || !got ) return ui.notifications.warn(game.i18n.localize("ALIENSUN.Money.NoExchange"));
+    await this.document.exchangeMoney(amount, from, to);
+  }
+
+  /** Add a Bond, Contact, Ally or Enemy and open its sheet. */
+  static async #onAddPerson(event, target) {
+    const kind = target.dataset.kind;
+    const [person] = await this.document.createEmbeddedDocuments("Item", [{
+      name: game.i18n.localize("ALIENSUN.Contact.New"), type: "contact", img: "icons/svg/mystery-man.svg", system: {kind}
+    }]);
+    return person?.sheet.render({force: true});
+  }
+
+  static #onEditPerson(event, target) {
+    this.document.items.get(target.closest("[data-person]").dataset.person)?.sheet.render({force: true});
+  }
+
+  static async #onDeletePerson(event, target) {
+    const person = this.document.items.get(target.closest("[data-person]").dataset.person);
+    if ( !person ) return;
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: {title: game.i18n.localize("ALIENSUN.Contact.DeleteTitle")},
+      content: `<p>${game.i18n.format("ALIENSUN.Contact.ConfirmDelete", {name: foundry.utils.escapeHTML(person.name)})}</p>`
+    });
+    if ( confirmed ) await person.delete();
   }
 }

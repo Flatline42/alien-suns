@@ -9,6 +9,8 @@ import {rollAdvancement, rollRecovery} from "../rolls/advancement.mjs";
 import {STORED_ATTRIBUTES} from "../config/rules.mjs";
 import {applyStress} from "../rolls/engine.mjs";
 import {performSave} from "../rolls/save.mjs";
+import {addEntry, correctBalance, editEntry, exchange, removeEntry} from "../rules/ledger.mjs";
+import {currencies} from "../config/currency-settings.mjs";
 
 /** The Alien Suns Actor document. */
 export default class AlienSunActor extends Actor {
@@ -237,5 +239,46 @@ export default class AlienSunActor extends Actor {
       speaker: ChatMessage.getSpeaker({actor: this}),
       content: `<div class="alien-suns bleed-card"><ul>${list.map(l => `<li>${foundry.utils.escapeHTML(l)}</li>`).join("")}</ul></div>`
     });
+  }
+
+  /* -------------------------------------------- */
+  /*  Money                                       */
+  /* -------------------------------------------- */
+
+  /**
+   * Change the money book with one of the functions in rules/ledger.mjs and save the result. The function is given a
+   * plain copy of the book, and what it returns is passed back.
+   */
+  async #changeMoney(change) {
+    const {balances, entries} = foundry.utils.deepClone(this.system.money);
+    const book = {balances: {...balances}, entries: entries.map(e => ({...e}))};
+    const result = change(book, {date: this.system.date});
+    await this.update({"system.money.balances": book.balances, "system.money.entries": book.entries});
+    return result;
+  }
+
+  /** Add an income or expense (`{what, cat, dir, amount, cur}`) and move the money. */
+  addLedgerEntry(entry) {
+    return this.#changeMoney((book, options) => addEntry(book, entry, options));
+  }
+
+  /** Remove an entry from the ledger, by its place in the list, and give the money back. */
+  removeLedgerEntry(index) {
+    return this.#changeMoney(book => removeEntry(book, index));
+  }
+
+  /** Change one field of an entry and move the money to match. */
+  editLedgerEntry(index, field, value) {
+    return this.#changeMoney(book => editEntry(book, index, field, value));
+  }
+
+  /** Set a balance by hand. The difference is kept in the ledger as a correction. */
+  setBalance(key, value) {
+    return this.#changeMoney((book, options) => correctBalance(book, key, value, options));
+  }
+
+  /** Change money from one currency to another at the current rates. Returns what was got. */
+  exchangeMoney(amount, from, to) {
+    return this.#changeMoney((book, options) => exchange(book, currencies(), amount, from, to, options));
   }
 }

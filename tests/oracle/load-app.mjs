@@ -38,11 +38,11 @@ export function loadApp() {
     .replace(/^if \(typeof module !== 'undefined'\) module\.exports = \w+;?\s*$/gm, "");
   // Careers parsing needs a DOM-free Docx; the rule modules do not call it at load time.
   const context = vm.createContext({console, Math, JSON, Date, setTimeout, clearTimeout, TextDecoder, TextEncoder});
-  vm.runInContext(`${source}\nthis.Engine = Engine; this.Effects = Effects; this.Gen = Gen; this.Play = Play;`, context, {filename: "app-rules.js"});
+  vm.runInContext(`${source}\nthis.Engine = Engine; this.Effects = Effects; this.Gen = Gen; this.Play = Play; this.Ledger = Ledger;`, context, {filename: "app-rules.js"});
 
   // The careers and the reference tables (skills, stressors, Break tables...) travel with the page as two JSON objects:
   // UI.start(careers, reference).
   const [careers, reference] = readStartArguments(html);
   context.Gen.init(reference, careers, {});
-  return {Engine: context.Engine, Effects: context.Effects, Gen: context.Gen, Play: context.Play, careers, reference};
+  return {Engine: context.Engine, Effects: context.Effects, Gen: context.Gen, Play: context.Play, Ledger: context.Ledger, careers, reference};
 }

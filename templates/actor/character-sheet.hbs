@@ -257,4 +257,95 @@
     {{/if}}
   </section>
 
+  {{!-- Money: balances, income and expenses --}}
+  <section class="money">
+    <h2><span class="title">{{localize "ALIENSUN.Money.Heading"}}</span>
+      <span class="money-total">{{localize "ALIENSUN.Money.Worth"}}: <bdi>{{money.worth}}</bdi> &middot; {{localize "ALIENSUN.Money.Income"}}: <bdi>{{money.income}}</bdi> &middot; {{localize "ALIENSUN.Money.Expenses"}}: <bdi>{{money.expenses}}</bdi></span>
+    </h2>
+    <div class="money-columns">
+      <div class="balances">
+        <table class="money-table">
+          <thead><tr><th>{{localize "ALIENSUN.Money.Currency"}}</th><th>{{localize "ALIENSUN.Money.Balance"}}</th><th>{{localize "ALIENSUN.Money.InCredits"}}</th></tr></thead>
+          <tbody>
+            {{#each money.balances}}
+            <tr><td>{{name}} <span class="muted">{{symbol}}</span></td><td><input type="number" step="any" data-balance="{{key}}" value="{{balance}}" aria-label="{{name}}"></td><td class="r"><bdi>{{inCredits}}</bdi></td></tr>
+            {{/each}}
+          </tbody>
+        </table>
+        <label class="debt">{{localize "ALIENSUN.Money.Debt"}} <input type="number" name="system.money.debt" value="{{money.debt}}" min="0" step="any"></label>
+        <label class="debt">{{localize "ALIENSUN.Money.Date"}} <input type="text" name="system.date" value="{{money.date}}"></label>
+      </div>
+      <div class="actions">
+        <div class="new-entry" data-new-entry>
+          <h3>{{localize "ALIENSUN.Money.NewEntry"}}</h3>
+          <input type="text" data-new="what" placeholder="{{localize 'ALIENSUN.Money.What'}}">
+          <select data-new="cat"><option value="">{{localize "ALIENSUN.Money.NoCategory"}}</option>
+            <optgroup label="{{localize 'ALIENSUN.Money.Expense'}}">{{#each money.expenseCategories}}<option>{{this}}</option>{{/each}}</optgroup>
+            <optgroup label="{{localize 'ALIENSUN.Money.Income'}}">{{#each money.incomeCategories}}<option>{{this}}</option>{{/each}}</optgroup>
+          </select>
+          <input type="number" data-new="amount" min="0" step="any" placeholder="{{localize 'ALIENSUN.Money.Amount'}}">
+          <select data-new="cur">{{#each money.choices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+          <button type="button" data-action="addEntry" data-dir="out"><i class="fa-solid fa-minus"></i> {{localize "ALIENSUN.Money.Expense"}}</button>
+          <button type="button" data-action="addEntry" data-dir="in"><i class="fa-solid fa-plus"></i> {{localize "ALIENSUN.Money.Income"}}</button>
+        </div>
+        <div class="exchange" data-exchange>
+          <h3>{{localize "ALIENSUN.Money.Exchange"}}</h3>
+          <input type="number" data-exchange-amount min="0" step="any" placeholder="{{localize 'ALIENSUN.Money.Amount'}}">
+          <select data-exchange-from>{{#each money.choices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+          <i class="fa-solid fa-arrow-right"></i>
+          <select data-exchange-to>{{#each money.choices}}<option value="{{key}}" {{#if (eq key "sol")}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          <button type="button" data-action="exchangeMoney">{{localize "ALIENSUN.Money.DoExchange"}}</button>
+        </div>
+      </div>
+    </div>
+    {{#if money.entries.length}}
+    <table class="ledger-table">
+      <thead><tr><th>{{localize "ALIENSUN.Money.Date"}}</th><th>{{localize "ALIENSUN.Money.What"}}</th><th>{{localize "ALIENSUN.Money.Category"}}</th><th>{{localize "ALIENSUN.Money.Type"}}</th><th>{{localize "ALIENSUN.Money.Amount"}}</th><th>{{localize "ALIENSUN.Money.Currency"}}</th><th>{{localize "ALIENSUN.Money.InCredits"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each money.entries}}
+        <tr data-entry-row="{{index}}" class="{{#if negative}}out{{else}}in{{/if}}">
+          <td><input type="text" data-entry-index="{{index}}" data-entry-field="date" value="{{date}}" aria-label="{{localize 'ALIENSUN.Money.Date'}}"></td>
+          <td><input type="text" data-entry-index="{{index}}" data-entry-field="what" value="{{what}}" aria-label="{{localize 'ALIENSUN.Money.What'}}"></td>
+          <td>{{#if fixed}}{{cat}}{{else}}<select data-entry-index="{{index}}" data-entry-field="cat">{{#each categories}}<option {{#if (eq this ../cat)}}selected{{/if}}>{{this}}</option>{{/each}}</select>{{/if}}</td>
+          <td>{{#if fixed}}{{#if negative}}{{localize "ALIENSUN.Money.Out"}}{{else}}{{localize "ALIENSUN.Money.In"}}{{/if}}{{else}}<select data-entry-index="{{index}}" data-entry-field="dir"><option value="out" {{#if negative}}selected{{/if}}>{{localize "ALIENSUN.Money.Expense"}}</option><option value="in" {{#unless negative}}selected{{/unless}}>{{localize "ALIENSUN.Money.Income"}}</option></select>{{/if}}</td>
+          <td><input type="number" min="0" step="any" data-entry-index="{{index}}" data-entry-field="amount" value="{{amount}}" aria-label="{{localize 'ALIENSUN.Money.Amount'}}"></td>
+          <td><select data-entry-index="{{index}}" data-entry-field="cur">{{#each choices}}<option value="{{key}}" {{#if (eq key ../cur)}}selected{{/if}}>{{label}}</option>{{/each}}</select></td>
+          <td class="r"><bdi>{{inCredits}}</bdi></td>
+          <td class="row-actions"><a data-action="removeEntry" data-tooltip="ALIENSUN.Money.Remove"><i class="fa-solid fa-trash"></i></a></td>
+        </tr>
+        {{/each}}
+        {{#each money.opening}}
+        <tr class="opening muted"><td></td><td>{{localize "ALIENSUN.Money.HeldBefore"}}</td><td></td><td></td><td class="r"><bdi>{{amount}}</bdi></td><td>{{name}}</td><td class="r"><bdi>{{inCredits}}</bdi></td><td></td></tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{else}}<p class="muted">{{localize "ALIENSUN.Money.Nothing"}}</p>{{/if}}
+  </section>
+
+  {{!-- People: Bonds, Contacts, Allies and Enemies --}}
+  <section class="people">
+    <h2><span class="title">{{localize "ALIENSUN.Contact.Heading"}}</span>
+      <span class="header-actions">
+        {{#each people.kinds}}<a data-action="addPerson" data-kind="{{kind}}" data-tooltip="ALIENSUN.Contact.Add_{{kind}}"><i class="fa-solid fa-plus"></i> {{label}}</a>{{/each}}
+      </span>
+    </h2>
+    {{#unless people.any}}<p class="muted">{{localize "ALIENSUN.Contact.None"}}</p>{{/unless}}
+    {{#each people.kinds}}{{#if rows.length}}
+    <table class="people-table">
+      <thead><tr><th>{{label}}</th><th>{{localize "ALIENSUN.Contact.Relationship"}}</th><th>{{localize "ALIENSUN.Contact.Where"}}</th><th>{{localize "ALIENSUN.Contact.Standing"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each rows}}
+        <tr data-person="{{id}}" class="{{#if lost}}lost{{/if}}">
+          <td class="name"><a data-action="editPerson">{{name}}</a>{{#if status}} <span class="status">{{status}}</span>{{/if}}</td>
+          <td>{{relationship}}{{#if affiliation}}{{#if relationship}}, {{/if}}{{affiliation}}{{/if}}</td>
+          <td>{{where}}</td>
+          <td>{{#if bond}}{{standing}}{{#if score}} ({{score}}){{/if}}{{/if}}</td>
+          <td class="row-actions"><a data-action="deletePerson" data-tooltip="ALIENSUN.Contact.Delete"><i class="fa-solid fa-trash"></i></a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/if}}{{/each}}
+  </section>
+
 </div>

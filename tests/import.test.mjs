@@ -59,7 +59,7 @@ describe("importing the sample character", options, () => {
   });
 
   test("every item comes across with its kind, state and Uses", () => {
-    const gear = items.filter(i => i.type !== "skill");
+    const gear = items.filter(i => !["skill", "contact"].includes(i.type));
     assert.equal(gear.length, sample.items.length);
     for ( const [i, source] of sample.items.entries() ) {
       const made = gear[i];
@@ -77,14 +77,56 @@ describe("importing the sample character", options, () => {
     assert.equal(gear.find(i => i.name === "Repair Kit").system.condition, "good");
   });
 
-  test("what was left behind is reported, and kept in the Notes", () => {
-    assert.ok(notes.some(n => /ledger/i.test(n)));
-    assert.match(actor.system.notes, /Noor Mansour/);
+  test("cash, debt and the ledger become the character's money", () => {
+    assert.equal(actor.system.money.balances.cr, sample.cash);
+    assert.equal(actor.system.money.debt, sample.debt);
+    assert.equal(actor.system.money.entries.length, sample.ledger.length);
+    assert.ok(!notes.some(n => /ledger|money/i.test(n)));
+  });
+
+  test("Bonds, Contacts, Allies and Enemies become person items", () => {
+    const people = items.filter(i => i.type === "contact");
+    assert.equal(people.length, sample.bonds.length + sample.people.length);
+    const bond = people.find(p => p.name === "Noor Mansour");
+    assert.equal(bond.system.kind, "Bond");
+    assert.equal(bond.system.relationship, "A friend met through a common interest");
+    assert.equal(bond.system.standing, "Close");
+    assert.equal(bond.system.score, 17);
+    assert.equal(bond.system.status, "Living");
+    assert.equal(bond.system.npc.attributes.PHYS, 63);
+    assert.equal(bond.system.npc.ethnicity, "Northern African");
+    const enemy = people.find(p => p.name === "Riley Whitaker");
+    assert.equal(enemy.system.kind, "Enemy");
+    assert.equal(enemy.system.affiliation, "Corporate");
+    assert.equal(enemy.system.npc.job, "Small Mega-Corp");
+    assert.deepEqual(people.map(p => p.system.kind).sort(), [...sample.bonds.map(() => "Bond"), ...sample.people.map(p => p.kind)].sort());
+  });
+
+  test("what is left behind is reported, and the rest is kept in the Notes", () => {
     assert.match(actor.system.notes, /Mooch/);
+    assert.doesNotMatch(actor.system.notes, /<h3>(Bonds|Contacts)/);
   });
 });
 
 describe("importing is tolerant", () => {
+  test("money and people in odd shapes", () => {
+    const {actor, items} = convertAppCharacter({
+      name: "X", attr: {}, skills: [], cash: "12.5", debt: -3, funds: {sol: 4, bad: "x"},
+      ledger: [{id: "a", what: "Pay", dir: "in", amt: -5, cur: "cr"}, {what: "no currency"}, null],
+      bonds: [{name: "Dead Mum", who: "Mother", gone: {state: "Deceased", term: "Childhood", age: 7, how: "Illness"}}, null],
+      people: [{kind: "Nonsense", type: "Spacer"}, {kind: "Ally", npc: {name: "Zed"}}]
+    });
+    assert.deepEqual(actor.system.money.balances, {sol: 4, cr: 12.5});
+    assert.equal(actor.system.money.debt, 0);
+    assert.deepEqual(actor.system.money.entries.map(e => [e.dir, e.amount]), [["in", 5]]);
+    const mum = items.find(i => i.name === "Dead Mum");
+    assert.equal(mum.system.status, "Deceased");
+    assert.equal(mum.system.gone.age, 7);
+    assert.equal(items.find(i => i.name === "Contact: Spacer").system.kind, "Contact");
+    assert.equal(items.find(i => i.name === "Zed").system.npc.rolled, true);
+    assert.equal(items.find(i => i.name === "Contact: Spacer").system.npc.rolled, false);
+  });
+
   test("a nearly empty character still imports", () => {
     const {actor, items} = convertAppCharacter({name: "Nobody", attr: {}, skills: []});
     assert.equal(actor.name, "Nobody");

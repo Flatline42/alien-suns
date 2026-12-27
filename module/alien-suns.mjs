@@ -8,6 +8,8 @@ import {ArmorData, GearData, WeaponData} from "./data/gear.mjs";
 import AlienSunActor from "./documents/actor.mjs";
 import AlienSunActorSheet from "./sheets/actor-sheet.mjs";
 import SkillSheet from "./sheets/skill-sheet.mjs";
+import ContactData from "./data/contact.mjs";
+import ContactSheet from "./sheets/contact-sheet.mjs";
 import GearSheet from "./sheets/gear-sheet.mjs";
 import {activateCardListeners} from "./rolls/roll-card.mjs";
 import {registerSettings} from "./config/settings.mjs";
@@ -21,7 +23,7 @@ Hooks.once("init", () => {
 
   CONFIG.Actor.documentClass = AlienSunActor;
   CONFIG.Actor.dataModels = {character: CharacterData, npc: CharacterData};
-  CONFIG.Item.dataModels = {skill: SkillData, weapon: WeaponData, armor: ArmorData, gear: GearData};
+  CONFIG.Item.dataModels = {skill: SkillData, weapon: WeaponData, armor: ArmorData, gear: GearData, contact: ContactData};
 
   DocumentSheetConfig.registerSheet(Actor, "alien-suns", AlienSunActorSheet, {
     types: ["character", "npc"], makeDefault: true, label: "ALIENSUN.Sheet.Character"
@@ -31,6 +33,10 @@ Hooks.once("init", () => {
   });
   DocumentSheetConfig.registerSheet(Item, "alien-suns", GearSheet, {
     types: ["weapon", "armor", "gear"], makeDefault: true, label: "ALIENSUN.Sheet.Gear"
+  });
+
+  DocumentSheetConfig.registerSheet(Item, "alien-suns", ContactSheet, {
+    types: ["contact"], makeDefault: true, label: "ALIENSUN.Sheet.Contact"
   });
 
   registerSettings();

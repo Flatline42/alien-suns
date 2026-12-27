@@ -291,3 +291,36 @@
 .chargen-preview .row { display: flex; justify-content: space-between; font-size: 12px; }
 .chargen-preview ul { margin: 0; padding-left: 16px; font-size: 12px; }
 .chargen-preview p { font-size: 12px; margin: 0; }
+
+/* Money and people */
+.money, .people { background: var(--as-panel); border: 1px solid #444; padding: 6px 8px; color: #ddd; margin-top: 8px; }
+.money h2, .people h2 { margin: 0 0 4px; color: #fff; text-transform: uppercase; letter-spacing: .05em; font-size: 14px; border: 0; display: flex; align-items: baseline; gap: 12px; }
+.money .money-total { font: 11px var(--as-mono); color: var(--as-gold); text-transform: none; letter-spacing: 0; }
+.people h2 .header-actions { margin-left: auto; font-size: 12px; display: flex; gap: 10px; text-transform: none; letter-spacing: 0; }
+.people h2 .header-actions a { color: var(--accent); cursor: pointer; }
+.money-columns { display: flex; gap: 16px; flex-wrap: wrap; }
+.money-columns .balances { flex: 1 1 380px; }
+.money-columns .actions { flex: 1 1 380px; display: flex; flex-direction: column; gap: 8px; }
+.money table, .people table { width: 100%; border-collapse: collapse; }
+.money th, .people th { text-align: left; font-size: 11px; color: #aaa; font-weight: 400; }
+.money td, .people td { padding: 1px 4px; border-bottom: 1px solid #333; }
+.money td.r { text-align: right; }
+.money input[type="number"], .money input[type="text"], .money select { height: 22px; }
+.money .ledger-table input[type="text"] { width: 100%; }
+.money .ledger-table input[type="number"] { width: 90px; }
+.money .ledger-table tr.in td:nth-child(5) input { color: #8fd18f; }
+.money .opening td { font-style: italic; }
+.money .debt { display: inline-flex; gap: 6px; align-items: center; margin: 4px 12px 0 0; }
+.money .new-entry, .money .exchange { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.money .new-entry h3, .money .exchange h3 { flex: 1 0 100%; margin: 0; font-size: 12px; text-transform: uppercase; color: #bbb; }
+.money .new-entry input[data-new="what"] { flex: 1 1 100%; }
+.people tr.lost td { opacity: .6; }
+.people .status { font-size: 11px; color: #e07a70; }
+.people .name a { cursor: pointer; }
+.alien-suns.item-sheet .contact-sheet-body { display: flex; flex-direction: column; gap: 6px; padding: 8px; }
+.contact-sheet-body .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.contact-sheet-body .field.wide { grid-column: 1 / -1; }
+.currency-settings .currency-table { width: 100%; }
+.currency-settings .currency-table input[type="text"] { width: 100%; }
+.currency-settings .currency-table .symbol input { width: 3em; }
+.currency-settings .form-footer { display: flex; gap: 8px; margin-top: 8px; }

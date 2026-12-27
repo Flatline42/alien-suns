@@ -5,7 +5,7 @@ import {attributeDM, stressTier} from "../rolls/engine.mjs";
 import {armorState, carriedMass} from "../rules/gear.mjs";
 import {bleedStage, bodyState, buildValue, derivedStats, describeAttribute, healthMax, rung} from "../rules/body.mjs";
 
-const {ArrayField, SchemaField, NumberField, StringField, HTMLField} = foundry.data.fields;
+const {ArrayField, SchemaField, NumberField, StringField, HTMLField, TypedObjectField} = foundry.data.fields;
 
 /**
  * Data model shared by Character and NPC actors.
@@ -74,6 +74,21 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       }),
       talent: new SchemaField({name: new StringField(), notes: new StringField()}),
       stressModifier: new SchemaField({name: new StringField(), notes: new StringField()}),
+      // Money: what is held in each currency (by the currency's key), what is owed, and the list of income and
+      // expenses behind it (newest first). See module/rules/ledger.mjs.
+      money: new SchemaField({
+        balances: new TypedObjectField(new NumberField({required: true, nullable: false, initial: 0})),
+        debt: new NumberField({required: true, nullable: false, min: 0, initial: 0}),
+        entries: new ArrayField(new SchemaField({
+          id: new StringField({required: true, blank: false}),
+          date: new StringField(), what: new StringField(), cat: new StringField(),
+          dir: new StringField({required: true, choices: ["in", "out"], initial: "out"}),
+          amount: new NumberField({required: true, nullable: false, min: 0, initial: 0}),
+          cur: new StringField({required: true, blank: false, initial: "cr"})
+        }))
+      }),
+      // The in-game date, used to date new ledger entries.
+      date: new StringField(),
       notes: new HTMLField()
     };
   }
@@ -113,7 +128,7 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     this.bleedStage = bleedStage(this.bleed.boxes);
     // What is worn and carried: armor layers, Bulk and load feed Action Points.
     this.armor = armorState(this.parent.items.filter(i => i.type === "armor" && i.system.worn).map(armorPiece));
-    this.load = carriedMass(this.parent.items.filter(i => i.type !== "skill").map(i => ({
+    this.load = carriedMass(this.parent.items.filter(i => ["weapon", "armor", "gear"].includes(i.type)).map(i => ({
       armor: i.type === "armor", worn: i.system.worn, stored: i.system.stored, mass: i.system.mass, quantity: i.system.quantity
     })));
     this.derived = derivedStats({

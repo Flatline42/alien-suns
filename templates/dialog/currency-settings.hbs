@@ -1,0 +1,27 @@
+<p class="muted">{{localize "ALIENSUN.Currency.Hint"}}</p>
+<table class="currency-table">
+  <thead><tr><th>{{localize "ALIENSUN.Currency.Name"}}</th><th>{{localize "ALIENSUN.Currency.Symbol"}}</th><th>{{localize "ALIENSUN.Currency.Rate"}}</th><th></th></tr></thead>
+  <tbody>
+    {{#each defaults}}
+    <tr>
+      <td>{{name}}</td>
+      <td>{{symbol}}</td>
+      <td>{{#if fixed}}1{{else}}<input type="number" name="rates.{{key}}" value="{{rate}}" min="0.01" step="any">{{/if}}</td>
+      <td></td>
+    </tr>
+    {{/each}}
+    {{#each extra}}
+    <tr>
+      <td><input type="text" name="extra.{{index}}.name" value="{{name}}" placeholder="{{localize 'ALIENSUN.Currency.Name'}}"><input type="hidden" name="extra.{{index}}.key" value="{{key}}"></td>
+      <td class="symbol"><input type="text" name="extra.{{index}}.symbol" value="{{symbol}}" maxlength="4"> <label class="checkbox" data-tooltip="ALIENSUN.Currency.Before"><input type="checkbox" name="extra.{{index}}.before" {{checked before}}><i class="fa-solid fa-arrow-left"></i></label></td>
+      <td><input type="number" name="extra.{{index}}.rate" value="{{rate}}" min="0" step="any"></td>
+      <td><a data-action="removeCurrency" data-index="{{index}}" data-tooltip="ALIENSUN.Currency.Remove"><i class="fa-solid fa-trash"></i></a></td>
+    </tr>
+    {{/each}}
+  </tbody>
+</table>
+<footer class="form-footer">
+  <button type="button" data-action="addCurrency"><i class="fa-solid fa-plus"></i> {{localize "ALIENSUN.Currency.Add"}}</button>
+  <button type="button" data-action="resetRates"><i class="fa-solid fa-rotate-left"></i> {{localize "ALIENSUN.Currency.Reset"}}</button>
+  <button type="submit"><i class="fa-solid fa-floppy-disk"></i> {{localize "ALIENSUN.Currency.Save"}}</button>
+</footer>

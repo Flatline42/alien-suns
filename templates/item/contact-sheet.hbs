@@ -1,0 +1,46 @@
+<div class="contact-sheet-body">
+  <div class="grid">
+    <div class="field wide"><label>{{localize "ALIENSUN.Contact.Name"}}</label><input type="text" name="name" value="{{document.name}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Kind"}}</label><select name="system.kind">{{selectOptions kinds selected=system.kind localize=true}}</select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Status"}}</label><select name="system.status">{{selectOptions states selected=system.status localize=true}}</select></div>
+    <div class="field wide"><label>{{localize "ALIENSUN.Contact.Relationship"}}</label><input type="text" name="system.relationship" value="{{system.relationship}}"></div>
+    {{#unless isBond}}<div class="field"><label>{{localize "ALIENSUN.Contact.Affiliation"}}</label><input type="text" name="system.affiliation" value="{{system.affiliation}}"></div>{{/unless}}
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Source"}}</label><input type="text" name="system.source" value="{{system.source}}"></div>
+    {{#if isBond}}
+    <div class="field wide"><label>{{localize "ALIENSUN.Contact.Where"}}</label><input type="text" name="system.where" value="{{system.where}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Standing"}}</label><input type="text" name="system.standing" value="{{system.standing}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Score"}}</label><input type="number" name="system.score" value="{{system.score}}" min="0"></div>
+    <div class="field check"><label><input type="checkbox" name="system.half" {{checked system.half}}> {{localize "ALIENSUN.Contact.Half"}}</label></div>
+    {{/if}}
+  </div>
+
+  {{#if lost}}
+  <h3>{{localize "ALIENSUN.Contact.Lost"}}</h3>
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Contact.GoneTerm"}}</label><input type="text" name="system.gone.term" value="{{system.gone.term}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.GoneAge"}}</label><input type="number" name="system.gone.age" value="{{system.gone.age}}" min="0"></div>
+    <div class="field wide"><label>{{localize "ALIENSUN.Contact.GoneHow"}}</label><input type="text" name="system.gone.how" value="{{system.gone.how}}"></div>
+  </div>
+  {{/if}}
+
+  <h3>{{localize "ALIENSUN.Contact.Details"}}</h3>
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Alias"}}</label><input type="text" name="system.npc.alias" value="{{system.npc.alias}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Gender"}}</label><input type="text" name="system.npc.gender" value="{{system.npc.gender}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Ethnicity"}}</label><input type="text" name="system.npc.ethnicity" value="{{system.npc.ethnicity}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Age"}}</label><input type="number" name="system.npc.age" value="{{system.npc.age}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Trait"}}</label><input type="text" name="system.npc.trait" value="{{system.npc.trait}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Career"}}</label><input type="text" name="system.npc.career" value="{{system.npc.career}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Job"}}</label><input type="text" name="system.npc.job" value="{{system.npc.job}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Contact.Rank"}}</label><input type="text" name="system.npc.rank" value="{{system.npc.rank}}"></div>
+    {{#each npcAttributes}}
+    <div class="field"><label>{{label}}</label><input type="number" name="system.npc.attributes.{{key}}" value="{{value}}" min="0"></div>
+    {{/each}}
+    <div class="field wide"><label>{{localize "ALIENSUN.Contact.Skills"}}</label><input type="text" name="system.npc.skills" value="{{system.npc.skills}}"></div>
+  </div>
+
+  <div class="field wide">
+    <label>{{localize "ALIENSUN.Contact.Note"}}</label>
+    <textarea name="system.note" rows="4">{{system.note}}</textarea>
+  </div>
+</div>

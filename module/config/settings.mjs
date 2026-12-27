@@ -1,3 +1,4 @@
+import CurrencySettings from "./currency-settings.mjs";
 import {BUILD_FORMULAS, DEFAULT_AUTO_HITS, DEFAULT_BURST_HITS, DEFAULT_BUILD_FORMULA} from "./rules.mjs";
 
 export const SYSTEM_ID = "alien-suns";
@@ -16,6 +17,15 @@ export function registerSettings() {
   game.settings.register(SYSTEM_ID, "rerollOnes", {
     name: "ALIENSUN.Settings.rerollOnes", hint: "ALIENSUN.Settings.rerollOnesHint",
     scope: "world", config: true, type: Boolean, default: true
+  });
+  // Currencies: the value of each in Coalition Credits, and any the GM adds. Edited in its own window.
+  game.settings.register(SYSTEM_ID, "currencies", {
+    scope: "world", config: false, type: Object, default: {rates: {}, extra: []},
+    onChange: () => { for ( const actor of game.actors ) actor.render(); }
+  });
+  game.settings.registerMenu(SYSTEM_ID, "currencyMenu", {
+    name: "ALIENSUN.Currency.Title", label: "ALIENSUN.Currency.Title", hint: "ALIENSUN.Currency.MenuHint",
+    icon: "fa-solid fa-coins", type: CurrencySettings, restricted: true
   });
   for ( const [key, initial] of [["burstHits", DEFAULT_BURST_HITS], ["autoHits", DEFAULT_AUTO_HITS]] ) {
     game.settings.register(SYSTEM_ID, key, {

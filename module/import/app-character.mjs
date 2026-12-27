@@ -10,6 +10,7 @@ import {
   STORED_ATTRIBUTES
 } from "../config/rules.mjs";
 import {entryAttributes} from "../data/library.mjs";
+import {CONTACT_KINDS, NPC_ATTRIBUTES} from "../config/rules.mjs";
 
 /** The app writes Condition and Quality as words, in the same order as our keys. */
 const APP_CONDITIONS = ["Mint", "Pristine", "New", "Good", "Used", "Worn", "Shabby", "Malfunctioning", "Damaged", "Broken", "Ruined"];
@@ -18,6 +19,7 @@ const APP_QUALITIES = [
   "Reliable (Military)", "Reliable", "High-End", "Elite", "Hi-Tech", "Experimental"
 ];
 
+const LOST_STATES = ["Deceased", "Missing"];
 const text = value => (typeof value === "string" ? value : value == null ? "" : String(value));
 const whole = (value, fallback = 0) => (Number.isFinite(Number(value)) ? Math.trunc(Number(value)) : fallback);
 const count = (value, fallback = 0) => Math.max(0, whole(value, fallback));
@@ -89,6 +91,61 @@ function convertSkill(skill, skillList) {
   };
 }
 
+/** The app's `gone` record of a person who died or went missing, as ours. */
+function convertGone(gone) {
+  const g = object(gone);
+  return {term: text(g.term), age: count(g.age), slept: count(g.slept), how: text(g.how)};
+}
+
+/** The details the app rolled for a person (the NPC block), as ours. `known` is what the dice or the player already settled. */
+function convertNpc(npc, known) {
+  const n = object(npc), k = object(known), a = object(n.attr);
+  return {
+    rolled: !!npc, alias: text(n.alias), gender: text(n.gender ?? k.gender), ethnicity: text(n.eth ?? k.eth), trait: text(n.trait),
+    age: count(n.age), asOf: count(n.at), career: text(n.career), job: text(n.job), rank: text(n.rank),
+    attributes: Object.fromEntries(NPC_ATTRIBUTES.map(key => [key, count(a[key])])), skills: text(n.skills)
+  };
+}
+
+/** One of the app's Bonds as a person item. */
+export function convertBond(bond) {
+  const gone = object(bond.gone);
+  return {
+    name: text(bond.name) || "Unnamed", type: "contact", img: "icons/svg/mystery-man.svg", system: {
+      kind: "Bond", relationship: text(bond.who), where: text(bond.where), standing: text(bond.standing), score: count(bond.score),
+      half: !!bond.half, status: LOST_STATES.includes(gone.state) ? gone.state : "Living", gone: convertGone(bond.gone),
+      npc: convertNpc(bond.npc, bond.known), note: paragraphs(bond.note)
+    }
+  };
+}
+
+/** One of the app's Contacts, Allies or Enemies as a person item. */
+export function convertPerson(person) {
+  const kind = CONTACT_KINDS.includes(person.kind) ? person.kind : "Contact", gone = object(person.gone), npc = object(person.npc);
+  const name = text(npc.name) || text(person.name) || `${kind}${person.type ? `: ${text(person.type)}` : ""}`;
+  return {
+    name, type: "contact", img: "icons/svg/mystery-man.svg", system: {
+      kind, relationship: text(person.rel), affiliation: text(person.type), source: text(person.from),
+      status: LOST_STATES.includes(gone.state) ? gone.state : "Living", gone: convertGone(person.gone),
+      npc: convertNpc(person.npc, person.known), note: paragraphs(person.note)
+    }
+  };
+}
+
+/** The app keeps cash apart from the other currencies' funds; here every currency has a balance. */
+function convertMoney(app) {
+  const balances = {};
+  for ( const [key, value] of Object.entries(object(app.funds)) ) if ( Number.isFinite(Number(value)) ) balances[key] = Number(value);
+  balances.cr = Number(app.cash) || 0;
+  return {
+    balances, debt: Math.max(0, Number(app.debt) || 0),
+    entries: list(app.ledger).filter(e => e?.cur).map((e, i) => ({
+      id: text(e.id) || `import${i}`, date: text(e.date), what: text(e.what), cat: text(e.cat), dir: e.dir === "in" ? "in" : "out",
+      amount: Math.abs(Number(e.amt) || 0), cur: text(e.cur)
+    }))
+  };
+}
+
 /** A readable summary of what the app kept that this system has no place for yet, for the Notes box. */
 function summary(app) {
   const parts = [];
@@ -99,8 +156,6 @@ function summary(app) {
     origin.parents && `A parent was lost when you were ${origin.parents.age}: ${origin.parents.how}`].filter(Boolean));
   section("Personality Traits", list(app.traits).filter(t => t?.n).map(t => `${t.n}: ${t.t ?? ""}`));
   section("Careers", list(app.careers).map(c => `${c.name}${c.assign ? ` (${c.assign})` : ""}: ${c.terms ?? "?"} terms, ${c.years ?? "?"} years, rank ${c.rank ?? "?"}${c.title ? ` ${c.title}` : ""}${c.left ? `, left ${c.left}` : ""}`));
-  section("Bonds", list(app.bonds).map(b => `${b.name}, ${b.who ?? ""}${b.standing ? ` (${b.standing}, ${b.score ?? "?"})` : ""}`));
-  section("Contacts, Allies and Enemies", list(app.people).map(p => `${p.kind ?? "Contact"}: ${p.npc?.name ?? p.name ?? (text(p.type) || "unnamed")}${p.npc?.name && p.type ? `, ${p.type}` : ""}${p.npc?.job ? `, ${p.npc.job}` : ""}${p.note ? ` (${p.note})` : ""}`));
   section("Assets", list(app.assets).map(a => a.n).filter(Boolean));
   section("To resolve by hand", list(app.todo).map(t => `${t.text}${t.from ? ` (${t.from})` : ""}`));
   section("Perks", list(app.perks).map(p => p.text).filter(Boolean));
@@ -155,18 +210,20 @@ export function convertAppCharacter(app, skillList = []) {
       name: talents.map(t => t.n).join(", "),
       notes: talents.map(t => `${t.n} ${t.v ?? ""}%${t.pn ? ` (perk: ${t.pn})` : ""}`).join("; ")
     },
+    money: convertMoney(app),
+    date: text(app.date),
     notes: `${text(app.notes) ? paragraphs(app.notes) : ""}${summary(app)}`
   };
 
   const items = [
     ...list(app.skills).filter(s => s?.n).map(s => convertSkill(s, skillList)),
-    ...list(app.items).filter(i => i?.name).map(convertItem)
+    ...list(app.items).filter(i => i?.name).map(convertItem),
+    ...list(app.bonds).filter(Boolean).map(convertBond),
+    ...list(app.people).filter(Boolean).map(convertPerson)
   ];
 
   // What there is no place for yet.
   const notes = [];
-  if ( count(app.cash) || list(app.ledger).length || Object.keys(object(app.funds)).length ) notes.push("Money and the ledger (cash, funds, ledger entries)");
-  if ( list(app.bonds).length || list(app.people).length ) notes.push("Bonds and contacts (kept as text in the Notes)");
   if ( list(app.history).length ) notes.push("Life history (kept as text in the Notes)");
   if ( list(app.mods).length ) notes.push("Modifiers (mods)");
   if ( list(app.awards).length || list(app.todo).length ) notes.push("Awards and to-do items");
