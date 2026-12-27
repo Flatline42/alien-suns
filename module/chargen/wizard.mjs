@@ -1,8 +1,9 @@
 import {rerollOnes} from "../config/settings.mjs";
-import {loadNames, loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
+import {loadCareers, loadNames, loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
 import {convertAppCharacter} from "../import/app-character.mjs";
-import {ATTRIBUTE_ORDER, ORIGINS, originLabel} from "../rules/chargen.mjs";
+import {ATTRIBUTE_ORDER, ORIGINS, context, originLabel} from "../rules/chargen.mjs";
 import {generateCharacter} from "../rules/generate.mjs";
+import {CAREER_POOL, livePath} from "../rules/lifepath.mjs";
 
 const {DialogV2} = foundry.applications.api;
 const {renderTemplate} = foundry.applications.handlebars;
@@ -14,22 +15,37 @@ const f = (key, data) => game.i18n.format(key, data);
 /** One die from Foundry's random number generator. */
 const foundryDie = sides => Math.floor(CONFIG.Dice.randomUniform() * sides) + 1;
 
-/** Ask for a name and an Origin. Resolves with `{name, origin}`, or null when cancelled. */
-async function askStart() {
-  const options = [`<option value="">${t("ALIENSUN.Chargen.RandomOrigin")}</option>`, ...Object.keys(ORIGINS).map(o => `<option value="${o}">${originLabel(o)}</option>`)].join("");
+/** Ask for a name and an Origin, and how much of a life story to roll. Resolves with the answers, or false when cancelled. */
+async function askStart(careers) {
+  const origins = [`<option value="">${t("ALIENSUN.Chargen.RandomOrigin")}</option>`, ...Object.keys(ORIGINS).map(o => `<option value="${o}">${originLabel(o)}</option>`)].join("");
+  const careerOptions = [`<option value="">${t("ALIENSUN.Chargen.NoCareer")}</option>`, `<option value="random">${t("ALIENSUN.Chargen.RandomCareer")}</option>`,
+    ...CAREER_POOL.map(id => `<option value="${id}">${careers[id].name}</option>`)].join("");
+  const termOptions = [`<option value="">${t("ALIENSUN.Chargen.RandomTerms")}</option>`, ...[1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`)].join("");
+  const rows = [0, 1, 2].map(i => `<div class="field career-row"><select name="career${i}">${careerOptions}</select><select name="terms${i}">${termOptions}</select></div>`).join("");
   return DialogV2.wait({
     window: {title: t("ALIENSUN.Chargen.Title"), icon: "fa-solid fa-user-plus"},
     classes: ["alien-suns"],
     content: `<div class="take-hit">
       <p>${t("ALIENSUN.Chargen.Hint")}</p>
       <div class="field"><label>${t("ALIENSUN.Chargen.Name")}</label><input type="text" name="name" placeholder="${t("ALIENSUN.Chargen.NamePlaceholder")}" autocomplete="off"></div>
-      <div class="field"><label>${t("ALIENSUN.Chargen.Origin")}</label><select name="origin">${options}</select></div>
+      <div class="field"><label>${t("ALIENSUN.Chargen.Origin")}</label><select name="origin">${origins}</select></div>
+      <div class="field"><label>${t("ALIENSUN.Chargen.Story")}</label>
+        <select name="story"><option value="">${t("ALIENSUN.Chargen.StoryNone")}</option><option value="live">${t("ALIENSUN.Chargen.StoryLive")}</option></select></div>
+      <div class="field"><label>${t("ALIENSUN.Chargen.University")}</label>
+        <select name="university"><option value="">${t("ALIENSUN.Chargen.UniversityRoll")}</option><option value="yes">${t("ALIENSUN.Chargen.UniversityYes")}</option><option value="no">${t("ALIENSUN.Chargen.UniversityNo")}</option></select></div>
+      <p class="muted">${t("ALIENSUN.Chargen.CareersHint")}</p>
+      ${rows}
     </div>`,
     rejectClose: false,
     buttons: [
       {action: "roll", label: "ALIENSUN.Chargen.Roll", icon: "fa-solid fa-dice-d20", default: true, callback: (event, button) => {
         const form = button.form.elements;
-        return {name: form.name.value.trim(), origin: form.origin.value};
+        const plan = [0, 1, 2].map(i => ({id: form[`career${i}`].value, terms: Number(form[`terms${i}`].value) || 0})).filter(p => p.id)
+          .map(p => ({id: p.id === "random" ? "" : p.id, ...(p.terms ? {terms: p.terms} : {})}));
+        return {
+          name: form.name.value.trim(), origin: form.origin.value, live: form.story.value === "live", plan,
+          university: form.university.value === "yes" ? true : form.university.value === "no" ? false : undefined
+        };
       }},
       {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
@@ -61,26 +77,36 @@ async function askKeep(draft) {
 }
 
 /**
- * The new character wizard, first part: pick a name and Origin, roll attributes, height and Personality Traits, and
- * make the character. Careers and the rest of the life story come in later parts.
+ * The new character wizard: pick a name and Origin, roll attributes, height, Personality Traits, home and family, and
+ * (if asked) live a life story of University and careers. The character is shown for keeping or rolling again, and made
+ * through the same path as an import from the app.
  */
 export async function newCharacterWizard() {
-  const start = await askStart();
+  const careers = await loadCareers();
+  const start = await askStart(careers);
   if ( !start ) return null;
-  const [skills, aliases, armor, traits, life, names] = await Promise.all([loadSkills(), loadSkillAliases(), loadReference("armor"), loadReference("traits"), loadReference("life"), loadNames()]);
-  const tables = {skills, aliases, armor, traits, life, names};
+  const [skills, aliases, armor, traits, life, names, weapons, items, addictions, conditions, talents, stressors] = await Promise.all([
+    loadSkills(), loadSkillAliases(), ...["armor", "traits", "life"].map(loadReference), loadNames(),
+    ...["weapons", "items", "addictions", "conditions", "talents", "stressors"].map(loadReference)
+  ]);
+  const cards = Object.values(careers).flatMap(c => c.cards || []);
+  const tables = {skills, aliases, armor, traits, life, names, careers, weapons, items, addictions, conditions, cards, talents, stressors};
 
   // With no name or Origin chosen, each roll again may bring different ones.
   let draft;
   for ( ;; ) {
     draft = generateCharacter({name: start.name, origin: start.origin, rerollOnes: rerollOnes()}, tables, foundryDie);
+    if ( start.live ) {
+      const ctx = {...context(tables, foundryDie), careers, talents, stressors};
+      livePath(draft, ctx, {careers: start.plan, university: start.university});
+    }
     const answer = await askKeep(draft);
     if ( answer === "keep" ) break;
     if ( answer !== "again" ) return null;
   }
 
-  const {actor, items} = convertAppCharacter(draft, skills);
-  const created = await Actor.create({...actor, items});
+  const {actor, items: made} = convertAppCharacter(draft, skills);
+  const created = await Actor.create({...actor, items: made});
   ui.notifications.info(f("ALIENSUN.Chargen.Made", {name: created.name}));
   created.sheet.render(true);
   return created;

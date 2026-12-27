@@ -24,6 +24,16 @@ export async function loadReference(name) {
   return reference[name];
 }
 
+const CAREER_IDS = ["academics", "belters", "colonials", "corporate", "criminals", "enforcement", "entertainment", "expeditionists", "government", "incarceration",
+  "intelligence", "marines", "medical", "navy", "peacekeepers", "planetary", "recon", "service", "smugglers", "spacers", "streets", "university"];
+let careers = null;
+
+/** Every career (data/careers/<id>.json), by id, loaded once. */
+export async function loadCareers() {
+  careers ??= Object.fromEntries(await Promise.all(CAREER_IDS.map(async id => [id, await foundry.utils.fetchJsonWithTimeout(`systems/alien-suns/data/careers/${id}.json`)])));
+  return careers;
+}
+
 /** Other names pages use for skills (data/skill-aliases.json). */
 export const loadSkillAliases = () => foundry.utils.fetchJsonWithTimeout("systems/alien-suns/data/skill-aliases.json");
 

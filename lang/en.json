@@ -252,7 +252,7 @@
     "Chargen": {
       "Button": "New character",
       "Title": "New character",
-      "Hint": "Rolls a new character's attributes, height, Personality Traits, home and family, with the skills everyone starts with. You can roll again before keeping it. Starting Bonds, careers and life events come later.",
+      "Hint": "Rolls a new character's attributes, height, Personality Traits, home and family, with the skills everyone starts with. You can roll again before keeping it. Choose a life story to also roll University and careers, term by term.",
       "Name": "Name",
       "NamePlaceholder": "Leave empty for a random name",
       "Origin": "Origin",
@@ -264,7 +264,19 @@
       "Traits": "Personality Traits",
       "Life": "Home and family",
       "Skills": "Skills",
-      "Made": "{name} was made."
+      "Made": "{name} was made.",
+      "Story": "Life story",
+      "StoryNone": "Start only (home and family)",
+      "StoryLive": "Live a life: University and careers",
+      "University": "University",
+      "UniversityRoll": "Roll for it",
+      "UniversityYes": "Goes to University",
+      "UniversityNo": "Does not go",
+      "CareersHint": "Careers, in order, and how many terms of each. Leave them empty for one career picked at random.",
+      "NoCareer": "(none)",
+      "RandomCareer": "A random career",
+      "RandomTerms": "Terms: random",
+      "Careers": "Careers"
     },
     "Import": {
       "Title": "Import from the companion app",

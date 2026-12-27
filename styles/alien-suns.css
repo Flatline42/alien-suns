@@ -324,3 +324,7 @@
 .currency-settings .currency-table input[type="text"] { width: 100%; }
 .currency-settings .currency-table .symbol input { width: 3em; }
 .currency-settings .form-footer { display: flex; gap: 8px; margin-top: 8px; }
+.chargen-preview .story details { margin: 2px 0; font-size: 12px; }
+.chargen-preview .story summary { cursor: pointer; }
+.chargen-preview .story { max-height: 260px; overflow-y: auto; }
+.take-hit .career-row { display: flex; gap: 6px; }
