@@ -11,7 +11,7 @@
  * across as they are in the data.
  */
 import {nameKey, normalize} from "./skill-names.mjs";
-import {rollText} from "./effects.mjs";
+import {rollText} from "./dice-text.mjs";
 
 /** Quality and Condition words as the app writes them. */
 export const QUALITY_WORDS = [
@@ -200,3 +200,12 @@ export function createGear(tables, d) {
 
   return {parseGear, findRef, findCard, build, addItem};
 }
+
+/** Write down an asset: a name, what it is (from a gear card or the item list) and where it came from. */
+export function addAsset(ch, gear, name, from) {
+  const ref = gear.findRef(name), x = ref && ref.x.own ? ref.x : null, card = gear.findCard(name);
+  (ch.assets ??= []).push({
+    n: name, d: card ? card.desc + (card.mech ? `\n${card.mech}` : "") : x ? x.d || "" : "", price: x ? x.price : 0, from: from || ""
+  });
+}
+

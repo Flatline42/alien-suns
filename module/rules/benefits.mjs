@@ -6,19 +6,12 @@
  */
 import {nameKey, normalize} from "./skill-names.mjs";
 import {applyEffect} from "./effects.mjs";
+import {addAsset} from "./starting-gear.mjs";
 
 /** Words that mark a line as a standing asset rather than something carried. */
 const ASSET_WORDS = /share|voucher|insurance|pension|member|berth|license|certificate|credential|clearance|identity|residence|safehouse|studio|retainer|sponsor|stock|annuity|grant|reference|distinction|locker|alliance|privileges|residuals|chit|key|pass|sinecure|lease/i;
 const GEAR_CONDITION = "(?:New|Good|Mint|Used|Worn|Pristine|Shabby)";
 const COUNTS = {one: 1, two: 2, three: 3, a: 1, an: 1};
-
-/** Write down an asset: a name, what it is (from a gear card or the item list) and where it came from. */
-export function addAsset(ch, gear, name, from) {
-  const ref = gear.findRef(name), x = ref && ref.x.own ? ref.x : null, card = gear.findCard(name);
-  (ch.assets ??= []).push({
-    n: name, d: card ? card.desc + (card.mech ? `\n${card.mech}` : "") : x ? x.d || "" : "", price: x ? x.price : 0, from: from || ""
-  });
-}
 
 /** Split a line at the commas and "and"s that start a new thing, leaving brackets alone. */
 function segments(x) {

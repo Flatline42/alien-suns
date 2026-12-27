@@ -16,7 +16,9 @@ const plain = value => JSON.parse(JSON.stringify(value));
 const app = appPath ? loadApp() : null;
 const options = {skip: app ? false : "the web companion app is not on this machine"};
 const read = name => JSON.parse(fs.readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
-const tables = {skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"), life: read("reference/life"), names: read("names")};
+const tables = {skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"), life: read("reference/life"), names: read("names"),
+  weapons: read("reference/weapons"), items: read("reference/items"), addictions: read("reference/addictions"), conditions: read("reference/conditions"),
+  cards: fs.readdirSync(new URL("../data/careers/", import.meta.url)).flatMap(f => read(`careers/${f.replace(/\.json$/, "")}`).cards || [])};
 
 function dice(seed) {
   const rand = rng(seed), numbers = [];
@@ -84,6 +86,10 @@ describe("reading lines of a result matches the app", options, () => {
       assert.deepEqual(plain(mine.skills), plain(expected.skills), `skills for "${line}"`);
       for ( const key of ["fame", "heat", "cash", "debt", "stress"] ) assert.equal(mine[key], expected[key], `${key} for "${line}"`);
       assert.deepEqual(plain(mine.people), plain(expected.people), `people for "${line}"`);
+      assert.deepEqual(mine.attr, plain(expected.attr), `attributes for "${line}"`);
+      const strip = items => plain(items).map(({id, d, ...rest}) => rest);
+      assert.deepEqual(strip(mine.items), strip(expected.items), `items for "${line}"`);
+      for ( const key of ["assets", "awards", "injuries", "conditions", "addictions"] ) assert.deepEqual(plain(mine[key] ?? []), plain(expected[key] ?? []), `${key} for "${line}"`);
       compared++;
     }
     assert.ok(compared > 30, `the test must compare many lines (${compared} compared, ${unread} left to the player)`);

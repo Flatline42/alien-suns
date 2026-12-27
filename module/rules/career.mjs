@@ -33,10 +33,10 @@ export const TALENT_KEYS = {
 const SENSES = ["Optical", "Auditory", "Smell/Taste", "Tactile"];
 
 /** An attribute's value; Awareness is the average of the senses. */
-const attr = (ch, name) => name === "Awareness"
+export const attr = (ch, name) => name === "Awareness"
   ? Math.round(SENSES.reduce((t, a) => t + (Number(ch.attr[a]) || 0), 0) / 4)
   : Number(ch.attr[name]) || 0;
-const dm = (ch, name) => attributeDM(attr(ch, name));
+export const dm = (ch, name) => attributeDM(attr(ch, name));
 
 /** Whether the character has a degree (a Bachelor's or better). */
 export const college = ch => (ch.degree || 0) >= 2;
@@ -170,6 +170,55 @@ function startLine(ch, ctx, text, auto, S, line, kit) {
 }
 
 /**
+ * What the effect reader needs to know while a career is being served: the career, the Assignment, the type, the rank
+ * record, how much pay is worth, and the way to promote or demote. A port of the app's `context()`.
+ * @param {object} base  `context()` from chargen.mjs plus `careers`, `talents`, `stressors`, and `gear`.
+ */
+export function careerContext(ch, S, base) {
+  const career = base.careers[S.id];
+  const assign = career.assign.find(a => a.name === S.assign) || career.assign[0];
+  const sub = career.subs && career.subs.find(x => x.name === S.sub);
+  const ctx = {
+    ...base, career, assign, subx: sub, S, home: "home settlement", pay: (sub && sub.pay) || assign.pay || 1, tier: 100 * (assign.pay || 1),
+    sevMod: S.sevMod || 0, war: MILITARY.includes(S.id), dayWork: S.dayWork,
+    lifeSkills: career.personal.slice(1, 3).flatMap(p => p.rows).filter(Boolean),
+    // A note kept on the character for something that has no number: a perk of the career.
+    note: text => {
+      const line = `${career.name}: ${text}`;
+      ch.perks ??= [];
+      if ( !ch.perks.some(p => p.text === line) ) ch.perks.push({text: line});
+    }
+  };
+  /** Move up (or down, with a negative number) the rank table. A type that tops out at a rank hands the character on to the next type up. */
+  ctx.promote = n => {
+    const ladder = career.ranks[S.ladder];
+    const top = Math.min(ladder.rows.length, sub && sub.top ? sub.top : 99), was = S.rank;
+    if ( n < 0 ) S.rank = Math.max(1, S.rank + n);
+    else {
+      S.rank = Math.min(top, S.rank + n);
+      if ( sub && sub.top && was + n > sub.top ) moveUp(ctx, was + n);
+    }
+    const title = ladder.rows[S.rank - 1].title, bonus = [];
+    if ( S.rank > was ) rankBonus(ch, ctx, S, was + 1, S.rank, bonus);
+    return `${S.rank > was ? "Promoted" : S.rank < was ? "Demoted" : "Still"}: Rank ${S.rank}, ${title}${bonus.length ? `; ${bonus.join("; ")}` : ""}`;
+  };
+  return ctx;
+}
+
+/** A type that has no room above a rank (a small crew's captain) is replaced by the next type up that has. */
+function moveUp(ctx, rank) {
+  const {career, S} = ctx;
+  const higher = career.subs.filter(x => (x.top || 0) >= rank);
+  if ( !higher.length ) return;
+  const next = higher.sort((a, b) => a.top - b.top)[0];
+  S.sub = next.name;
+  ctx.subx = next;
+  ctx.pay = next.pay || 1;
+  S.rank = rank;
+  ctx.note(`Taken up into a ${next.name} at Rank ${rank}`);
+}
+
+/**
  * Enter a career. Rolls Recruitment (unless the entry is guaranteed), picks the Assignment, sets the starting Rank and
  * hands out the automatic skills, hardening and Talent.
  *
@@ -267,16 +316,16 @@ export function enterCareer(ch, id, ctx, o = {}) {
     return true;
   }
 
-  const here = {...ctx, career, assign: assignment, subx: sub, S};
+  const kit = career.gear;
+  const supplies = {gear: createGear({weapons: ctx.weapons, armor: ctx.armor, items: ctx.items, cards: ctx.cards}, d), quality: {}};
+  const quality = supplies.gear.parseGear(kit.quality);
+  supplies.quality = {q: quality.q, c: quality.c};
+  const here = careerContext(ch, S, {...ctx, gear: supplies.gear});
   line.push(ladder ? `Rank ${S.rank}, ${ladder.rows[S.rank - 1].title}` : "");
   if ( sub && (sub.description || sub["what it wants"]) ) entry.story = (sub.description || "").split("\n").join(" ");
 
   // The automatic skills and the starting gear. A list is split in two by "~~": what comes before it is gear unless a
   // heading says otherwise.
-  const kit = career.gear;
-  const supplies = {gear: createGear({weapons: ctx.weapons, armor: ctx.armor, items: ctx.items, cards: ctx.cards}, d), quality: {}};
-  const quality = supplies.gear.parseGear(kit.quality);
-  supplies.quality = {q: quality.q, c: quality.c};
   const side = id === "belters" ? (ch.belter ? "native" : "corporate") : null;
   let gear = false;
   for ( const raw of kit.items.concat(["~~"], kit.auto) ) {
@@ -318,6 +367,6 @@ export function enterCareer(ch, id, ctx, o = {}) {
   }
 
   // What the rank the character starts at gives.
-  rankBonus(ch, {...here, gear: supplies.gear}, S, 1, S.rank, line);
+  rankBonus(ch, here, S, 1, S.rank, line);
   return true;
 }

@@ -1,0 +1,27 @@
+/**
+ * Rolling amounts as the pages write them: "2D10", "1D6+2", "3", "1D10x100". No Foundry globals; the die is handed in.
+ */
+import {normalize} from "./skill-names.mjs";
+
+/**
+ * Roll an amount written the way the pages write it: "2D10", "1D6+2", "3", "1D10x100".
+ * @returns {number}
+ */
+export function rollText(text, d) {
+  const clean = normalize(String(text)).replace(/,/g, "");
+  const m = /^([+-]?)\s*(?:(\d+)\s*[dD]\s*(\d+))?\s*(?:([+-]?)\s*(\d+))?\s*(?:x\s*(\d+))?/.exec(clean);
+  if ( !m ) return 0;
+  let value = 0;
+  if ( m[2] ) for ( let i = 0; i < Number(m[2]); i++ ) value += d(Number(m[3]));
+  if ( m[5] ) value += (m[4] === "-" ? -1 : 1) * Number(m[5]);
+  if ( m[6] ) value *= Number(m[6]);
+  return (m[1] === "-" ? -1 : 1) * value;
+}
+
+const NUMBER_WORDS = {a: 1, an: 1, one: 1, two: 2, three: 3, four: 4, "at least 1": 1, "at least 2": 2};
+
+/** "one", "two", "1D4", "3": how many. */
+export function countOf(word, d) {
+  const w = (word || "one").toLowerCase().trim();
+  return NUMBER_WORDS[w] || (/d/.test(w) ? rollText(w, d) : parseInt(w.replace(/\D/g, "")) || 1);
+}
