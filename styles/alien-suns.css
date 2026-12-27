@@ -359,3 +359,7 @@
 .sheet-body.building { position: relative; }
 .sheet-body.building > *:not(.building-banner) { pointer-events: none; opacity: .75; }
 .building-banner { pointer-events: auto !important; opacity: 1 !important; background: rgba(212,175,55,.2); padding: 6px 10px; margin-bottom: 4px; }
+/* Every window of ours scrolls its own content (tracker UX1). */
+.alien-suns.builder .window-content { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
+.alien-suns.builder .builder-body { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+.builder-buttons.top { margin: 0 0 8px; }

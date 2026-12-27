@@ -156,7 +156,7 @@ export function rollStart({name, origin, rerollOnes = true, onStart = null}, tab
   // Each attribute is three dice, added and multiplied by three. When the player rolls, all of them are asked for on one
   // screen (and a die that shows 1 is not allowed, if ones are rolled again).
   const attributeLabel = (name, i) => `${name}${sides[i] === 10 ? "" : ` 3D${sides[i]}`}`;
-  const together = d.together ? d.together(ATTRIBUTE_ORDER.flatMap((name, i) => [0, 1, 2].map(() => ({sides: sides[i], label: attributeLabel(name, i), info: {min: rerollOnes ? 2 : 1, x3: 1}})))) : null;
+  const together = d.together ? d.together(ATTRIBUTE_ORDER.flatMap((name, i) => [0, 1, 2].map(() => ({sides: sides[i], label: attributeLabel(name, i), info: {min: rerollOnes ? 2 : 1, x3: 1, heading: "Attributes"}})))) : null;
   ATTRIBUTE_ORDER.forEach((attributeName, i) => {
     let total = 0;
     for ( let n = 0; n < 3; n++ ) {
