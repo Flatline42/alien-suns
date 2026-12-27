@@ -45,7 +45,7 @@ export function learn(skill, ctx, line) {
 }
 
 /** A skill from a table row: a skill, a bonus to apply, or "Additional roll" (pick an Assignment skill). */
-function tableSkill(ch, ctx, text, line) {
+export function tableSkill(ch, ctx, text, line) {
   if ( !text ) return;
   if ( /Additional roll/i.test(text) ) return tableSkill(ch, ctx, ctx.choose(ctx.assign.skills.filter(Boolean)), line);
   if ( /^[+-]\d/.test(text) ) { line.push(...applyEffect(ch, text, ctx)); return; }

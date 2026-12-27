@@ -101,7 +101,7 @@ export function chooseAssignment(ch, career, want, ctx) {
 }
 
 /** Mark the character hardened to a kind of stress, once. */
-function harden(ch, trigger) {
+export function harden(ch, trigger) {
   const name = trigger.replace(/[.:]$/, "");
   if ( !ch.hardened.includes(name) ) ch.hardened.push(name);
 }
