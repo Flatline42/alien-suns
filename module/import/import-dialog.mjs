@@ -1,4 +1,5 @@
 import {loadSkills} from "../data/library.mjs";
+import {newCharacterWizard} from "../chargen/wizard.mjs";
 import {convertAppCharacter, looksLikeAppCharacter} from "./app-character.mjs";
 
 const {DialogV2} = foundry.applications.api;
@@ -38,14 +39,20 @@ export async function importAppCharacter() {
   }
 }
 
-/** Put an "Import from app" button in the Actors directory. */
+/** Put the "New character" wizard and "Import from app" buttons in the Actors directory. */
 export function addImportButton(app, html) {
   const element = html instanceof HTMLElement ? html : html[0];
   if ( element.querySelector("[data-action='importAppCharacter']") ) return;
-  const button = document.createElement("button");
-  button.type = "button";
-  button.dataset.action = "importAppCharacter";
-  button.innerHTML = `<i class="fa-solid fa-file-import"></i> ${t("ALIENSUN.Import.Button")}`;
-  button.addEventListener("click", importAppCharacter);
-  (element.querySelector(".header-actions") ?? element.querySelector("header"))?.append(button);
+  const header = element.querySelector(".header-actions") ?? element.querySelector("header");
+  for ( const [action, icon, label, handler] of [
+    ["newCharacterWizard", "fa-user-plus", "ALIENSUN.Chargen.Button", newCharacterWizard],
+    ["importAppCharacter", "fa-file-import", "ALIENSUN.Import.Button", importAppCharacter]
+  ] ) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.action = action;
+    button.innerHTML = `<i class="fa-solid ${icon}"></i> ${t(label)}`;
+    button.addEventListener("click", handler);
+    header?.append(button);
+  }
 }

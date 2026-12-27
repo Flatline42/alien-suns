@@ -24,6 +24,9 @@ export async function loadReference(name) {
   return reference[name];
 }
 
+/** Other names pages use for skills (data/skill-aliases.json). */
+export const loadSkillAliases = () => foundry.utils.fetchJsonWithTimeout("systems/alien-suns/data/skill-aliases.json");
+
 /** The tables the Break rules roll on. */
 export async function loadStressTables() {
   const [breaks, catas, conditions, addictions] = await Promise.all(["breaks", "catas", "conditions", "addictions"].map(loadReference));

@@ -13,6 +13,10 @@ export function registerSettings() {
       for ( const actor of game.actors ) { actor.prepareData(); actor.render(); }
     }
   });
+  game.settings.register(SYSTEM_ID, "rerollOnes", {
+    name: "ALIENSUN.Settings.rerollOnes", hint: "ALIENSUN.Settings.rerollOnesHint",
+    scope: "world", config: true, type: Boolean, default: true
+  });
   for ( const [key, initial] of [["burstHits", DEFAULT_BURST_HITS], ["autoHits", DEFAULT_AUTO_HITS]] ) {
     game.settings.register(SYSTEM_ID, key, {
       name: `ALIENSUN.Settings.${key}`, hint: `ALIENSUN.Settings.${key}Hint`,
@@ -31,4 +35,9 @@ export function automaticHits() {
 export function buildFormula() {
   try { return game.settings.get(SYSTEM_ID, "buildFormula"); }
   catch { return DEFAULT_BUILD_FORMULA; }
+}
+
+/** Whether a die that shows 1 is rolled again when attributes are rolled. */
+export function rerollOnes() {
+  try { return game.settings.get(SYSTEM_ID, "rerollOnes"); } catch { return true; }
 }

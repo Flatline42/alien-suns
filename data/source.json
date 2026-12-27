@@ -3,6 +3,7 @@
  "sha256": "e18f3018323e753cfa4774cb08292468ddc5bec87566a1bff50fef462ca3cffa",
  "counts": {
   "skills": 222,
+  "aliases": 61,
   "careers": 22,
   "tables": {
    "talents": 23,

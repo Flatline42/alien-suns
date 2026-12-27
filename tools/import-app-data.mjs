@@ -20,6 +20,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import vm from "node:vm";
 import {readStartArguments} from "./lib/app-html.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -51,11 +52,19 @@ const {skills, ...tables} = reference;
 write("skills.json", skills);
 for ( const [id, career] of Object.entries(careers) ) write(`careers/${id}.json`, career);
 for ( const [name, table] of Object.entries(tables) ) write(`reference/${name}.json`, table);
+
+// The app's list of other names a page may call a skill by ("basic repair" is Repair). An empty value means "no skill".
+const aliasLine = html.split("\n").find(line => /^\s*const ALIAS = \{/.test(line));
+if ( !aliasLine ) throw new Error("The app's layout has changed: could not find its skill name aliases.");
+const aliases = vm.runInNewContext(`(${aliasLine.match(/ALIAS = (\{.*?\});/)[1]})`);
+write("skill-aliases.json", aliases);
+
 write("source.json", {
   file: path.basename(path.dirname(source)) + "/" + path.basename(source),
   sha256: crypto.createHash("sha256").update(html).digest("hex"),
   counts: {
     skills: skills.length,
+    aliases: Object.keys(aliases).length,
     careers: Object.keys(careers).length,
     tables: Object.fromEntries(Object.entries(tables).map(([k, v]) => [k, Array.isArray(v) ? v.length : Object.keys(v).length]))
   }

@@ -1,0 +1,14 @@
+<div class="chargen-preview">
+  <h3 class="roll-title">{{name}} <span class="muted">{{origin}}, {{height}} cm</span></h3>
+  <div class="attribute-groups">
+    {{#each groups}}
+    <div><h4>{{label}}</h4>
+      {{#each attributes}}<div class="row"><span>{{name}}</span><span class="v">{{value}}</span></div>{{/each}}
+    </div>
+    {{/each}}
+  </div>
+  <h4>{{localize "ALIENSUN.Chargen.Traits"}}</h4>
+  <ul>{{#each traits}}<li><b>{{n}}</b> <span class="muted">{{t}}</span></li>{{/each}}</ul>
+  <h4>{{localize "ALIENSUN.Chargen.Skills"}}</h4>
+  <p>{{#each skills}}{{this}}{{#unless @last}}; {{/unless}}{{/each}}</p>
+</div>

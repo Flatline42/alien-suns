@@ -247,6 +247,22 @@
       "Depleted": "{n} depleted",
       "Restored": "restored"
     },
+    "Chargen": {
+      "Button": "New character",
+      "Title": "New character",
+      "Hint": "Rolls a new character's attributes, height and Personality Traits, with the skills everyone starts with. You can roll again before keeping it. Careers and life events come later.",
+      "Name": "Name",
+      "NamePlaceholder": "Leave empty for a random name",
+      "Origin": "Origin",
+      "RandomOrigin": "Random",
+      "Roll": "Roll",
+      "Rolled": "{name}: rolled",
+      "Keep": "Keep",
+      "Again": "Roll again",
+      "Traits": "Personality Traits",
+      "Skills": "Skills",
+      "Made": "{name} was made."
+    },
     "Import": {
       "Title": "Import from the companion app",
       "Hint": "Choose a character file saved by the web companion app (a .json file). A new character is made from it.",
@@ -366,6 +382,8 @@
       "BuildFormulaHint": "How Build is worked out. It sets how many hit points each location has.",
       "BuildFormula_average": "Average of the four Physical attributes",
       "BuildFormula_formula": "(Strength + Stamina) - Agility",
+      "rerollOnes": "Roll ones again",
+      "rerollOnesHint": "When rolling a new character's attributes, a die that shows 1 is rolled again.",
       "burstHits": "Rounds that can hit in a Burst",
       "burstHitsHint": "Before the result's multiplier. The web companion app uses 3.",
       "autoHits": "Rounds that can hit in Full-Auto",

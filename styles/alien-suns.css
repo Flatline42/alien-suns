@@ -284,3 +284,10 @@
 .mind-lists li { padding: 1px 0; }
 .mind-lists a { color: #e07a70; cursor: pointer; margin-left: 4px; }
 .roll-card .break .break-line { font-size: 12px; margin-top: 2px; }
+
+/* New character preview */
+.chargen-preview .attribute-groups { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.chargen-preview h4 { margin: 6px 0 2px; color: var(--as-gold); text-transform: uppercase; font-size: 12px; }
+.chargen-preview .row { display: flex; justify-content: space-between; font-size: 12px; }
+.chargen-preview ul { margin: 0; padding-left: 16px; font-size: 12px; }
+.chargen-preview p { font-size: 12px; margin: 0; }
