@@ -34,12 +34,13 @@ export function serveTerm(ch, ctx, o = {}) {
 
 /**
  * Take up a career and serve its terms, then muster out.
- * @param {object} p  `{id, terms, guarantee, sub, assign, track}`: with no `id`, one is picked at random. `guarantee`
+ * @param {object} p  `{id, terms, guarantee, sub, assign, track, col}`: with no `id`, one is picked at random. `col` is the skill table chosen for this career's terms (it takes the place of `o.col`). `guarantee`
  *   (default true when an `id` is given) skips a refusal at Recruitment.
  * @param {object} [o]  Choices for the terms: `{col, skill, ocs, take}`.
  */
-export function joinCareer(ch, ctx, p = {}, o = {}) {
+export function joinCareer(ch, ctx, p = {}, choices = {}) {
   const {d} = ctx;
+  const o = p.col != null ? {...choices, col: p.col} : choices;
   const some = list => list[d(list.length, "", {auto: true}) - 1];
   const open = except => CAREER_POOL.filter(x => x !== except && !requirement(ch, x) && !ch.careers.some(y => y.id === x));
   let id = p.id || (ch.belter && !ch.careers.some(x => x.id !== "university") && d(10, "", {auto: true}) <= 6 ? "belters" : some(open()));

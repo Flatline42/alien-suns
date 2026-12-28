@@ -362,3 +362,7 @@
 /* Every window of ours scrolls its own content (tracker UX1). */
 .alien-suns.builder .window-content { display: flex; flex-direction: column; overflow: hidden; padding: 0; }
 .alien-suns.builder .builder-body { flex: 1 1 0; min-height: 0; overflow-y: auto; }
+/* The one-shot wizard: the Assignment, type and skill table of each career. */
+.alien-suns .career-pick .career-details { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px 12px; }
+.alien-suns .career-pick .career-details[hidden], .alien-suns .career-pick .sub-field[hidden] { display: none; }
+.alien-suns .career-pick .career-details label { display: flex; flex-direction: column; font-size: 11px; }

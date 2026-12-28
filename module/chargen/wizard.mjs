@@ -15,13 +15,41 @@ const f = (key, data) => game.i18n.format(key, data);
 /** One die from Foundry's random number generator. */
 const foundryDie = sides => Math.floor(CONFIG.Dice.randomUniform() * sides) + 1;
 
+/** Fill an `<option>` list: the first is "random" (empty value), then each name in order. */
+const optionList = names => [`<option value="">${t("ALIENSUN.Builder.Random")}</option>`, ...names.map((name, i) => `<option value="${i}">${name}</option>`)].join("");
+
+/** When a career is chosen in a row of the start dialog, offer that career's Assignments, types and skill tables. */
+function wireCareerRows(element, careers) {
+  for ( const row of element.querySelectorAll(".career-pick") ) {
+    const i = row.dataset.row, pick = name => row.querySelector(`[name="${name}${i}"]`);
+    const update = () => {
+      const career = careers[pick("career").value];
+      row.querySelector(".career-details").hidden = !career;
+      if ( !career ) return;
+      pick("assign").innerHTML = optionList(career.assign.map(a => a.name));
+      pick("sub").innerHTML = optionList((career.subs ?? []).map(x => x.name));
+      row.querySelector(".sub-field").hidden = !career.subs;
+      // The fourth table is open to Intellect 70+ only, which is not known until the Attributes are rolled.
+      pick("col").innerHTML = optionList(career.personal.map((x, n) => n >= 3 ? `${x.name} (Intellect 70+)` : x.name));
+    };
+    pick("career").addEventListener("change", update);
+    update();
+  }
+}
+
 /** Ask for a name and an Origin, and how much of a life story to roll. Resolves with the answers, or false when cancelled. */
 async function askStart(careers) {
   const origins = [`<option value="">${t("ALIENSUN.Chargen.RandomOrigin")}</option>`, ...Object.keys(ORIGINS).map(o => `<option value="${o}">${originLabel(o)}</option>`)].join("");
   const careerOptions = [`<option value="">${t("ALIENSUN.Chargen.NoCareer")}</option>`, `<option value="random">${t("ALIENSUN.Chargen.RandomCareer")}</option>`,
     ...CAREER_POOL.map(id => `<option value="${id}">${careers[id].name}</option>`)].join("");
   const termOptions = [`<option value="">${t("ALIENSUN.Chargen.RandomTerms")}</option>`, ...[1, 2, 3, 4, 5].map(n => `<option value="${n}">${n}</option>`)].join("");
-  const rows = [0, 1, 2].map(i => `<div class="field career-row"><select name="career${i}">${careerOptions}</select><select name="terms${i}">${termOptions}</select></div>`).join("");
+  const rows = [0, 1, 2].map(i => `<div class="career-pick" data-row="${i}">
+    <div class="field career-row"><select name="career${i}">${careerOptions}</select><select name="terms${i}">${termOptions}</select></div>
+    <div class="field career-details" hidden>
+      <label>${t("ALIENSUN.Builder.Assignment")}<select name="assign${i}"></select></label>
+      <label class="sub-field">${t("ALIENSUN.Builder.Type")}<select name="sub${i}"></select></label>
+      <label>${t("ALIENSUN.Builder.SkillTable")}<select name="col${i}"></select></label>
+    </div></div>`).join("");
   return DialogV2.wait({
     window: {title: t("ALIENSUN.Chargen.Title"), icon: "fa-solid fa-user-plus"},
     classes: ["alien-suns"],
@@ -37,11 +65,20 @@ async function askStart(careers) {
       ${rows}
     </div>`,
     rejectClose: false,
+    render: (event, dialog) => wireCareerRows(dialog.element ?? event.target.element, careers),
     buttons: [
       {action: "roll", label: "ALIENSUN.Chargen.Roll", icon: "fa-solid fa-dice-d20", default: true, callback: (event, button) => {
         const form = button.form.elements;
-        const plan = [0, 1, 2].map(i => ({id: form[`career${i}`].value, terms: Number(form[`terms${i}`].value) || 0})).filter(p => p.id)
-          .map(p => ({id: p.id === "random" ? "" : p.id, ...(p.terms ? {terms: p.terms} : {})}));
+        const plan = [0, 1, 2].map(i => ({
+          id: form[`career${i}`].value, terms: Number(form[`terms${i}`].value) || 0,
+          assign: form[`assign${i}`].value, sub: form[`sub${i}`].value, col: form[`col${i}`].value
+        })).filter(p => p.id).map(p => ({
+          id: p.id === "random" ? "" : p.id, ...(p.terms ? {terms: p.terms} : {}),
+          // The choices only apply to a career picked by name; the empty answer leaves it to the dice.
+          ...(p.id !== "random" && p.assign !== "" ? {assign: Number(p.assign)} : {}),
+          ...(p.id !== "random" && p.sub !== "" ? {sub: Number(p.sub)} : {}),
+          ...(p.id !== "random" && p.col !== "" ? {col: Number(p.col)} : {})
+        }));
         return {
           name: form.name.value.trim(), origin: form.origin.value, live: form.story.value === "live", plan,
           university: form.university.value === "yes" ? true : form.university.value === "no" ? false : undefined
