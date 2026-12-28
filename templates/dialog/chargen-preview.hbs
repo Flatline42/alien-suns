@@ -11,11 +11,11 @@
   <ul>{{#each traits}}<li><b>{{n}}</b> <span class="muted">{{t}}</span></li>{{/each}}</ul>
   <h4>{{localize "ALIENSUN.Chargen.Life"}}</h4>
   <ul>{{#each life}}<li>{{this}}</li>{{/each}}</ul>
-  {{#if careers.length}}
+  {{#if story.length}}
   <h4>{{localize "ALIENSUN.Chargen.Careers"}}</h4>
   <ul>{{#each careers}}<li>{{this}}</li>{{/each}}</ul>
   <div class="story">
-    {{#each story}}<details><summary>{{t}} <span class="muted">({{age}})</span></summary><ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul></details>{{/each}}
+    {{#each story}}<details><summary>{{t}} <span class="muted">({{age}})</span></summary>{{#if story}}<p class="muted">{{story}}</p>{{/if}}<ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul></details>{{/each}}
   </div>
   {{/if}}
   <h4>{{localize "ALIENSUN.Chargen.Skills"}}</h4>

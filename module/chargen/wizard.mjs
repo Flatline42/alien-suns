@@ -30,7 +30,7 @@ async function askStart(careers) {
       <div class="field"><label>${t("ALIENSUN.Chargen.Name")}</label><input type="text" name="name" placeholder="${t("ALIENSUN.Chargen.NamePlaceholder")}" autocomplete="off"></div>
       <div class="field"><label>${t("ALIENSUN.Chargen.Origin")}</label><select name="origin">${origins}</select></div>
       <div class="field"><label>${t("ALIENSUN.Chargen.Story")}</label>
-        <select name="story"><option value="">${t("ALIENSUN.Chargen.StoryNone")}</option><option value="live">${t("ALIENSUN.Chargen.StoryLive")}</option></select></div>
+        <select name="story"><option value="live">${t("ALIENSUN.Chargen.StoryLive")}</option><option value="">${t("ALIENSUN.Chargen.StoryNone")}</option></select></div>
       <div class="field"><label>${t("ALIENSUN.Chargen.University")}</label>
         <select name="university"><option value="">${t("ALIENSUN.Chargen.UniversityRoll")}</option><option value="yes">${t("ALIENSUN.Chargen.UniversityYes")}</option><option value="no">${t("ALIENSUN.Chargen.UniversityNo")}</option></select></div>
       <p class="muted">${t("ALIENSUN.Chargen.CareersHint")}</p>
@@ -61,7 +61,9 @@ async function askKeep(draft) {
   const content = await renderTemplate("systems/alien-suns/templates/dialog/chargen-preview.hbs", {
     name: draft.name, origin: draft.origin.type, groups, height: draft.height, traits: draft.traits,
     skills: draft.skills.map(s => `${s.n}${s.f ? ` (${s.f})` : ""} ${s.v}%`), life: draft.history[0].lines.filter(l => /^(Home|Raised|Family|Parents|Childhood|Siblings?|Sibling \d|Starting|Bond:)/.test(l)),
-    lines: draft.history[0].lines
+    lines: draft.history[0].lines,
+    careers: draft.careers.map(c => `${c.name}${c.assign ? `, ${c.assign}` : ""}: ${c.terms} term${c.terms === 1 ? "" : "s"}${c.title ? `, ${c.title}` : ""}${c.left ? ` (${c.left})` : ""}`),
+    story: draft.history.slice(1).map(h => ({t: h.t, age: h.age, story: h.story, lines: h.lines.filter(Boolean)}))
   });
   return DialogV2.wait({
     window: {title: f("ALIENSUN.Chargen.Rolled", {name: draft.name}), icon: "fa-solid fa-user-plus"},
