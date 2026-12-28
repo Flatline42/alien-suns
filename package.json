@@ -1,6 +1,6 @@
 {
   "name": "alien-suns",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "private": true,
   "description": "Alien Suns RPG system for Foundry VTT v14",
   "type": "module",
