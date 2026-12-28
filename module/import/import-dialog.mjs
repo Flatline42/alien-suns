@@ -1,5 +1,5 @@
 import {loadSkills} from "../data/library.mjs";
-import {newCharacterWizard} from "../chargen/wizard.mjs";
+import {canMakeCharacters, newCharacterWizard} from "../chargen/wizard.mjs";
 import {convertAppCharacter, looksLikeAppCharacter} from "./app-character.mjs";
 
 const {DialogV2} = foundry.applications.api;
@@ -8,6 +8,7 @@ const f = (key, data) => game.i18n.format(key, data);
 
 /** Ask for a character file from the web companion app, and make a new character from it. */
 export async function importAppCharacter() {
+  if ( !canMakeCharacters() ) return null;
   const file = await DialogV2.wait({
     window: {title: t("ALIENSUN.Import.Title"), icon: "fa-solid fa-file-import"},
     classes: ["alien-suns"],

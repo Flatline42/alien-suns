@@ -88,8 +88,8 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     context.building = !!actor.getFlag("alien-suns", "building");
     context.tab = this.#tab;
     context.tabs = [["sheet", "ALIENSUN.Tab.Sheet"], ["history", "ALIENSUN.Tab.History"]].map(([key, label]) => ({key, label, active: key === this.#tab}));
-    context.lifepath = system.lifepath.map(e => ({title: e.title, age: e.age, rank: e.rank, story: e.story, lines: e.lines}));
     const system = actor.system;
+    context.lifepath = system.lifepath.map(e => ({title: e.title, age: e.age, rank: e.rank, story: e.story, lines: e.lines}));
     const skills = actor.items.filter(i => i.type === "skill").sort((a, b) => a.name.localeCompare(b.name));
 
     context.system = system;

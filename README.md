@@ -18,7 +18,11 @@ Layout: `module/config` (rules tables as data), `module/rolls` (roll engine, dia
 (data models), `module/sheets` (ApplicationV2 sheets), `templates/`, `styles/`, `lang/`.
 
 ## Install
-A manifest URL will be published with the first GitHub release.
+In Foundry, choose Install System and paste the manifest URL:
+`https://github.com/Flatline42/alien-suns/releases/latest/download/system.json`
+
+Players who build or import characters need the world permission **Create Actors** (Game Settings > Configure
+Permissions). Foundry gives it to Assistant GMs only by default, so a GM must grant it to Trusted Players (or Players).
 
 ## Credits
 Icons in `assets/icons/` are the work of the game's designer.

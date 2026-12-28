@@ -90,6 +90,16 @@ async function askStart(careers) {
   });
 }
 
+/**
+ * Making a character makes an Actor, which Foundry only lets some roles do (the world permission "Create Actors",
+ * Assistant GM by default). Say so plainly when this player may not, instead of failing half way.
+ */
+export function canMakeCharacters() {
+  if ( game.user.can("ACTOR_CREATE") ) return true;
+  ui.notifications.warn(game.i18n.localize("ALIENSUN.Chargen.NoPermission"), {permanent: true});
+  return false;
+}
+
 /** Show a rolled character and ask whether to keep it. Resolves "keep", "again" or null. */
 async function askKeep(draft) {
   const groups = [["Physical", 0, 4], ["Mental", 4, 9], ["Social", 9, 14], ["Sensory", 14, 18]].map(([label, from, to]) => ({
@@ -104,7 +114,7 @@ async function askKeep(draft) {
   });
   return DialogV2.wait({
     window: {title: f("ALIENSUN.Chargen.Rolled", {name: draft.name}), icon: "fa-solid fa-user-plus"},
-    classes: ["alien-suns"],
+    classes: ["alien-suns", "chargen-preview-dialog"],
     position: {width: 560},
     content,
     rejectClose: false,
@@ -123,6 +133,7 @@ async function askKeep(draft) {
  * through the same path as an import from the app.
  */
 export async function newCharacterWizard() {
+  if ( !canMakeCharacters() ) return null;
   const careers = await loadCareers();
   const start = await askStart(careers);
   if ( !start ) return null;

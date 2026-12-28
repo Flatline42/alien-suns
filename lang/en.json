@@ -250,6 +250,7 @@
       "Restored": "restored"
     },
     "Chargen": {
+      "NoPermission": "You are not allowed to create Actors in this world. Ask your GM to give your role the \"Create Actors\" permission (Game Settings > Configure Permissions).",
       "Button": "New character",
       "Title": "New character",
       "Hint": "Rolls a new character's attributes, height, Personality Traits, home and family, with the skills everyone starts with. You can roll again before keeping it. Choose a life story to also roll University and careers, term by term.",
