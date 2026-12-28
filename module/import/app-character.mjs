@@ -166,6 +166,12 @@ function summary(app) {
   return parts.join("");
 }
 
+/** What the app shows as the Vocation when none is typed: the Assignment of the career being served, or of the last one served. */
+function currentJob(app) {
+  const last = list(app.careers).at(-1);
+  return text(object(app.career).assign) || text(object(last).assign);
+}
+
 /**
  * @param {object} app        The parsed export from the app.
  * @param {object[]} [skillList]  data/skills.json.
@@ -202,7 +208,7 @@ export function convertAppCharacter(app, skillList = []) {
     saves: Object.entries(object(app.saves)).map(([trigger, n]) => ({trigger, count: count(n)})),
     heat: count(app.heat), fame: whole(app.fame),
     bio: {
-      vocation: text(app.vocation), homeworld: [origin.settlement, origin.region].filter(Boolean).join(", "), ethnicity: text(app.kin),
+      vocation: text(app.vocation) || currentJob(app), homeworld: [origin.settlement, origin.region].filter(Boolean).join(", "), ethnicity: text(app.kin),
       eyes: text(app.eyes), height: app.height ? `${app.height} cm` : "", weight: text(app.weight), hairColor: text(app.hair),
       hairStyle: text(app.style), alias: text(app.alias)
     },
