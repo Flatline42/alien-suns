@@ -383,3 +383,6 @@
 .lifepath .tag, .builder-card .tag { font: 11px var(--as-mono); border: 1px solid #888; border-radius: 3px; padding: 0 5px; margin-left: 6px; font-weight: normal; }
 .lifepath .story, .builder-card .story { margin: 2px 0 4px; font-style: italic; }
 .lifepath ul { margin: 0 0 0 18px; padding: 0; }
+.builder-chooser .career-intro, .builder-chooser .career-about { width: 100%; font-size: 12px; }
+.builder-chooser .career-intro p, .builder-chooser .career-about { margin: 2px 0; }
+.builder-chooser .career-intro { font-style: italic; opacity: .9; }

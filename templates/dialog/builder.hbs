@@ -98,6 +98,8 @@
       <label>{{localize "ALIENSUN.Builder.Career"}}<select name="id">{{#each careers}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>
       {{#if assigns}}<label>{{localize "ALIENSUN.Builder.Assignment"}}<select name="assign">{{#each assigns}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
       {{#if subs}}<label>{{localize "ALIENSUN.Builder.Type"}}<select name="sub">{{#each subs}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select></label>{{/if}}
+      {{#if intro.length}}<div class="career-intro">{{#each intro}}<p>{{this}}</p>{{/each}}</div>{{/if}}
+      {{#each about}}<p class="career-about"><strong>{{name}}.</strong> {{text}}{{#if effect}} <em>{{effect}}</em>{{/if}}</p>{{/each}}
       {{#if why}}<p class="warn">{{why}}</p>{{/if}}
       {{#if target}}<p class="hint">{{target}}</p>{{/if}}
       {{#if showTake}}<label>{{localize "ALIENSUN.Builder.MusterTake"}}<select name="take">{{#each takes}}<option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}</select><span class="hint">{{localize "ALIENSUN.Builder.HintTake"}}</span></label>{{/if}}

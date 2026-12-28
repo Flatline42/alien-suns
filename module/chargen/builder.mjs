@@ -365,6 +365,10 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     }
     return {
       chooser: true, why, target, guarantee: form.guarantee,
+      // The flavor text for the career being looked at: its introduction, and the chosen Assignment and type.
+      intro: data?.intro ?? [],
+      about: [data?.assign[form.assign === "" ? -1 : Number(form.assign)], data?.subs?.[form.sub === "" ? -1 : Number(form.sub)]]
+        .filter(Boolean).map(x => ({name: x.name, text: x.desc ?? x.description ?? "", effect: x.effect ?? ""})).filter(x => x.text),
       careers: [{value: "", label: t("ALIENSUN.Builder.RandomCareer")}, ...ids.map(id => ({value: id, label: tables.careers[id].name, selected: form.id === id}))],
       assigns: data ? [{value: "", label: t("ALIENSUN.Builder.Random")}, ...data.assign.map((a, i) => ({value: String(i), label: a.name, selected: form.assign === String(i)}))] : null,
       subs: data?.subs ? [{value: "", label: t("ALIENSUN.Builder.Random")}, ...data.subs.map((s, i) => ({value: String(i), label: s.name, selected: form.sub === String(i)}))] : null,
