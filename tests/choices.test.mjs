@@ -63,3 +63,15 @@ test("a chosen skill table is the one used from the second term on", () => {
   assert.ok(seen > 0, "no case reached a second term");
   assert.ok(career.personal.length > want);
 });
+
+test("the life story becomes the actor's lifepath, entry by entry, with its stories", async () => {
+  const {convertAppCharacter} = await import("../module/import/app-character.mjs");
+  const made = JSON.parse(JSON.stringify(live(7, [{id: "marines", terms: 2}])));
+  const {actor} = convertAppCharacter(made, tables.skills);
+  const path = actor.system.lifepath;
+  assert.equal(path.length, made.history.length);
+  assert.deepEqual(path.map(e => e.title), made.history.map(h => h.t));
+  assert.ok(path.some(e => e.story), "no entry kept its story");
+  assert.ok(path.every(e => Array.isArray(e.lines) && e.lines.every(l => typeof l === "string")));
+  assert.ok(!actor.system.notes.includes("History"), "the history should not also be in the Notes");
+});

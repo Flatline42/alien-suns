@@ -48,12 +48,16 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       addPerson: AlienSunActorSheet.#onAddPerson,
       editPerson: AlienSunActorSheet.#onEditPerson,
       deletePerson: AlienSunActorSheet.#onDeletePerson,
-      continueBuilding: AlienSunActorSheet.#onContinueBuilding
+      continueBuilding: AlienSunActorSheet.#onContinueBuilding,
+      showTab: AlienSunActorSheet.#onShowTab
     }
   };
 
   /** Skill categories (columns) currently in delete mode. View state only, not saved. */
   #deleteMode = new Set();
+
+  /** The tab shown: `sheet` or `history`. View state only, not saved. */
+  #tab = "sheet";
 
   /** @inheritDoc */
   static PARTS = {
@@ -63,6 +67,12 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** A character still being built in the step-by-step builder cannot be edited by hand. */
   get isEditable() {
     return super.isEditable && !this.document.getFlag("alien-suns", "building");
+  }
+
+  /** Show another tab of the sheet. */
+  static #onShowTab(event, target) {
+    this.#tab = target.dataset.tab;
+    return this.render();
   }
 
   /** Open the builder to carry on with this character. */
@@ -76,6 +86,9 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     const context = await super._prepareContext(options);
     const actor = this.document;
     context.building = !!actor.getFlag("alien-suns", "building");
+    context.tab = this.#tab;
+    context.tabs = [["sheet", "ALIENSUN.Tab.Sheet"], ["history", "ALIENSUN.Tab.History"]].map(([key, label]) => ({key, label, active: key === this.#tab}));
+    context.lifepath = system.lifepath.map(e => ({title: e.title, age: e.age, rank: e.rank, story: e.story, lines: e.lines}));
     const system = actor.system;
     const skills = actor.items.filter(i => i.type === "skill").sort((a, b) => a.name.localeCompare(b.name));
 

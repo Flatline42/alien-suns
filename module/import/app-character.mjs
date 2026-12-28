@@ -160,9 +160,6 @@ function summary(app) {
   section("To resolve by hand", list(app.todo).map(t => `${t.text}${t.from ? ` (${t.from})` : ""}`));
   section("Perks", list(app.perks).map(p => p.text).filter(Boolean));
   section("Injuries", list(app.injuries).map(text));
-  if ( list(app.history).length ) {
-    parts.push(`<details><summary>History</summary>${list(app.history).map(h => `<h4>${escape(h.t)} (${escape(h.age)})</h4>${list(h.lines).map(l => `<p>${escape(l)}</p>`).join("")}`).join("")}</details>`);
-  }
   return parts.join("");
 }
 
@@ -206,6 +203,7 @@ export function convertAppCharacter(app, skillList = []) {
     })),
     hardened: list(app.hardened).map(text).filter(Boolean),
     saves: Object.entries(object(app.saves)).map(([trigger, n]) => ({trigger, count: count(n)})),
+    lifepath: list(app.history).filter(h => h?.t).map(h => ({title: text(h.t), age: text(h.age), rank: text(h.rank), story: text(h.story), lines: list(h.lines).map(text).filter(Boolean)})),
     heat: count(app.heat), fame: whole(app.fame),
     bio: {
       vocation: text(app.vocation) || currentJob(app), homeworld: [origin.settlement, origin.region].filter(Boolean).join(", "), ethnicity: text(app.kin),
@@ -230,7 +228,6 @@ export function convertAppCharacter(app, skillList = []) {
 
   // What there is no place for yet.
   const notes = [];
-  if ( list(app.history).length ) notes.push("Life history (kept as text in the Notes)");
   if ( list(app.mods).length ) notes.push("Modifiers (mods)");
   if ( list(app.awards).length || list(app.todo).length ) notes.push("Awards and to-do items");
   if ( count(app.age) ) notes.push(`Age ${app.age}`);

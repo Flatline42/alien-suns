@@ -46,6 +46,24 @@
     </div>
   </header>
 
+  <nav class="sheet-tabs">
+    {{#each tabs}}<a class="{{#if active}}active{{/if}}" data-action="showTab" data-tab="{{key}}">{{localize label}}</a>{{/each}}
+  </nav>
+
+  {{#if (eq tab "history")}}
+  <section class="lifepath">
+    <h2><span class="title">{{localize "ALIENSUN.Tab.History"}}</span></h2>
+    {{#each lifepath}}
+    <div class="entry">
+      <h4>{{title}}{{#if age}} <span class="age">age {{age}}</span>{{/if}}{{#if rank}} <span class="tag">{{rank}}</span>{{/if}}</h4>
+      {{#if story}}<p class="story">{{story}}</p>{{/if}}
+      <ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>
+    </div>
+    {{else}}<p class="muted">{{localize "ALIENSUN.Tab.NoHistory"}}</p>{{/each}}
+  </section>
+  {{else}}
+  <div class="sheet-tab">
+
   {{!-- Talent and stress modifier --}}
   <section class="talent-row">
     <div class="talent">
@@ -349,4 +367,6 @@
     {{/if}}{{/each}}
   </section>
 
+  </div>
+  {{/if}}
 </div>

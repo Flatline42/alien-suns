@@ -87,6 +87,12 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
           cur: new StringField({required: true, blank: false, initial: "cr"})
         }))
       }),
+      // The life story: one entry for the origins and one for each career, term and Mustering Out, in the order they
+      // happened (see module/chargen/builder.mjs). Read-only on the sheet.
+      lifepath: new ArrayField(new SchemaField({
+        title: new StringField(), age: new StringField(), rank: new StringField(), story: new StringField(),
+        lines: new ArrayField(new StringField())
+      })),
       // The in-game date, used to date new ledger entries.
       date: new StringField(),
       notes: new HTMLField()

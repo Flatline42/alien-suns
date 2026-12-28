@@ -786,6 +786,11 @@
       "HintSkill": "The skill your Contract Deployment roll uses. Best skill picks the highest Target Number.",
       "HintTable": "The skill table for your one chosen skill roll this term (the first term has none).",
       "HintTake": "How the Mustering Out benefit is taken when you leave: cash, material, or as it comes."
+    },
+    "Tab": {
+      "Sheet": "Sheet",
+      "History": "History",
+      "NoHistory": "No life story is recorded for this character."
     }
   }
 }

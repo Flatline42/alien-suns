@@ -115,7 +115,7 @@
 
   <section class="builder-card so-far">
     <h3>{{localize "ALIENSUN.Builder.Life"}}</h3>
-    {{#each history}}<h4>{{title}}{{#if rank}} <span class="hint">{{rank}}</span>{{/if}}</h4><ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/each}}
+    {{#each history}}<h4>{{title}}{{#if rank}} <span class="tag">{{rank}}</span>{{/if}}</h4>{{#if story}}<p class="story">{{story}}</p>{{/if}}<ul>{{#each lines}}<li>{{this}}</li>{{/each}}</ul>{{/each}}
   </section>
   {{/if}}
 </div>
