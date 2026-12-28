@@ -15,7 +15,8 @@ import {rerollOnes} from "../config/settings.mjs";
 import {ORIGINS, originLabel} from "../rules/chargen.mjs";
 import {recruitOdds} from "../rules/career.mjs";
 import {createTape, enter, back} from "../rules/tape.mjs";
-import {runStep, requirement, CAREER_POOL} from "../rules/steps.mjs";
+import {runStep, requirement, CAREER_POOL, lifeContext} from "../rules/steps.mjs";
+import {oddsFor} from "../rules/term.mjs";
 
 const {ApplicationV2, HandlebarsApplicationMixin} = foundry.applications.api;
 const t = key => game.i18n.localize(key);
@@ -59,6 +60,14 @@ function promptRows(need) {
   return rows;
 }
 
+/** The rows of a roll table for display, with the ones in `hits` marked. */
+const tableRows = (table, sides, hits) => table.map((r, k) => ({
+  range: r[0] === r[1] ? r[0] : r[0] <= -99 ? `${r[1]} or less` : r[1] >= 99 && sides === 10 ? `${r[0]} or more` : `${r[0]}-${r[1]}`, text: r[2], hit: hits.has(k)
+}));
+
+/** Whether the rows of a prompt all read off one table (the three Personality Traits): the table is then shown once. */
+const sharesTable = rows => rows.length > 1 && rows.every(r => r.info.table && r.info.table === rows[0].info.table);
+
 /** The text a roll gives against its table, and which table row it is. */
 function reading(row, values, totals) {
   const total = values.reduce((a, b) => a + b, 0);
@@ -83,7 +92,7 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     position: {width: 820, height: 760},
     window: {title: "ALIENSUN.Builder.Title", icon: "fa-solid fa-user-plus", resizable: true},
     actions: {
-      begin: CharacterBuilder.#onBegin, rollRow: CharacterBuilder.#onRollRow, rollAll: CharacterBuilder.#onRollAll, enterRolls: CharacterBuilder.#onEnter,
+      begin: CharacterBuilder.#onBegin, rollRow: CharacterBuilder.#onRollRow, enterRolls: CharacterBuilder.#onEnter,
       pick: CharacterBuilder.#onPick, rollRest: CharacterBuilder.#onRollRest, backOne: CharacterBuilder.#onBackOne, discard: CharacterBuilder.#onDiscard,
       attempt: CharacterBuilder.#onAttempt, serveTerm: CharacterBuilder.#onTerm, musterOut: CharacterBuilder.#onOut, another: CharacterBuilder.#onMove,
       goBack: CharacterBuilder.#onGoBack, rerollStart: CharacterBuilder.#onRerollStart, undoStep: CharacterBuilder.#onUndo, beginPlay: CharacterBuilder.#onPlay
@@ -252,23 +261,57 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
       const rows = promptRows(need);
       this.#typed = rows.map((row, i) => this.#typed[i] ?? Array(row.count).fill(""));
       const totals = rows.map((row, i) => this.#typed[i].every(v => v !== "") ? this.#typed[i].reduce((a, b) => a + Number(b), 0) : 0);
+      const reads = rows.map((row, i) => this.#typed[i].every(v => v !== "" && Number.isFinite(Number(v))) ? reading(row, this.#typed[i].map(Number), totals) : null);
+      const shared = sharesTable(rows);
       context.rows = rows.map((row, i) => {
-        const values = this.#typed[i];
-        const filled = values.every(v => v !== "" && Number.isFinite(Number(v)));
-        const read = filled ? reading(row, values.map(Number), totals) : null;
-        const range = row.info.min ? `${row.info.min}-${row.sides}` : `1-${row.sides}`;
+        const read = reads[i];
         return {
-          index: i, label: row.label, sides: row.sides, icon: `fa-dice-d${row.sides === 100 ? 10 : row.sides}`, range,
+          index: i, label: row.label, sides: row.sides, icon: `fa-dice-d${row.sides === 100 ? 10 : row.sides}`, range: row.info.min ? `${row.info.min}-${row.sides}` : `1-${row.sides}`,
           title: f("ALIENSUN.Builder.RollTitle", {count: row.count, sides: row.sides}),
-          dice: values.map((value, j) => ({j, value})), result: read && read.shown, text: read && read.text,
-          table: row.info.table?.map((r, k) => ({range: r[0] === r[1] ? r[0] : r[0] <= -99 ? `${r[1]} or less` : r[1] >= 99 && row.sides === 10 ? `${r[0]} or more` : `${r[0]}-${r[1]}`, text: r[2], hit: read ? read.hit === k : false}))
+          dice: this.#typed[i].map((value, j) => ({j, value})), result: read && read.shown, text: read && read.text,
+          table: !shared && row.info.table ? tableRows(row.info.table, row.sides, new Set(read ? [read.hit] : [])) : null
         };
       });
+      // Rows that read off the same table share one, with every roll's row marked.
+      if ( shared ) context.sharedTable = tableRows(rows[0].info.table, rows[0].sides, new Set(reads.filter(Boolean).map(r => r.hit)));
     }
+    context.banner = this.#banner();
     // What the rolls so far have done to the character, with the newest lines marked.
     const entries = (this.#partial?.history ?? []).slice(this.#before);
     context.so_far = entries.map(e => ({title: `${e.t}${e.age != null ? ` (${e.age})` : ""}`, lines: e.lines.filter(Boolean).map(text => ({text, fresh: this.#fresh.includes(text)}))}));
     return context;
+  }
+
+  /** Which career the step in hand is about, shown at the top of its prompts: `{what, career, detail}`. */
+  #banner() {
+    const {kind, args} = this.#step ?? {}, tables = this.#tables, ch = this.#character;
+    if ( kind === "new" ) return null;
+    const careers = tables.careers;
+    if ( kind === "enter" || kind === "move" ) {
+      const next = kind === "move" ? args.next : args;
+      const career = careers[next.id];
+      const detail = [career.assign[next.assign]?.name, career.subs?.[next.sub]?.name].filter(Boolean).join(", ");
+      return {what: t(kind === "move" ? "ALIENSUN.Builder.Moving" : "ALIENSUN.Builder.Attempting"), career: career.name, detail};
+    }
+    const here = ch?.career;
+    if ( !here ) return null;
+    const what = kind === "out" ? "ALIENSUN.Builder.LeavingNow" : "ALIENSUN.Builder.ServingNow";
+    return {what: t(what), career: here.name, detail: [here.assign, here.sub?.name ?? here.sub].filter(Boolean).join(", ")};
+  }
+
+  /** The skills a Contract Deployment can use, each with the Target Number it would give, and which one "best" picks. */
+  #deploymentSkills(assignment) {
+    const ch = this.#character;
+    const resolver = lifeContext(this.#tables, () => 1);
+    const skills = assignment.skills.filter(Boolean).map(name => ({name, odds: oddsFor(ch, resolver, name)})).filter(x => x.odds);
+    const best = skills.reduce((top, x) => !top || x.odds.tn > top.odds.tn ? x : top, null);
+    return {
+      best,
+      list: [
+        {value: "", label: best ? f("ALIENSUN.Builder.BestSkillIs", {skill: best.name, tn: best.odds.tn}) : t("ALIENSUN.Builder.BestSkill"), selected: this.#form.skill === ""},
+        ...skills.map(x => ({value: x.name, label: `${x.name}: ${x.odds.tn}%`, selected: this.#form.skill === x.name}))
+      ]
+    };
   }
 
   /** The screen between steps: which career, then what to do about it. */
@@ -290,10 +333,10 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
         first: !career.terms, termLabel: university ? t("ALIENSUN.Builder.Study") : career.terms ? f("ALIENSUN.Builder.Continue", {career: career.name}) : t("ALIENSUN.Builder.FirstTerm"),
         showSkill: !data.oldStyle && !university, showColumn: career.terms && !university,
         showTake: career.terms && !university && !streets,
-        skills: [{value: "", label: t("ALIENSUN.Builder.BestSkill")}, ...assignment.skills.filter(Boolean).map(s => ({value: s, label: s, selected: this.#form.skill === s}))],
-        columns: [{value: "", label: t("ALIENSUN.Builder.Random")}, ...columns.map((c, i) => ({value: String(i), label: c.name, selected: this.#form.col === String(i)}))],
+        skills: this.#deploymentSkills(assignment).list,
+        columns: [{value: "", label: t("ALIENSUN.Builder.RandomTable")}, ...columns.map((c, i) => ({value: String(i), label: c.name, selected: this.#form.col === String(i)}))],
         takes: ["mix", "material", "cash"].map(value => ({value, label: t(`ALIENSUN.Builder.Take_${value}`), selected: this.#form.take === value})),
-        moving: this.#more, canLeave: !streets, outLabel: university ? t("ALIENSUN.Builder.Graduate") : t("ALIENSUN.Builder.MusterOut")
+        moving: this.#more, canLeave: !streets, served: career.terms > 0, outLabel: university ? t("ALIENSUN.Builder.Graduate") : t("ALIENSUN.Builder.MusterOut")
       });
       if ( this.#more ) Object.assign(context, this.#chooserContext());
     } else {
@@ -371,13 +414,16 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
   #refreshReadings() {
     const rows = promptRows(this.#need);
     const totals = rows.map((row, i) => this.#typed[i].every(v => v !== "") ? this.#typed[i].reduce((a, b) => a + Number(b), 0) : 0);
+    const hits = new Set();
     rows.forEach((row, i) => {
       const box = this.element.querySelector(`[data-reading="${i}"]`);
       const filled = this.#typed[i].every(v => /^\d+$/.test(v));
       const read = filled ? reading(row, this.#typed[i].map(Number), totals) : null;
+      if ( read ) hits.add(read.hit);
       if ( box ) box.textContent = read ? `${read.shown}${read.text ? `: ${read.text}` : ""}` : "";
       this.element.querySelectorAll(`[data-table="${i}"] tr`).forEach((tr, k) => tr.classList.toggle("hit", !!read && read.hit === k));
     });
+    this.element.querySelectorAll(`[data-table="shared"] tr`).forEach((tr, k) => tr.classList.toggle("hit", hits.has(k)));
   }
 
   /** The numbers typed (or rolled) for every row, or null with a note when one is missing or out of range. */
@@ -434,16 +480,6 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
       const i = Number(target.dataset.row), row = promptRows(this.#need)[i];
       const values = await rollDice(row.count, row.sides, {min: row.info.min ?? 1, flavor: row.label, speaker: ChatMessage.getSpeaker({actor: this.#actor})});
       this.#typed[i] = values.map(String);
-    });
-  }
-
-  /** Roll every row of the prompt. */
-  static async #onRollAll() {
-    return this.#working(async () => {
-      this.#readTyped();
-      for ( const [i, row] of promptRows(this.#need).entries() ) {
-        this.#typed[i] = (await rollDice(row.count, row.sides, {min: row.info.min ?? 1})).map(String);
-      }
     });
   }
 

@@ -366,3 +366,8 @@
 .alien-suns .career-pick .career-details { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 6px 12px; }
 .alien-suns .career-pick .career-details[hidden], .alien-suns .career-pick .sub-field[hidden] { display: none; }
 .alien-suns .career-pick .career-details label { display: flex; flex-direction: column; font-size: 11px; }
+.builder-banner { padding: 4px 8px; margin-bottom: 6px; border-left: 3px solid var(--as-gold); background: rgba(212,175,55,.12); font-size: 14px; }
+.builder-banner .what, .builder-banner .detail { opacity: .75; font-size: 12px; }
+.builder-picks label span.hint, .builder-leave label span.hint, .builder-chooser label span.hint { max-width: 230px; opacity: .65; font-size: 10px; }
+.builder-leave { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(255,255,255,.1); }
+.builder-leave label { display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
