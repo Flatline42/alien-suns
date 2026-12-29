@@ -837,6 +837,7 @@
       "None": "No Enhancements.",
       "InUse": "In use",
       "Rebuilt": "Replaced a part lost long ago (no Attribute bonus)",
+      "RebuiltShort": "replaced a lost part",
       "Choice": "Side or kind",
       "Empathy": "Empathy it cost",
       "Kludge": "Kludged adjustment",

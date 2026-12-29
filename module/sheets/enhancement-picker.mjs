@@ -36,6 +36,7 @@ export async function pickEnhancement(actor) {
     rejectClose: false,
     render: (event, dialog) => {
       const form = dialog.element.querySelector("form");
+      // The side or kind list is rebuilt only when the Enhancement itself changes, so choosing a side (or a Quality) keeps it.
       const update = () => {
         const entry = list.find(e => e.n === form.elements.name.value);
         const fx = ENHANCEMENT_EFFECTS[entry.n] || {};
@@ -46,7 +47,7 @@ export async function pickEnhancement(actor) {
         form.elements.choice.innerHTML = options(choices.map(c => [c, c]), choices[0]);
         dialog.element.querySelector("button[data-action=fit]").disabled = !!why;
       };
-      form.addEventListener("change", update);
+      form.addEventListener("change", event => { if ( event.target.name === "name" ) update(); });
       update();
     },
     buttons: [
@@ -54,7 +55,7 @@ export async function pickEnhancement(actor) {
         const data = new FormDataExtended(button.form).object;
         return {entry: list.find(e => e.n === data.name), quality: data.quality, condition: data.condition, choice: data.choice || "", takeEmpathy: !!data.takeEmpathy};
       }},
-      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => null}
+      {action: "cancel", label: "ALIENSUN.Builder.Cancel", icon: "fa-solid fa-xmark", callback: () => null}
     ]
   });
 }

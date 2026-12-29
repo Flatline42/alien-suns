@@ -90,6 +90,8 @@ export async function performAttack(actor, item = null) {
   });
   const modes = gun ? ["single", ...(item.system.automatic ? ["semi", "burst", "auto"] : []), ...(closeQuarters >= CLUB_LEVEL ? ["club"] : [])]
     .map(key => ({key, label: t(`ALIENSUN.Attack.Mode_${key}`)})) : [];
+  // The "strike with the weapon" mode only holds with the Close Quarters skill; with any other skill the gun is fired normally.
+  const modeFor = (skill, mode) => mode === "club" && !isClubbed({weapon, skill, mode, closeQuarters}) ? "single" : mode;
   const heldWith = (skill, mode) => isClubbed({weapon, skill, mode, closeQuarters}) ? clubWeapon(weapon) : weapon;
   const targetActor = game.user.targets.first()?.actor ?? null;
 
@@ -99,15 +101,16 @@ export async function performAttack(actor, item = null) {
     classes: CLASS_NAMES, target: targetActor ? {name: targetActor.name} : null,
     stressDice: tier.dice, stressBreakMin: tier.breakMin, stressFails: tier.failsOnBreak,
     stressTierLabel: t(`ALIENSUN.StressTier.${tier.key}`),
-    modifiers: ({range, mode, skill}) => attackModifiers({weapon: heldWith(skill, mode), range, mode})
+    modifiers: ({range, mode, skill}) => attackModifiers({weapon: heldWith(skill, mode), range, mode: modeFor(skill, mode)})
   });
   if ( !choice ) return null;
 
   // A gun swung with a Melee skill is a club: nothing is fired and it does blunt damage.
-  const clubbed = isClubbed({weapon, skill: choice.skill, mode: choice.mode, closeQuarters});
-  const held = heldWith(choice.skill, choice.mode);
+  const mode = modeFor(choice.skill, choice.mode);
+  const clubbed = isClubbed({weapon, skill: choice.skill, mode, closeQuarters});
+  const held = heldWith(choice.skill, mode);
   const shooting = gun && !clubbed;
-  const mods = attackModifiers({weapon: held, range: choice.range, mode: choice.mode});
+  const mods = attackModifiers({weapon: held, range: choice.range, mode});
   if ( mods.error ) return ui.notifications.warn(t(`ALIENSUN.Attack.Error.${mods.error}`));
   const skill = choice.skill;
   const attackSum = mods.parts.reduce((sum, p) => sum + p.value, 0);
@@ -153,7 +156,7 @@ export async function performAttack(actor, item = null) {
     const armor = targetActor
       ? {ar: targetActor.system.armor.ar[location], class: targetActor.system.armor.class[location]}
       : {ar: choice.targetAR, class: choice.targetClass};
-    damage = attackDamage({weapon: held, hth, strengthDM, mode: clubbed ? "single" : choice.mode, fired: mods.rounds, outcome, target: armor, hits: automaticHits()});
+    damage = attackDamage({weapon: held, hth, strengthDM, mode: clubbed ? "single" : mode, fired: mods.rounds, outcome, target: armor, hits: automaticHits()});
     damage.location = t(`ALIENSUN.Location.${key}`);
     damage.locationKey = key;
     damage.targetAR = armor.ar;
@@ -185,7 +188,7 @@ export async function performAttack(actor, item = null) {
     difficulty: choice.difficulty, spentList, marked, breakResult,
     attack: {
       skill: skill.name, untrained: skill.untrained, parts: mods.parts.map(p => ({label: t(`ALIENSUN.Attack.Part.${p.key}`), value: p.value})),
-      outcome: t(`ALIENSUN.Attack.Outcome.${outcome.key}`), lines, damage, apply, stress: outcome.stress, mode: choice.mode
+      outcome: t(`ALIENSUN.Attack.Outcome.${outcome.key}`), lines, damage, apply, stress: outcome.stress, mode
     }
   });
   return {result, damage};

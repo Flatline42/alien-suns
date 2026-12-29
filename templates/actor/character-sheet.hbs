@@ -344,7 +344,7 @@
         {{#each enhancements as |row|}}
         <tr class="gear-row {{#if row.active}}carried{{/if}}" data-gear-row="{{row.id}}">
           <td class="carried"><input type="checkbox" data-gear-id="{{row.id}}" data-gear-field="system.active" {{checked row.active}}></td>
-          <td class="name"><a data-action="editGear">{{row.name}}</a> <span class="muted summary">{{row.type}}{{#if row.rebuilt}}, replaced a lost part{{/if}}</span></td>
+          <td class="name"><a data-action="editGear">{{row.name}}</a> <span class="muted summary">{{row.type}}{{#if row.rebuilt}}, {{localize "ALIENSUN.Enhancement.RebuiltShort"}}{{/if}}</span></td>
           <td class="quality">{{row.quality}}</td>
           <td class="quality">{{row.condition}}</td>
           <td class="uses">{{row.empathy}}</td>
