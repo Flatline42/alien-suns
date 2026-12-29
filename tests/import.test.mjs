@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import {convertAppCharacter, convertItem, looksLikeAppCharacter} from "../module/import/app-character.mjs";
+import {convertAppCharacter, convertItem, genderText, looksLikeAppCharacter} from "../module/import/app-character.mjs";
 import {ATTRIBUTE_NAMES, CONDITIONS, LOCATIONS, QUALITIES, STORED_ATTRIBUTES} from "../module/config/rules.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -16,11 +16,12 @@ const samplePath = [
   path.resolve(here, "../../../../../Alien Suns Material/Character sheet latest/Alejandro Rojas.json")
 ].filter(Boolean).find(p => fs.existsSync(p));
 const skillList = JSON.parse(fs.readFileSync(path.resolve(here, "../data/skills.json"), "utf8"));
+const talentTable = JSON.parse(fs.readFileSync(path.resolve(here, "../data/reference/talents.json"), "utf8"));
 const sample = samplePath ? JSON.parse(fs.readFileSync(samplePath, "utf8")) : null;
 const options = {skip: sample ? false : "the sample character is not on this machine"};
 
 describe("importing the sample character", options, () => {
-  const {actor, items, notes} = sample ? convertAppCharacter(sample, skillList) : {};
+  const {actor, items, notes} = sample ? convertAppCharacter(sample, skillList, talentTable) : {};
 
   test("it is recognised, and named", () => {
     assert.ok(looksLikeAppCharacter(sample));
@@ -44,7 +45,33 @@ describe("importing the sample character", options, () => {
     assert.deepEqual(Object.keys(actor.system.damage), LOCATIONS);
     assert.deepEqual(actor.system.ammo, [{type: "FMJr", rounds: 40}]);
     assert.equal(actor.system.bio.ethnicity, "Central / South American");
-    assert.match(actor.system.talent.name, /Heavy Machinery, Fortify/);
+    assert.equal(actor.system.bio.age, 36);
+    assert.equal(actor.system.bio.origin, "Downweller");
+  });
+
+  test("talents become items with their level, perk and the text from the talent list", () => {
+    const talents = items.filter(i => i.type === "talent");
+    assert.deepEqual(talents.map(t => t.name), ["Heavy Machinery", "Fortify"]);
+    const [machinery, fortify] = talents.map(t => t.system);
+    assert.equal(machinery.level, 45);
+    assert.equal(machinery.attribute, "dex");
+    assert.equal(machinery.perk, false, "the app's perk flag is kept");
+    assert.equal(fortify.perk, true);
+    assert.equal(fortify.perkName, "Alert List");
+    assert.match(fortify.description, /<p>/);
+    assert.ok(fortify.milestones.length > 0 && fortify.milestones[0].at > 0);
+    assert.match(fortify.perkText, /<p>/);
+  });
+
+  test("the Personality Traits are fields of their own, not in the Notes", () => {
+    assert.equal(actor.system.traits.length, sample.traits.length);
+    assert.deepEqual(actor.system.traits[0], {n: sample.traits[0].n, t: sample.traits[0].t});
+    assert.doesNotMatch(actor.system.notes, /Personality Traits/);
+  });
+
+  test("the Service Record names the Origin and each career", () => {
+    assert.match(actor.system.bio.serviceRecord, /^Downweller\./);
+    for ( const career of sample.careers ) assert.ok(actor.system.bio.serviceRecord.includes(career.name), career.name);
   });
 
   test("every skill comes across, with its focus", () => {
@@ -59,7 +86,7 @@ describe("importing the sample character", options, () => {
   });
 
   test("every item comes across with its kind, state and Uses", () => {
-    const gear = items.filter(i => !["skill", "contact"].includes(i.type));
+    const gear = items.filter(i => !["skill", "talent", "contact"].includes(i.type));
     assert.equal(gear.length, sample.items.length);
     for ( const [i, source] of sample.items.entries() ) {
       const made = gear[i];
@@ -103,8 +130,8 @@ describe("importing the sample character", options, () => {
   });
 
   test("what is left behind is reported, and the rest is kept in the Notes", () => {
-    assert.match(actor.system.notes, /Mooch/);
-    assert.doesNotMatch(actor.system.notes, /<h3>(Bonds|Contacts)/);
+    assert.match(actor.system.notes, /Family\n- Siblings/);
+    assert.doesNotMatch(actor.system.notes, /Bonds|Contacts|<h3>/);
   });
 });
 
@@ -157,4 +184,13 @@ describe("importing is tolerant", () => {
     assert.equal(looksLikeAppCharacter({hello: 1}), false);
     assert.equal(looksLikeAppCharacter(null), false);
   });
+});
+
+test("gender: the usual spellings and the slip \"Mail\" become Male or Female, anything else is kept", () => {
+  assert.equal(genderText("Mail"), "Male");
+  assert.equal(genderText(" male "), "Male");
+  assert.equal(genderText("M"), "Male");
+  assert.equal(genderText("female"), "Female");
+  assert.equal(genderText("Androgynous"), "Androgynous");
+  assert.equal(genderText(undefined), "");
 });

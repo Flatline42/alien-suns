@@ -35,6 +35,7 @@
     },
     "Item": {
       "skill": {},
+      "talent": {},
       "weapon": {},
       "armor": {},
       "gear": {},

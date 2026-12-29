@@ -1,6 +1,7 @@
-import {loadSkills} from "../data/library.mjs";
+import {loadReference, loadSkills} from "../data/library.mjs";
 import {canMakeCharacters, newCharacterWizard} from "../chargen/wizard.mjs";
 import {convertAppCharacter, looksLikeAppCharacter} from "./app-character.mjs";
+import {ownedByCurrentUser} from "./ownership.mjs";
 
 const {DialogV2} = foundry.applications.api;
 const t = key => game.i18n.localize(key);
@@ -26,10 +27,10 @@ export async function importAppCharacter() {
   try { parsed = JSON.parse(await file.text()); } catch(error) { return ui.notifications.error(t("ALIENSUN.Import.NotJson")); }
   if ( !looksLikeAppCharacter(parsed) ) return ui.notifications.error(t("ALIENSUN.Import.NotCharacter"));
 
-  const {actor, items, notes} = convertAppCharacter(parsed, await loadSkills());
+  const {actor, items, notes} = convertAppCharacter(parsed, await loadSkills(), await loadReference("talents"));
   try {
     // The items go in with the actor, so the actor does not get the starter skills and clothes a new one does.
-    const created = await Actor.create({...actor, items});
+    const created = await Actor.create(ownedByCurrentUser({...actor, items}));
     ui.notifications.info(f("ALIENSUN.Import.Done", {name: created.name, skills: items.filter(i => i.type === "skill").length, gear: items.filter(i => i.type !== "skill").length}));
     if ( notes.length ) ui.notifications.warn(f("ALIENSUN.Import.Left", {list: notes.join("; ")}), {permanent: true});
     created.sheet.render(true);

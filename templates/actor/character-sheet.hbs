@@ -11,16 +11,19 @@
       <input type="text" name="system.bio.alias" value="{{system.bio.alias}}">
     </div>
     <div class="dossier">
-      <div class="dossier-title">{{localize "ALIENSUN.Header.Dossier"}}</div>
+      <div class="dossier-title"><span>{{localize "ALIENSUN.Header.Dossier"}}</span><span class="file-tag">ID {{fileTag}}</span></div>
       <div class="dossier-grid">
+        {{!-- Pairs, left to right: each row is two fields. Move a line to move a field. --}}
         <label>{{localize "ALIENSUN.Bio.vocation"}}<input type="text" name="system.bio.vocation" value="{{system.bio.vocation}}"></label>
         <label>{{localize "ALIENSUN.Bio.height"}}<input type="text" name="system.bio.height" value="{{system.bio.height}}"></label>
         <label>{{localize "ALIENSUN.Bio.homeworld"}}<input type="text" name="system.bio.homeworld" value="{{system.bio.homeworld}}"></label>
         <label>{{localize "ALIENSUN.Bio.weight"}}<input type="text" name="system.bio.weight" value="{{system.bio.weight}}"></label>
         <label>{{localize "ALIENSUN.Bio.ethnicity"}}<input type="text" name="system.bio.ethnicity" value="{{system.bio.ethnicity}}"></label>
         <label>{{localize "ALIENSUN.Bio.hairColor"}}<input type="text" name="system.bio.hairColor" value="{{system.bio.hairColor}}"></label>
-        <label>{{localize "ALIENSUN.Bio.eyes"}}<input type="text" name="system.bio.eyes" value="{{system.bio.eyes}}"></label>
+        <label>{{localize "ALIENSUN.Bio.gender"}}<input type="text" name="system.bio.gender" value="{{system.bio.gender}}"></label>
         <label>{{localize "ALIENSUN.Bio.hairStyle"}}<input type="text" name="system.bio.hairStyle" value="{{system.bio.hairStyle}}"></label>
+        <label>{{localize "ALIENSUN.Bio.age"}}<input type="number" name="system.bio.age" value="{{system.bio.age}}" min="0"></label>
+        <label>{{localize "ALIENSUN.Bio.eyes"}}<input type="text" name="system.bio.eyes" value="{{system.bio.eyes}}"></label>
       </div>
     </div>
     <div class="tracks">
@@ -61,6 +64,36 @@
     </div>
     {{else}}<p class="muted">{{localize "ALIENSUN.Tab.NoHistory"}}</p>{{/each}}
   </section>
+  {{else if (eq tab "dossier")}}
+  <section class="dossier-tab">
+    <div class="dossier-cards">
+      <div class="dossier-card">
+        <h2>{{localize "ALIENSUN.Dossier.Traits"}}</h2>
+        {{#each traits}}
+        <div class="trait-row">
+          <label class="tiny">{{localize label}}</label>
+          <input type="text" data-trait="{{index}}" data-trait-field="n" value="{{name}}" placeholder="{{localize 'ALIENSUN.Dossier.TraitName'}}">
+          <textarea data-trait="{{index}}" data-trait-field="t" rows="2" placeholder="{{localize 'ALIENSUN.Dossier.TraitText'}}">{{text}}</textarea>
+        </div>
+        {{/each}}
+      </div>
+      <div class="dossier-card">
+        <h2>{{localize "ALIENSUN.Dossier.Origin"}} &amp; {{localize "ALIENSUN.Dossier.Appearance"}}</h2>
+        <label class="tiny">{{localize "ALIENSUN.Dossier.Origin"}}</label>
+        <input type="text" name="system.bio.origin" value="{{system.bio.origin}}">
+        <label class="tiny">{{localize "ALIENSUN.Dossier.Appearance"}}</label>
+        <textarea name="system.bio.appearance" rows="3">{{system.bio.appearance}}</textarea>
+      </div>
+    </div>
+    <div class="dossier-card">
+      <h2>{{localize "ALIENSUN.Dossier.ServiceRecord"}}</h2>
+      <textarea name="system.bio.serviceRecord" rows="8">{{system.bio.serviceRecord}}</textarea>
+    </div>
+    <div class="dossier-card">
+      <h2>{{localize "ALIENSUN.Dossier.Notes"}}</h2>
+      <textarea name="system.notes" rows="10">{{system.notes}}</textarea>
+    </div>
+  </section>
   {{else}}
   <div class="sheet-tab">
 
@@ -68,8 +101,30 @@
   <section class="talent-row">
     <div class="talent">
       <h3><img class="group-icon" src="systems/alien-suns/assets/icons/talent.png" alt=""><span>{{localize "ALIENSUN.Header.Talent"}}</span></h3>
-      <input type="text" name="system.talent.name" value="{{system.talent.name}}" placeholder="{{localize 'ALIENSUN.Header.Talent'}}">
-      <input type="text" name="system.talent.notes" value="{{system.talent.notes}}" placeholder="{{localize 'ALIENSUN.Header.Notes'}}">
+      <div class="talent-list">
+        {{#each talents}}
+        <div class="talent-entry" data-talent="{{id}}">
+          <div class="talent-main">
+            <a class="talent-name" data-action="rollTalent" data-tooltip="ALIENSUN.Roll.ClickToRoll">{{name}}</a>
+            <span class="muted">{{rating}}</span>
+            <input type="number" data-talent-id="{{id}}" data-talent-field="level" value="{{level}}" min="0" max="100">
+            <span class="muted">{{abbr}} {{dmLabel}} · {{localize "ALIENSUN.Talent.Target"}} {{target}}</span>
+            <label class="checkbox"><input type="checkbox" data-talent-id="{{id}}" data-talent-field="marked" {{checked marked}}> {{localize "ALIENSUN.Talent.Marked"}}</label>
+            <label class="checkbox" title="{{#unless perk}}{{localize 'ALIENSUN.Talent.PerkLost'}}{{/unless}}"><input type="checkbox" data-talent-id="{{id}}" data-talent-field="perk" {{checked perk}}> {{localize "ALIENSUN.Talent.Perk"}}{{#if perkName}}: {{perkName}}{{/if}}</label>
+            <a data-action="deleteTalent" data-tooltip="ALIENSUN.Talent.Remove"><i class="fa-solid fa-xmark"></i></a>
+          </div>
+          <details>
+            <summary>{{localize "ALIENSUN.Talent.Text"}}</summary>
+            <div class="talent-text">{{{description}}}</div>
+            {{#if milestones.length}}<ul class="milestones">
+              {{#each milestones}}<li class="{{#unless reached}}locked{{/unless}}"><b>{{at}}%</b> {{#if title}}<b>{{title}}:</b> {{/if}}{{text}}</li>{{/each}}
+            </ul>{{/if}}
+            {{#if perkText}}<div class="talent-text perk-text"><b>{{perkName}}.</b> {{{perkText}}}</div>{{/if}}
+          </details>
+        </div>
+        {{/each}}
+        <button type="button" data-action="addTalent"><i class="fa-solid fa-plus"></i> {{localize "ALIENSUN.Talent.Add"}}</button>
+      </div>
     </div>
     <div class="modifier">
       <h3><img class="group-icon" src="systems/alien-suns/assets/icons/stress-modifier.png" alt=""><span>{{localize "ALIENSUN.Header.StressModifier"}}</span></h3>

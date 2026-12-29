@@ -81,6 +81,25 @@ export function skillItemData(entry, actor, level = 0) {
   };
 }
 
+/**
+ * Item data for a talent from the talent list (data/reference/talents.json).
+ * @param {object} entry     The list entry: `{n, a, x, ms, p, px}` (name, attributes, text, milestones, Industry Perk and its text).
+ * @param {object} [o]       `{key, attribute, level, career, marked, perk, lifelong}`; `attribute` is a key such as "emp".
+ */
+export function talentItemData(entry, {key = "", attribute, level = 25, career = "", marked = false, perk = true, lifelong = false} = {}) {
+  const choices = (entry.a ?? []).map(name => ATTRIBUTE_KEYS[name]).filter(Boolean);
+  const escape = text => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const paragraphs = text => (text ?? "").split("\n").filter(Boolean).map(line => `<p>${escape(line)}</p>`).join("");
+  return {
+    name: entry.n, type: "talent", img: "icons/svg/aura.svg",
+    system: {
+      level, marked, attribute: attribute ?? choices[0] ?? "emp", career, key, perk, perkName: entry.p ?? "", lifelong,
+      description: paragraphs(entry.x), perkText: paragraphs(entry.px),
+      milestones: (entry.ms ?? []).map(([at, text]) => ({at: Number(at) || 0, text: String(text ?? "")}))
+    }
+  };
+}
+
 /** Item data for the skills every new character has. */
 export async function starterSkillData(actor) {
   const list = await loadSkills();

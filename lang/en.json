@@ -17,7 +17,8 @@
       "Character": "Alien Suns Character Sheet",
       "Skill": "Alien Suns Skill Sheet",
       "Gear": "Alien Suns Gear Sheet",
-      "Contact": "Person sheet"
+      "Contact": "Person sheet",
+      "Talent": "Alien Suns Talent Sheet"
     },
     "Attribute": {
       "str": "Strength",
@@ -126,7 +127,7 @@
     "Header": {
       "Subject": "Subject",
       "Alias": "Rank, alias or nickname",
-      "Dossier": "Dossier",
+      "Dossier": "Personnel File",
       "Talent": "Talent",
       "StressModifier": "Stress Modifier",
       "Notes": "Notes",
@@ -141,7 +142,9 @@
       "height": "Height",
       "weight": "Weight",
       "hairColor": "Hair color",
-      "hairStyle": "Hair style"
+      "hairStyle": "Hair style",
+      "age": "Age",
+      "gender": "Gender"
     },
     "Track": {
       "Stress": "Stress",
@@ -248,6 +251,9 @@
       "RecoverySoFar": "sum {sum}, must pass {spent}",
       "Depleted": "{n} depleted",
       "Restored": "restored"
+    },
+    "BugReport": {
+      "Title": "Report a bug"
     },
     "Chargen": {
       "NoPermission": "You are not allowed to create Actors in this world. Ask your GM to give your role the \"Create Actors\" permission (Game Settings > Configure Permissions).",
@@ -791,7 +797,36 @@
     "Tab": {
       "Sheet": "Sheet",
       "History": "History",
-      "NoHistory": "No life story is recorded for this character."
+      "NoHistory": "No life story is recorded for this character.",
+      "Dossier": "Dossier"
+    },
+    "Dossier": {
+      "Origin": "Origin",
+      "Appearance": "Appearance",
+      "Traits": "Personality Traits",
+      "Primary": "Primary Trait",
+      "Secondary": "Secondary Trait",
+      "Tertiary": "Tertiary Trait",
+      "TraitName": "Trait",
+      "TraitText": "What it does",
+      "ServiceRecord": "Service Record",
+      "Notes": "Notes"
+    },
+    "Talent": {
+      "Add": "Add talent",
+      "Choose": "Talent",
+      "NoneLeft": "This character already has every talent.",
+      "Marked": "Marked",
+      "Perk": "Industry Perk",
+      "PerkLost": "Perk lost: now an Enhanced Skill",
+      "PerkName": "Industry Perk",
+      "PerkText": "Industry Perk text",
+      "Text": "Description",
+      "Milestones": "Milestones",
+      "Remove": "Remove talent",
+      "DeleteTitle": "Remove talent",
+      "ConfirmDelete": "Remove the talent {name}?",
+      "Target": "Target"
     }
   }
 }

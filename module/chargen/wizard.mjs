@@ -1,6 +1,7 @@
 import {rerollOnes} from "../config/settings.mjs";
 import {loadCareers, loadNames, loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
 import {convertAppCharacter} from "../import/app-character.mjs";
+import {ownedByCurrentUser} from "../import/ownership.mjs";
 import {ATTRIBUTE_ORDER, ORIGINS, context, originLabel} from "../rules/chargen.mjs";
 import {generateCharacter} from "../rules/generate.mjs";
 import {CAREER_POOL, livePath} from "../rules/lifepath.mjs";
@@ -158,8 +159,8 @@ export async function newCharacterWizard() {
     if ( answer !== "again" ) return null;
   }
 
-  const {actor, items: made} = convertAppCharacter(draft, skills);
-  const created = await Actor.create({...actor, items: made});
+  const {actor, items: made} = convertAppCharacter(draft, skills, talents);
+  const created = await Actor.create(ownedByCurrentUser({...actor, items: made}));
   ui.notifications.info(f("ALIENSUN.Chargen.Made", {name: created.name}));
   created.sheet.render(true);
   return created;

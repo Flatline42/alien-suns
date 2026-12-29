@@ -1,13 +1,27 @@
-import {ATTRIBUTE_GROUPS, ATTRIBUTES, BLEED_BOXES, CONDITIONS, LOCATIONS, SKILL_MAX} from "../config/rules.mjs";
+import {ATTRIBUTE_GROUPS, ATTRIBUTE_KEYS, ATTRIBUTES, BLEED_BOXES, CONDITIONS, LOCATIONS, SKILL_MAX} from "../config/rules.mjs";
 import {bleedStage} from "../rules/body.mjs";
 import {skillRating} from "../rolls/engine.mjs";
 import {gearItemData, skillItemData} from "../data/library.mjs";
 import {pickSkills} from "./skill-picker.mjs";
 import {pickGear} from "./gear-picker.mjs";
-import {loadReference} from "../data/library.mjs";
+import {loadReference, talentItemData} from "../data/library.mjs";
 import {currencies} from "../config/currency-settings.mjs";
 import {CONTACT_KINDS} from "../config/rules.mjs";
 import {balance, convert, currency, EXCHANGE, CORRECTION, EXPENSES, INCOME, money, opening, signed, total, worth} from "../rules/ledger.mjs";
+
+/**
+ * A short code for the head of the Personnel File, such as "4F2A-91C7". It is worked out from the actor's id, so the
+ * same character always has the same one. It is decoration only.
+ */
+function fileTag(id = "") {
+  let hash = 2166136261;
+  for ( const char of id ) hash = Math.imul(hash ^ char.charCodeAt(0), 16777619) >>> 0;
+  const hex = hash.toString(16).toUpperCase().padStart(8, "0");
+  return `${hex.slice(0, 4)}-${hex.slice(4)}`;
+}
+
+/** The three Personality Traits, in order. */
+const TRAIT_ROWS = ["Primary", "Secondary", "Tertiary"];
 
 const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
@@ -49,14 +63,17 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       editPerson: AlienSunActorSheet.#onEditPerson,
       deletePerson: AlienSunActorSheet.#onDeletePerson,
       continueBuilding: AlienSunActorSheet.#onContinueBuilding,
-      showTab: AlienSunActorSheet.#onShowTab
+      showTab: AlienSunActorSheet.#onShowTab,
+      rollTalent: AlienSunActorSheet.#onRollTalent,
+      addTalent: AlienSunActorSheet.#onAddTalent,
+      deleteTalent: AlienSunActorSheet.#onDeleteTalent
     }
   };
 
   /** Skill categories (columns) currently in delete mode. View state only, not saved. */
   #deleteMode = new Set();
 
-  /** The tab shown: `sheet` or `history`. View state only, not saved. */
+  /** The tab shown: `sheet`, `dossier` or `history`. View state only, not saved. */
   #tab = "sheet";
 
   /** @inheritDoc */
@@ -87,7 +104,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     const actor = this.document;
     context.building = !!actor.getFlag("alien-suns", "building");
     context.tab = this.#tab;
-    context.tabs = [["sheet", "ALIENSUN.Tab.Sheet"], ["history", "ALIENSUN.Tab.History"]].map(([key, label]) => ({key, label, active: key === this.#tab}));
+    context.tabs = [["sheet", "ALIENSUN.Tab.Sheet"], ["dossier", "ALIENSUN.Tab.Dossier"], ["history", "ALIENSUN.Tab.History"]].map(([key, label]) => ({key, label, active: key === this.#tab}));
     const system = actor.system;
     context.lifepath = system.lifepath.map(e => ({title: e.title, age: e.age, rank: e.rank, story: e.story, lines: e.lines}));
     const skills = actor.items.filter(i => i.type === "skill").sort((a, b) => a.name.localeCompare(b.name));
@@ -124,6 +141,11 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     }));
     context.markedCount = skills.filter(s => s.system.marked).length;
     context.depletedCount = actor.depletedAttributes.length;
+    context.fileTag = fileTag(actor.id ?? "");
+    context.talents = this.#talentRows(system);
+    context.traits = Array.from({length: TRAIT_ROWS.length}, (_, i) => ({
+      index: i, label: `ALIENSUN.Dossier.${TRAIT_ROWS[i]}`, name: system.traits[i]?.n ?? "", text: system.traits[i]?.t ?? ""
+    }));
     context.stressLabel = game.i18n.localize(`ALIENSUN.StressTier.${system.stressTier.key}`);
     context.heatDescriptor = system.heatDescriptor;
     context.fameDescriptor = system.fameDescriptor;
@@ -167,6 +189,23 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     context.money = this.#moneyContext();
     context.people = this.#peopleContext();
     return context;
+  }
+
+  /** The talent rows: rating, target number, what each level allows and the perk. */
+  #talentRows(system) {
+    return this.document.items.filter(i => i.type === "talent").sort((a, b) => a.name.localeCompare(b.name)).map(t => {
+      const s = t.system, a = system.attributes[s.attribute];
+      return {
+        id: t.id, name: t.name, level: s.level, marked: s.marked, perk: s.perk, perkName: s.perkName, lifelong: s.lifelong,
+        abbr: ATTRIBUTES[s.attribute]?.abbr ?? "?", dmLabel: a.dm > 0 ? `+${a.dm}` : `${a.dm}`, target: s.level + a.dm,
+        rating: game.i18n.localize(`ALIENSUN.Rating.${skillRating(s.level)}`),
+        description: s.description, perkText: s.perkText,
+        milestones: s.milestones.map(m => {
+          const [title, ...rest] = m.text.split(": ");
+          return {at: m.at, reached: s.level >= m.at, title: rest.length ? title : "", text: rest.length ? rest.join(": ") : m.text};
+        })
+      };
+    });
   }
 
   /** The Money section: balances in each currency, the ledger of income and expenses, and the choices for new ones. */
@@ -299,6 +338,24 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
         await this.document.editLedgerEntry(Number(input.dataset.entryIndex), input.dataset.entryField, value);
       });
     });
+    // Talents are Items too: level, the improvement mark and whether the Industry Perk is still held.
+    this.element.querySelectorAll("[data-talent-field]").forEach(input => {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        const field = input.dataset.talentField;
+        const value = field === "level" ? Math.max(0, Math.min(SKILL_MAX, Math.trunc(Number(input.value) || 0))) : input.checked;
+        await this.document.items.get(input.dataset.talentId)?.update({[`system.${field}`]: value});
+      });
+    });
+    // The three Personality Traits are written together, so that none is lost.
+    this.element.querySelectorAll("[data-trait]").forEach(input => {
+      input.addEventListener("change", async event => {
+        event.stopPropagation();
+        const traits = Array.from({length: TRAIT_ROWS.length}, (_, i) => ({n: this.document.system.traits[i]?.n ?? "", t: this.document.system.traits[i]?.t ?? ""}));
+        traits[Number(input.dataset.trait)][input.dataset.traitField] = input.value;
+        await this.document.update({"system.traits": traits});
+      });
+    });
     this.element.querySelectorAll("input[data-skill-mark]").forEach(input => {
       input.addEventListener("change", async event => {
         event.stopPropagation();
@@ -320,6 +377,48 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   static #onRollSkill(event, target) {
     const skill = this.document.items.get(target.closest("[data-item-id]").dataset.itemId);
     return skill ? this.document.rollSkill(skill) : null;
+  }
+
+  /** Click a talent to roll it. */
+  static #onRollTalent(event, target) {
+    const talent = this.document.items.get(target.closest("[data-talent]").dataset.talent);
+    return talent ? this.document.rollSkill(talent) : null;
+  }
+
+  /** Choose a talent from the talent list to add, at 25%. */
+  static async #onAddTalent() {
+    const list = await loadReference("talents");
+    const owned = new Set(this.document.items.filter(i => i.type === "talent").map(i => i.name));
+    const options = Object.entries(list).filter(([, t]) => !owned.has(t.n)).sort((a, b) => a[1].n.localeCompare(b[1].n))
+      .map(([key, t]) => `<option value="${foundry.utils.escapeHTML(key)}">${foundry.utils.escapeHTML(t.n)} (${foundry.utils.escapeHTML(key.toLowerCase())})</option>`).join("");
+    if ( !options ) return ui.notifications.info(game.i18n.localize("ALIENSUN.Talent.NoneLeft"));
+    const key = await foundry.applications.api.DialogV2.wait({
+      window: {title: game.i18n.localize("ALIENSUN.Talent.Add"), icon: "fa-solid fa-star"},
+      classes: ["alien-suns"],
+      content: `<div class="take-hit"><div class="field"><label>${game.i18n.localize("ALIENSUN.Talent.Choose")}</label><select name="talent">${options}</select></div></div>`,
+      rejectClose: false,
+      buttons: [
+        {action: "add", label: "ALIENSUN.Talent.Add", icon: "fa-solid fa-plus", default: true, callback: (event, button) => button.form.elements.talent.value},
+        {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
+      ]
+    });
+    if ( !key ) return;
+    // The attribute it is rolled with is the one of its choices the character is best at.
+    const attributes = this.document.system.attributes;
+    const choices = (list[key].a ?? []).map(name => ATTRIBUTE_KEYS[name]).filter(Boolean);
+    const attribute = choices.reduce((best, k) => (attributes[k].active > attributes[best].active ? k : best), choices[0] ?? "emp");
+    await this.document.createEmbeddedDocuments("Item", [talentItemData(list[key], {key, attribute})]);
+  }
+
+  /** Remove a talent, after one confirmation. */
+  static async #onDeleteTalent(event, target) {
+    const talent = this.document.items.get(target.closest("[data-talent]").dataset.talent);
+    if ( !talent ) return;
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+      window: {title: game.i18n.localize("ALIENSUN.Talent.DeleteTitle")},
+      content: `<p>${game.i18n.format("ALIENSUN.Talent.ConfirmDelete", {name: foundry.utils.escapeHTML(talent.name)})}</p>`
+    });
+    if ( confirmed ) await talent.delete();
   }
 
   /** Choose skills from the skill list to add, or add a blank custom one. */

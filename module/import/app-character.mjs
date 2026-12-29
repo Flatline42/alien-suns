@@ -9,7 +9,8 @@ import {
   ATTRIBUTE_KEYS, CONDITIONS, DEFAULT_CONDITION, DEFAULT_QUALITY, LOCATIONS, QUALITIES, RANGE_BANDS, SKILL_MAX,
   STORED_ATTRIBUTES
 } from "../config/rules.mjs";
-import {entryAttributes} from "../data/library.mjs";
+import {entryAttributes, talentItemData} from "../data/library.mjs";
+import {ORIGINS} from "../rules/chargen.mjs";
 import {CONTACT_KINDS, NPC_ATTRIBUTES} from "../config/rules.mjs";
 
 /** The app writes Condition and Quality as words, in the same order as our keys. */
@@ -28,6 +29,14 @@ const object = value => (value && typeof value === "object" && !Array.isArray(va
 const escape = value => text(value).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const paragraphs = value => text(value).split("\n").filter(Boolean).map(line => `<p>${escape(line)}</p>`).join("");
 const perLocation = values => Object.fromEntries(LOCATIONS.map((key, i) => [key, count(list(values)[i])]));
+
+/** Gender is free text in the app. The usual spellings (and the slip "Mail") become Male or Female; anything else is kept as typed. */
+export function genderText(value) {
+  const typed = text(value).trim();
+  if ( /^(m|male|man|mail)$/i.test(typed) ) return "Male";
+  if ( /^(f|female|woman)$/i.test(typed) ) return "Female";
+  return typed;
+}
 
 const conditionKey = name => CONDITIONS[Math.max(0, APP_CONDITIONS.indexOf(name))]?.key ?? DEFAULT_CONDITION;
 const qualityKey = name => QUALITIES[APP_QUALITIES.indexOf(name)]?.key ?? DEFAULT_QUALITY;
@@ -91,6 +100,18 @@ function convertSkill(skill, skillList) {
   };
 }
 
+/**
+ * One of the app's talents as a talent item. `table` is the talent list (data/reference/talents.json, by key); without
+ * it the talent has no description.
+ */
+export function convertTalent(talent, table = {}) {
+  const entry = table[talent.key] ?? Object.values(table).find(t => t.n === talent.n) ?? {n: text(talent.n), p: text(talent.pn)};
+  return talentItemData({...entry, n: text(talent.n) || entry.n}, {
+    key: text(talent.key), attribute: ATTRIBUTE_KEYS[text(talent.a)], level: Math.min(SKILL_MAX, count(talent.v)),
+    career: text(talent.career), marked: !!talent.fail, perk: !!talent.perk, lifelong: !!talent.life
+  });
+}
+
 /** The app's `gone` record of a person who died or went missing, as ours. */
 function convertGone(gone) {
   const g = object(gone);
@@ -146,21 +167,31 @@ function convertMoney(app) {
   };
 }
 
-/** A readable summary of what the app kept that this system has no place for yet, for the Notes box. */
-function summary(app) {
-  const parts = [];
-  const section = (title, lines) => { if ( lines.length ) parts.push(`<h3>${escape(title)}</h3><ul>${lines.map(l => `<li>${escape(l)}</li>`).join("")}</ul>`); };
+/** Titled lists as plain text, for the Notes and the Service Record. Empty lists are left out. */
+function sections(groups) {
+  return groups.filter(([, lines]) => lines.length).map(([title, lines]) => `${title}\n${lines.map(l => `- ${l}`).join("\n")}`).join("\n\n");
+}
+
+/** The Service Record: where the character came from, then each career served. */
+function serviceRecord(app) {
   const origin = object(app.origin);
-  section("Origin", [origin.type && `${origin.type}, ${[origin.settlement, origin.region].filter(Boolean).join(", ")}`, origin.world, origin.env, origin.raised].filter(Boolean));
-  section("Family", [origin.siblings && `Siblings: ${list(origin.siblings).length ? list(origin.siblings).join("; ") : "none"}`,
-    origin.parents && `A parent was lost when you were ${origin.parents.age}: ${origin.parents.how}`].filter(Boolean));
-  section("Personality Traits", list(app.traits).filter(t => t?.n).map(t => `${t.n}: ${t.t ?? ""}`));
-  section("Careers", list(app.careers).map(c => `${c.name}${c.assign ? ` (${c.assign})` : ""}: ${c.terms ?? "?"} terms, ${c.years ?? "?"} years, rank ${c.rank ?? "?"}${c.title ? ` ${c.title}` : ""}${c.left ? `, left ${c.left}` : ""}`));
-  section("Assets", list(app.assets).map(a => a.n).filter(Boolean));
-  section("To resolve by hand", list(app.todo).map(t => `${t.text}${t.from ? ` (${t.from})` : ""}`));
-  section("Perks", list(app.perks).map(p => p.text).filter(Boolean));
-  section("Injuries", list(app.injuries).map(text));
-  return parts.join("");
+  const place = [origin.settlement, origin.region].filter(Boolean).join(", ");
+  const start = origin.type && [`${origin.type}. ${ORIGINS[origin.type]?.text ?? ""}`.trim(), place && `Home: ${place}`, origin.world, origin.env, origin.raised].filter(Boolean);
+  const careers = list(app.careers).map(c => `${c.name}${c.assign ? `: ${c.assign}` : ""}${c.title ? `, ${c.title}` : ""} (Rank ${c.rank ?? "?"}), ${c.terms ?? "?"} terms, ${c.years ?? "?"} years${c.left ? `, left ${c.left}` : ""}`);
+  return [...(start || []), ...careers].join("\n");
+}
+
+/** What the app kept that has no place of its own yet, as plain text for the Notes box. */
+function summary(app) {
+  const origin = object(app.origin);
+  return sections([
+    ["Family", [origin.siblings && `Siblings: ${list(origin.siblings).length ? list(origin.siblings).join("; ") : "none"}`,
+      origin.parents && `A parent was lost when you were ${origin.parents.age}: ${origin.parents.how}`].filter(Boolean)],
+    ["Assets", list(app.assets).map(a => a.n).filter(Boolean)],
+    ["To resolve by hand", list(app.todo).map(t => `${t.text}${t.from ? ` (${t.from})` : ""}`)],
+    ["Perks", list(app.perks).map(p => p.text).filter(Boolean)],
+    ["Injuries", list(app.injuries).map(text)]
+  ]);
 }
 
 /** What the app shows as the Vocation when none is typed: the Assignment of the career being served, or of the last one served. */
@@ -175,7 +206,7 @@ function currentJob(app) {
  * @returns {{actor: object, items: object[], notes: string[]}}
  *   `actor` is the data for a new Actor, `items` its embedded items, and `notes` is what was not brought over.
  */
-export function convertAppCharacter(app, skillList = []) {
+export function convertAppCharacter(app, skillList = [], talentTable = {}) {
   const attr = object(app.attr), spent = object(app.spent), regained = object(app.regained);
   const attributes = {};
   for ( const key of STORED_ATTRIBUTES ) {
@@ -188,7 +219,7 @@ export function convertAppCharacter(app, skillList = []) {
 
   const bleedRates = list(app.bleedN), bleedLeft = list(app.bleedLeft);
   const ammo = Object.entries(object(app.ammo)).map(([type, rounds]) => ({type, rounds: count(rounds)})).filter(a => a.type);
-  const origin = object(app.origin), talents = list(app.talents).filter(t => t?.n);
+  const origin = object(app.origin);
 
   const system = {
     attributes,
@@ -208,19 +239,18 @@ export function convertAppCharacter(app, skillList = []) {
     bio: {
       vocation: text(app.vocation) || currentJob(app), homeworld: [origin.settlement, origin.region].filter(Boolean).join(", "), ethnicity: text(app.kin),
       eyes: text(app.eyes), height: app.height ? `${app.height} cm` : "", weight: text(app.weight), hairColor: text(app.hair),
-      hairStyle: text(app.style), alias: text(app.alias)
+      hairStyle: text(app.style), alias: text(app.alias), age: count(app.age), gender: genderText(app.gender),
+      origin: text(origin.type), appearance: text(app.look), serviceRecord: serviceRecord(app)
     },
-    talent: {
-      name: talents.map(t => t.n).join(", "),
-      notes: talents.map(t => `${t.n} ${t.v ?? ""}%${t.pn ? ` (perk: ${t.pn})` : ""}`).join("; ")
-    },
+    traits: list(app.traits).filter(t => t?.n).map(t => ({n: text(t.n), t: text(t.t)})),
     money: convertMoney(app),
     date: text(app.date),
-    notes: `${text(app.notes) ? paragraphs(app.notes) : ""}${summary(app)}`
+    notes: [text(app.notes), summary(app)].filter(Boolean).join("\n\n")
   };
 
   const items = [
     ...list(app.skills).filter(s => s?.n).map(s => convertSkill(s, skillList)),
+    ...list(app.talents).filter(t => t?.n).map(t => convertTalent(t, talentTable)),
     ...list(app.items).filter(i => i?.name).map(convertItem),
     ...list(app.bonds).filter(Boolean).map(convertBond),
     ...list(app.people).filter(Boolean).map(convertPerson)
@@ -230,6 +260,5 @@ export function convertAppCharacter(app, skillList = []) {
   const notes = [];
   if ( list(app.mods).length ) notes.push("Modifiers (mods)");
   if ( list(app.awards).length || list(app.todo).length ) notes.push("Awards and to-do items");
-  if ( count(app.age) ) notes.push(`Age ${app.age}`);
   return {actor: {name: text(app.name) || "Imported character", type: "character", system}, items, notes};
 }

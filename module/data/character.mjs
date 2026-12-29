@@ -5,7 +5,7 @@ import {attributeDM, stressTier} from "../rolls/engine.mjs";
 import {armorState, carriedMass} from "../rules/gear.mjs";
 import {bleedStage, bodyState, buildValue, derivedStats, describeAttribute, healthMax, rung} from "../rules/body.mjs";
 
-const {ArrayField, SchemaField, NumberField, StringField, HTMLField, TypedObjectField} = foundry.data.fields;
+const {ArrayField, SchemaField, NumberField, StringField, TypedObjectField} = foundry.data.fields;
 
 /**
  * Data model shared by Character and NPC actors.
@@ -70,9 +70,14 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       bio: new SchemaField({
         vocation: new StringField(), homeworld: new StringField(), ethnicity: new StringField(),
         eyes: new StringField(), height: new StringField(), weight: new StringField(),
-        hairColor: new StringField(), hairStyle: new StringField(), alias: new StringField()
+        hairColor: new StringField(), hairStyle: new StringField(), alias: new StringField(), gender: new StringField(),
+        origin: new StringField(), appearance: new StringField(),
+        // Where the character came from and the careers served, as text.
+        serviceRecord: new StringField(),
+        age: new NumberField({required: true, nullable: false, integer: true, min: 0, initial: 0})
       }),
-      talent: new SchemaField({name: new StringField(), notes: new StringField()}),
+      // The three Personality Traits (Primary, Secondary, Tertiary): the name and what it does.
+      traits: new ArrayField(new SchemaField({n: new StringField(), t: new StringField()})),
       stressModifier: new SchemaField({name: new StringField(), notes: new StringField()}),
       // Money: what is held in each currency (by the currency's key), what is owed, and the list of income and
       // expenses behind it (newest first). See module/rules/ledger.mjs.
@@ -95,7 +100,7 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       })),
       // The in-game date, used to date new ledger entries.
       date: new StringField(),
-      notes: new HTMLField()
+      notes: new StringField()
     };
   }
 

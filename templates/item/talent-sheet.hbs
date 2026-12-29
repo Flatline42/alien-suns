@@ -1,0 +1,26 @@
+<div class="skill-sheet">
+  <div class="field">
+    <label>{{localize "ALIENSUN.Skill.Name"}}</label>
+    <input type="text" name="name" value="{{document.name}}">
+  </div>
+  <div class="field">
+    <label>{{localize "ALIENSUN.Skill.Attribute"}}</label>
+    <select name="system.attribute">{{selectOptions attributes selected=system.attribute localize=true}}</select>
+  </div>
+  <div class="field">
+    <label>{{localize "ALIENSUN.Col.Level"}}</label>
+    <input type="number" name="system.level" value="{{system.level}}" min="0" max="100">
+  </div>
+  <div class="field">
+    <label>{{localize "ALIENSUN.Talent.PerkName"}}</label>
+    <input type="text" name="system.perkName" value="{{system.perkName}}">
+  </div>
+  <div class="field">
+    <label>{{localize "ALIENSUN.Skill.Description"}}</label>
+    <textarea name="system.description" rows="6">{{system.description}}</textarea>
+  </div>
+  <div class="field">
+    <label>{{localize "ALIENSUN.Talent.PerkText"}}</label>
+    <textarea name="system.perkText" rows="4">{{system.perkText}}</textarea>
+  </div>
+</div>

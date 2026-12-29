@@ -29,7 +29,8 @@
 .sheet-header .identity { display: flex; flex-direction: column; gap: 3px; }
 .sheet-header .identity .name { font-size: 24px; font-weight: bold; height: 38px; font-family: var(--as-mono); }
 .dossier { background: var(--as-paper); padding: 4px 6px; }
-.dossier-title { background: #111; color: #fff; text-align: center; font-size: 20px; letter-spacing: .1em; margin: -4px -6px 4px; }
+.dossier-title { position: relative; background: #111; color: #fff; text-align: center; font-size: 20px; letter-spacing: .1em; margin: -4px -6px 4px; }
+.dossier-title .file-tag { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); font: 11px var(--as-mono); letter-spacing: .12em; color: var(--as-gold); opacity: .8; }
 .dossier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px 8px; }
 .dossier-grid label { display: grid; grid-template-columns: 90px 1fr; align-items: center; font: 11px var(--as-mono); text-transform: uppercase; }
 .dossier-grid input { height: 22px; }
@@ -375,9 +376,11 @@
 /* Sheet tabs and the History (life story) tab. */
 .alien-suns.actor-sheet .sheet-tab { display: flex; flex-direction: column; gap: 8px; }
 .sheet-tabs { display: flex; gap: 4px; }
-.sheet-tabs a { padding: 3px 14px; border: 1px solid #444; background: var(--as-panel); font: 12px var(--as-mono); text-transform: uppercase; cursor: pointer; }
-.sheet-tabs a.active { background: #3b3b3b; color: #fff; }
-.lifepath { background: var(--as-panel); border: 1px solid #444; padding: 8px 12px; }
+.sheet-tabs a { padding: 3px 14px; border: 1px solid #444; background: var(--as-panel); color: #d7d3c4; font: 12px var(--as-mono); text-transform: uppercase; cursor: pointer; }
+.sheet-tabs a:hover { color: #fff; }
+/* The tab you are on: lighter, bold, with a gold bar under it. */
+.sheet-tabs a.active { background: #5b5b5b; color: #fff; font-weight: bold; border-color: var(--as-gold); border-bottom: 3px solid var(--as-gold); text-shadow: 0 0 6px rgba(255, 255, 255, .45); }
+.lifepath { background: var(--as-panel); color: var(--as-paper); border: 1px solid #444; padding: 8px 12px; }
 .lifepath .entry { border-left: 3px solid #888; padding-left: 10px; margin: 0 0 12px; }
 .lifepath h4, .builder-card h4 { margin: 0 0 2px; }
 .lifepath .age { opacity: .6; font-weight: normal; font-size: 12px; }
@@ -387,3 +390,34 @@
 .builder-chooser .career-intro, .builder-chooser .career-about { width: 100%; font-size: 12px; }
 .builder-chooser .career-intro p, .builder-chooser .career-about { margin: 2px 0; }
 .builder-chooser .career-intro { font-style: italic; opacity: .9; }
+
+/* Development only: the red bug in the scene controls (see module/bug-report.mjs). */
+.bug-report { color: #e5483c; }
+
+/* ---------- Talents ---------- */
+.talent-row > div.talent { grid-template-columns: 1fr; }
+.talent-list { display: flex; flex-direction: column; gap: 4px; }
+.talent-entry { background: var(--as-paper); color: var(--as-ink); padding: 2px 6px; font-size: 12px; }
+.talent-main { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+.talent-main .talent-name { font-weight: bold; text-decoration: underline; cursor: pointer; color: var(--as-ink); }
+.talent-main input[type="number"] { width: 52px; height: 22px; }
+.talent-main .checkbox { display: flex; align-items: center; gap: 3px; }
+.talent-main a[data-action="deleteTalent"] { margin-left: auto; cursor: pointer; color: var(--as-red); }
+.talent-entry details { margin-top: 2px; }
+.talent-entry summary { cursor: pointer; }
+.talent-text { white-space: pre-wrap; }
+.talent-text p { margin: 0 0 3px; }
+.milestones { list-style: none; margin: 4px 0; padding: 0; }
+.milestones li.locked { opacity: .5; }
+
+/* ---------- Dossier tab ---------- */
+.dossier-tab { display: flex; flex-direction: column; gap: 8px; }
+.dossier-cards { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; align-items: start; }
+.dossier-card { background: var(--as-paper); color: var(--as-ink); padding: 6px 8px; display: flex; flex-direction: column; gap: 3px; }
+.dossier-card h2 { margin: -6px -8px 4px; padding: 2px 8px; background: #111; color: #fff; font-size: 16px; letter-spacing: .08em; text-transform: uppercase; border: 0; }
+.dossier-card .tiny { color: #555; }
+.dossier-card textarea { width: 100%; resize: vertical; background: #fff; color: var(--as-ink); font-family: var(--as-mono); }
+/* Foundry lightens the text of a textarea when it is hovered or has focus: keep it dark on the paper. */
+.dossier-card textarea:hover, .dossier-card textarea:focus { background: #fff; color: var(--as-ink); }
+.dossier-card textarea::placeholder { color: #777; }
+.dossier-card .trait-row { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }

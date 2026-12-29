@@ -21,7 +21,7 @@ async function postCard(actor, rolls, data) {
  * @returns {Promise<ChatMessage|null>}
  */
 export async function rollAdvancement(actor) {
-  const marked = actor.items.filter(i => i.type === "skill" && i.system.marked);
+  const marked = actor.items.filter(i => ["skill", "talent"].includes(i.type) && i.system.marked);
   if ( !marked.length ) return null;
   const intDM = actor.system.attributes.int.dm;
 

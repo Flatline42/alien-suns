@@ -11,6 +11,7 @@
  */
 import {loadCareers, loadNames, loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
 import {convertAppCharacter} from "../import/app-character.mjs";
+import {ownedByCurrentUser} from "../import/ownership.mjs";
 import {rerollOnes} from "../config/settings.mjs";
 import {ORIGINS, originLabel} from "../rules/chargen.mjs";
 import {recruitOdds} from "../rules/career.mjs";
@@ -212,10 +213,10 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
 
   /** Put the character on the actor (making the actor the first time) and keep the draft on it to resume from. */
   async #sync() {
-    const {actor: data, items} = convertAppCharacter(copy(this.#character), this.#tables.skills);
+    const {actor: data, items} = convertAppCharacter(copy(this.#character), this.#tables.skills, this.#tables.talents);
     const flags = {[FLAG]: {building: true, draft: JSON.stringify(this.#character)}};
     if ( !this.#actor ) {
-      this.#actor = await Actor.create({...data, flags: {...(data.flags ?? {}), ...flags}, items});
+      this.#actor = await Actor.create(ownedByCurrentUser({...data, flags: {...(data.flags ?? {}), ...flags}, items}));
       return;
     }
     await this.#actor.update({name: data.name, system: data.system, flags});
