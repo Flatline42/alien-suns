@@ -11,14 +11,8 @@ import {
 } from "../config/rules.mjs";
 import {entryAttributes, talentItemData} from "../data/library.mjs";
 import {ORIGINS} from "../rules/chargen.mjs";
-import {CONTACT_KINDS, NPC_ATTRIBUTES} from "../config/rules.mjs";
+import {APP_CONDITIONS, APP_QUALITIES, CONTACT_KINDS, NPC_ATTRIBUTES} from "../config/rules.mjs";
 
-/** The app writes Condition and Quality as words, in the same order as our keys. */
-const APP_CONDITIONS = ["Mint", "Pristine", "New", "Good", "Used", "Worn", "Shabby", "Malfunctioning", "Damaged", "Broken", "Ruined"];
-const APP_QUALITIES = [
-  "Kludged", "Ad-Hoc", "Inferior", "Knock-off", "Cheap", "Standard", "Reliable (Expeditionary)", "Reliable (Industrial)",
-  "Reliable (Military)", "Reliable", "High-End", "Elite", "Hi-Tech", "Experimental"
-];
 
 const LOST_STATES = ["Deceased", "Missing"];
 const text = value => (typeof value === "string" ? value : value == null ? "" : String(value));
@@ -111,6 +105,25 @@ export function convertTalent(talent, table = {}) {
     key: text(talent.key), attribute: ATTRIBUTE_KEYS[text(talent.a)], level: Math.min(SKILL_MAX, count(talent.v)),
     career: text(talent.career), marked: !!talent.fail, perk: !!talent.perk, lifelong: !!talent.life
   });
+}
+
+/**
+ * One of the app's Enhancements (`mods`) as an item. `table` is the Enhancement list (data/reference/enh.json), for the
+ * description. One the player wrote themselves (no `e`) has only a name, a group, a type and a description.
+ */
+export function convertEnhancement(mod, table = []) {
+  const entry = mod.e ? table.find(e => e.n === mod.e) : null;
+  return {
+    name: text(mod.n), type: "enhancement", img: "icons/svg/upgrade.svg", system: {
+      enhancement: entry ? entry.n : "", kind: entry ? entry.t : "", group: text(mod.g) || entry?.g || "Physical",
+      quality: qualityKey(mod.q), condition: conditionKey(mod.c), active: mod.on !== 0 && mod.on !== false,
+      choice: text(mod.o), skills: list(mod.p).map(text), empathy: count(mod.emp), rebuilt: !!mod.rb,
+      kludge: Math.max(-17, Math.min(10, whole(mod.k))),
+      uses: {value: count(mod.uses), max: count(mod.max)}, look: text(mod.look), note: text(mod.note),
+      typeLabel: entry ? "" : text(mod.type),
+      description: paragraphs(entry ? entry.d : mod.d), rules: paragraphs(entry ? entry.m : "")
+    }
+  };
 }
 
 /** The app's `gone` record of a person who died or went missing, as ours. */
@@ -215,7 +228,7 @@ function currentJob(app) {
  * @returns {{actor: object, items: object[], notes: string[]}}
  *   `actor` is the data for a new Actor, `items` its embedded items, and `notes` is what was not brought over.
  */
-export function convertAppCharacter(app, skillList = [], talentTable = {}) {
+export function convertAppCharacter(app, skillList = [], talentTable = {}, enhancementList = []) {
   const attr = object(app.attr), spent = object(app.spent), regained = object(app.regained);
   const attributes = {};
   for ( const key of STORED_ATTRIBUTES ) {
@@ -261,13 +274,13 @@ export function convertAppCharacter(app, skillList = [], talentTable = {}) {
     ...list(app.skills).filter(s => s?.n).map(s => convertSkill(s, skillList)),
     ...list(app.talents).filter(t => t?.n).map(t => convertTalent(t, talentTable)),
     ...list(app.items).filter(i => i?.name).map(convertItem),
+    ...list(app.mods).filter(m => m?.n).map(m => convertEnhancement(m, enhancementList)),
     ...list(app.bonds).filter(Boolean).map(convertBond),
     ...list(app.people).filter(Boolean).map(convertPerson)
   ];
 
   // What there is no place for yet.
   const notes = [];
-  if ( list(app.mods).length ) notes.push("Modifiers (mods)");
   if ( list(app.awards).length || list(app.todo).length ) notes.push("Awards and to-do items");
   return {actor: {name: text(app.name) || "Imported character", type: "character", system}, items, notes};
 }

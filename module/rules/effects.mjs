@@ -17,6 +17,7 @@ import {ATTRIBUTE_ORDER, gainSkill} from "./chargen.mjs";
 import {countOf, rollText} from "./dice-text.mjs";
 import {rollTogether} from "./tape.mjs";
 import {addAsset, createGear} from "./starting-gear.mjs";
+import {rebuiltPart} from "./enh.mjs";
 
 export {countOf, rollText};
 
@@ -97,7 +98,9 @@ export function injury(ch, type, mod, ctx) {
   }
   if ( category === 5 ) {
     const background = ch.attr["Social Background"];
-    effect += background >= 76 ? "; regrown, with no scarring" : `; rebuilt with ${background <= 25 ? "Knock-Off" : background <= 50 ? "Cheap" : "Standard"} Quality Cybernetics`;
+    const quality = background <= 25 ? "Knock-off" : background <= 50 ? "Cheap" : "Standard";
+    effect += background >= 76 ? "; regrown, with no scarring" : `; rebuilt with ${quality} Quality Cybernetics`;
+    if ( background < 76 && ctx.enh ) effect += rebuiltPart(ch, location[0], quality, ctx);
   } else if ( category >= 2 ) effect += "; scarred";
   const text = `CAT-${category} ${kind} injury, ${location[0]}: ${effect}`;
   // A Category 1 injury leaves nothing to remember, so it is not kept on the list.

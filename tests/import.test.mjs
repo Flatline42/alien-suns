@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import {convertAppCharacter, convertItem, genderText, looksLikeAppCharacter} from "../module/import/app-character.mjs";
+import {convertAppCharacter, convertEnhancement, convertItem, genderText, looksLikeAppCharacter} from "../module/import/app-character.mjs";
 import {ATTRIBUTE_NAMES, CONDITIONS, LOCATIONS, QUALITIES, STORED_ATTRIBUTES} from "../module/config/rules.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -170,6 +170,19 @@ describe("importing is tolerant", () => {
     assert.equal(items.find(i => i.name === "Unheard Of").system.level, 100);
     assert.equal(items.filter(i => i.type === "gear").length, 1);
     assert.equal(actor.system.conditions[0].form, "Serious");
+  });
+
+  test("an Enhancement comes across with its Quality, side and what it cost", () => {
+    const table = [{n: "Cybernetic Hand", t: "HW", g: "Physical", d: "A hand and wrist.", m: "HP 5. +5 Dexterity."}];
+    const made = convertEnhancement({e: "Cybernetic Hand", n: "Cybernetic Hand", g: "Physical", q: "Knock-off", c: "Used", on: 1, o: "Right", rb: 1, emp: 3}, table);
+    assert.equal(made.type, "enhancement");
+    assert.deepEqual([made.system.enhancement, made.system.kind, made.system.quality, made.system.condition, made.system.choice, made.system.empathy, made.system.rebuilt, made.system.active],
+      ["Cybernetic Hand", "HW", "knockOff", "used", "Right", 3, true, true]);
+    assert.match(made.system.rules, /\+5 Dexterity/);
+    const own = convertEnhancement({n: "Home-made Eye", g: "Sensory", type: "Cybernetics", d: "Handy.", on: 0}, table);
+    assert.deepEqual([own.system.enhancement, own.system.kind, own.system.active, own.system.typeLabel], ["", "", false, "Cybernetics"]);
+    const done = convertAppCharacter({name: "A", attr: {}, skills: [], mods: [{e: "Cybernetic Hand", n: "Cybernetic Hand", q: "Standard", c: "New"}]}, [], {}, table);
+    assert.equal(done.items.filter(i => i.type === "enhancement").length, 1);
   });
 
   test("an item keeps its colour, category and list price", () => {

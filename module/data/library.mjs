@@ -138,6 +138,20 @@ async function startingUses(text) {
 const perLocation = list => Object.fromEntries(LOCATIONS.map((key, i) => [key, Number(list?.[i]) || 0]));
 
 /**
+ * Item data for an Enhancement from the list (data/reference/enh.json).
+ * @param {object} entry  An entry of enh.json.
+ * @param {object} [options]  `quality`, `condition`, `choice` (a side or kind), `empathy` (what it cost).
+ */
+export function enhancementItemData(entry, {quality = DEFAULT_QUALITY, condition = "new", choice = "", empathy = 0} = {}) {
+  return {
+    name: entry.n, type: "enhancement", img: "icons/svg/upgrade.svg", system: {
+      enhancement: entry.n, kind: entry.t, group: entry.g, quality, condition, choice, empathy,
+      description: paragraph(entry.d), rules: paragraph(entry.m)
+    }
+  };
+}
+
+/**
  * Item data for a catalogue entry.
  * @param {"weapon"|"armor"|"gear"} type
  * @param {object} entry  An entry of weapons.json, armor.json or items.json.

@@ -18,7 +18,7 @@ const options = {skip: app ? false : "the web companion app is not on this machi
 const read = name => JSON.parse(fs.readFileSync(new URL(`../data/${name}.json`, import.meta.url), "utf8"));
 const tables = {skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"), life: read("reference/life"), names: read("names"),
   weapons: read("reference/weapons"), items: read("reference/items"), addictions: read("reference/addictions"), conditions: read("reference/conditions"),
-  cards: fs.readdirSync(new URL("../data/careers/", import.meta.url)).flatMap(f => read(`careers/${f.replace(/\.json$/, "")}`).cards || [])};
+  cards: fs.readdirSync(new URL("../data/careers/", import.meta.url)).flatMap(f => read(`careers/${f.replace(/\.json$/, "")}`).cards || []), enh: read("reference/enh")};
 
 function dice(seed) {
   const rand = rng(seed), numbers = [];

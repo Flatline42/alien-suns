@@ -141,12 +141,12 @@ export async function newCharacterWizard() {
   const start = await askStart(careers);
   if ( !start ) return null;
   if ( start === "steps" ) return (await import("./builder.mjs")).default.open();
-  const [skills, aliases, armor, traits, life, names, weapons, items, addictions, conditions, talents, stressors] = await Promise.all([
+  const [skills, aliases, armor, traits, life, names, weapons, items, addictions, conditions, talents, stressors, enh] = await Promise.all([
     loadSkills(), loadSkillAliases(), ...["armor", "traits", "life"].map(loadReference), loadNames(),
-    ...["weapons", "items", "addictions", "conditions", "talents", "stressors"].map(loadReference)
+    ...["weapons", "items", "addictions", "conditions", "talents", "stressors", "enh"].map(loadReference)
   ]);
   const cards = Object.values(careers).flatMap(c => c.cards || []);
-  const tables = {skills, aliases, armor, traits, life, names, careers, weapons, items, addictions, conditions, cards, talents, stressors};
+  const tables = {skills, aliases, armor, traits, life, names, careers, weapons, items, addictions, conditions, cards, talents, stressors, enh};
 
   // With no name or Origin chosen, each roll again may bring different ones.
   let draft;
@@ -161,7 +161,7 @@ export async function newCharacterWizard() {
     if ( answer !== "again" ) return null;
   }
 
-  const {actor, items: made} = convertAppCharacter(draft, skills, talents);
+  const {actor, items: made} = convertAppCharacter(draft, skills, talents, enh);
   const created = await Actor.create(ownedByCurrentUser({...actor, items: made}));
   ui.notifications.info(f("ALIENSUN.Chargen.Made", {name: created.name}));
   created.sheet.render(true);

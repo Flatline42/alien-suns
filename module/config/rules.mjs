@@ -258,6 +258,13 @@ export const QUALITIES = [
 ];
 export const DEFAULT_QUALITY = "standard";
 
+/** The app writes Condition and Quality as words, in the same order as our keys. */
+export const APP_CONDITIONS = ["Mint", "Pristine", "New", "Good", "Used", "Worn", "Shabby", "Malfunctioning", "Damaged", "Broken", "Ruined"];
+export const APP_QUALITIES = [
+  "Kludged", "Ad-Hoc", "Inferior", "Knock-off", "Cheap", "Standard", "Reliable (Expeditionary)", "Reliable (Industrial)",
+  "Reliable (Military)", "Reliable", "High-End", "Elite", "Hi-Tech", "Experimental"
+];
+
 /** Damage added by the kind of round a gun is loaded with, by the last word of its ammunition name. Others add 0. */
 export const AMMO_DAMAGE = {
   FMJ: 0, AP: 0, APFSDS: 5, API: 1, APIT: 1, BT: 0, Flechette: -1, FR: -2, Gauss: 2, HP: 2, JHP: 3, LRN: -1, SP: 1

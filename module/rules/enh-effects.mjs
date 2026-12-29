@@ -1,0 +1,116 @@
+/**
+ * What each Enhancement does to the character, besides what its description says. One entry per Enhancement in
+ * data/reference/enh.json, taken from the web companion app (its `FX` table).
+ *
+ *   a      Attribute bonuses (or penalties), by Attribute; a function when they depend on the choice made.
+ *   pair   Bonuses when both sides (a matched pair) are fitted.
+ *   s      Skill DMs that always apply.   skills: this many of the character's best skills get +10.
+ *   c      DMs that depend on the situation, chosen in the roll window: [when, skills or "*", Attributes, DM, "save"?].
+ *   o      The choices when it is fitted (a side, a kind, a limb).
+ *   req    One of these has to be fitted first ("cyber": any cybernetic); two: needs a matched pair.
+ *   limb   It replaces a limb ("arm", "leg", "hand"...).   hp: the limb's own Hit Points.
+ *   skin   Armor under the skin: [AR, Class, hit locations].
+ *   w      It is a weapon: [Class, damage, damage type, size, skills or "hth"].
+ *   vis    Other people can see it.   lost: what it replaces ("eye", "heart"...).   tag: who tends to have one.
+ *   uses   Uses it comes with.   tool: it works as a tool.   best: only the best of several counts.
+ *   eyes   Animal Eyes' bonus depends on Quality.   cost: price by choice.
+ */
+/** The two sides a part can be fitted on. */
+export const SIDES = ["Right", "Left"];
+const EYE = ["Cybernetic Eye"];
+export const ENHANCEMENT_EFFECTS = {
+  "Cybernetic Arm": {a: {Strength: 5}, o: ["Right", "Left"], limb: "arm", hp: 10, vis: 1, w: ["I", 6, "Blunt", "S", "hth"], lost: "arm", tag: "mil work space crime"},
+  "Cybernetic Leg": {pair: {Agility: 10}, o: ["Right", "Left"], limb: "leg", hp: 12, vis: 1, c: [["On a hard floor", ["Stealth"], [], -10]], lost: "leg", tag: "mil work space"},
+  "Cybernetic Hand": {a: {Dexterity: 5}, o: ["Right", "Left"], limb: "hand", vis: 1, lost: "hand", tag: "work space crime"},
+  "Precision Hand": {a: {Dexterity: 10}, o: ["Right", "Left"], limb: "hand", vis: 1, c: [["Made with that hand", [], ["Strength"], -10]], lost: "hand", tag: "med brain"},
+  "Reinforced Frame": {a: {Strength: 5, Agility: -5}, s: {Swimming: -20}, tag: "mil work"},
+  "Dermal Plating": {a: {Agility: -5, "Physical Looks": -5}, skin: [8, 3, [1, 2]], vis: 1, tag: "mil crime"},
+  "Integral Blade": {req: ["Cybernetic Arm", "Cybernetic Hand", "Precision Hand"], w: ["I", 7, "Slash", "S", ["Knife Fighting"]], tag: "crime mil"},
+  "Integral Firearm": {req: ["Cybernetic Arm"], tag: "crime mil"},
+  "Arm Blades": {req: ["Cybernetic Arm"], w: ["II", 10, "Slash", "M", ["Blade Weapons"]], c: [["As they open", ["Intimidation"], [], 5]], vis: 1, tag: "crime mil"},
+  "Haymaker": {req: ["Cybernetic Arm"], w: ["II", 10, "Blunt", "S", ["Boxing", "Brawling"]], c: [["Against an ordinary door", ["Breaching Ops"], [], 10]], vis: 1, tag: "crime mil"},
+  "Whipline": {req: ["Cybernetic Arm", "Cybernetic Hand", "Precision Hand"], w: ["II", 12, "Slash", "M", ["Improvised Weapons"]], vis: 1, tag: "crime show"},
+  "Springheels": {req: ["Cybernetic Leg"], two: 1, s: {Parkour: 10, Acrobatics: 10}, vis: 1, tag: "show crime"},
+  "Second Pair": {req: ["Reinforced Frame"], s: {Climbing: 10, Mechanical: 10, Repair: 10}, limb: "second pair of arms", vis: 1, tag: "work space"},
+  "Tool Hand": {req: ["Cybernetic Arm", "Cybernetic Hand", "Precision Hand"], o: ["Electrical Kit", "Mechanical Kit", "Repair Kit"], uses: 10, tool: 1, vis: 1, tag: "work space"},
+  "Synthetic Heart": {a: {Stamina: 10}, lost: "heart", tag: "corp mil"},
+  "Reserve Lungs": {lost: "lungs", tag: "space work"},
+  "Hemofilter": {c: [["Against poison or drugs", [], ["Stamina", "Conviction"], 10]], lost: "liver and kidneys", tag: "space crime"},
+  "Subdermal Weave": {skin: [4, 2, [1, 2, 3, 4, 5, 6]], tag: "mil crime corp"},
+  "Reflex Relay": {a: {Agility: 10, Composure: -5}, tag: "mil crime"},
+  "Muscle Graft": {a: {Strength: 10}, tag: "mil work"},
+  "Regrown Limb": {o: ["Right Arm", "Left Arm", "Right Leg", "Left Leg"], limb: "limb", lost: "limb", tag: "corp"},
+  "Sculpted Claws": {o: ["Retractable", "Fixed"], a: option => option === "Fixed" ? {Dexterity: -5} : {}, w: ["I", 5, "Slash", "S", ["Brawling", "Street Fighting"]], vis: 1, tag: "show crime"},
+  "Sculpted Tail": {a: {Agility: 5}, s: {"Zero G Adaptation": 10, Climbing: 10}, vis: 1, tag: "show space"},
+  "Fangs": {w: ["I", 4, "Puncture", "S", ["Brawling"]], c: [["When you smile", ["Intimidation"], [], 5]], vis: 1, tag: "show crime"},
+  "Myostatin Therapy": {a: {Strength: 10, Stamina: -5}, vis: 1, tag: "mil corp"},
+  "Gravity Acclimation": {o: ["High", "Low", "Ground"], tag: "space work"},
+  "DNA Repair Therapy": {tag: "space brain"},
+  "Cephalopod Limb": {o: ["Right", "Left"], limb: "arm", hp: 8, s: {Climbing: 10}, a: {"Physical Looks": -10}, c: [["With something built for fingers", "*", ["Dexterity"], -10]], vis: 1, lost: "arm", tag: "show space"},
+  "Limb Slurry (Goop)": {o: ["Right Arm", "Left Arm", "Right Leg", "Left Leg"], limb: "limb", hp: 8, vis: 1},
+  "Regenerative Graft": {},
+  "Torpor Graft": {},
+  "Split Sleep Graft": {},
+  "Secondary Musculature": {a: {Strength: 20, Dexterity: -10, "Physical Looks": -10}, vis: 1},
+  "Pressure Hide": {a: {Tactile: -10, "Physical Looks": -10}, skin: [5, 2, [0, 1, 2, 3, 4, 5, 6]], vis: 1},
+  "Outboard Cortex": {a: {Intellect: 5}, req: ["Wafer Jack"], vis: 1, tag: "brain"},
+  "Internal Comm": {tool: 1, tag: "mil corp crime brain space"},
+  "Wafer Jack": {c: [["While cabled in", ["Interface", "Cyberdeck", "Computer Hacking"], [], 10]], tag: "brain crime"},
+  "Memory Bank": {a: {Recall: 15}, tag: "brain corp"},
+  "Cognitive Coprocessor": {a: {Intellect: 10}, tag: "brain corp"},
+  "Internal Assistant": {skills: 2, tag: "corp brain"},
+  "Resolve Regulator": {a: {Conviction: 10}, tag: "mil corp"},
+  "Playback": {tag: "show crime"},
+  "Recall Therapy": {a: {Recall: 10}, c: [["A trigger that has already given you Stress", [], [], -5, "save"]], tag: "brain corp"},
+  "Short Sleep Therapy": {tag: "brain corp med"},
+  "Drive Therapy": {a: {Conviction: 10}, c: [["Substance Tolerance save", [], ["Stamina", "Conviction"], -10]], tag: "corp mil"},
+  "Symbiotic Ganglion": {a: {Intuition: 15}},
+  "Voicebox": {s: {Impersonation: 10, Performer: 10, Sing: 10}, lost: "throat", tag: "show crime"},
+  "Showpiece": {req: "cyber", s: {"Dress & Style": 5, Intimidation: 5}, c: [["In a corporate or government setting", ["Credibility"], [], -5]], vis: 1, tag: "show crime"},
+  "Chrome Face": {s: {Intimidation: 10, "Dress & Style": 10, Disguise: -30}, c: [["With people who do not like chrome", ["Charm"], [], -10]], skin: [5, 2, [0]], vis: 1, tag: "show crime"},
+  "Fiber Hair": {s: {"Dress & Style": 5, Performer: 5}, c: [["In the dark, when lit", ["Stealth"], [], -10]], vis: 1, tag: "show"},
+  "Affect Reader": {req: EYE, s: {"Body Language": 10, Interrogation: 10}, tag: "corp mil"},
+  "Composure Regulator": {a: {Composure: 10}, s: {Charm: -5, Performer: -5}, tag: "mil corp med"},
+  "Light Ink": {s: {"Dress & Style": 5, Performer: 5}, c: [["In the dark, when lit", ["Stealth"], [], -10]], vis: 1, tag: "show crime"},
+  "Soundbone": {s: {Performer: 5, "Play Instrument": 5, Sing: 5}, tag: "show"},
+  "Looks Boost": {o: ["Minor", "Standard", "Major"], cost: {Minor: 1500, Standard: 4000, Major: 10000}, best: 1, a: option => ({"Physical Looks": {Minor: 5, Standard: 10, Major: 15}[option] || 0}), vis: 1, tag: "show corp"},
+  "New Face": {vis: 1, tag: "crime"},
+  "Age Sculpt": {vis: 1, tag: "show corp"},
+  "Accent Sculpt": {vis: 1, tag: "show crime"},
+  "Full Theriform": {s: {Performer: 10, Disguise: -30}, vis: 1, tag: "show"},
+  "Sculpted Wings": {s: {Performer: 10, "Dress & Style": 10}, vis: 1, tag: "show"},
+  "Bonding Therapy": {a: {Empathy: 10}, tag: "med corp"},
+  "Temperament Therapy": {o: ["+10 Risk Profile", "-10 Risk Profile"], a: option => ({"Risk Profile": /^-/.test(option) ? -10 : 10}), tag: "mil corp"},
+  "Chroma Skin": {s: {Disguise: 10}, c: [["On bare skin", ["Hide & Evade"], [], 10], ["When strong feeling shows", ["Gambling", "Fast Talk"], [], -10]], vis: 1, tag: "show crime"},
+  "Lure Gland": {c: [["Within 5m, indoors", ["Persuasion", "Seduction", "Charm"], [], 15]]},
+  "Optic Mount": {vis: 1, tag: "mil work"},
+  "Handsight": {c: [["When seeing with the hand helps", ["Perception", "Photo & Film", "Repair"], [], 10]], vis: 1, tag: "show work brain"},
+  "Haptic Fingertips": {req: ["Cybernetic Arm", "Cybernetic Hand", "Precision Hand"], a: {Tactile: 10}, tag: "work med"},
+  "Cybernetic Eye": {pair: {Optical: 10}, o: ["Right", "Left"], vis: 1, lost: "eye", tag: "mil work space corp crime"},
+  "Eye Option": {req: ["Cybernetic Eye", "Handsight"], o: ["Low-Light", "Thermal", "Telescopic", "Recorder"], tag: "mil crime"},
+  "Showpiece Eyes": {req: EYE, s: {"Dress & Style": 5, Seduction: 5, Disguise: -10}, vis: 1, tag: "show"},
+  "Cybernetic Ears": {a: {Auditory: 10}, lost: "hearing", tag: "mil work space"},
+  "Chemsensor": {a: {"Smell/Taste": 15}, c: [["A substance you can smell or taste", ["Toxicology", "Diagnose"], [], 10]], tag: "med brain"},
+  "Field Sense": {s: {Electronics: 5, Tech: 5}, c: [["Near a running drive or medical scanner", "*", ["Dexterity"], -5]], tag: "work space brain"},
+  "Animal Eyes": {eyes: 1, vis: 1, tag: "show crime"},
+  "Sculpted Ears": {a: {Auditory: 5}, vis: 1, tag: "show"},
+  "Whiskers": {a: {Tactile: 5}, vis: 1, tag: "show"},
+  "Four-Color Therapy": {a: {Optical: 10}, c: [["Spotting a forged, dyed or patched surface", ["Forgery", "Counterfeiting", "Perception", "Awareness / Notice", "Investigate"], ["Optical", "Awareness"], 10]], tag: "show corp"},
+  "Nightshine Therapy": {c: [["In bright light without dark lenses", "*", ["Optical"], -10]], vis: 1, tag: "space crime"},
+  "Scent Therapy": {a: {"Smell/Taste": 15}, c: [["By scent", ["Tracking"], [], 10], ["Against Violence: Gore", [], [], -10, "save"]], tag: "mil work"},
+  "Current Sense": {c: [["Living things or live circuits within 10m", ["Awareness / Notice", "Detect Ambush"], [], 15], ["Near a running drive or in an electrical storm", ["Awareness / Notice", "Detect Ambush"], [], -20]]},
+  "Echo Organ": {},
+  "Bullock": {a: {Strength: 10, Composure: -5}, tag: "mil crime work"},
+  "Longhaul": {a: {Stamina: 10}, c: [["Against illness", [], ["Stamina"], -5]], tag: "work space"},
+  "Fleetfoot": {a: {Agility: 10, Dexterity: -5}, tag: "mil crime"},
+  "Stillwater": {a: {Dexterity: 10, Agility: -5}, tag: "med work"},
+  "Warhorse": {a: {Strength: 10, Stamina: 10, Agility: 5, Composure: -10, Empathy: -10}, tag: "mil"},
+  "Cram": {a: {Recall: 10, Intuition: -5}, tag: "brain"},
+  "Sharp": {a: {Intellect: 10}, tag: "brain corp"},
+  "Backbone": {a: {Conviction: 10, Empathy: -5}, tag: "mil corp"},
+  "Eventide": {a: {Composure: 10, Intellect: -5}, tag: "mil med show"},
+  "Swagger": {a: {"Risk Profile": 10, Composure: -5}, s: {Intimidation: 5}, tag: "crime mil"},
+  "Kindling": {a: {Empathy: 10, Conviction: -5}, tag: "med show"},
+  "Pinpoint": {a: {Optical: 10}, tag: "mil"},
+  "Prickle": {a: {Auditory: 10, "Smell/Taste": 10, Composure: -5}, tag: "mil crime"},
+};

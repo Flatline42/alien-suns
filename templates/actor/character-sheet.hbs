@@ -331,6 +331,31 @@
     {{/if}}
   </section>
 
+  {{!-- Enhancements: cybernetics, augments, bio-sculpts, gene therapy --}}
+  <section class="gear enhancements">
+    <h2><span class="title">{{localize "ALIENSUN.Enhancement.Heading"}}</span>
+      <span class="header-actions"><a data-action="addEnhancement" data-tooltip="ALIENSUN.Enhancement.Add"><i class="fa-solid fa-plus"></i></a></span>
+    </h2>
+    {{#unless enhancements.length}}<p class="muted">{{localize "ALIENSUN.Enhancement.None"}}</p>{{/unless}}
+    {{#if enhancements.length}}
+    <table class="gear-table">
+      <thead><tr><th class="carried" data-tooltip="ALIENSUN.Enhancement.InUse"><i class="fa-solid fa-power-off"></i></th><th>{{localize "ALIENSUN.Enhancement.Heading"}}</th><th>{{localize "ALIENSUN.Gear.Quality"}}</th><th>{{localize "ALIENSUN.Gear.Condition"}}</th><th>{{localize "ALIENSUN.Enhancement.Empathy"}}</th><th></th></tr></thead>
+      <tbody>
+        {{#each enhancements as |row|}}
+        <tr class="gear-row {{#if row.active}}carried{{/if}}" data-gear-row="{{row.id}}">
+          <td class="carried"><input type="checkbox" data-gear-id="{{row.id}}" data-gear-field="system.active" {{checked row.active}}></td>
+          <td class="name"><a data-action="editGear">{{row.name}}</a> <span class="muted summary">{{row.type}}{{#if row.rebuilt}}, replaced a lost part{{/if}}</span></td>
+          <td class="quality">{{row.quality}}</td>
+          <td class="quality">{{row.condition}}</td>
+          <td class="uses">{{row.empathy}}</td>
+          <td class="row-actions"><a data-action="deleteGear" data-tooltip="ALIENSUN.Enhancement.Delete"><i class="fa-solid fa-trash"></i></a></td>
+        </tr>
+        {{/each}}
+      </tbody>
+    </table>
+    {{/if}}
+  </section>
+
   {{!-- Money: balances, income and expenses --}}
   <section class="money">
     <h2><span class="title">{{localize "ALIENSUN.Money.Heading"}}</span>

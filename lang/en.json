@@ -9,7 +9,8 @@
       "weapon": "Weapon",
       "armor": "Armor",
       "gear": "Gear",
-      "contact": "Person"
+      "contact": "Person",
+      "enhancement": "Enhancement"
     }
   },
   "ALIENSUN": {
@@ -18,7 +19,8 @@
       "Skill": "Alien Suns Skill Sheet",
       "Gear": "Alien Suns Gear Sheet",
       "Contact": "Person sheet",
-      "Talent": "Alien Suns Talent Sheet"
+      "Talent": "Alien Suns Talent Sheet",
+      "Enhancement": "Alien Suns Enhancement Sheet"
     },
     "Attribute": {
       "str": "Strength",
@@ -828,6 +830,32 @@
       "TraitText": "What it does",
       "ServiceRecord": "Service Record",
       "Notes": "Notes"
+    },
+    "Enhancement": {
+      "Heading": "Enhancements",
+      "Add": "Add an Enhancement",
+      "None": "No Enhancements.",
+      "InUse": "In use",
+      "Rebuilt": "Replaced a part lost long ago (no Attribute bonus)",
+      "Choice": "Side or kind",
+      "Empathy": "Empathy it cost",
+      "Kludge": "Kludged adjustment",
+      "Skills": "Skills it sharpens",
+      "Rules": "What it does",
+      "Delete": "Remove this Enhancement",
+      "Fit": "Fit it",
+      "TakeEmpathy": "Take the Empathy it costs now",
+      "FitTitle": "Add an Enhancement",
+      "Needs": "Not yet: {why}",
+      "Fitted": "{name} fitted. {empathy}",
+      "EmpathyLost": "Empathy {was} to {now}.",
+      "Type_HW": "Cybernetics: Hardware",
+      "Type_WW": "Cybernetics: Wetware",
+      "Type_AUG": "Augment (steroid)",
+      "Type_BIO": "Bio-Sculpt",
+      "Type_GT": "Gene Therapy",
+      "Type_AGGP": "Alien Gene Graft",
+      "Custom": "Custom"
     },
     "Talent": {
       "Add": "Add talent",

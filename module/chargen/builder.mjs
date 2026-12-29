@@ -156,12 +156,12 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
   }
 
   async #load() {
-    const [skills, aliases, armor, traits, life, names, weapons, items, addictions, conditions, talents, stressors, careers] = await Promise.all([
+    const [skills, aliases, armor, traits, life, names, weapons, items, addictions, conditions, talents, stressors, enh, careers] = await Promise.all([
       loadSkills(), loadSkillAliases(), ...["armor", "traits", "life"].map(loadReference), loadNames(),
-      ...["weapons", "items", "addictions", "conditions", "talents", "stressors"].map(loadReference), loadCareers()
+      ...["weapons", "items", "addictions", "conditions", "talents", "stressors", "enh"].map(loadReference), loadCareers()
     ]);
     const cards = Object.values(careers).flatMap(c => c.cards || []);
-    this.#tables = {skills, aliases, armor, traits, life, names, careers, weapons, items, addictions, conditions, cards, talents, stressors};
+    this.#tables = {skills, aliases, armor, traits, life, names, careers, weapons, items, addictions, conditions, cards, talents, stressors, enh};
   }
 
   /* -------------------------------------------- */
@@ -248,7 +248,7 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
 
   /** Put the character on the actor (making the actor the first time) and keep the draft on it to resume from. */
   async #sync() {
-    const {actor: data, items} = convertAppCharacter(copy(this.#character), this.#tables.skills, this.#tables.talents);
+    const {actor: data, items} = convertAppCharacter(copy(this.#character), this.#tables.skills, this.#tables.talents, this.#tables.enh);
     const flags = {[FLAG]: {building: true, draft: JSON.stringify(this.#character)}};
     if ( !this.#actor ) {
       this.#actor = await Actor.create(ownedByCurrentUser({...data, flags: {...(data.flags ?? {}), ...flags}, items}));

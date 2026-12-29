@@ -2,9 +2,10 @@ import {ATTRIBUTE_GROUPS, ATTRIBUTE_KEYS, ATTRIBUTES, BLEED_BOXES, CONDITIONS, L
 import {bleedStage} from "../rules/body.mjs";
 import {itemLabel} from "../rules/gear.mjs";
 import {skillRating} from "../rolls/engine.mjs";
-import {gearItemData, skillItemData} from "../data/library.mjs";
+import {enhancementItemData, gearItemData, skillItemData} from "../data/library.mjs";
 import {pickSkills} from "./skill-picker.mjs";
 import {pickGear} from "./gear-picker.mjs";
+import {pickEnhancement, rollEmpathyLoss} from "./enhancement-picker.mjs";
 import {loadReference, talentItemData} from "../data/library.mjs";
 import {currencies} from "../config/currency-settings.mjs";
 import {CONTACT_KINDS} from "../config/rules.mjs";
@@ -63,6 +64,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       rollRecovery: AlienSunActorSheet.#onRollRecovery,
       rollBleed: AlienSunActorSheet.#onRollBleed,
       addGear: AlienSunActorSheet.#onAddGear,
+      addEnhancement: AlienSunActorSheet.#onAddEnhancement,
       editGear: AlienSunActorSheet.#onEditGear,
       deleteGear: AlienSunActorSheet.#onDeleteGear,
       mendArmor: AlienSunActorSheet.#onMendArmor,
@@ -197,6 +199,15 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
 
     // Gear: weapons, armor and everything else, with what is worn and carried.
     const gearOf = type => actor.items.filter(i => i.type === type).sort((a, b) => a.name.localeCompare(b.name)).map(i => this.#gearRow(i));
+    context.enhancements = actor.items.filter(i => i.type === "enhancement").sort((a, b) => a.name.localeCompare(b.name)).map(i => {
+      const s = i.system;
+      return {
+        id: i.id, name: `${i.name}${s.choice ? ` (${s.choice})` : ""}`, active: s.active,
+        type: s.kind ? game.i18n.localize(`ALIENSUN.Enhancement.Type_${s.kind}`) : s.typeLabel || game.i18n.localize("ALIENSUN.Enhancement.Custom"),
+        quality: game.i18n.localize(`ALIENSUN.Quality.${s.quality}`), condition: game.i18n.localize(`ALIENSUN.Condition.${s.condition}`),
+        empathy: s.empathy || "", rebuilt: s.rebuilt
+      };
+    });
     context.gearGroups = [["weapon", "Weapons"], ["armor", "Armor"], ["gear", "Items"]]
       .map(([type, label]) => ({type, title: `ALIENSUN.Gear.${label}`, rows: gearOf(type)}))
       .filter(group => group.rows.length);
@@ -519,6 +530,24 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     // A gun comes with two spare magazines.
     for ( const d of data.filter(x => x.type === "weapon" && x.system.kind === "gun") ) {
       await this.document.setAmmoReserve(d.system.loaded, this.document.ammoReserve(d.system.loaded) + d.system.magazine.max * 2);
+    }
+  }
+
+  /** Fit an Enhancement from the list, and (if asked) take the Empathy it costs. */
+  static async #onAddEnhancement() {
+    const choice = await pickEnhancement(this.document);
+    if ( !choice ) return;
+    const {entry} = choice;
+    const empathy = choice.takeEmpathy ? await rollEmpathyLoss(entry) : 0;
+    await this.document.createEmbeddedDocuments("Item", [enhancementItemData(entry, {
+      quality: choice.quality, condition: choice.condition, choice: choice.choice, empathy
+    })]);
+    if ( empathy ) {
+      const was = this.document.system.attributes.emp.value, now = Math.max(0, was - empathy);
+      await this.document.update({"system.attributes.emp.value": now});
+      ui.notifications.info(game.i18n.format("ALIENSUN.Enhancement.Fitted", {
+        name: entry.n, empathy: game.i18n.format("ALIENSUN.Enhancement.EmpathyLost", {was, now})
+      }));
     }
   }
 

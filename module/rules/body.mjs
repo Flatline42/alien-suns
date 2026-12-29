@@ -41,9 +41,11 @@ export function painBand(left, max) {
  * Where the body stands.
  * @param {number} build
  * @param {number[]} damage  HP lost at each location.
+ * @param {Object<number, number>} [limbs]  Hit Points of replaced limbs, by location index.
  */
-export function bodyState(build, damage) {
-  const max = locationMaxHp(build);
+export function bodyState(build, damage, limbs = {}) {
+  // A replaced limb has Hit Points of its own.
+  const max = locationMaxHp(build).map((hp, i) => limbs[i] || hp);
   const locations = LOCATIONS.map((key, i) => {
     const lost = Math.max(0, Math.trunc(damage[i] ?? 0));
     const left = max[i] - lost;

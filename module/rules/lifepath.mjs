@@ -8,6 +8,7 @@
  */
 import {enterCareer, college} from "./career.mjs";
 import {runTerm} from "./term.mjs";
+import {randomEnhancement} from "./enh.mjs";
 import {finishTerm} from "./term-end.mjs";
 import {musterOut} from "./muster.mjs";
 import {backgroundsOf, createNames} from "./names.mjs";
@@ -110,6 +111,7 @@ export function livePath(ch, ctx, o = {}) {
     }
   }
   for ( const p of plan ) joinCareer(ch, ctx, p, o);
+  if ( o.enh !== false && ctx.enh ) randomEnhancement(ch, ctx);
   finish(ch);
   return fillFeatures(ch, backgroundsOf(ctx.life), createNames(ctx.names, d), d);
 }

@@ -1,0 +1,28 @@
+<div class="gear-sheet-body">
+  <div class="field wide">
+    <label>{{localize "ALIENSUN.Skill.Name"}}</label>
+    <input type="text" name="name" value="{{document.name}}">
+  </div>
+
+  <div class="grid">
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Quality"}}</label><select name="system.quality">{{selectOptions qualities selected=system.quality localize=true}}</select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.Condition"}}</label><select name="system.condition">{{selectOptions conditions selected=system.condition localize=true}}</select></div>
+    <div class="field"><label>{{localize "ALIENSUN.Enhancement.Choice"}}</label><input type="text" name="system.choice" value="{{system.choice}}"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Enhancement.Empathy"}}</label><input type="number" name="system.empathy" value="{{system.empathy}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.UsesLeft"}}</label><input type="number" name="system.uses.value" value="{{system.uses.value}}" min="0"></div>
+    <div class="field"><label>{{localize "ALIENSUN.Gear.UsesMax"}}</label><input type="number" name="system.uses.max" value="{{system.uses.max}}" min="0"></div>
+    <div class="field check"><label><input type="checkbox" name="system.active" {{checked system.active}}> {{localize "ALIENSUN.Enhancement.InUse"}}</label></div>
+    <div class="field check"><label><input type="checkbox" name="system.rebuilt" {{checked system.rebuilt}}> {{localize "ALIENSUN.Enhancement.Rebuilt"}}</label></div>
+    <div class="field"><label>{{localize "ALIENSUN.Enhancement.Kludge"}}</label><input type="number" name="system.kludge" value="{{system.kludge}}" min="-17" max="10"></div>
+    <div class="field wide"><label>{{localize "ALIENSUN.Enhancement.Skills"}}</label><input type="text" name="system.skills" value="{{skills}}"></div>
+  </div>
+
+  <div class="field wide">
+    <label>{{localize "ALIENSUN.Skill.Description"}}</label>
+    <textarea name="system.description" rows="4">{{system.description}}</textarea>
+  </div>
+  <div class="field wide">
+    <label>{{localize "ALIENSUN.Enhancement.Rules"}}</label>
+    <textarea name="system.rules" rows="4">{{system.rules}}</textarea>
+  </div>
+</div>

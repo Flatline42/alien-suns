@@ -12,7 +12,7 @@ const careers = Object.fromEntries(fs.readdirSync(new URL("../data/careers/", im
 const tables = {
   skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"), life: read("reference/life"),
   names: read("names"), careers, weapons: read("reference/weapons"), items: read("reference/items"), addictions: read("reference/addictions"),
-  conditions: read("reference/conditions"), cards: Object.values(careers).flatMap(c => c.cards || []), talents: read("reference/talents"), stressors: read("reference/stressors")
+  conditions: read("reference/conditions"), cards: Object.values(careers).flatMap(c => c.cards || []), talents: read("reference/talents"), stressors: read("reference/stressors"), enh: read("reference/enh")
 };
 
 /** A whole life, from scratch, with the dice it is handed. */

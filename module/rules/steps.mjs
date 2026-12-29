@@ -9,6 +9,7 @@ import {generateCharacter} from "./generate.mjs";
 import {backgroundsOf, createNames} from "./names.mjs";
 import {fillFeatures} from "./features.mjs";
 import {enterCareer} from "./career.mjs";
+import {randomEnhancement} from "./enh.mjs";
 import {musterOut} from "./muster.mjs";
 import {admit, afterTerm, gettingOut} from "./special-careers.mjs";
 import {finish, requirement, serveTerm, CAREER_POOL} from "./lifepath.mjs";
@@ -43,6 +44,8 @@ export const STEPS = {
   out(ch, args, ctx) {
     const name = ch.career.name;
     musterOut(ch, ctx, args);
+    // Leaving to play is the end of the life story: a save against Risk Profile says whether there is an Enhancement.
+    if ( args.play && ctx.enh ) randomEnhancement(ch, ctx);
     finish(ch);
     return {ch, msg: `You have left ${name}.`, play: args.play};
   },

@@ -21,7 +21,7 @@ const tables = {
   skills: read("skills"), aliases: read("skill-aliases"), armor: read("reference/armor"), traits: read("reference/traits"),
   life: read("reference/life"), names: read("names"), careers, weapons: read("reference/weapons"), items: read("reference/items"),
   addictions: read("reference/addictions"), conditions: read("reference/conditions"),
-  cards: Object.values(careers).flatMap(c => c.cards || []), talents: read("reference/talents"), stressors: read("reference/stressors")
+  cards: Object.values(careers).flatMap(c => c.cards || []), talents: read("reference/talents"), stressors: read("reference/stressors"), enh: read("reference/enh")
 };
 
 function dice(seed) {
@@ -33,7 +33,7 @@ const feedApp = theirs => app.Engine.seed(() => theirs(1e9) / 1e9 - 0.5 / 1e9);
 
 describe("a whole life story matches the app", options, () => {
   test("University, careers, terms and Mustering Out, with the same dice", () => {
-    const seen = {made: 0, plans: 0, university: 0, careers: new Set(), terms: 0, streets: 0, prison: 0, fired: 0, left: 0};
+    const seen = {made: 0, plans: 0, university: 0, careers: new Set(), terms: 0, streets: 0, prison: 0, fired: 0, left: 0, enhanced: 0, rebuilt: 0};
     const strip = items => plain(items).map(({id, d, issued, ...rest}) => rest);
     for ( let n = 0; n < 600; n++ ) {
       const rand = rng(390000 + n);
@@ -60,6 +60,10 @@ describe("a whole life story matches the app", options, () => {
           assert.deepEqual(plain(made[key] ?? (key === "ammo" ? {} : [])), plain(expected[key] ?? (key === "ammo" ? {} : [])), `${key}, ${where}`);
         }
         assert.deepEqual(strip(made.items), strip(expected.items), `items, ${where}`);
+        const noIds = mods => plain(mods ?? []).map(({id, ...rest}) => rest);
+        assert.deepEqual(noIds(made.mods), noIds(expected.mods), `Enhancements, ${where}`);
+        if ( made.mods?.length ) seen.enhanced++;
+        if ( made.mods?.some(m => m.rb) ) seen.rebuilt++;
         for ( const key of ["age", "asleep", "stress", "fame", "heat", "cash", "debt", "healthLoss", "record", "degree", "degrees", "adult", "sponsor"] ) {
           assert.equal(made[key] || 0, expected[key] || 0, `${key}, ${where}`);
         }
@@ -78,6 +82,6 @@ describe("a whole life story matches the app", options, () => {
       } finally { app.Engine.seed(); }
     }
     if ( process.env.SHOW_COVERAGE ) console.log({...seen, careers: [...seen.careers].sort().join()});
-    assert.ok(seen.careers.size >= 20 && seen.university > 50 && seen.prison > 10 && seen.streets > 5, JSON.stringify({...seen, careers: seen.careers.size}));
+    assert.ok(seen.careers.size >= 20 && seen.university > 50 && seen.prison > 10 && seen.streets > 5 && seen.enhanced > 20 && seen.rebuilt > 3, JSON.stringify({...seen, careers: seen.careers.size}));
   });
 });

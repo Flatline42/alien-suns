@@ -1,8 +1,9 @@
-import {ATTRIBUTES, LOCATIONS, STORED_ATTRIBUTES, STRESS_MAX} from "../config/rules.mjs";
+import {APP_CONDITIONS, APP_QUALITIES, ATTRIBUTE_NAMES, ATTRIBUTES, CONDITIONS, LOCATIONS, QUALITIES, STORED_ATTRIBUTES, STRESS_MAX} from "../config/rules.mjs";
 import {CLOTHING_FEEL, FAME_DESCRIPTORS, HEALTH_DESCRIPTORS, HEAT_DESCRIPTORS, INFAMY_DESCRIPTORS} from "../config/descriptors.mjs";
 import {buildFormula} from "../config/settings.mjs";
 import {attributeDM, stressTier} from "../rolls/engine.mjs";
 import {armorState, carriedMass} from "../rules/gear.mjs";
+import {enhancementBonus, limbHitPoints} from "../rules/enh.mjs";
 import {bleedStage, bodyState, buildValue, derivedStats, describeAttribute, healthMax, rung} from "../rules/body.mjs";
 
 const {ArrayField, SchemaField, NumberField, StringField, TypedObjectField} = foundry.data.fields;
@@ -104,18 +105,46 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
     };
   }
 
+  /**
+   * What this character's Enhancements add: Attribute bonuses (by the Attribute's name) and the Hit Points of replaced
+   * limbs (by hit location). Only the ones that work count; see module/rules/enh.mjs.
+   */
+  #enhancements() {
+    const items = (this.parent?.items ?? []).filter(i => i.type === "enhancement" && i.system.enhancement);
+    if ( !items.length ) return {bonus: {}, limbs: {}};
+    // The list the rules read: each Enhancement's name and kind, with each one the character has as the app writes it.
+    const list = [...new Map(items.map(i => [i.system.enhancement, {n: i.system.enhancement, t: i.system.kind}])).values()];
+    const attr = Object.fromEntries(STORED_ATTRIBUTES.map(key => [ATTRIBUTE_NAMES[key], this.attributes[key].natural]));
+    const mods = items.map(i => {
+      const s = i.system;
+      return {
+        id: i.id, e: s.enhancement, n: i.name, q: APP_QUALITIES[QUALITIES.findIndex(q => q.key === s.quality)] ?? "Standard",
+        c: APP_CONDITIONS[CONDITIONS.findIndex(c => c.key === s.condition)] ?? "New", on: s.active, o: s.choice, rb: s.rebuilt, k: s.kludge
+      };
+    });
+    const ch = {attr, mods};
+    return {bonus: enhancementBonus(ch, list), limbs: limbHitPoints(ch, list)};
+  }
+
   /** @inheritDoc */
   prepareDerivedData() {
     const attrs = this.attributes;
     for ( const key of STORED_ATTRIBUTES ) {
       const a = attrs[key];
-      a.active = Math.max(0, a.value + a.mod - a.spent);
+      a.natural = Math.max(0, a.value + a.mod - a.spent);
+    }
+    // Enhancements raise the score itself. The natural score (without them) sets Build, Health, Hit Points and Empathy's limits.
+    const {bonus, limbs} = this.#enhancements();
+    for ( const key of STORED_ATTRIBUTES ) {
+      const a = attrs[key];
+      a.bonus = bonus[ATTRIBUTE_NAMES[key]] || 0;
+      a.active = Math.max(0, a.natural + a.bonus);
     }
     // Build comes from the four physical attributes by the formula the GM chose. Awareness is the average of the senses.
     attrs.bld = {
       derived: true,
       active: Math.max(0, buildValue({
-        str: attrs.str.active, sta: attrs.sta.active, dex: attrs.dex.active, agil: attrs.agil.active
+        str: attrs.str.natural, sta: attrs.sta.natural, dex: attrs.dex.natural, agil: attrs.agil.natural
       }, buildFormula()))
     };
     attrs.aware = {
@@ -131,9 +160,9 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
 
     // The body: hit location HP and pain, Health, bleeding, and the figures worked out from attributes.
     this.build = attrs.bld.active;
-    this.body = bodyState(this.build, LOCATIONS.map(key => this.damage[key]));
+    this.body = bodyState(this.build, LOCATIONS.map(key => this.damage[key]), limbs);
     this.pain = this.body.pain;
-    const max = healthMax(attrs.str.active, attrs.sta.active, this.health.loss);
+    const max = healthMax(attrs.str.natural, attrs.sta.natural, this.health.loss);
     const value = max - this.health.damage;
     this.healthState = {max, value, descriptor: rung(HEALTH_DESCRIPTORS, 100 * value / max)};
     this.bleedStage = bleedStage(this.bleed.boxes);
@@ -146,6 +175,8 @@ export default class CharacterData extends foundry.abstract.TypeDataModel {
       str: attrs.str.active, sta: attrs.sta.active, agil: attrs.agil.active, conv: attrs.conv.active, emp: attrs.emp.active,
       bulk: this.armor.bulk, load: this.load
     });
+    // Bonds follow the natural Empathy, not what an Enhancement adds.
+    this.derived.bonds = Math.floor(attrs.emp.natural / 10);
     this.clothingFeel = rung(CLOTHING_FEEL, this.armor.bulk);
     this.heatDescriptor = rung(HEAT_DESCRIPTORS, this.heat);
     this.fameDescriptor = this.fame < 0 ? rung(INFAMY_DESCRIPTORS, -this.fame) : rung(FAME_DESCRIPTORS, this.fame);

@@ -27,7 +27,7 @@ export async function importAppCharacter() {
   try { parsed = JSON.parse(await file.text()); } catch(error) { return ui.notifications.error(t("ALIENSUN.Import.NotJson")); }
   if ( !looksLikeAppCharacter(parsed) ) return ui.notifications.error(t("ALIENSUN.Import.NotCharacter"));
 
-  const {actor, items, notes} = convertAppCharacter(parsed, await loadSkills(), await loadReference("talents"));
+  const {actor, items, notes} = convertAppCharacter(parsed, await loadSkills(), await loadReference("talents"), await loadReference("enh"));
   try {
     // The items go in with the actor, so the actor does not get the starter skills and clothes a new one does.
     const created = await Actor.create(ownedByCurrentUser({...actor, items}));

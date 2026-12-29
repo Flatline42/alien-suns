@@ -77,7 +77,7 @@ export function blankCharacter(name = "") {
     v: 1, name, attr: Object.fromEntries(ATTRIBUTE_ORDER.map(a => [a, 50])), skills: [], talents: [], items: [], ammo: {},
     spent: Object.fromEntries(ATTRIBUTE_ORDER.map(a => [a, 0])), regained: Object.fromEntries(ATTRIBUTE_ORDER.map(a => [a, 0])),
     traits: TRAIT_ORDER.map(() => ({n: "", t: ""})), origin: {}, history: [], age: 18, height: 0, stress: 0, heat: 0, fame: 0,
-    conditions: [], addictions: [], hardened: [], bonds: [], people: [], assets: [], careers: [], todo: [], cash: 0, debt: 0
+    conditions: [], addictions: [], hardened: [], bonds: [], people: [], mods: [], assets: [], careers: [], todo: [], cash: 0, debt: 0
   };
 }
 
