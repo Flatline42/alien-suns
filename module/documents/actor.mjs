@@ -277,8 +277,8 @@ export default class AlienSunActor extends Actor {
     return this.#changeMoney((book, options) => correctBalance(book, key, value, options));
   }
 
-  /** Change money from one currency to another at the current rates. Returns what was got. */
-  exchangeMoney(amount, from, to) {
-    return this.#changeMoney((book, options) => exchange(book, currencies(), amount, from, to, options));
+  /** Change money from one currency to another at the current rates, less the fee (percent). Returns what was got. */
+  exchangeMoney(amount, from, to, fee = 0) {
+    return this.#changeMoney((book, options) => exchange(book, currencies(), amount, from, to, options, fee));
   }
 }

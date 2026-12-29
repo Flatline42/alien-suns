@@ -4,7 +4,7 @@
  "source": "uploaded 19 Dec 2026",
  "kind": "career",
  "warn": [
-  "the Cash column of the Mustering Out table is empty"
+  "the Cash column of the Mustering Out table is empty on the page, so the app uses the Cash values agreed on 28 December 2026"
  ],
  "intro": [
   "Belters function as both a Vocation and culture: They are a people born and raised in the outer planets, asteroid fields, and habitats across any system who rarely, if ever, set foot on a real world, or have walked under a real, open sky that was not black.",
@@ -367,7 +367,6 @@
   -30,
   -30
  ],
- "issued": false,
  "deploy": [
   {
    "lo": 1,
@@ -706,73 +705,73 @@
    "lo": 1,
    "hi": 1,
    "item": "Rebreather Mask (Knock-off, Used)",
-   "cash": ""
+   "cash": "1D10x15cr"
   },
   {
    "lo": 2,
    "hi": 2,
    "item": "Repair Kit (Inferior, Used)",
-   "cash": ""
+   "cash": "1D10x30cr"
   },
   {
    "lo": 3,
    "hi": 3,
    "item": "Small O2 Tank (Standard, Used)",
-   "cash": ""
+   "cash": "1D10x55cr"
   },
   {
    "lo": 4,
    "hi": 4,
    "item": "Grav-Boots (Standard, Good)",
-   "cash": ""
+   "cash": "1D10x85cr"
   },
   {
    "lo": 5,
    "hi": 5,
    "item": "Mechanical Kit (Standard, Used)",
-   "cash": ""
+   "cash": "1D10x110cr"
   },
   {
    "lo": 6,
    "hi": 6,
    "item": "Standard Berth Voucher",
-   "cash": ""
+   "cash": "1D10x170cr"
   },
   {
    "lo": 7,
    "hi": 7,
    "item": "T1 VaccSuit  (Reliable (Industrial), Good)",
-   "cash": ""
+   "cash": "1D10x225cr"
   },
   {
    "lo": 8,
    "hi": 8,
    "item": "Corporate Insurance* │ Belter Alliance**",
-   "cash": ""
+   "cash": "1D10x280cr"
   },
   {
    "lo": 9,
    "hi": 9,
    "item": "Utility Exoskeleton (Lady Feride) (Standard, Good)",
-   "cash": ""
+   "cash": "1D10x420cr"
   },
   {
    "lo": 10,
    "hi": 10,
    "item": "Claim Share (Minor)",
-   "cash": ""
+   "cash": "1D10x560cr"
   },
   {
    "lo": 11,
    "hi": 11,
    "item": "Claim Share (Standard)",
-   "cash": ""
+   "cash": "1D10x845cr"
   },
   {
    "lo": 12,
    "hi": 12,
    "item": "Endowment:\nT3 VaccSuit  (High-End, Mint)\n+1D10 Social Background\nCorporate Insurance* │ Belter Alliance**",
-   "cash": ""
+   "cash": "2D10x1125cr"
   }
  ],
  "cards": [

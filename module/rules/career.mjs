@@ -167,7 +167,15 @@ function startLine(ch, ctx, text, auto, S, line, kit) {
     gear = swap[1];
   }
   const made = kit.gear.addItem(ch, gear, kit.quality);
-  if ( made ) line.push(`Gear: ${made}`);
+  if ( made ) {
+    markIssued(ch, S);
+    line.push(`Gear: ${made}`);
+  }
+}
+
+/** The item just added was issued by this career, so Mustering Out keeps it and says so. */
+function markIssued(ch, S) {
+  ch.items[ch.items.length - 1].issued = S.name;
 }
 
 /**
@@ -348,7 +356,10 @@ export function enterCareer(ch, id, ctx, o = {}) {
     const name = outfit.name.replace(/\s*\[.*$/, "").replace(/\s*Used .*$|\s*Your day.*$/, "").replace(/[.:]+$/, "");
     if ( !ch.items.some(i => nameKey(i.name) === nameKey(name)) && name.length < 60 ) {
       const made = supplies.gear.addItem(ch, `${name} (${quality.q || "Standard"}, ${quality.c || "Used"})`, {});
-      if ( made ) line.push(`Gear: ${made}`);
+      if ( made ) {
+        markIssued(ch, S);
+        line.push(`Gear: ${made}`);
+      }
     }
   }
 

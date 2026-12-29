@@ -62,8 +62,9 @@ function run(seed) {
       ledger.correctBalance(ours, cur, amount, options);
     } else if ( kind === "exchange" ) {
       const other = pick(rand, keys);
-      const got = app.Ledger.exchange(theirs, amount, cur, other);
-      assert.equal(ledger.exchange(ours, list, amount, cur, other, options), got);
+      const fee = between(rand, 0, 25);
+      const got = app.Ledger.exchange(theirs, amount, cur, other, fee);
+      assert.equal(ledger.exchange(ours, list, amount, cur, other, options, fee), got);
     }
     check(step);
   }

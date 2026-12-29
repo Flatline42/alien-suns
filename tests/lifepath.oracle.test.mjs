@@ -1,7 +1,6 @@
 /**
  * Differential test for a whole life story (University, then careers, term by term, mustering out) against the web
- * companion app's `Gen.all` with the same dice. The whole character is compared at the end. The app's `muster` is told
- * `keepIssued: true`: it hands issued gear back, which was a bug there.
+ * companion app's `Gen.all` with the same dice. The whole character is compared at the end.
  */
 import {test, describe} from "node:test";
 import assert from "node:assert/strict";
@@ -44,7 +43,7 @@ describe("a whole life story matches the app", options, () => {
         const origin = pick(rand, Object.keys(ORIGINS));
         // A third of the cases choose their careers and how long to serve; the rest leave it to the dice.
         const plan = n % 3 === 0 ? Array.from({length: 1 + (n % 3)}, (_, i) => ({id: pick(rand, CAREER_POOL), terms: 1 + ((n + i) % 4)})) : null;
-        const o = {name: "Mara Quispe", origin, keepIssued: true, take: [undefined, "cash", "material"][n % 3],
+        const o = {name: "Mara Quispe", origin, take: [undefined, "cash", "material"][n % 3],
           ...(plan ? {careers: plan} : {}), ...(n % 4 === 1 ? {university: true} : n % 4 === 2 ? {university: false} : {})};
         const expected = app.Gen.all(JSON.parse(JSON.stringify(o)));
         const made = generateCharacter({name: o.name, origin}, tables, ours);

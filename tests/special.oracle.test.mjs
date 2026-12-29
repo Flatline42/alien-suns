@@ -1,7 +1,7 @@
 /**
  * Differential tests for University, Incarceration, The Streets and the step after a term (a fired character musters
  * out, a convicted one goes to prison) against the web companion app with the same dice. The whole character is compared
- * after each step. The app's `muster` is told `keepIssued: true`: it hands issued gear back, which was a bug there.
+ * after each step.
  */
 import {test, describe} from "node:test";
 import assert from "node:assert/strict";
@@ -94,7 +94,7 @@ describe("University, Incarceration and The Streets match the app", options, () 
         seen[got ? "admitted" : "refused"]++;
         compare(made, expected, `${where}, admission`);
 
-        app.Gen.muster(expected, {keepIssued: true});
+        app.Gen.muster(expected, {});
         musterOut(made, ctx);
         compare(made, expected, `${where}, graduation`);
       } finally { app.Engine.seed(); }
@@ -120,7 +120,7 @@ describe("University, Incarceration and The Streets match the app", options, () 
           if ( n % 7 === 0 ) c.career.fired = 1;
           if ( n % 5 === 0 ) c.people.push({kind: "Ally", type: "Legal", note: "a lawyer", from: "Life Events"});
         }
-        app.Gen.after(expected, {keepIssued: true});
+        app.Gen.after(expected, {});
         afterTerm(made, ctx);
         compare(made, expected, where);
         if ( made.history.some(h => /^Incarceration/.test(h.t)) ) {

@@ -4,7 +4,7 @@
  "source": "uploaded 19 Dec 2026",
  "kind": "career",
  "warn": [
-  "the Cash column of the Mustering Out table is empty"
+  "the Cash column of the Mustering Out table is empty on the page, so the app uses the Cash values agreed on 28 December 2026"
  ],
  "intro": [
   "First in, last out. Coalition RECON performs a multi-faceted role within Coalition defense and expansion. Diving deep into the uncharted wilds beyond the Rim. RECON explores strange new worlds, charting new resources, alien relics, documenting new species, and cataloguing potential new colonial worlds, while also providing black-ops style strikes within and without the Terran Environs. RECON requires the best of the best."
@@ -426,7 +426,6 @@
   -30,
   -30
  ],
- "issued": true,
  "deploy": [],
  "results": [
   {
@@ -768,73 +767,73 @@
    "lo": 1,
    "hi": 1,
    "item": "Combat Knife │ Reliable (Military) │ Good",
-   "cash": ""
+   "cash": "250cr"
   },
   {
    "lo": 2,
    "hi": 2,
    "item": "Trauma Kit │ Reliable (Military) │ Used │ 1D6 uses remaining",
-   "cash": ""
+   "cash": "625cr"
   },
   {
    "lo": 3,
    "hi": 3,
    "item": "Tactical Recon Vest │ Reliable (Military) │ Used",
-   "cash": ""
+   "cash": "1,250cr"
   },
   {
    "lo": 4,
    "hi": 4,
    "item": "Sora 9mm Pistol │ Reliable (Military) │ New",
-   "cash": ""
+   "cash": "1,875cr"
   },
   {
    "lo": 5,
    "hi": 5,
    "item": "Motion Tracker │ Reliable (Military) │ New",
-   "cash": ""
+   "cash": "2,500cr"
   },
   {
    "lo": 6,
    "hi": 6,
    "item": "One RECON Contact. A former teammate who may be called upon once per month for information or a minor favor.",
-   "cash": ""
+   "cash": "3,750cr"
   },
   {
    "lo": 7,
    "hi": 7,
    "item": "+1D10 Agility or Stamina (Player's Choice)",
-   "cash": ""
+   "cash": "5,000cr"
   },
   {
    "lo": 8,
    "hi": 8,
    "item": "Recon Drone │ Reliable (Military) │ New",
-   "cash": ""
+   "cash": "6,250cr"
   },
   {
    "lo": 9,
    "hi": 9,
    "item": "Cover Identity │ Standard",
-   "cash": ""
+   "cash": "9,375cr"
   },
   {
    "lo": 10,
    "hi": 10,
    "item": "Blank Bar",
-   "cash": ""
+   "cash": "12,500cr"
   },
   {
    "lo": 11,
    "hi": 11,
    "item": "Finder's Share │ Minor",
-   "cash": ""
+   "cash": "18,750cr"
   },
   {
    "lo": 12,
    "hi": 12,
    "item": "Endowment: RECON Field Suit │ Hi-Tech │ Mint │ Keys intact. Mitsuomaryam 14mm Gauss Carbine │ Elite │ Mint.\nFinder's Share │ Major.\nOne Blank Bar.\n+2D10 Social Background.",
-   "cash": ""
+   "cash": "31,250cr"
   }
  ],
  "cards": [

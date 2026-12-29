@@ -95,16 +95,24 @@ export function correctBalance(book, key, value, options) {
   if ( difference ) addEntry(book, {what: "Balance changed by hand", cat: CORRECTION, dir: difference > 0 ? "in" : "out", amount: difference, cur: key}, options);
 }
 
-/** What an amount of one currency buys of another. Nothing if the other has no value. */
-export function convert(list, amount, from, to) {
-  return currency(list, to).rate > 0 ? round2(amount * currency(list, from).rate / currency(list, to).rate) : 0;
+/**
+ * What an amount of one currency buys of another. Nothing if the other has no value.
+ * @param {number} [fee]  A percentage (0-100) of what is received that the exchange keeps back.
+ */
+export function convert(list, amount, from, to, fee = 0) {
+  const kept = 1 - Math.min(100, Math.max(0, Number(fee) || 0)) / 100;
+  return currency(list, to).rate > 0 ? round2(amount * currency(list, from).rate / currency(list, to).rate * kept) : 0;
 }
 
-/** Change money from one currency to another: an expense in the first and an income in the second. Returns what was bought. */
-export function exchange(book, list, amount, from, to, options) {
-  const got = convert(list, amount, from, to);
+/**
+ * Change money from one currency to another: an expense in the first and an income in the second. Returns what was
+ * bought.
+ * @param {number} [fee]  The exchange fee in percent, kept back from what is received and named in the entries.
+ */
+export function exchange(book, list, amount, from, to, options, fee = 0) {
+  const got = convert(list, amount, from, to, fee);
   if ( !(amount > 0) || from === to || !got ) return 0;
-  const what = `${money(list, amount, from)} for ${money(list, got, to)}`;
+  const what = `${money(list, amount, from)} for ${money(list, got, to)}${Number(fee) ? `, ${Number(fee)}% fee` : ""}`;
   addEntry(book, {what, cat: EXCHANGE, dir: "out", amount, cur: from}, options);
   addEntry(book, {what, cat: EXCHANGE, dir: "in", amount: got, cur: to}, options);
   return got;

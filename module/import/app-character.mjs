@@ -194,10 +194,18 @@ function summary(app) {
   ]);
 }
 
-/** What the app shows as the Vocation when none is typed: the Assignment of the career being served, or of the last one served. */
+/**
+ * What the app shows as the Vocation when none is typed: the career being served, or the last one served, with its
+ * Assignment and rank title: "Planetary Defense (Battery Crew), Corporal". A career still being served has no title
+ * in the export, so it shows only the name and Assignment.
+ */
 function currentJob(app) {
-  const last = list(app.careers).at(-1);
-  return text(object(app.career).assign) || text(object(last).assign);
+  const now = object(app.career);
+  const job = text(now.name) ? now : object(list(app.careers).at(-1));
+  const name = text(job.name);
+  if ( !name ) return text(job.assign);
+  const assign = text(job.assign), title = text(job.title);
+  return `${name}${assign ? ` (${assign})` : ""}${title ? `, ${title}` : ""}`;
 }
 
 /**

@@ -10,6 +10,8 @@ import {enterCareer, college} from "./career.mjs";
 import {runTerm} from "./term.mjs";
 import {finishTerm} from "./term-end.mjs";
 import {musterOut} from "./muster.mjs";
+import {backgroundsOf, createNames} from "./names.mjs";
+import {fillFeatures} from "./features.mjs";
 import {studyTerm, admit, serveStretch, afterTerm, gettingOut} from "./special-careers.mjs";
 
 /** The careers a character can be sent into at random. */
@@ -109,5 +111,5 @@ export function livePath(ch, ctx, o = {}) {
   }
   for ( const p of plan ) joinCareer(ch, ctx, p, o);
   finish(ch);
-  return ch;
+  return fillFeatures(ch, backgroundsOf(ctx.life), createNames(ctx.names, d), d);
 }

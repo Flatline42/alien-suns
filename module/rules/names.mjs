@@ -80,11 +80,38 @@ export function createNames(pools, d) {
     return {gender, eth: background, name, rel};
   }
 
-  /** A random name and the background it comes from. */
+  /** A gender for someone made up: a D10, 1-4 Male, 5-6 Androgynous, 7-10 Female. */
+  const sex = () => {
+    const die = d(10, "", {auto: true});
+    return die <= 4 ? "Male" : die <= 6 ? "Androgynous" : "Female";
+  };
+
+  /** A random person: the background, the gender and a name that fits both. */
   function anyone(backgrounds) {
     const eth = some(backgrounds);
-    return {eth, name: person(some(["m", "f"]), eth)};
+    const gender = sex();
+    return {eth, gender, name: person(gender, eth)};
   }
 
-  return {pool, familyName, person, guess, label, relative, anyone};
+  /**
+   * Fill in the background and gender of a character that has none yet, from the name it has or by chance.
+   * @param {object} character  Its `name`, `kin` and `gender` are read; `kin` and `gender` are set if blank.
+   * @param {string[]} backgrounds
+   */
+  function settle(character, backgrounds) {
+    const own = guess(character.name);
+    if ( !character.kin ) {
+      const first = String(character.name || "").split(" ")[0];
+      character.kin = label(own.pool, backgrounds) || label(lists.find(p => p.male.concat(p.female, p.either).includes(first)), backgrounds) || some(backgrounds);
+    }
+    if ( !character.gender ) character.gender = own.gender || sex();
+  }
+
+  /** Which name list (and so which look) a background has, or a random one when it has none of its own. */
+  const listNumber = background => {
+    const i = lists.findIndex(p => p.re.test(background || ""));
+    return i < 0 ? d(lists.length, "", {auto: true}) - 1 : i;
+  };
+
+  return {pool, familyName, person, guess, label, relative, anyone, settle, listNumber, some};
 }

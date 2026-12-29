@@ -6,6 +6,8 @@
  */
 import {context, ORIGINS} from "./chargen.mjs";
 import {generateCharacter} from "./generate.mjs";
+import {backgroundsOf, createNames} from "./names.mjs";
+import {fillFeatures} from "./features.mjs";
 import {enterCareer} from "./career.mjs";
 import {musterOut} from "./muster.mjs";
 import {admit, afterTerm, gettingOut} from "./special-careers.mjs";
@@ -25,6 +27,7 @@ export const STEPS = {
   /** Roll the Attributes, Traits and origins of a new character. `args`: `{name, origin, rerollOnes}`. */
   new(ch, args, ctx, tables) {
     const made = generateCharacter({name: args.name, origin: args.origin, rerollOnes: args.rerollOnes, onStart: ctx.onStart}, tables, ctx.d);
+    fillFeatures(made, backgroundsOf(tables.life), createNames(tables.names, ctx.d), ctx.d);
     finish(made);
     return {ch: made, msg: ""};
   },

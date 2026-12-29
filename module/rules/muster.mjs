@@ -3,8 +3,8 @@
  * does to the character, one benefit for each term served (cash or a Material Benefit), and the career going into the
  * character's record. A port of the app's `muster`.
  *
- * Deliberately different from the app: gear a career issued stays with the character. The app hands it back, which
- * its author has confirmed was a bug.
+ * Gear a career issued stays with the character, as it does in the app now. Gear with security codes is noted as
+ * possibly deactivated, and the sentence "all issued gear is returned" is dropped from the career's own text.
  */
 import {careerContext, enterCareer, giveTalent} from "./career.mjs";
 import {applyEffect} from "./effects.mjs";
@@ -14,6 +14,28 @@ import {createGear} from "./starting-gear.mjs";
 import {rollTogether} from "./prompts.mjs";
 
 const rowFor = (rows, roll) => rows.find(r => roll >= r.lo && roll <= r.hi) ?? rows.at(-1);
+const CODES = /encrypt|biometric|security code|secure comms|warrant of office/i;
+const NOT_CODED = /disguise|security kit|storage|cover identity/i;
+const CODED_NOTE = "Security codes may have been deactivated at Mustering Out.";
+const RETURNED = /\ball issued gear is (?:to be )?returned\b(?:, and )?\.?/i;
+
+const hasCodes = item => !NOT_CODED.test(item.name) && CODES.test(`${item.name} ${item.d} ${item.mech}`);
+
+/** Career text without its "all issued gear is returned" sentence, because the gear is kept. */
+const keepGear = lines => lines
+  .map(x => RETURNED.test(x) ? x.replace(RETURNED, "").trim().replace(/^[a-z]/, m => m.toUpperCase()) : x)
+  .filter(Boolean);
+
+/** Say which issued gear is kept, and note the security codes on the gear that has them. */
+function keepIssued(ch, S, line) {
+  const kept = ch.items.filter(i => i.issued === S.name);
+  if ( !kept.length ) return;
+  for ( const item of kept ) {
+    if ( hasCodes(item) && !(item.d || "").includes(CODED_NOTE) ) item.d = [item.d, CODED_NOTE].filter(Boolean).join(" ");
+  }
+  line.push(`Issued gear kept: ${kept.map(i => i.name).join(", ")}`);
+}
+
 const plus = n => `${n > 0 ? "+" : ""}${n}`;
 
 /**
@@ -48,13 +70,15 @@ export function musterOut(ch, ctx, o = {}) {
   else {
     line.push(`${S.id === "criminals" ? "Getting Out" : "Satisfaction"}: rolled ${rolled}${rankBonus ? `, Rank +${rankBonus}` : ""}${record ? `, record ${plus(record)}` : ""}${own ? `, organization ${plus(own)}` : ""}: ${row.name}`);
   }
-  const result = applyResult(ch, here, row.lines, career.name);
+  const result = applyResult(ch, here, keepGear(row.lines), career.name);
   entry.story = result.story;
   line.push(...result.out);
 
   // One benefit for each term: from the career's own table, or the tier the Satisfaction roll reached.
   here.payOn = 1;
   const die = row.die || 10;
+  const paysCash = S.id !== "university" && (career.tiers ? career.tiers.flat() : career.muster || []).some(r => /\d/.test(r.cash));
+  if ( S.id !== "university" && !paysCash ) line.push("This career page has no Cash values, so the benefits are items");
   const tier = career.tiers ? career.tiers[Math.min(career.tiers.length - 1, career.satisfy.indexOf(row))] : null;
   const table = tier || career.muster;
   const cashOk = table && table.some(r => /\d/.test(r.cash));
@@ -74,6 +98,7 @@ export function musterOut(ch, ctx, o = {}) {
   }
   if ( S.findings && (S.id === "recon" || S.id === "academics") ) (ch.perks ??= []).push({text: `Academics: ${S.findings} Findings`});
 
+  keepIssued(ch, S, line);
   if ( S.id === "incarceration" ) {
     ch.record = ch.record || true;
     if ( S.full ) giveTalent(ch, "INCARCERATION", "incarceration", line, here);

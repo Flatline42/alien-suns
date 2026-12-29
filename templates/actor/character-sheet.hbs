@@ -368,6 +368,8 @@
           <select data-exchange-from>{{#each money.choices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
           <i class="fa-solid fa-arrow-right"></i>
           <select data-exchange-to>{{#each money.choices}}<option value="{{key}}" {{#if (eq key "sol")}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          <input type="number" data-exchange-fee min="0" max="100" step="any" placeholder="{{localize 'ALIENSUN.Money.Fee'}}" title="{{localize 'ALIENSUN.Money.FeeHint'}}">
+          <button type="button" data-action="rollExchangeFee" title="{{localize 'ALIENSUN.Money.FeeHint'}}"><i class="fa-solid fa-dice-d20"></i></button>
           <button type="button" data-action="exchangeMoney">{{localize "ALIENSUN.Money.DoExchange"}}</button>
         </div>
       </div>

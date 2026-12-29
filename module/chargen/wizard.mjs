@@ -5,6 +5,8 @@ import {ownedByCurrentUser} from "../import/ownership.mjs";
 import {ATTRIBUTE_ORDER, ORIGINS, context, originLabel} from "../rules/chargen.mjs";
 import {generateCharacter} from "../rules/generate.mjs";
 import {CAREER_POOL, livePath} from "../rules/lifepath.mjs";
+import {backgroundsOf, createNames} from "../rules/names.mjs";
+import {fillFeatures} from "../rules/features.mjs";
 
 const {DialogV2} = foundry.applications.api;
 const {renderTemplate} = foundry.applications.handlebars;
@@ -153,7 +155,7 @@ export async function newCharacterWizard() {
     if ( start.live ) {
       const ctx = {...context(tables, foundryDie), careers, talents, stressors};
       livePath(draft, ctx, {careers: start.plan, university: start.university});
-    }
+    } else fillFeatures(draft, backgroundsOf(life), createNames(names, foundryDie), foundryDie);
     const answer = await askKeep(draft);
     if ( answer === "keep" ) break;
     if ( answer !== "again" ) return null;

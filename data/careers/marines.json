@@ -4,7 +4,7 @@
  "source": "uploaded 19 Dec 2026",
  "kind": "career",
  "warn": [
-  "the Cash column of the Mustering Out table is empty"
+  "the Cash column of the Mustering Out table is empty on the page, so the app uses the Cash values agreed on 28 December 2026"
  ],
  "intro": [
   "The Coalition Marines are the colonial marines of the Coalition, who perform missions throughout Coalition space from the Core Worlds to the Outer Rim. They use state of the art weaponry and gear, and deal with everything from colonial uprisings to alien incursions. There's not much they can't handle."
@@ -480,7 +480,6 @@
   -30,
   -30
  ],
- "issued": true,
  "deploy": [
   {
    "lo": 1,
@@ -829,73 +828,73 @@
    "lo": 1,
    "hi": 1,
    "item": "Combat Knife (Reliable (Military), Used).",
-   "cash": ""
+   "cash": "150cr"
   },
   {
    "lo": 2,
    "hi": 2,
    "item": "Trauma Kit (Reliable (Military), Used). 1D6 uses remaining.",
-   "cash": ""
+   "cash": "375cr"
   },
   {
    "lo": 3,
    "hi": 3,
    "item": "Handheld (Reliable (Military), New).",
-   "cash": ""
+   "cash": "750cr"
   },
   {
    "lo": 4,
    "hi": 4,
    "item": "Flak Jacket (Reliable (Military), New).",
-   "cash": ""
+   "cash": "1,125cr"
   },
   {
    "lo": 5,
    "hi": 5,
    "item": "MPAD 9mm V. Hvy Service Pistol (Reliable (Military), Good).",
-   "cash": ""
+   "cash": "1,500cr"
   },
   {
    "lo": 6,
    "hi": 6,
    "item": "Motion Tracker (Reliable (Military), Good).",
-   "cash": ""
+   "cash": "2,250cr"
   },
   {
    "lo": 7,
    "hi": 7,
    "item": "Marine Veterans' Association (Member).",
-   "cash": ""
+   "cash": "3,000cr"
   },
   {
    "lo": 8,
    "hi": 8,
    "item": "MPAD 11mm Service Rifle (Reliable (Military), Good)",
-   "cash": ""
+   "cash": "3,750cr"
   },
   {
    "lo": 9,
    "hi": 9,
    "item": "+1D10 Strength or +1D10 Stamina (player's choice).",
-   "cash": ""
+   "cash": "5,625cr"
   },
   {
    "lo": 10,
    "hi": 10,
    "item": "Marine Combat Environment Suit (Reliable (Military), Good).",
-   "cash": ""
+   "cash": "7,500cr"
   },
   {
    "lo": 11,
    "hi": 11,
    "item": "Presentation Sidearm: MPAD 9mm V. Hvy Service Pistol (Elite, Mint); engraved with your unit and chipped to your biosignature.",
-   "cash": ""
+   "cash": "11,250cr"
   },
   {
    "lo": 12,
    "hi": 12,
    "item": "Veteran's Endowment:\nMarine Combat Environment Suit (Elite, Mint)\nMPAD 14mm ACR (Elite, Mint)\nMarine Veterans' Association (Life Member),\nan honorable discharge commendation (+1D10 Fame and Authorit).",
-   "cash": ""
+   "cash": "18,750cr"
   }
  ],
  "cards": [

@@ -59,6 +59,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       addEntry: AlienSunActorSheet.#onAddEntry,
       removeEntry: AlienSunActorSheet.#onRemoveEntry,
       exchangeMoney: AlienSunActorSheet.#onExchange,
+      rollExchangeFee: AlienSunActorSheet.#onRollFee,
       addPerson: AlienSunActorSheet.#onAddPerson,
       editPerson: AlienSunActorSheet.#onEditPerson,
       deletePerson: AlienSunActorSheet.#onDeletePerson,
@@ -628,9 +629,19 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     const row = target.closest("[data-exchange]");
     const field = name => row.querySelector(`[data-exchange-${name}]`);
     const amount = Math.abs(Number(field("amount").value) || 0), from = field("from").value, to = field("to").value;
-    const got = convert(currencies(), amount, from, to);
+    const feeText = field("fee").value.trim();
+    if ( feeText === "" ) return ui.notifications.warn(game.i18n.localize("ALIENSUN.Money.NoFee"));
+    const fee = Math.min(100, Math.max(0, Number(feeText) || 0));
+    const got = convert(currencies(), amount, from, to, fee);
     if ( !amount || from === to || !got ) return ui.notifications.warn(game.i18n.localize("ALIENSUN.Money.NoExchange"));
-    await this.document.exchangeMoney(amount, from, to);
+    await this.document.exchangeMoney(amount, from, to, fee);
+  }
+
+  /** Roll a D20 for the exchange fee, in percent, and put it in the fee box. */
+  static async #onRollFee(event, target) {
+    const roll = await new Roll("1d20").evaluate();
+    await roll.toMessage({speaker: ChatMessage.getSpeaker({actor: this.document}), flavor: game.i18n.localize("ALIENSUN.Money.FeeRoll")});
+    target.closest("[data-exchange]").querySelector("[data-exchange-fee]").value = roll.total;
   }
 
   /** Add a Bond, Contact, Ally or Enemy and open its sheet. */

@@ -5,7 +5,7 @@
  "kind": "career",
  "warn": [
   "skill column \"GP\" read as General Practitioner",
-  "the Cash column of the Mustering Out table is empty"
+  "the Cash column of the Mustering Out table is empty on the page, so the app uses the Cash values agreed on 28 December 2026"
  ],
  "intro": [
   "Colonials make up the backbone of the Terran Environs. These are your every day, salt of the earth citizens, homesteaders, and blue collar workers looking to build a better life, a better tomorrow on strange, new worlds for themselves and their children. Life is hard in the colonies, but it can also be very rewarding."
@@ -419,7 +419,6 @@
   -45,
   -45
  ],
- "issued": false,
  "deploy": [
   {
    "lo": 1,
@@ -676,73 +675,73 @@
    "lo": 1,
    "hi": 1,
    "item": "Colonial Workwear (Standard, Worn). A spare set.",
-   "cash": ""
+   "cash": "1D10x20cr"
   },
   {
    "lo": 2,
    "hi": 2,
    "item": "Survival Kit, for your colony's environment (Standard, Used).",
-   "cash": ""
+   "cash": "1D10x40cr"
   },
   {
    "lo": 3,
    "hi": 3,
    "item": "General Tool Kit (Standard, Good).",
-   "cash": ""
+   "cash": "1D10x75cr"
   },
   {
    "lo": 4,
    "hi": 4,
    "item": "Water Purifier (Standard, Used).",
-   "cash": ""
+   "cash": "1D10x110cr"
   },
   {
    "lo": 5,
    "hi": 5,
    "item": "One Colonial Contact.",
-   "cash": ""
+   "cash": "1D10x150cr"
   },
   {
    "lo": 6,
    "hi": 6,
    "item": "One item from your Assignment's Additional Issue, yours to keep, in Good condition.",
-   "cash": ""
+   "cash": "1D10x225cr"
   },
   {
    "lo": 7,
    "hi": 7,
    "item": "Seed or Breeding Stock worth 1D10x500cr.",
-   "cash": ""
+   "cash": "1D10x300cr"
   },
   {
    "lo": 8,
    "hi": 8,
    "item": "Hidhat 11mm Colonial Carbine (Standard, Good).",
-   "cash": ""
+   "cash": "1D10x375cr"
   },
   {
    "lo": 9,
    "hi": 9,
    "item": "One Homestead Allotment.",
-   "cash": ""
+   "cash": "1D10x560cr"
   },
   {
    "lo": 10,
    "hi": 10,
    "item": "One Homestead Allotment, and one Colonial Ally.",
-   "cash": ""
+   "cash": "1D10x750cr"
   },
   {
    "lo": 11,
    "hi": 11,
    "item": "One Charter Share (Minor).",
-   "cash": ""
+   "cash": "1D10x1125cr"
   },
   {
    "lo": 12,
    "hi": 12,
    "item": "Founder's Stake: two adjoining Homestead Allotments, one Charter Share (Minor), and +1D10 Social Background within your colony.",
-   "cash": ""
+   "cash": "2D10x1500cr"
   }
  ],
  "cards": [

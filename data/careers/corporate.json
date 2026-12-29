@@ -6,7 +6,7 @@
  "warn": [
   "skill column \"MAPS\" read as MPAD",
   "skill column \"TUẤN\" read as TUẤN",
-  "the Cash column of the Mustering Out table is empty"
+  "the Cash column of the Mustering Out table is empty on the page, so the app uses the Cash values agreed on 28 December 2026"
  ],
  "intro": [
   "The Mega-Corporations are the beating heart of the Coalition and the Terran Environs, providing an economic lifeblood to the worlds under the Coalition Umbrella, and a lifeline to those outside. No colony exists without the continued funding or backing from at least one Terran Mega-Corp.",
@@ -453,7 +453,6 @@
   -45,
   -45
  ],
- "issued": false,
  "deploy": [
   {
    "lo": 1,
@@ -763,73 +762,73 @@
    "lo": 1,
    "hi": 1,
    "item": "Personal Effects. A box containing the personal contents of your former office. Roll once on the Personal Effects and Items Table.",
-   "cash": ""
+   "cash": "500cr"
   },
   {
    "lo": 2,
    "hi": 2,
    "item": "Corporate Business Attire (Standard, Good).",
-   "cash": ""
+   "cash": "1,250cr"
   },
   {
    "lo": 3,
    "hi": 3,
    "item": "Professional Portfolio. A verified record of your employment history, qualifications, certifications, and professional accomplishments. +5 to Recruitment rolls when applying to another company in the same industry or professional field.",
-   "cash": ""
+   "cash": "2,500cr"
   },
   {
    "lo": 4,
    "hi": 4,
    "item": "Personal Workstation. Computer (Standard, Good) and Local Encrypted Storage (Standard, New).",
-   "cash": ""
+   "cash": "3,750cr"
   },
   {
    "lo": 5,
    "hi": 5,
    "item": "Vested Corporate Pension. A personal retirement benefit providing an annual payment of 1D10 x 50cr, multiplied by the employer's Cash value.",
-   "cash": ""
+   "cash": "5,000cr"
   },
   {
    "lo": 6,
    "hi": 6,
    "item": "Corporate Insurance (Associate).",
-   "cash": ""
+   "cash": "7,500cr"
   },
   {
    "lo": 7,
    "hi": 7,
    "item": "Corporate Alumni Membership. Membership in the former employer's alumni network, including one Corporate Contact.",
-   "cash": ""
+   "cash": "10,000cr"
   },
   {
    "lo": 8,
    "hi": 8,
    "item": "Executive Reference. A formal recommendation from a senior executive, usable once as a +10 DM to a Recruitment roll with another company.",
-   "cash": ""
+   "cash": "12,500cr"
   },
   {
    "lo": 9,
    "hi": 9,
    "item": "Company Stock (Minor).",
-   "cash": ""
+   "cash": "18,750cr"
   },
   {
    "lo": 10,
    "hi": 10,
    "item": "Corporate Ally and Board Citation. One Corporate Ally of equal or greater Rank, and one Board Citation.",
-   "cash": ""
+   "cash": "25,000cr"
   },
   {
    "lo": 11,
    "hi": 11,
    "item": "Executive Compensation Package. Company Stock (Standard) and Corporate Insurance (Full).",
-   "cash": ""
+   "cash": "37,500cr"
   },
   {
    "lo": 12,
    "hi": 12,
    "item": "GOLDEN PARACHUTE. Company Stock (Major), Corporate Insurance (Full), Executive Armored Suit T2 (Elite, Mint), one Board Citation, +1D10 Social Background, and Executive Legal Retainer.",
-   "cash": ""
+   "cash": "62,500cr"
   }
  ],
  "cards": [
