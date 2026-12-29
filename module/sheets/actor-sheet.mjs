@@ -27,6 +27,22 @@ const {HandlebarsApplicationMixin} = foundry.applications.api;
 const {ActorSheetV2} = foundry.applications.sheets;
 
 /** The Character / NPC sheet. ApplicationV2 + Handlebars. */
+/**
+ * A Condition as boxes, like Hit Points for an item: Mint is a full row of ten, and each Condition Level lost empties
+ * one. Ruined has none left.
+ */
+function conditionBoxes(condition) {
+  const index = CONDITIONS.findIndex(c => c.key === condition);
+  const total = CONDITIONS.length - 1;
+  const left = index < 0 ? 0 : total - index;
+  return {
+    conditionLabel: game.i18n.localize(`ALIENSUN.Condition.${condition}`), conditionLeft: left, conditionTotal: total,
+    conditionBoxes: Array.from({length: total}, (_, i) => ({
+      n: i + 1, full: i < left, label: game.i18n.localize(`ALIENSUN.Condition.${CONDITIONS[total - 1 - i].key}`)
+    }))
+  };
+}
+
 export default class AlienSunActorSheet extends HandlebarsApplicationMixin(ActorSheetV2) {
 
   /** @inheritDoc */
@@ -60,6 +76,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       removeEntry: AlienSunActorSheet.#onRemoveEntry,
       exchangeMoney: AlienSunActorSheet.#onExchange,
       rollExchangeFee: AlienSunActorSheet.#onRollFee,
+      setCondition: AlienSunActorSheet.#onSetCondition,
       addPerson: AlienSunActorSheet.#onAddPerson,
       editPerson: AlienSunActorSheet.#onEditPerson,
       deletePerson: AlienSunActorSheet.#onDeletePerson,
@@ -273,7 +290,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       summary = `${game.i18n.localize("ALIENSUN.Gear.Class")} ${s.class}, ${game.i18n.localize("ALIENSUN.Gear.AR")} ${LOCATIONS.map(loc).join("/")}, ${game.i18n.localize("ALIENSUN.Gear.Bulk")} ${s.bulk}`;
     }
     return {
-      id: item.id, name: item.name, quantity: s.quantity, condition: s.condition,
+      id: item.id, name: item.name, quantity: s.quantity, condition: s.condition, ...conditionBoxes(s.condition),
       quality: game.i18n.localize(`ALIENSUN.Quality.${s.quality}`),
       carried: item.type === "armor" ? s.worn : !s.stored,
       field: item.type === "armor" ? "system.worn" : "system.stored",
@@ -431,7 +448,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     if ( choice === "blank" ) {
       const [skill] = await this.document.createEmbeddedDocuments("Item", [{
         name: game.i18n.localize("ALIENSUN.Skill.New"), type: "skill", img: "icons/svg/d20-grey.svg",
-        system: {attribute: Object.keys(ATTRIBUTE_GROUPS).includes(group) ? ATTRIBUTE_GROUPS[group][0] : "str"}
+        system: {attribute: "aware"} // Any attribute can be chosen; the app starts a custom skill on Awareness.
       }]);
       return skill?.sheet.render({force: true});
     }
@@ -635,6 +652,18 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     const got = convert(currencies(), amount, from, to, fee);
     if ( !amount || from === to || !got ) return ui.notifications.warn(game.i18n.localize("ALIENSUN.Money.NoExchange"));
     await this.document.exchangeMoney(amount, from, to, fee);
+  }
+
+  /**
+   * Click a Condition box: the item is left with that many boxes. Clicking the last full box takes it away, so one
+   * click wears an item down a level.
+   */
+  static async #onSetCondition(event, target) {
+    const item = this.document.items.get(target.dataset.itemId);
+    if ( !item ) return;
+    const wanted = Number(target.dataset.box);
+    const boxes = wanted === conditionBoxes(item.system.condition).conditionLeft ? wanted - 1 : wanted;
+    await item.update({"system.condition": CONDITIONS[CONDITIONS.length - 1 - boxes].key});
   }
 
   /** Roll a D20 for the exchange fee, in percent, and put it in the fee box. */

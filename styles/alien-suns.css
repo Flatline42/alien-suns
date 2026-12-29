@@ -421,3 +421,11 @@
 .dossier-card textarea:hover, .dossier-card textarea:focus { background: #fff; color: var(--as-ink); }
 .dossier-card textarea::placeholder { color: #777; }
 .dossier-card .trait-row { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+
+/* Condition of an item as boxes, like Hit Points: Mint is ten full boxes, Ruined none. */
+.gear-table .condition { white-space: nowrap; }
+.gear-table .cond-boxes { display: inline-flex; gap: 2px; vertical-align: middle; }
+.gear-table .cond-box { width: 9px; height: 13px; min-height: 0; padding: 0; border: 1px solid #888; border-radius: 1px; background: transparent; cursor: pointer; line-height: 1; }
+.gear-table .cond-box.full { background: var(--as-gold, #c9a227); border-color: var(--as-gold, #c9a227); }
+.gear-table .cond-box:hover { border-color: #fff; }
+.gear-table .cond-label { font: 11px var(--as-mono); margin-left: 6px; color: #ccc; }

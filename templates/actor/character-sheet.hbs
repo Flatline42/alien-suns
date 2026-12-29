@@ -308,7 +308,7 @@
           <td class="name"><a data-action="editGear">{{row.name}}</a>{{#if row.summary}} <span class="muted summary">{{row.summary}}</span>{{/if}}</td>
           <td class="qty"><input type="number" data-gear-id="{{row.id}}" data-gear-field="system.quantity" value="{{row.quantity}}" min="0"></td>
           <td class="quality">{{row.quality}}</td>
-          <td class="condition"><select data-gear-id="{{row.id}}" data-gear-field="system.condition">{{#each @root.conditionChoices as |c|}}<option value="{{c.key}}" {{#if (eq c.key row.condition)}}selected{{/if}}>{{c.label}}</option>{{/each}}</select></td>
+          <td class="condition"><div class="cond-boxes" role="group" aria-label="{{row.conditionLabel}}: {{row.conditionLeft}} / {{row.conditionTotal}}">{{#each row.conditionBoxes}}<button type="button" class="cond-box{{#if full}} full{{/if}}" data-action="setCondition" data-item-id="{{row.id}}" data-box="{{n}}" data-tooltip="{{label}}"></button>{{/each}}</div><span class="cond-label {{row.condition}}">{{row.conditionLabel}}</span></td>
           <td class="uses">{{#if row.isGun}}{{row.magazine}}{{else}}{{row.uses}}{{/if}}</td>
           <td class="row-actions">
             {{#if row.isGun}}
