@@ -741,6 +741,8 @@
     },
     "Builder": {
       "Title": "Build a character",
+      "PostRolls": "Post rolls to chat",
+      "PostRollsHint": "Post each roll and what it means to the chat. Players post for everyone; a GM posts to the GMs only. Off: only you see your dice.",
       "StartHeading": "A new character",
       "StartHint": "Roll Attributes and origins first. Then choose careers and serve them term by term, rolling each die yourself (click the die) or having it rolled for you.",
       "RollStart": "Roll Attributes and origins",

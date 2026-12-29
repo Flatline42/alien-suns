@@ -157,7 +157,8 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
         };
       })
     }));
-    context.markedCount = skills.filter(s => s.system.marked).length;
+    // Talents are improved with the skills, so a failed talent roll counts too.
+    context.markedCount = actor.items.filter(i => ["skill", "talent"].includes(i.type) && i.system.marked).length;
     context.depletedCount = actor.depletedAttributes.length;
     context.fileTag = fileTag(actor.id ?? "");
     context.talents = this.#talentRows(system);

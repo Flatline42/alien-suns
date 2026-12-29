@@ -18,6 +18,8 @@ export function registerSettings() {
     name: "ALIENSUN.Settings.rerollOnes", hint: "ALIENSUN.Settings.rerollOnesHint",
     scope: "world", config: true, type: Boolean, default: true
   });
+  // Whether the builder posts each roll, with what it means, to the chat for everyone. Each user decides for themselves.
+  game.settings.register(SYSTEM_ID, "postBuilderRolls", {scope: "client", config: false, type: Boolean, default: false});
   // Currencies: the value of each in Coalition Credits, and any the GM adds. Edited in its own window.
   game.settings.register(SYSTEM_ID, "currencies", {
     scope: "world", config: false, type: Object, default: {rates: {}, extra: []},
@@ -50,4 +52,14 @@ export function buildFormula() {
 /** Whether a die that shows 1 is rolled again when attributes are rolled. */
 export function rerollOnes() {
   try { return game.settings.get(SYSTEM_ID, "rerollOnes"); } catch { return true; }
+}
+
+/** Whether this user has the character builder post its rolls to the chat. */
+export function postBuilderRolls() {
+  try { return game.settings.get(SYSTEM_ID, "postBuilderRolls"); } catch { return false; }
+}
+
+/** Remember whether the character builder posts its rolls to the chat. */
+export function setPostBuilderRolls(value) {
+  return game.settings.set(SYSTEM_ID, "postBuilderRolls", value);
 }

@@ -10,15 +10,10 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import {fileURLToPath} from "node:url";
-import {readStartArguments} from "../../tools/lib/app-html.mjs";
+import {findApp, readStartArguments} from "../../tools/lib/app-html.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const DEFAULT_PATHS = [
-  process.env.APP_HTML,
-  path.resolve(here, "../../../../../../Alien Suns Material/Character sheet latest/index.html")
-].filter(Boolean);
-
-export const appPath = DEFAULT_PATHS.find(p => fs.existsSync(p)) ?? null;
+export const appPath = findApp(path.resolve(here, "../../../../../.."));
 
 /**
  * @param {object} [options]

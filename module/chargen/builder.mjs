@@ -12,7 +12,7 @@
 import {loadCareers, loadNames, loadReference, loadSkillAliases, loadSkills} from "../data/library.mjs";
 import {convertAppCharacter} from "../import/app-character.mjs";
 import {ownedByCurrentUser} from "../import/ownership.mjs";
-import {rerollOnes} from "../config/settings.mjs";
+import {postBuilderRolls, rerollOnes, setPostBuilderRolls} from "../config/settings.mjs";
 import {ORIGINS, originLabel} from "../rules/chargen.mjs";
 import {recruitOdds} from "../rules/career.mjs";
 import {createTape, enter, back} from "../rules/tape.mjs";
@@ -39,7 +39,7 @@ async function rollDice(count, sides, {min = 1, flavor = "", speaker = null} = {
   const roll = new Roll(`${count}d${sides}`);
   await roll.evaluate();
   const values = roll.dice[0].results.map(r => r.result);
-  if ( flavor ) await roll.toMessage({flavor, speaker});
+  if ( flavor ) await ChatMessage.create(ChatMessage.applyMode(await roll.toMessage({flavor, speaker}, {create: false}), chatMode()));
   for ( let i = 0; i < values.length; i++ ) {
     while ( values[i] < min ) {
       const again = new Roll(`1d${sides}`);
@@ -48,6 +48,16 @@ async function rollDice(count, sides, {min = 1, flavor = "", speaker = null} = {
     }
   }
   return values;
+}
+
+/**
+ * Who sees what the builder rolls. With "Post rolls to chat" off only the roller does. With it on, a player's rolls go to
+ * everyone, and a GM's go to the GMs only, so the players never see the dice behind a character the GM is building.
+ */
+function chatMode() {
+  const modes = CONST.MESSAGE_MODES;
+  if ( !postBuilderRolls() ) return modes.SELF;
+  return game.user.isGM ? modes.GM : modes.PUBLIC;
 }
 
 /** The rows of a prompt: the dice of a group that share a label are one row (the three dice of an Attribute). */
@@ -185,6 +195,30 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     return this.render();
   }
 
+  /**
+   * Post a roll that has just been entered to the chat for everyone, with what it means on its table. Only when the
+   * user has chosen to ("Post rolls to chat").
+   * @param {object} need     The prompt the values answer.
+   * @param {number[]} values  One number per die, in the order the prompt lists them.
+   */
+  async #postRoll(need, values) {
+    if ( !postBuilderRolls() || need.info?.options ) return;
+    const rows = promptRows(need);
+    const list = Array.isArray(values) ? values : [values];
+    let at = 0;
+    const dice = rows.map(row => list.slice(at, at += row.count));
+    const totals = dice.map(v => v.reduce((a, b) => a + b, 0));
+    const lines = rows.map((row, i) => {
+      const read = reading(row, dice[i], totals);
+      return {label: row.label, sides: row.sides, dice: dice[i].join(", "), result: read.shown, text: read.text ?? ""};
+    });
+    const heading = need.group ? need.group[0].info?.heading || need.group[0].label : need.label;
+    const content = await renderTemplate("systems/alien-suns/templates/chat/builder-roll-card.hbs", {
+      actorName: this.#character?.name || this.#actor?.name || "", heading, lines
+    });
+    await ChatMessage.create(ChatMessage.applyMode({speaker: ChatMessage.getSpeaker({actor: this.#actor}), content}, chatMode()));
+  }
+
   /** Roll whatever the step is asking for, through Foundry, and put it on the tape. */
   async #fillNeed() {
     const need = this.#need;
@@ -195,6 +229,7 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     const items = need.group ?? [need];
     const values = [];
     for ( const item of items ) values.push((await rollDice(1, item.sides, {min: item.info?.min ?? 1}))[0]);
+    await this.#postRoll(need, need.group ? values : values[0]);
     enter(this.#tape, need, need.group ? values : values[0]);
   }
 
@@ -239,7 +274,7 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
 
   /** @inheritDoc */
   async _prepareContext(options) {
-    const context = {message: this.#message, busy: this.#busy};
+    const context = {message: this.#message, busy: this.#busy, postRolls: postBuilderRolls()};
     if ( this.#need ) return {...context, ...this.#promptContext()};
     if ( !this.#character ) return {...context, mode: "start", origins: this.#originOptions(), start: this.#start};
     return {...context, ...this.#careerContext()};
@@ -383,6 +418,9 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     for ( const name of ["id", "assign", "sub"] ) {
       this.element.querySelector(`[name="${name}"]`)?.addEventListener("change", async () => { this.#readForm(); if ( name === "id" ) this.#form.assign = this.#form.sub = ""; await this.render(); });
     }
+    // "Post rolls to chat" is remembered for this user.
+    const post = this.element.querySelector('input[name="postRolls"]');
+    post?.addEventListener("change", () => setPostBuilderRolls(post.checked));
     // Enter in a dice box sends the rolls.
     for ( const input of this.element.querySelectorAll("input.die") ) {
       input.addEventListener("keydown", event => { if ( event.key === "Enter" ) { event.preventDefault(); this.#enterTyped(); } });
@@ -454,6 +492,7 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
     if ( !values ) return;
     this.#before = (this.#partial?.history ?? []).length ? this.#before : this.#before;
     const lines = new Set((this.#partial?.history ?? []).slice(this.#before).flatMap(e => e.lines));
+    await this.#postRoll(this.#need, this.#need.group ? values : values[0]);
     enter(this.#tape, this.#need, this.#need.group ? values : values[0]);
     await this.#run();
     // Mark the lines that the roll just entered added.
@@ -475,7 +514,10 @@ export default class CharacterBuilder extends HandlebarsApplicationMixin(Applica
 
   static async #onBegin() {
     this.#readForm();
-    return this.#working(() => this.#begin("new", {name: this.#start.name, origin: this.#start.origin, rerollOnes: rerollOnes()}));
+    // "Random" means exactly that: the Origin is picked here, not put to the player as a choice.
+    const origins = Object.keys(ORIGINS);
+    const origin = this.#start.origin || origins[quietDie(origins.length) - 1];
+    return this.#working(() => this.#begin("new", {name: this.#start.name, origin, rerollOnes: rerollOnes()}));
   }
 
   /** Roll one row of dice through Foundry and put the numbers in its boxes. */

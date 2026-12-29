@@ -5,7 +5,7 @@
  *
  *   node tools/import-app-data.mjs [path/to/index.html]
  *
- * With no path it uses the APP_HTML environment variable, then the dev root's "Character sheet latest" folder.
+ * With no path it uses the APP_HTML environment variable, then the newest folder in the dev root's "Character sheet latest/Versions".
  * The data is copied as the app has it, not edited. Run it again whenever the author has changed the app, then look at
  * what changed with `git diff data/`.
  *
@@ -21,15 +21,10 @@ import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import vm from "node:vm";
-import {readStartArguments} from "./lib/app-html.mjs";
+import {findApp, readStartArguments} from "./lib/app-html.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const candidates = [
-  process.argv[2],
-  process.env.APP_HTML,
-  path.resolve(root, "../../../../Alien Suns Material/Character sheet latest/index.html")
-].filter(Boolean);
-const source = candidates.find(p => fs.existsSync(p));
+const source = [process.argv[2], findApp(path.resolve(root, "../../../.."))].find(p => p && fs.existsSync(p));
 if ( !source ) {
   console.error("Could not find the web companion app. Pass the path to its index.html as the first argument.");
   process.exit(1);

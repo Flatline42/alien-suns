@@ -114,7 +114,10 @@
 .alien-suns.roll-card .breakdown ul { list-style: none; margin: 2px 0 0; padding: 0; }
 .alien-suns.roll-card .breakdown li { display: flex; justify-content: space-between; }
 .alien-suns.roll-card .apply { margin-top: 6px; }
-.alien-suns.roll-card .apply button { width: 100%; }
+.alien-suns.roll-card .apply button { width: 100%; background: #3a2f14; color: #f2e6c4; border: 1px solid var(--as-gold); font-weight: bold; }
+.alien-suns.roll-card .apply button:hover:not(:disabled) { background: #54431b; color: #fff; }
+/* Once applied the button is only a record: dimmed Foundry-style text on dark would be unreadable, so keep it solid. */
+.alien-suns.roll-card .apply button:disabled { opacity: 1; background: #22301f; color: #b9d8b0; border-color: #4d6b47; cursor: default; }
 
 /* ---------- Skill improvement and delete mode ---------- */
 .advancement-bar { display: flex; align-items: center; gap: 10px; background: var(--as-panel); border: 1px solid #444; padding: 4px 8px; }
@@ -435,3 +438,6 @@
 .gear-table .cond-box:hover { border-color: #fff; }
 .gear-table .cond-label { font: 11px var(--as-mono); margin-left: 6px; color: #ccc; }
 .money .exchange { border-top: 1px solid #444; padding-top: 8px; margin-top: 4px; }
+
+.alien-suns.builder .builder-post { display: flex; align-items: center; gap: 6px; font-size: 12px; color: #ccc; align-self: flex-end; }
+.alien-suns.builder .builder-post input { margin: 0; }

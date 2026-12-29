@@ -3,7 +3,27 @@
  * The app is not part of this repository; see docs/ROADMAP.md.
  */
 
+import fs from "node:fs";
+import path from "node:path";
 import vm from "node:vm";
+
+/**
+ * Where the author's web companion app is. Each version lives in its own folder, `Versions/<number>/index.html`, in the
+ * dev root's "Character sheet latest" folder; the highest number is the newest. `APP_HTML` overrides it.
+ * @param {string} devRoot  The dev root, the folder that holds "Alien Suns Material".
+ * @returns {string|null}
+ */
+export function findApp(devRoot) {
+  if ( process.env.APP_HTML && fs.existsSync(process.env.APP_HTML) ) return process.env.APP_HTML;
+  const folder = path.join(devRoot, "Alien Suns Material", "Character sheet latest");
+  const versions = path.join(folder, "Versions");
+  const newest = fs.existsSync(versions)
+    ? fs.readdirSync(versions).filter(v => fs.existsSync(path.join(versions, v, "index.html")))
+      .sort((a, b) => b.localeCompare(a, undefined, {numeric: true}))
+    : [];
+  const found = newest.length ? path.join(versions, newest[0], "index.html") : path.join(folder, "index.html");
+  return fs.existsSync(found) ? found : null;
+}
 
 /**
  * Careers whose Mustering Out table has no Cash on the page: the app fills it with values the author set (its `CASH`

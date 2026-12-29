@@ -2,7 +2,7 @@
 
 Status: **planning** (system skeleton only, no gameplay code yet)
 Target platform: Foundry VTT v14
-Rules source of truth (updated 2026-12-27): the author's web companion app, `Alien Suns Material/Character sheet latest/index.html` (latest upload wins; the older `Character Record.html` has identical rules). It supersedes the older sources below wherever they differ. Older sources: `Actions.pdf` (Preliminary Rule Book, "How Actions Work" and "Action Rules") for rolls, and `PLAYER CHARGEN.md` for character generation. Where the two disagree, `Actions.pdf` wins. The character sheet spreadsheet is a reference for layout only.
+Rules source of truth (updated 2026-12-27): the author's web companion app, one folder per version: `Alien Suns Material/Character sheet latest/Versions/<number>/index.html` (the highest number wins; the importer and the oracle tests find it themselves, `APP_HTML` overrides; the older `Character Record.html` has identical rules). It supersedes the older sources below wherever they differ. Older sources: `Actions.pdf` (Preliminary Rule Book, "How Actions Work" and "Action Rules") for rolls, and `PLAYER CHARGEN.md` for character generation. Where the two disagree, `Actions.pdf` wins. The character sheet spreadsheet is a reference for layout only.
 
 ---
 

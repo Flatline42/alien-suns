@@ -1,0 +1,14 @@
+<div class="alien-suns roll-card builder-roll">
+  <header>
+    <span class="who">{{actorName}}</span>
+    <h3>{{heading}}</h3>
+  </header>
+  <ul class="improvements">
+    {{#each lines}}
+    <li>
+      <span class="skill-name">{{label}}<small>D{{sides}}: {{dice}}</small></span>
+      <span class="change"><strong>{{result}}</strong>{{#if text}}: {{text}}{{/if}}</span>
+    </li>
+    {{/each}}
+  </ul>
+</div>
