@@ -8,6 +8,8 @@
  */
 import {createSkillResolver, nameKey, SURVIVAL_ENVIRONMENTS} from "./skill-names.mjs";
 import {rollTogether} from "./tape.mjs";
+import {rollText} from "./dice-text.mjs";
+import {createFashion} from "./fashion.mjs";
 
 /** The attributes in the order their dice are rolled. */
 export const ATTRIBUTE_ORDER = [
@@ -23,11 +25,30 @@ const SENSES = ["Optical", "Auditory", "Smell/Taste", "Tactile"];
  * of that size, times three). `height` is the shortest, in cm; five D10s are added to it.
  */
 export const ORIGINS = {
-  Downweller: {text: "From a planet or moon, 0.05 to 1.5G. Average height.", dice: {}, height: 142},
+  Downweller: {text: "From a planet or moon, 0.05 to 1.5G. Average height.", dice: {}, height: 148},
   Deepweller: {text: "From a high gravity planet, 1.5 to 2.5G. Short and compact.", dice: {Strength: 12, Stamina: 6}, height: 125},
-  Belter: {text: "Born in the belts. Very tall.", dice: {Strength: 6}, height: 165},
-  Stationer: {text: "From a station. Slightly taller than average.", dice: {Strength: 8}, height: 150}
+  Belter: {text: "Born in the belts. Very tall.", dice: {Strength: 6}, height: 171},
+  Stationer: {text: "From a station. Slightly taller than average.", dice: {Strength: 8}, height: 156}
 };
+
+/**
+ * Starting Funds by Social Background: the first row whose limit the score does not pass gives the amount, a negative
+ * one being a debt. The amount is rolled as 1D10 times it.
+ */
+export const STARTING_FUNDS = [[40, -10000], [50, -1000], [55, 0], [70, 1000], [94, 10000], [Infinity, 100000]];
+
+/** Roll the credits a character starts with (or owes), put them on the character, and say so in a history line. */
+function rollStartingFunds(character, d) {
+  const social = character.attr["Social Background"];
+  const amount = STARTING_FUNDS.find(([limit]) => social <= limit)[1];
+  const say = `Starting Funds: Social Background ${social}`;
+  if ( !amount ) return `${say}, break even`;
+  const word = amount < 0 ? "owe" : "gain";
+  const formula = `1D10x${Math.abs(amount)}`;
+  const value = rollText(formula, d, `Starting Funds (Social Background ${social}): credits you ${word}`);
+  character[amount < 0 ? "debt" : "cash"] += value;
+  return `${say}, ${word} ${formula}: ${value.toLocaleString("en-US")}cr`;
+}
 
 /** What an Origin looks like in a list: "Deepweller (Strength 3D12, Stamina 3D6)". */
 export function originLabel(name) {
@@ -122,11 +143,13 @@ function basics(character, ctx) {
   // Cooking is a Social skill on the sheet.
   const cooking = character.skills.find(s => s.n === "Cooking (Home)");
   if ( cooking ) cooking.a = "Social Background";
-  const hasClothes = character.items.some(i => i.armor && ({0: 0, I: 1}[i.armor.cl] ?? 9) < 2);
+  const fashion = createFashion(ctx.d);
+  const tierOf = item => ({0: 0, I: 1}[ctx.armor.find(a => a.n === item.name)?.was || item.armor.cl] ?? 9);
+  const hasClothes = character.items.some(i => i.armor && tierOf(i) < 2);
   if ( !hasClothes ) {
     for ( const name of AUTOMATIC_CLOTHES ) {
       const entry = ctx.armor.find(a => a.n === name);
-      if ( entry ) character.items.push(wear(armorItem(entry, "Used"), true));
+      if ( entry ) character.items.push(fashion.tint(wear(armorItem(entry, "Used"), true), character.kin));
     }
   }
   character.basics = 1;
@@ -140,13 +163,17 @@ function basics(character, ctx) {
  * @param {object} p
  * @param {string} p.name
  * @param {string} p.origin          A key of ORIGINS.
+ * @param {string} [p.kin]            The background of a made-up name, and `p.gender` its gender.
  * @param {boolean} [p.rerollOnes]   A die that shows 1 is rolled again (the app's default).
  * @param {object} tables            `{skills, aliases, armor, traits}`: the lists in data/.
  * @param {function(number): number} d  One die.
  */
-export function rollStart({name, origin, rerollOnes = true, onStart = null}, tables, d) {
+export function rollStart({name, origin, rerollOnes = true, onStart = null, kin = "", gender = ""}, tables, d) {
   const ctx = context(tables, d);
   const character = blankCharacter(name);
+  // A made-up person's background and gender are known from the start: the starting clothes are colored to fit.
+  if ( kin ) character.kin = kin;
+  if ( gender ) character.gender = gender;
   character.origin.type = origin;
   character.belter = origin === "Belter";
   // The wizard shows the character as it is filled in, so it is handed over as soon as there is one.
@@ -168,6 +195,8 @@ export function rollStart({name, origin, rerollOnes = true, onStart = null}, tab
   });
   character.age = 16;
 
+  const funds = rollStartingFunds(character, d);
+
   const shortest = ORIGINS[origin].height;
   const heights = rollTogether(d, Array.from({length: 5}, () => ({sides: 10, label: "Height in cm", info: {mod: shortest}})), "Height");
   character.height = shortest + heights.reduce((a, b) => a + b, 0);
@@ -182,7 +211,7 @@ export function rollStart({name, origin, rerollOnes = true, onStart = null}, tab
   character.traits = traits.map(([n, text, effect]) => ({n, t: `${text} ${effect}`}));
 
   const lines = [
-    `Origin: ${origin}. ${ORIGINS[origin].text}`, `Height: ${heightText(character.height)}`,
+    `Origin: ${origin}. ${ORIGINS[origin].text}`, funds, `Height: ${heightText(character.height)}`,
     ...traits.map(([n, text], i) => `${TRAIT_ORDER[i]} Trait: ${n}. ${text}`)
   ];
   const gained = [];

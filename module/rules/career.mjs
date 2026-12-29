@@ -15,6 +15,7 @@ import {gainSkill} from "./chargen.mjs";
 import {applyEffect} from "./effects.mjs";
 import {createGear} from "./starting-gear.mjs";
 import {rankBonus} from "./benefits.mjs";
+import {forcedQuality, issueQuality, reissue, standing} from "./issue.mjs";
 import {nameKey} from "./skill-names.mjs";
 import {lifeEvent} from "./life-events.mjs";
 
@@ -166,7 +167,8 @@ function startLine(ch, ctx, text, auto, S, line, kit) {
     if ( i >= 0 ) ch.items.splice(i, 1);
     gear = swap[1];
   }
-  const made = kit.gear.addItem(ch, gear, kit.quality);
+  const career = ctx.careers[S.id];
+  const made = kit.gear.addItem(ch, gear, {...kit.quality, force: forcedQuality(ch, S, career, gear, kit.gear.parseGear, ctx.d)});
   if ( made ) {
     markIssued(ch, S);
     line.push(`Gear: ${made}`);
@@ -211,6 +213,7 @@ export function careerContext(ch, S, base) {
     }
     const title = ladder.rows[S.rank - 1].title, bonus = [];
     if ( S.rank > was ) rankBonus(ch, ctx, S, was + 1, S.rank, bonus);
+    if ( n > 0 ) bonus.push(...reissue(ch, S, career, base.d));
     return `${S.rank > was ? "Promoted" : S.rank < was ? "Demoted" : "Still"}: Rank ${S.rank}, ${title}${bonus.length ? `; ${bonus.join("; ")}` : ""}`;
   };
   return ctx;
@@ -355,7 +358,7 @@ export function enterCareer(ch, id, ctx, o = {}) {
   for ( const outfit of kit.outfits.slice(0, 2) ) {
     const name = outfit.name.replace(/\s*\[.*$/, "").replace(/\s*Used .*$|\s*Your day.*$/, "").replace(/[.:]+$/, "");
     if ( !ch.items.some(i => nameKey(i.name) === nameKey(name)) && name.length < 60 ) {
-      const made = supplies.gear.addItem(ch, `${name} (${quality.q || "Standard"}, ${quality.c || "Used"})`, {});
+      const made = supplies.gear.addItem(ch, `${name} (${quality.q || "Standard"}, ${quality.c || "Used"})`, {force: issueQuality(id, standing(ch, S, career), ctx.d)});
       if ( made ) {
         markIssued(ch, S);
         line.push(`Gear: ${made}`);

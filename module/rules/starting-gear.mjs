@@ -12,6 +12,7 @@
  */
 import {nameKey, normalize} from "./skill-names.mjs";
 import {rollText} from "./dice-text.mjs";
+import {createFashion} from "./fashion.mjs";
 
 /** Quality and Condition words as the app writes them. */
 export const QUALITY_WORDS = [
@@ -22,13 +23,15 @@ export const CONDITION_WORDS = ["Mint", "Pristine", "New", "Good", "Used", "Worn
 
 /** Other names the pages use for items in the lists. */
 const ITEM_ALIASES = {
-  handheld: "mpad standard handheld", computer: "mpad standard computer", "vacc suit": "vacc suit t1", vaccsuit: "vacc suit t1",
+  handheld: "mpad standard handheld", computer: "mpad standard laptop", laptop: "mpad standard laptop", desktop: "mpad standard desktop",
+  terminal: "mpad standard terminal", server: "mpad standard server", bracer: "mpad standard bracer", wristband: "mpad standard wristband",
+  "mpad standard computer": "mpad standard laptop", "vacc suit": "vacc suit t1", vaccsuit: "vacc suit t1",
   "t1 vaccsuit": "vacc suit t1", "t2 vaccsuit": "vacc suit t2", "t3 vaccsuit": "vacc suit t3", "combat knife": "mpad combat knife",
   "riot baton": "mpad riot baton", "general tool kit": "tool general kit", "tool kit": "tool general kit",
   "ship s coveralls": "colonial workwear", "work uniform": "colonial workwear", rations: "survival rations",
   "small backpack": "backpack small", "medium backpack": "backpack medium", "large backpack": "backpack large",
-  "multi tool": "mpad multi tool", "personal workstation": "mpad standard computer", "personal tablet": "mpad standard handheld",
-  tablet: "mpad standard handheld", "lab scrubs coat": "lab scrubs coat", "standard berth voucher": "berth voucher",
+  "multi tool": "mpad multi tool", "personal workstation": "mpad standard desktop", "personal tablet": "mpad standard tablet",
+  tablet: "mpad standard tablet", "lab scrubs coat": "lab scrubs coat", "standard berth voucher": "berth voucher",
   "berth vouchers": "berth voucher", "small o2 tank": "o2 tank small", "advanced combat armor": "advanced combat armor"
 };
 
@@ -53,6 +56,12 @@ export function createGear(tables, d) {
   for ( const a of tables.armor ) index.push({k: nameKey(a.n.replace(/\s*\([A-Z]+\)/, "")), t: "armor", x: a});
   for ( const i of tables.items ) index.push({k: nameKey(i.n), t: "item", x: i});
   const qualitiesLongestFirst = [...QUALITY_WORDS].sort((a, b) => b.length - a.length);
+  const fashion = createFashion(d);
+  /** The Armor class an item is worn by: some pieces were re-classed in the list and keep the class they had (`was`). */
+  const tier = item => {
+    const entry = tables.armor.find(a => a.n === item.name);
+    return armorClass(entry?.was || item.armor.cl);
+  };
   let counter = 0;
   const newId = () => `i${Date.now().toString(36)}${(counter++).toString(36)}`;
 
@@ -138,7 +147,7 @@ export function createGear(tables, d) {
         item.uses = o.uses != null ? Math.min(o.uses, uses) : uses;
       }
     }
-    if ( x.own ) item.stored = 1;
+    if ( x.own || x.fixed ) item.stored = 1;
     if ( ref.t === "weapon" ) {
       item.w = x.k === "gun" ? {
         k: "gun", cl: x.cl, dmg: x.dmg, dmgT: x.dmgT, mag: x.mag, in: x.mag, rng: x.rng, rof: x.rof, rec: x.rec, ammo: x.ammo, load: x.ammo[0],
@@ -158,7 +167,8 @@ export function createGear(tables, d) {
   /**
    * Add what a line names to the character's items. A gun brings two spare magazines. The best armor of class II or more
    * is put on. Returns a line for the history, or null if the line names nothing.
-   * @param {object} [o]  `{q, c}`: the Quality and Condition the career issues, when the line gives none.
+   * @param {object} [o]  `{q, c}`: the Quality and Condition the career issues, when the line gives none. `force` is a
+   *   Quality that wins over the one the line gives (see issue.mjs).
    */
   function addItem(ch, text, o = {}) {
     const p = parseGear(text);
@@ -167,13 +177,18 @@ export function createGear(tables, d) {
     const ref = findRef(p.n);
     let item;
     if ( ref ) {
-      item = build(ref, {q: p.q || o.q, c: p.c || o.c, qty: p.qty, uses: p.uses});
+      item = build(ref, {q: o.force || p.q || o.q, c: p.c || o.c, qty: p.qty, uses: p.uses});
+      const trade = /^Tablet \(([A-Z][a-z]+)\)/.exec(p.full);
+      if ( trade ) {
+        item.name += ` (${trade[1]})`;
+        item.mech = `Trade program: ${trade[1]}. ${item.mech}`;
+      }
       if ( p.sidearm ) item.d = `${p.full}. ${item.d}`;
       else if ( /ship's coveralls|work uniform/i.test(p.n) ) item.name = p.n;
       if ( /ammun|carries|spare/i.test(p.full) ) item.d = p.full;
     } else {
       item = {
-        id: newId(), name: p.n, qty: p.qty, q: p.q || o.q || "Standard", c: p.c || o.c || "Used", mass: 0, price: 0,
+        id: newId(), name: p.n, qty: p.qty, q: o.force || p.q || o.q || "Standard", c: p.c || o.c || "Used", mass: 0, price: 0,
         d: p.full.length > p.n.length + 25 ? p.full : "", mech: ""
       };
     }
@@ -187,18 +202,19 @@ export function createGear(tables, d) {
       if ( uses ) item.uses = item.max = uses;
     }
     if ( item.w?.k === "gun" ) ch.ammo[item.w.load] = (ch.ammo[item.w.load] || 0) + item.w.mag * 2;
-    if ( item.armor && armorClass(item.armor.cl) > 1 && !/lab|uniform|dress|attire|coverall/i.test(item.name) ) {
-      const current = ch.items.find(i => i.armor && i.worn && armorClass(i.armor.cl) > 1);
-      if ( !current || (armorClass(current.armor.cl) < armorClass(item.armor.cl) && armorClass(item.armor.cl) < 6) ) {
+    if ( item.armor && tier(item) > 1 && !/lab|uniform|dress|attire|coverall/i.test(item.name) ) {
+      const current = ch.items.find(i => i.armor && i.worn && tier(i) > 1);
+      if ( !current || (tier(current) < tier(item) && tier(item) < 6) ) {
         if ( current ) putOn(current, 0);
         putOn(item, 1);
       }
     }
     ch.items.push(item);
+    fashion.tint(item, ch.kin);
     return `${item.name}${item.qty > 1 ? ` x${item.qty}` : ""} (${item.q}, ${item.c})`;
   }
 
-  return {parseGear, findRef, findCard, build, addItem};
+  return {parseGear, findRef, findCard, build, addItem, tier};
 }
 
 /** Write down an asset: a name, what it is (from a gear card or the item list) and where it came from. */

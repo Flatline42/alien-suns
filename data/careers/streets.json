@@ -111,7 +111,7 @@
     "Interface"
    ],
    "gear": [
-    "Computer (Standard, Used)",
+    "Desktop (Standard, Used)",
     "one room, paid for by someone else"
    ],
    "adv": [
@@ -969,7 +969,7 @@
    {
     "lo": 1,
     "hi": 1,
-    "item": "Computer (Standard, Used).",
+    "item": "Laptop (Standard, Used).",
     "cash": "1D10x50cr"
    },
    {

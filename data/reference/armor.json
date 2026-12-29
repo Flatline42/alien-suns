@@ -19,7 +19,9 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 25
+  "price": 40,
+  "cat": "Clothing & Accessories",
+  "list": 25
  },
  {
   "n": "Thermal Base Layer",
@@ -41,7 +43,9 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 50
+  "price": 65,
+  "cat": "Clothing & Accessories",
+  "list": 50
  },
  {
   "n": "Button Down",
@@ -63,11 +67,13 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 35
+  "price": 90,
+  "cat": "Clothing & Accessories",
+  "list": 35
  },
  {
   "n": "Hvy Work Shirt",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    3,
@@ -85,7 +91,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 50
+  "price": 70,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 50
  },
  {
   "n": "Summer Dress",
@@ -107,11 +116,13 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 45
+  "price": 65,
+  "cat": "Clothing & Accessories",
+  "list": 45
  },
  {
   "n": "Winter Dress",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    2,
@@ -129,7 +140,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 50
+  "price": 150,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 50
  },
  {
   "n": "Summer Skirt",
@@ -151,11 +165,13 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 40
+  "price": 55,
+  "cat": "Clothing & Accessories",
+  "list": 40
  },
  {
   "n": "Winter Skirt",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    0,
@@ -173,11 +189,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 45
+  "price": 90,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 45
  },
  {
   "n": "Kilt",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    0,
@@ -195,11 +214,14 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 65
+  "price": 175,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 65
  },
  {
   "n": "Jeans",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    0,
@@ -217,7 +239,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 50
+  "price": 90,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 50
  },
  {
   "n": "Trousers",
@@ -239,11 +264,13 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 85
+  "price": 80,
+  "cat": "Clothing & Accessories",
+  "list": 85
  },
  {
   "n": "Work Pants",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    0,
@@ -261,11 +288,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 75
+  "price": 45,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 75
  },
  {
   "n": "Hunting Pants",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    0,
@@ -283,11 +313,14 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 100
+  "price": 150,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 100
  },
  {
   "n": "Coveralls",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    1,
@@ -305,11 +338,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 120
+  "price": 75,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 120
  },
  {
   "n": "Dungarees",
-  "cl": "I",
+  "cl": "II",
   "ar": [
    0,
    2,
@@ -327,11 +363,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 150
+  "price": 140,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 150
  },
  {
   "n": "Thermal Overalls",
-  "cl": "I",
+  "cl": "III",
   "ar": [
    0,
    3,
@@ -349,7 +388,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 200
+  "price": 175,
+  "cat": "Clothing & Accessories",
+  "was": "I",
+  "list": 200
  },
  {
   "n": "Light Jacket",
@@ -371,7 +413,9 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 75
+  "price": 125,
+  "cat": "Clothing & Accessories",
+  "list": 75
  },
  {
   "n": "Prison Coveralls",
@@ -393,8 +437,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Issued",
-  "price": 10,
-  "d": "One-piece, one color, with the number on the back. -20 to Stealth and Disguise checks made to pass as anything other than an inmate."
+  "price": 50,
+  "d": "One-piece, one color, with the number on the back. -20 to Stealth and Disguise checks made to pass as anything other than an inmate.",
+  "cat": "Clothing & Accessories",
+  "list": 10
  },
  {
   "n": "Standard Academic Attire",
@@ -416,8 +462,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 90,
-  "d": "What a lecturer or researcher wears to work."
+  "price": 250,
+  "d": "What a lecturer or researcher wears to work.",
+  "cat": "Clothing & Accessories",
+  "list": 90
  },
  {
   "n": "Corporate Business Attire",
@@ -439,8 +487,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 250,
-  "d": "A business suit or its local equivalent. +5 to Credibility and Looks while wearing, in business and government settings. Where a career page offers \"one outfit of the same price,\" it has these stats without the bonus."
+  "price": 825,
+  "d": "A business suit or its local equivalent. +5 to Credibility and Looks while wearing, in business and government settings. Where a career page offers \"one outfit of the same price,\" it has these stats without the bonus.",
+  "cat": "Clothing & Accessories",
+  "list": 250
  },
  {
   "n": "Coalition Navy Service Uniform (CNSU)",
@@ -462,8 +512,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Issued",
-  "price": 250,
-  "d": "+5 to Conviction, Looks and Soc while wearing."
+  "price": 500,
+  "d": "+5 to Conviction, Looks and Soc while wearing.",
+  "cat": "Clothing & Accessories",
+  "list": 250
  },
  {
   "n": "Coalition Marine Dress Uniform (CMDU)",
@@ -485,12 +537,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Issued",
-  "price": 400,
-  "d": "+15 to Conviction, Looks and Soc while wearing. +15 to Authority and Combat Leadership while wearing."
+  "price": 1000,
+  "d": "+15 to Conviction, Looks and Soc while wearing. +15 to Authority and Combat Leadership while wearing.",
+  "cat": "Clothing & Accessories",
+  "list": 400
  },
  {
   "n": "Ballistic Cloth Jacket",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    0,
    5,
@@ -508,11 +562,14 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 250
+  "price": 500,
+  "cat": "Armor",
+  "was": "II",
+  "list": 250
  },
  {
   "n": "Ballistic Cloth Jumpsuit",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    5,
    5,
@@ -530,11 +587,14 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 500
+  "price": 1125,
+  "cat": "Armor",
+  "was": "II",
+  "list": 500
  },
  {
   "n": "Ballistic Cloth Underlayer",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    4,
    4,
@@ -552,12 +612,15 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 750,
-  "d": "May be worn under Class III armor or above."
+  "price": 875,
+  "d": "May be worn under Class III armor or above.",
+  "cat": "Armor",
+  "was": "II",
+  "list": 750
  },
  {
   "n": "Ballistic Cloth Vest",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    0,
    3,
@@ -575,7 +638,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 250
+  "price": 250,
+  "cat": "Armor",
+  "was": "II",
+  "list": 250
  },
  {
   "n": "Medium Jacket",
@@ -597,11 +663,13 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 100
+  "price": 175,
+  "cat": "Clothing & Accessories",
+  "list": 100
  },
  {
   "n": "Heavy Jacket",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    2,
    3,
@@ -619,7 +687,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 150
+  "price": 375,
+  "cat": "Clothing & Accessories",
+  "was": "II",
+  "list": 150
  },
  {
   "n": "Light Coat",
@@ -641,7 +712,9 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 175
+  "price": 250,
+  "cat": "Clothing & Accessories",
+  "list": 175
  },
  {
   "n": "Medium Coat",
@@ -663,11 +736,13 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 200
+  "price": 375,
+  "cat": "Clothing & Accessories",
+  "list": 200
  },
  {
   "n": "Heavy Coat",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    5,
    6,
@@ -685,11 +760,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 225
+  "price": 575,
+  "cat": "Clothing & Accessories",
+  "was": "II",
+  "list": 225
  },
  {
   "n": "Leather Armor",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    7,
    7,
@@ -707,11 +785,14 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 500
+  "price": 875,
+  "cat": "Armor",
+  "was": "II",
+  "list": 500
  },
  {
   "n": "Leather Biker Jacket",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    0,
    8,
@@ -729,11 +810,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 150
+  "price": 440,
+  "cat": "Clothing & Accessories",
+  "was": "II",
+  "list": 150
  },
  {
   "n": "Exosuit T1",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    5,
    5,
@@ -751,12 +835,15 @@
   "pow": 5,
   "air": 4,
   "avail": "UnCmn",
-  "price": 1100,
-  "d": "Good against cold, bad against heat."
+  "price": 2175,
+  "d": "Good against cold, bad against heat.",
+  "cat": "Armor",
+  "was": "II",
+  "list": 1100
  },
  {
   "n": "Lab Scrubs / Coat",
-  "cl": "II",
+  "cl": "I",
   "ar": [
    0,
    3,
@@ -774,8 +861,11 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 60,
-  "d": "Fluid-resistant scrubs with a coat or apron over them. Worn in laboratories, clinics and sickbays."
+  "price": 75,
+  "d": "Fluid-resistant scrubs with a coat or apron over them. Worn in laboratories, clinics and sickbays.",
+  "cat": "Clothing & Accessories",
+  "was": "II",
+  "list": 60
  },
  {
   "n": "Colonial Workwear",
@@ -797,12 +887,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 110,
-  "d": "Hard-wearing shirt, trousers, boots and jacket. Also used for a work uniform or ship's coveralls where a career page says so."
+  "price": 375,
+  "d": "Hard-wearing shirt, trousers, boots and jacket. Also used for a work uniform or ship's coveralls where a career page says so.",
+  "cat": "Clothing & Accessories",
+  "list": 110
  },
  {
   "n": "Field Survey / Inclement Weather Gear",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    0,
    5,
@@ -820,8 +912,11 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 220,
-  "d": "Layered shell, boots, gloves and hood for extended work outdoors."
+  "price": 750,
+  "d": "Layered shell, boots, gloves and hood for extended work outdoors.",
+  "cat": "Clothing & Accessories",
+  "was": "II",
+  "list": 220
  },
  {
   "n": "Peacekeeper Duty Uniform (PKDU)",
@@ -843,8 +938,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Issued",
-  "price": 120,
-  "d": "+5 to Authority while wearing, when dealing with civilians under Coalition jurisdiction."
+  "price": 250,
+  "d": "+5 to Authority while wearing, when dealing with civilians under Coalition jurisdiction.",
+  "cat": "Clothing & Accessories",
+  "list": 120
  },
  {
   "n": "Coalition Marine Utility Uniform (CMUU)",
@@ -866,8 +963,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Issued",
-  "price": 150,
-  "d": "+5 to Conviction, Looks and Soc while wearing."
+  "price": 250,
+  "d": "+5 to Conviction, Looks and Soc while wearing.",
+  "cat": "Clothing & Accessories",
+  "list": 150
  },
  {
   "n": "Coalition Navy Working Uniform (CNWU)",
@@ -889,8 +988,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Issued",
-  "price": 150,
-  "d": "+7 to Conviction, Looks and Soc while wearing."
+  "price": 250,
+  "d": "+7 to Conviction, Looks and Soc while wearing.",
+  "cat": "Clothing & Accessories",
+  "list": 150
  },
  {
   "n": "Coalition Navy Dress Uniform (CNDU)",
@@ -912,12 +1013,14 @@
   "pow": 0,
   "air": 0,
   "avail": "Issued",
-  "price": 400,
-  "d": "+15 to Conviction, Looks and Soc while wearing. +15 to Authority and Combat Leadership while wearing."
+  "price": 875,
+  "d": "+15 to Conviction, Looks and Soc while wearing. +15 to Authority and Combat Leadership while wearing.",
+  "cat": "Clothing & Accessories",
+  "list": 400
  },
  {
   "n": "Scavenged Armor",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    9,
    9,
@@ -935,11 +1038,14 @@
   "pow": 0,
   "air": 0,
   "avail": "VRare",
-  "price": 200
+  "price": 200,
+  "cat": "Armor",
+  "was": "II",
+  "list": 200
  },
  {
   "n": "Chainmail Hauberk",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    8,
    8,
@@ -957,11 +1063,14 @@
   "pow": 0,
   "air": 0,
   "avail": "VRare",
-  "price": 150
+  "price": 1125,
+  "cat": "Armor",
+  "was": "II",
+  "list": 150
  },
  {
   "n": "Metal Breast Plate",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    0,
    10,
@@ -979,11 +1088,14 @@
   "pow": 0,
   "air": 0,
   "avail": "VRare",
-  "price": 100
+  "price": 1875,
+  "cat": "Armor",
+  "was": "II",
+  "list": 100
  },
  {
   "n": "Half Plate Armor",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    10,
    10,
@@ -1001,11 +1113,14 @@
   "pow": 0,
   "air": 0,
   "avail": "VRare",
-  "price": 120
+  "price": 5600,
+  "cat": "Armor",
+  "was": "II",
+  "list": 120
  },
  {
   "n": "Full Plate Armor",
-  "cl": "II",
+  "cl": "III",
   "ar": [
    10,
    10,
@@ -1023,7 +1138,10 @@
   "pow": 0,
   "air": 0,
   "avail": "VRare",
-  "price": 150
+  "price": 15000,
+  "cat": "Armor",
+  "was": "II",
+  "list": 150
  },
  {
   "n": "Armored Flight Coveralls",
@@ -1045,8 +1163,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 950,
-  "d": "Flame-retardant one-piece suit reinforced at major joints and torso for flight crew safety."
+  "price": 1250,
+  "d": "Flame-retardant one-piece suit reinforced at major joints and torso for flight crew safety.",
+  "cat": "Armor",
+  "list": 950
  },
  {
   "n": "Ballistic Mesh Shirt",
@@ -1068,8 +1188,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 200,
-  "d": "Worn against the skin under ordinary clothing for covert protection against low-caliber weapons."
+  "price": 325,
+  "d": "Worn against the skin under ordinary clothing for covert protection against low-caliber weapons.",
+  "cat": "Armor",
+  "list": 200
  },
  {
   "n": "Commercial Guard Vest",
@@ -1091,8 +1213,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 350,
-  "d": "Standard security vest with soft armor inserts covering the chest and vital organs."
+  "price": 500,
+  "d": "Standard security vest with soft armor inserts covering the chest and vital organs.",
+  "cat": "Armor",
+  "list": 350
  },
  {
   "n": "Diplomatic Vest T1",
@@ -1114,8 +1238,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 600,
-  "d": "Low-profile vest tailored to mirror civilian formalwear while absorbing light ballistic impact."
+  "price": 875,
+  "d": "Low-profile vest tailored to mirror civilian formalwear while absorbing light ballistic impact.",
+  "cat": "Armor",
+  "list": 600
  },
  {
   "n": "Diplomatic Vest T2",
@@ -1137,8 +1263,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 700,
-  "d": "A slightly more robust version of the T1."
+  "price": 1000,
+  "d": "A slightly more robust version of the T1.",
+  "cat": "Armor",
+  "list": 700
  },
  {
   "n": "Executive Armored Suit T1",
@@ -1160,8 +1288,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 1800,
-  "d": "Tailored garments interwoven with ballistic fibers. Fully conceals its armor."
+  "price": 20000,
+  "d": "Tailored garments interwoven with ballistic fibers. Fully conceals its armor.",
+  "cat": "Armor",
+  "list": 1800
  },
  {
   "n": "Executive Armored Suit T2",
@@ -1183,8 +1313,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 2000,
-  "d": "A slightly stronger version of the T1."
+  "price": 25000,
+  "d": "A slightly stronger version of the T1.",
+  "cat": "Armor",
+  "list": 2000
  },
  {
   "n": "Exosuit T2",
@@ -1206,7 +1338,9 @@
   "pow": 5,
   "air": 4,
   "avail": "UnCmn",
-  "price": 1100
+  "price": 2825,
+  "cat": "Armor",
+  "list": 1100
  },
  {
   "n": "Pressurized Flight Suit",
@@ -1228,8 +1362,10 @@
   "pow": 2,
   "air": 4,
   "avail": "UnCmn",
-  "price": 950,
-  "d": "Commercial pressure suit for low-atmosphere environments, with reinforced pressure bladders."
+  "price": 2500,
+  "d": "Commercial pressure suit for low-atmosphere environments, with reinforced pressure bladders.",
+  "cat": "Armor",
+  "list": 950
  },
  {
   "n": "Reinforced Security Slicker",
@@ -1251,8 +1387,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 400,
-  "d": "Water-resistant long coat layered with light ballistic weave for foul-weather exterior patrols."
+  "price": 700,
+  "d": "Water-resistant long coat layered with light ballistic weave for foul-weather exterior patrols.",
+  "cat": "Armor",
+  "list": 400
  },
  {
   "n": "Security Patrol Harness T1",
@@ -1274,8 +1412,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 450,
-  "d": "Load-bearing chest plate with rigid ceramic inserts, designed for corporate security."
+  "price": 575,
+  "d": "Load-bearing chest plate with rigid ceramic inserts, designed for corporate security.",
+  "cat": "Armor",
+  "list": 450
  },
  {
   "n": "Security Patrol Harness T2",
@@ -1297,8 +1437,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 400,
-  "d": "A lighter, lower-cost cut of the T1."
+  "price": 500,
+  "d": "A lighter, lower-cost cut of the T1.",
+  "cat": "Armor",
+  "list": 400
  },
  {
   "n": "Sentry Hazard Jacket",
@@ -1320,8 +1462,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 850,
-  "d": "Industrial coat with puncture and slash-resistant layers for volatile environments, with a deployable reinforced hood."
+  "price": 1750,
+  "d": "Industrial coat with puncture and slash-resistant layers for volatile environments, with a deployable reinforced hood.",
+  "cat": "Armor",
+  "list": 850
  },
  {
   "n": "Stab Vest",
@@ -1343,11 +1487,13 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 700
+  "price": 365,
+  "cat": "Armor",
+  "list": 700
  },
  {
   "n": "Tactical Stab Apron",
-  "cl": "III",
+  "cl": "IV",
   "ar": [
    0,
    12,
@@ -1365,8 +1511,11 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 250,
-  "d": "Front-facing torso guard lined with flexible composite plates, for riot lines or back-alley butcher shops."
+  "price": 415,
+  "d": "Front-facing torso guard lined with flexible composite plates, for riot lines or back-alley butcher shops.",
+  "cat": "Armor",
+  "was": "III",
+  "list": 250
  },
  {
   "n": "Tactical Recon Vest",
@@ -1388,7 +1537,9 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 650
+  "price": 825,
+  "cat": "Armor",
+  "list": 650
  },
  {
   "n": "Padded Fire-Retardant Rig",
@@ -1410,7 +1561,9 @@
   "pow": 0,
   "air": 0,
   "avail": "Cmn",
-  "price": 750
+  "price": 3750,
+  "cat": "Armor",
+  "list": 750
  },
  {
   "n": "Vacc Suit T1",
@@ -1432,8 +1585,10 @@
   "pow": 12,
   "air": 8,
   "avail": "Cmn",
-  "price": 1200,
-  "d": "The standard civilian vacuum suit. \"Vacc Suit\" on a career page with no tier is this item."
+  "price": 3500,
+  "d": "The standard civilian vacuum suit. \"Vacc Suit\" on a career page with no tier is this item.",
+  "cat": "Armor",
+  "list": 1200
  },
  {
   "n": "Coalition Navy Vacc Suit (CNVS)",
@@ -1455,8 +1610,10 @@
   "pow": 12,
   "air": 8,
   "avail": "Issued",
-  "price": 2400,
-  "d": "10m floodlight. Secure Naval Encrypted (Impossible -40) Comms. Integrated Mag-Lock Boots: +15 to all Zero G Combat and Zero G Adaptation rolls. Biometric Lock: the suit may only be used by the person it is issued to."
+  "price": 5000,
+  "d": "10m floodlight. Secure Naval Encrypted (Impossible -40) Comms. Integrated Mag-Lock Boots: +15 to all Zero G Combat and Zero G Adaptation rolls. Biometric Lock: the suit may only be used by the person it is issued to.",
+  "cat": "Armor",
+  "list": 2400
  },
  {
   "n": "Ballistic Vest",
@@ -1478,8 +1635,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 300,
-  "d": "Standard torso vest holding rigid plates to protect vital organs against ballistic attacks."
+  "price": 825,
+  "d": "Standard torso vest holding rigid plates to protect vital organs against ballistic attacks.",
+  "cat": "Armor",
+  "list": 300
  },
  {
   "n": "Exosuit T3",
@@ -1501,7 +1660,9 @@
   "pow": 5,
   "air": 4,
   "avail": "UnCmn",
-  "price": 2000
+  "price": 4375,
+  "cat": "Armor",
+  "list": 2000
  },
  {
   "n": "Flak Jacket",
@@ -1523,8 +1684,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 500,
-  "d": "Mid-length coat lined with fragment-resistant weave and rigid ceramic shoulder plates."
+  "price": 1125,
+  "d": "Mid-length coat lined with fragment-resistant weave and rigid ceramic shoulder plates.",
+  "cat": "Armor",
+  "list": 500
  },
  {
   "n": "Flak Vest",
@@ -1546,8 +1709,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 350,
-  "d": "As the Flak Jacket, with no arm coverage."
+  "price": 750,
+  "d": "As the Flak Jacket, with no arm coverage.",
+  "cat": "Armor",
+  "list": 350
  },
  {
   "n": "Heavy Stab Vest",
@@ -1569,8 +1734,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 700,
-  "d": "Reinforced composite chest rig built to resist heavy spikes, blades and high-velocity punctures."
+  "price": 1125,
+  "d": "Reinforced composite chest rig built to resist heavy spikes, blades and high-velocity punctures.",
+  "cat": "Armor",
+  "list": 700
  },
  {
   "n": "PolyCeramic Flak Vest",
@@ -1592,8 +1759,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 800,
-  "d": "Lightweight composite plate rig offering dense stopping power with little added bulk."
+  "price": 1575,
+  "d": "Lightweight composite plate rig offering dense stopping power with little added bulk.",
+  "cat": "Armor",
+  "list": 800
  },
  {
   "n": "Light Boarding Vest",
@@ -1615,8 +1784,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 650,
-  "d": "High-collared torso plate designed for naval boarding operations. No protection against vacuum."
+  "price": 1250,
+  "d": "High-collared torso plate designed for naval boarding operations. No protection against vacuum.",
+  "cat": "Armor",
+  "list": 650
  },
  {
   "n": "Light Boarding Carapace",
@@ -1638,8 +1809,10 @@
   "pow": 2,
   "air": 2,
   "avail": "Rare",
-  "price": 2500,
-  "d": "Segmented rigid armor designed for tactical insertion. Full coverage with minimal joint gaps, and 2 hours of power and air."
+  "price": 5000,
+  "d": "Segmented rigid armor designed for tactical insertion. Full coverage with minimal joint gaps, and 2 hours of power and air.",
+  "cat": "Armor",
+  "list": 2500
  },
  {
   "n": "Tactical Frag Jacket",
@@ -1661,8 +1834,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 750,
-  "d": "Padded ballistic jacket with shoulder guards and a neck collar against shrapnel."
+  "price": 1375,
+  "d": "Padded ballistic jacket with shoulder guards and a neck collar against shrapnel.",
+  "cat": "Armor",
+  "list": 750
  },
  {
   "n": "Riot Control Gear",
@@ -1685,7 +1860,9 @@
   "air": 0,
   "avail": "UnCmn",
   "price": 900,
-  "d": "Interlocking high-impact plasteel plating designed for blunt force mitigation and crowd suppression. Not sealed."
+  "d": "Interlocking high-impact plasteel plating designed for blunt force mitigation and crowd suppression. Not sealed.",
+  "cat": "Armor",
+  "list": 900
  },
  {
   "n": "Vacc Suit T2",
@@ -1707,8 +1884,10 @@
   "pow": 16,
   "air": 12,
   "avail": "UnCmn",
-  "price": 2800,
-  "d": "Pressure suit reinforced for EVA operations, with internal rib-cages to resist impact."
+  "price": 6000,
+  "d": "Pressure suit reinforced for EVA operations, with internal rib-cages to resist impact.",
+  "cat": "Armor",
+  "list": 2800
  },
  {
   "n": "PolyCeramic Vest",
@@ -1730,8 +1909,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 1200,
-  "d": "Dense composite chest harness designed to absorb concentrated high-velocity rifle fire."
+  "price": 1875,
+  "d": "Dense composite chest harness designed to absorb concentrated high-velocity rifle fire.",
+  "cat": "Armor",
+  "list": 1200
  },
  {
   "n": "Heavy Ceramic Plate Carrier",
@@ -1753,8 +1934,10 @@
   "pow": 0,
   "air": 0,
   "avail": "UnCmn",
-  "price": 1100,
-  "d": "Oversized plate harness designed to stop high-caliber rounds. Significantly hinders agility."
+  "price": 1750,
+  "d": "Oversized plate harness designed to stop high-caliber rounds. Significantly hinders agility.",
+  "cat": "Armor",
+  "list": 1100
  },
  {
   "n": "Explosive Ordnance Rig",
@@ -1776,8 +1959,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 3800,
-  "d": "High-density blast apron with neck collar and reinforced visor, designed for bomb disposal."
+  "price": 53900,
+  "d": "High-density blast apron with neck collar and reinforced visor, designed for bomb disposal.",
+  "cat": "Armor",
+  "list": 3800
  },
  {
   "n": "Heavy Tactical Armor",
@@ -1799,8 +1984,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 4000,
-  "d": "Full-body rigid plating kit for hostile entry, with thick shoulder and thigh guards."
+  "price": 10000,
+  "d": "Full-body rigid plating kit for hostile entry, with thick shoulder and thigh guards.",
+  "cat": "Armor",
+  "list": 4000
  },
  {
   "n": "Breaching Armor",
@@ -1822,8 +2009,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 4500,
-  "d": "Rigid combat suit engineered for breaching in tight urban or shipboard corridors."
+  "price": 11300,
+  "d": "Rigid combat suit engineered for breaching in tight urban or shipboard corridors.",
+  "cat": "Armor",
+  "list": 4500
  },
  {
   "n": "Sub-Surface Salvage Suit",
@@ -1845,8 +2034,10 @@
   "pow": 10,
   "air": 6,
   "avail": "Rare",
-  "price": 4800,
-  "d": "Weighted, armored pressure suit for extreme-pressure underwater or dense-atmosphere salvage."
+  "price": 12000,
+  "d": "Weighted, armored pressure suit for extreme-pressure underwater or dense-atmosphere salvage.",
+  "cat": "Armor",
+  "list": 4800
  },
  {
   "n": "Plasteel Assault Armor",
@@ -1868,8 +2059,10 @@
   "pow": 0,
   "air": 0,
   "avail": "VRare",
-  "price": 5200,
-  "d": "Plastic-steel polymer angled plates engineered to deflect ballistic attacks."
+  "price": 13000,
+  "d": "Plastic-steel polymer angled plates engineered to deflect ballistic attacks.",
+  "cat": "Armor",
+  "list": 5200
  },
  {
   "n": "Hostile Env. Assault Suit",
@@ -1891,7 +2084,9 @@
   "pow": 20,
   "air": 4,
   "avail": "Rare",
-  "price": 5500
+  "price": 13800,
+  "cat": "Armor",
+  "list": 5500
  },
  {
   "n": "Unpowered Combat Exo-Rig",
@@ -1913,8 +2108,10 @@
   "pow": 0,
   "air": 0,
   "avail": "Rare",
-  "price": 6000,
-  "d": "Mechanical counter-weight frame bearing heavy steel plates without motorized assistance."
+  "price": 15000,
+  "d": "Mechanical counter-weight frame bearing heavy steel plates without motorized assistance.",
+  "cat": "Armor",
+  "list": 6000
  },
  {
   "n": "Vacc Suit T3",
@@ -1936,8 +2133,10 @@
   "pow": 24,
   "air": 16,
   "avail": "Rare",
-  "price": 4200,
-  "d": "Military-spec vacuum suit with interwoven ballistic plating and redundant pressure seals."
+  "price": 10000,
+  "d": "Military-spec vacuum suit with interwoven ballistic plating and redundant pressure seals.",
+  "cat": "Armor",
+  "list": 4200
  },
  {
   "n": "Marine Combat Environment Suit (MCES)",
@@ -1959,8 +2158,10 @@
   "pow": 16,
   "air": 8,
   "avail": "VRare",
-  "price": 6500,
-  "d": "The standard Marine field armor: rigid plate over a sealed pressure suit. Sealed against vacuum and hostile atmosphere, with 8 hours of internal air. Helmet and shoulder lamps (15m). Helmet camera and bio-monitor, both feeding to the squad leader's Handheld. Secure Marine Encrypted (Impossible -40) Comms. Integrated Mag-Lock Boots: +10 to all Zero G Combat and Zero G Adaptation rolls. Unpowered load-bearing frame at the hips and legs: carried Bulk is reduced by 2. A suit kept after Mustering Out has its encryption keys revoked."
+  "price": 16300,
+  "d": "The standard Marine field armor: rigid plate over a sealed pressure suit. Sealed against vacuum and hostile atmosphere, with 8 hours of internal air. Helmet and shoulder lamps (15m). Helmet camera and bio-monitor, both feeding to the squad leader's Handheld. Secure Marine Encrypted (Impossible -40) Comms. Integrated Mag-Lock Boots: +10 to all Zero G Combat and Zero G Adaptation rolls. Unpowered load-bearing frame at the hips and legs: carried Bulk is reduced by 2. A suit kept after Mustering Out has its encryption keys revoked.",
+  "cat": "Armor",
+  "list": 6500
  },
  {
   "n": "RECON Field Suit",
@@ -1982,8 +2183,10 @@
   "pow": 24,
   "air": 16,
   "avail": "XRare",
-  "price": 14000,
-  "d": "A sealed, lightly plated suit built for concealment and endurance over protection. Sealed against vacuum and hostile atmosphere, with 16 hours of internal air. Signature-dampening outer layer: +10 to Stealth or Hide & Evade rolls against thermal, acoustic and sensor detection. Adaptive surface: a further +10 to Hide & Evade while stationary. Secure RECON Encrypted (Impossible -40) Comms, with a burst transmitter for long-range reporting. Integrated Mag-Lock Boots and zero g maneuvering thrusters: +15 to all Zero G Combat and Zero G Adaptation rolls. Biometric Lock. Not sold; examples outside RECON are surplus, stolen or copied."
+  "price": 35000,
+  "d": "A sealed, lightly plated suit built for concealment and endurance over protection. Sealed against vacuum and hostile atmosphere, with 16 hours of internal air. Signature-dampening outer layer: +10 to Stealth or Hide & Evade rolls against thermal, acoustic and sensor detection. Adaptive surface: a further +10 to Hide & Evade while stationary. Secure RECON Encrypted (Impossible -40) Comms, with a burst transmitter for long-range reporting. Integrated Mag-Lock Boots and zero g maneuvering thrusters: +15 to all Zero G Combat and Zero G Adaptation rolls. Biometric Lock. Not sold; examples outside RECON are surplus, stolen or copied.",
+  "cat": "Armor",
+  "list": 14000
  },
  {
   "n": "Light Cargo Assist Frame",
@@ -2005,7 +2208,9 @@
   "pow": 30,
   "air": 4,
   "avail": "Cmn",
-  "price": 12000
+  "price": 12000,
+  "cat": "Frames & Mechs",
+  "list": 12000
  },
  {
   "n": "Utility Exoskeleton",
@@ -2027,7 +2232,9 @@
   "pow": 35,
   "air": 6,
   "avail": "Cmn",
-  "price": 13500
+  "price": 13500,
+  "cat": "Frames & Mechs",
+  "list": 13500
  },
  {
   "n": "Industrial Loader Frame",
@@ -2049,7 +2256,9 @@
   "pow": 40,
   "air": 8,
   "avail": "Cmn",
-  "price": 15000
+  "price": 15000,
+  "cat": "Frames & Mechs",
+  "list": 15000
  },
  {
   "n": "Structural Rescue Frame",
@@ -2071,7 +2280,9 @@
   "pow": 50,
   "air": 12,
   "avail": "UnCmn",
-  "price": 22000
+  "price": 22000,
+  "cat": "Frames & Mechs",
+  "list": 22000
  },
  {
   "n": "Deep-Mining Frame",
@@ -2093,7 +2304,9 @@
   "pow": 60,
   "air": 16,
   "avail": "UnCmn",
-  "price": 28000
+  "price": 28000,
+  "cat": "Frames & Mechs",
+  "list": 28000
  },
  {
   "n": "Heavy Hazmat Power Suit",
@@ -2115,7 +2328,9 @@
   "pow": 70,
   "air": 24,
   "avail": "Rare",
-  "price": 38000
+  "price": 38000,
+  "cat": "Frames & Mechs",
+  "list": 38000
  },
  {
   "n": "Hazard Recovery Frame",
@@ -2137,7 +2352,9 @@
   "pow": 80,
   "air": 48,
   "avail": "Rare",
-  "price": 45000
+  "price": 45000,
+  "cat": "Frames & Mechs",
+  "list": 45000
  },
  {
   "n": "Advanced Combat Armor (ACA)",
@@ -2159,7 +2376,9 @@
   "pow": 48,
   "air": 18,
   "avail": "VRare",
-  "price": 48000
+  "price": 48000,
+  "cat": "Frames & Mechs",
+  "list": 48000
  },
  {
   "n": "Tactical Assault Frame",
@@ -2181,7 +2400,9 @@
   "pow": 55,
   "air": 18,
   "avail": "Rare",
-  "price": 52000
+  "price": 52000,
+  "cat": "Frames & Mechs",
+  "list": 52000
  },
  {
   "n": "Marine Assault Frame",
@@ -2203,7 +2424,9 @@
   "pow": 60,
   "air": 24,
   "avail": "VRare",
-  "price": 65000
+  "price": 65000,
+  "cat": "Frames & Mechs",
+  "list": 65000
  },
  {
   "n": "Heavy Siege Breaker Frame",
@@ -2225,7 +2448,9 @@
   "pow": 90,
   "air": 24,
   "avail": "VRare",
-  "price": 85000
+  "price": 85000,
+  "cat": "Frames & Mechs",
+  "list": 85000
  },
  {
   "n": "Dockside Strider",
@@ -2247,7 +2472,9 @@
   "pow": 80,
   "air": 12,
   "avail": "Cmn",
-  "price": 50000
+  "price": 50000,
+  "cat": "Frames & Mechs",
+  "list": 50000
  },
  {
   "n": "Cargo Hauler Mech",
@@ -2269,7 +2496,9 @@
   "pow": 100,
   "air": 24,
   "avail": "Cmn",
-  "price": 65000
+  "price": 65000,
+  "cat": "Frames & Mechs",
+  "list": 65000
  },
  {
   "n": "Agricultural Clearing Walker",
@@ -2291,7 +2520,9 @@
   "pow": 110,
   "air": 18,
   "avail": "UnCmn",
-  "price": 72000
+  "price": 72000,
+  "cat": "Frames & Mechs",
+  "list": 72000
  },
  {
   "n": "Mining Walker",
@@ -2313,7 +2544,9 @@
   "pow": 150,
   "air": 24,
   "avail": "UnCmn",
-  "price": 85000
+  "price": 85000,
+  "cat": "Frames & Mechs",
+  "list": 85000
  },
  {
   "n": "Heavy Salvage Mech",
@@ -2335,7 +2568,9 @@
   "pow": 160,
   "air": 36,
   "avail": "UnCmn",
-  "price": 98000
+  "price": 98000,
+  "cat": "Frames & Mechs",
+  "list": 98000
  },
  {
   "n": "Perimeter Defense Pod",
@@ -2357,7 +2592,9 @@
   "pow": 110,
   "air": 24,
   "avail": "Rare",
-  "price": 110000
+  "price": 110000,
+  "cat": "Frames & Mechs",
+  "list": 110000
  },
  {
   "n": "Security Sentry Pod",
@@ -2379,7 +2616,9 @@
   "pow": 120,
   "air": 24,
   "avail": "Rare",
-  "price": 125000
+  "price": 125000,
+  "cat": "Frames & Mechs",
+  "list": 125000
  },
  {
   "n": "Trench Engineering Mech",
@@ -2401,7 +2640,9 @@
   "pow": 180,
   "air": 36,
   "avail": "Rare",
-  "price": 160000
+  "price": 160000,
+  "cat": "Frames & Mechs",
+  "list": 160000
  },
  {
   "n": "Armored Combat Strider",
@@ -2423,7 +2664,9 @@
   "pow": 200,
   "air": 36,
   "avail": "VRare",
-  "price": 240000
+  "price": 240000,
+  "cat": "Frames & Mechs",
+  "list": 240000
  },
  {
   "n": "Heavy Ordnance Platform",
@@ -2445,6 +2688,8 @@
   "pow": 250,
   "air": 48,
   "avail": "VRare",
-  "price": 350000
+  "price": 350000,
+  "cat": "Frames & Mechs",
+  "list": 350000
  }
 ]

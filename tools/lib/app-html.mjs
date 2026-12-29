@@ -49,6 +49,30 @@ function fillCash(html, careers) {
 }
 
 /**
+ * "Computer" on a career page is the class of computer that fits the job (the app's `fitComputers` and `DEVICE`): a
+ * Tablet with a trade program for some Assignments, a Bracer for others, a Desktop, and a Laptop everywhere else.
+ * @param {string} html     The whole page.
+ * @param {object} careers  The careers, changed in place.
+ */
+function fitComputers(html, careers) {
+  const line = html.split("\n").find(l => /^\s*const DEVICE = \{/.test(l));
+  if ( !line ) throw new Error("The app's layout has changed: could not find its computer table.");
+  const devices = vm.runInNewContext(`(${line.match(/DEVICE = (\{.*\});/)[1]})`);
+  const swap = (text, to) => typeof text !== "string" ? text
+    : text.replace(/^((?:An? |Second |MPAD Standard )?)Computer(?=$|[,.;]| \()/, (m, a) => a + to).replace(/^Personal Workstation\. Computer (?=\()/, "Desktop ");
+  for ( const [id, career] of Object.entries(careers) ) {
+    const table = devices[id] || {};
+    for ( const a of career.assign || [] ) {
+      const to = table[a.name] || "Laptop";
+      if ( a.gear ) a.gear = a.gear.map(g => swap(g, to));
+      if ( table[a.name] === "Bracer" && a.desc ) a.desc = a.desc.replace(/\bComputer;/, "Bracer;");
+    }
+    for ( const r of [...(career.muster || []), ...(career.tiers || []).flat()] ) r.item = swap(r.item, id === "academics" && /workstation/i.test(r.item) ? "Desktop" : "Laptop");
+    for ( const k of career.cards || [] ) if ( k.desc ) k.desc = k.desc.replace(/\ba Handheld or Computer\b/, "a Handheld, Bracer, Tablet or Laptop");
+  }
+}
+
+/**
  * Read the two JSON objects passed to UI.start(...) at the end of the page.
  * The first holds the careers and the second the reference tables (skills, talents, gear, Break tables and so on).
  * @param {string} html  The whole page.
@@ -73,5 +97,6 @@ export function readStartArguments(html) {
     i = j + 1;
   }
   fillCash(html, out[0]);
+  fitComputers(html, out[0]);
   return out;
 }

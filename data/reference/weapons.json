@@ -6,14 +6,32 @@
    "Knife Fighting"
   ],
   "size": "S",
-  "cl": "I",
+  "cl": "II",
   "type": "Slash",
   "dmg": 6,
   "thr": true,
   "mass": 0.3,
   "avail": "Cmn",
-  "price": 45,
-  "d": "\"Combat Knife\" on a career page is this item."
+  "price": 175,
+  "d": "\"Combat Knife\" on a career page is this item.",
+  "list": 45
+ },
+ {
+  "n": "Rheinmetall Heavy Combat Knife",
+  "k": "melee",
+  "skill": [
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "III",
+  "type": "Slash",
+  "dmg": 8,
+  "thr": false,
+  "mass": 0.5,
+  "avail": "UnCmn",
+  "price": 315,
+  "d": "A thick, full-tang blade with a reinforced point, made to be driven through armor plate. Too heavy to throw well.",
+  "list": 190
  },
  {
   "n": "ATLAS Survival Knife",
@@ -28,8 +46,9 @@
   "thr": true,
   "mass": 0.35,
   "avail": "Cmn",
-  "price": 65,
-  "d": ""
+  "price": 150,
+  "d": "",
+  "list": 65
  },
  {
   "n": "Shichiro Push Dagger",
@@ -44,8 +63,9 @@
   "thr": false,
   "mass": 0.2,
   "avail": "UnCmn",
-  "price": 40,
-  "d": "Punch-grip. Unbalanced for throwing."
+  "price": 75,
+  "d": "Punch-grip. Unbalanced for throwing.",
+  "list": 40
  },
  {
   "n": "NOVA Vibro-Edge Knife",
@@ -54,14 +74,15 @@
    "Knife Fighting"
   ],
   "size": "S",
-  "cl": "I",
+  "cl": "IV",
   "type": "Slash",
-  "dmg": 8,
+  "dmg": 10,
   "thr": false,
   "mass": 0.35,
   "avail": "Rare",
-  "price": 650,
-  "d": "Treats armor as one class lower. Tethered power cell."
+  "price": 1250,
+  "d": "Treats armor as one class lower. Tethered power cell.",
+  "list": 650
  },
  {
   "n": "Urvashi Stiletto",
@@ -76,8 +97,9 @@
   "thr": false,
   "mass": 0.25,
   "avail": "UnCmn",
-  "price": 90,
-  "d": "Unbalanced for throwing."
+  "price": 150,
+  "d": "Unbalanced for throwing.",
+  "list": 90
  },
  {
   "n": "Nordon-Fili Dueling Rapier",
@@ -92,8 +114,9 @@
   "thr": false,
   "mass": 0.9,
   "avail": "Rare",
-  "price": 540,
-  "d": ""
+  "price": 1000,
+  "d": "",
+  "list": 540
  },
  {
   "n": "Black Phalanx Boarding Pike",
@@ -108,8 +131,9 @@
   "thr": false,
   "mass": 2.8,
   "avail": "Rare",
-  "price": 410,
-  "d": ""
+  "price": 440,
+  "d": "",
+  "list": 410
  },
  {
   "n": "MPAD Composite Quarterstaff",
@@ -124,8 +148,9 @@
   "thr": false,
   "mass": 1.6,
   "avail": "Cmn",
-  "price": 55,
-  "d": ""
+  "price": 65,
+  "d": "",
+  "list": 55
  },
  {
   "n": "MPAD Riot Baton",
@@ -140,8 +165,9 @@
   "thr": false,
   "mass": 0.6,
   "avail": "UnCmn",
-  "price": 95,
-  "d": "A 60cm polymer baton with a side handle. \"Riot Baton\" on a career page is this item."
+  "price": 195,
+  "d": "A 60cm polymer baton with a side handle. \"Riot Baton\" on a career page is this item.",
+  "list": 95
  },
  {
   "n": "Atlas Telescoping Baton",
@@ -156,8 +182,9 @@
   "thr": false,
   "mass": 0.4,
   "avail": "UnCmn",
-  "price": 110,
-  "d": ""
+  "price": 200,
+  "d": "",
+  "list": 110
  },
  {
   "n": "Danubia-Peshkov Shok Baton",
@@ -172,8 +199,9 @@
   "thr": false,
   "mass": 0.7,
   "avail": "UnCmn",
-  "price": 260,
-  "d": "Non-lethal. On a Solid Hit or better the target is stunned for 1D4 rounds."
+  "price": 265,
+  "d": "Non-lethal. On a Solid Hit or better the target is stunned for 1D4 rounds.",
+  "list": 260
  },
  {
   "n": "MPAD Colonial Machete",
@@ -189,7 +217,8 @@
   "mass": 0.9,
   "avail": "Cmn",
   "price": 120,
-  "d": ""
+  "d": "",
+  "list": 120
  },
  {
   "n": "Hidhat Kukri",
@@ -204,8 +233,9 @@
   "thr": true,
   "mass": 0.7,
   "avail": "UnCmn",
-  "price": 150,
-  "d": ""
+  "price": 225,
+  "d": "",
+  "list": 150
  },
  {
   "n": "Gali Combine Cutlass",
@@ -220,8 +250,9 @@
   "thr": false,
   "mass": 1.1,
   "avail": "Rare",
-  "price": 340,
-  "d": ""
+  "price": 440,
+  "d": "",
+  "list": 340
  },
  {
   "n": "Meridian Kris Blade",
@@ -236,8 +267,9 @@
   "thr": true,
   "mass": 0.4,
   "avail": "UnCmn",
-  "price": 145,
-  "d": ""
+  "price": 215,
+  "d": "",
+  "list": 145
  },
  {
   "n": "NOVA Monoblade",
@@ -252,8 +284,9 @@
   "thr": false,
   "mass": 0.8,
   "avail": "XRare",
-  "price": 3400,
-  "d": "Xyronite-monofilament edge. Not throwable. Maintenance and repair require Specialist (70%+)."
+  "price": 7500,
+  "d": "Xyronite-monofilament edge. Not throwable. Maintenance and repair require Specialist (70%+).",
+  "list": 3400
  },
  {
   "n": "MPAD Hand Axe",
@@ -268,8 +301,9 @@
   "thr": true,
   "mass": 0.5,
   "avail": "Cmn",
-  "price": 85,
-  "d": "Also sold as a Survival Axe."
+  "price": 90,
+  "d": "Also sold as a Survival Axe.",
+  "list": 85
  },
  {
   "n": "Rheinmetall Tactical Tomahawk",
@@ -284,8 +318,9 @@
   "thr": true,
   "mass": 0.6,
   "avail": "UnCmn",
-  "price": 175,
-  "d": ""
+  "price": 375,
+  "d": "",
+  "list": 175
  },
  {
   "n": "Cygnus Boarding Axe",
@@ -300,8 +335,9 @@
   "thr": false,
   "mass": 1.4,
   "avail": "Rare",
-  "price": 410,
-  "d": ""
+  "price": 750,
+  "d": "",
+  "list": 410
  },
  {
   "n": "Pry Bar",
@@ -317,8 +353,9 @@
   "thr": false,
   "mass": 1.5,
   "avail": "UBQ",
-  "price": 20,
-  "d": ""
+  "price": 30,
+  "d": "",
+  "list": 20
  },
  {
   "n": "Pipe Wrench",
@@ -334,8 +371,9 @@
   "thr": false,
   "mass": 1.3,
   "avail": "Cmn",
-  "price": 35,
-  "d": ""
+  "price": 30,
+  "d": "",
+  "list": 35
  },
  {
   "n": "Tire Iron",
@@ -351,8 +389,9 @@
   "thr": false,
   "mass": 1,
   "avail": "UBQ",
-  "price": 15,
-  "d": ""
+  "price": 20,
+  "d": "",
+  "list": 15
  },
  {
   "n": "Entrenching Tool",
@@ -368,8 +407,9 @@
   "thr": true,
   "mass": 0.8,
   "avail": "Cmn",
-  "price": 40,
-  "d": ""
+  "price": 50,
+  "d": "",
+  "list": 40
  },
  {
   "n": "Sledgehammer",
@@ -385,8 +425,9 @@
   "thr": false,
   "mass": 4,
   "avail": "Cmn",
-  "price": 150,
-  "d": ""
+  "price": 50,
+  "d": "",
+  "list": 150
  },
  {
   "n": "Fire Axe",
@@ -402,8 +443,9 @@
   "thr": false,
   "mass": 2.2,
   "avail": "Cmn",
-  "price": 130,
-  "d": ""
+  "price": 125,
+  "d": "",
+  "list": 130
  },
  {
   "n": "Cutting Torch",
@@ -418,8 +460,9 @@
   "thr": false,
   "mass": 1.2,
   "avail": "UnCmn",
-  "price": 320,
-  "d": "Requires 1 full round of sustained contact against a stationary or restrained target. 20 uses per fuel cell."
+  "price": 475,
+  "d": "Requires 1 full round of sustained contact against a stationary or restrained target. 20 uses per fuel cell.",
+  "list": 320
  },
  {
   "n": "Power Drill",
@@ -434,8 +477,9 @@
   "thr": false,
   "mass": 1,
   "avail": "Cmn",
-  "price": 90,
-  "d": ""
+  "price": 150,
+  "d": "",
+  "list": 90
  },
  {
   "n": "Utility Knife",
@@ -451,8 +495,9 @@
   "thr": false,
   "mass": 0.1,
   "avail": "UBQ",
-  "price": 10,
-  "d": ""
+  "price": 15,
+  "d": "",
+  "list": 10
  },
  {
   "n": "Sakshi 4mm Printed Pistol",
@@ -481,7 +526,8 @@
    null
   ],
   "avail": "VCmn",
-  "price": 25
+  "price": 55,
+  "list": 25
  },
  {
   "n": "Shichiro 3mm Printed Pistol",
@@ -510,7 +556,8 @@
    null
   ],
   "avail": "VCmn",
-  "price": 75
+  "price": 120,
+  "list": 75
  },
  {
   "n": "Norden-Fiji 3mm Printed Pistol",
@@ -539,7 +586,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 65
+  "price": 105,
+  "list": 65
  },
  {
   "n": "Harish 2mm Printed Pistol",
@@ -568,7 +616,8 @@
    null
   ],
   "avail": "VCmn",
-  "price": 45
+  "price": 80,
+  "list": 45
  },
  {
   "n": "NOVA 4mm Printed Pistol",
@@ -597,7 +646,8 @@
    null
   ],
   "avail": "VRare",
-  "price": 150
+  "price": 250,
+  "list": 150
  },
  {
   "n": "Rheinmetall 2mm Printed Pistol",
@@ -626,7 +676,8 @@
    null
   ],
   "avail": "Cmn",
-  "price": 35
+  "price": 70,
+  "list": 35
  },
  {
   "n": "Tooru-Outer Rim 4mm Printed Pistol",
@@ -655,7 +706,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 70
+  "price": 115,
+  "list": 70
  },
  {
   "n": "Odessa 3mm Printed Pistol",
@@ -684,7 +736,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 55
+  "price": 95,
+  "list": 55
  },
  {
   "n": "Atlas Arms 2mm Printed Pistol",
@@ -713,7 +766,8 @@
    null
   ],
   "avail": "VRare",
-  "price": 50
+  "price": 90,
+  "list": 50
  },
  {
   "n": "Penalosa 4mm Printed Pistol",
@@ -742,7 +796,8 @@
    null
   ],
   "avail": "VRare",
-  "price": 75
+  "price": 120,
+  "list": 75
  },
  {
   "n": "Sora 8mm Semi-Auto Pistol",
@@ -772,7 +827,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 160
+  "price": 575,
+  "list": 160
  },
  {
   "n": "YoshiYuka .308 Winchester Replica",
@@ -801,7 +857,8 @@
    -45
   ],
   "avail": "XRare",
-  "price": 500
+  "price": 1500,
+  "list": 500
  },
  {
   "n": "Atlas Arms 5mm Hvy Printed Pistol",
@@ -831,7 +888,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 160
+  "price": 250,
+  "list": 160
  },
  {
   "n": "Dhaval .223 Remington Replica",
@@ -860,7 +918,8 @@
    -45
   ],
   "avail": "XRare",
-  "price": 400
+  "price": 1125,
+  "list": 400
  },
  {
   "n": "Sakshi .223 Remington Replica",
@@ -889,7 +948,8 @@
    -45
   ],
   "avail": "XRare",
-  "price": 600
+  "price": 1250,
+  "list": 600
  },
  {
   "n": "Xiaoyan 7mm Lever Action Colonial Rifle",
@@ -918,7 +978,8 @@
    -40
   ],
   "avail": "Cmn",
-  "price": 300
+  "price": 875,
+  "list": 300
  },
  {
   "n": "Rheinmetall 8mm Printed Pistol",
@@ -947,7 +1008,8 @@
    null
   ],
   "avail": "Cmn",
-  "price": 150
+  "price": 250,
+  "list": 150
  },
  {
   "n": "TPSS 5mm Target Rifle",
@@ -977,7 +1039,8 @@
    -35
   ],
   "avail": "VRare",
-  "price": 135
+  "price": 500,
+  "list": 135
  },
  {
   "n": "Arif 6mm Semi-Auto Printed Pistol",
@@ -1007,7 +1070,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 190
+  "price": 280,
+  "list": 190
  },
  {
   "n": "Urvashi 7mm Bolt Action Colonial Rifle",
@@ -1036,7 +1100,8 @@
    -45
   ],
   "avail": "UnCmn",
-  "price": 200
+  "price": 575,
+  "list": 200
  },
  {
   "n": "Tadashi 6mm Printed Pistol",
@@ -1067,7 +1132,8 @@
    null
   ],
   "avail": "Cmn",
-  "price": 175
+  "price": 265,
+  "list": 175
  },
  {
   "n": "Arif 8mm Single Shot",
@@ -1098,7 +1164,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 243
+  "price": 315,
+  "list": 243
  },
  {
   "n": "Shichiro 7mm Pistol",
@@ -1129,7 +1196,8 @@
    null
   ],
   "avail": "VCmn",
-  "price": 815
+  "price": 625,
+  "list": 815
  },
  {
   "n": "Madhatter 5mm Sidearm",
@@ -1158,7 +1226,8 @@
    null
   ],
   "avail": "XRare",
-  "price": 948
+  "price": 1125,
+  "list": 948
  },
  {
   "n": "Norden-Fiji 5mm Pistol",
@@ -1189,7 +1258,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 420
+  "price": 500,
+  "list": 420
  },
  {
   "n": "MPAD 5mm PDW",
@@ -1218,7 +1288,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 300
+  "price": 2250,
+  "list": 300
  },
  {
   "n": "Shichiro 9mm PDW",
@@ -1247,7 +1318,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 400
+  "price": 2500,
+  "list": 400
  },
  {
   "n": "Hidhat 11mm Colonial Carbine",
@@ -1276,7 +1348,8 @@
    -60
   ],
   "avail": "UnCmn",
-  "price": 375
+  "price": 875,
+  "list": 375
  },
  {
   "n": "Cygnus 10mm Colonial Carbine",
@@ -1305,7 +1378,8 @@
    -55
   ],
   "avail": "UnCmn",
-  "price": 500
+  "price": 1000,
+  "list": 500
  },
  {
   "n": "Gali Combine 11mm Hvy Pistol",
@@ -1335,7 +1409,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 225
+  "price": 575,
+  "list": 225
  },
  {
   "n": "Black Phalanx Legacy Frontier Rifle",
@@ -1364,7 +1439,8 @@
    -40
   ],
   "avail": "UnCmn",
-  "price": 480
+  "price": 825,
+  "list": 480
  },
  {
   "n": "NadirTech 12mm Colonial Hunting Rifle",
@@ -1393,7 +1469,8 @@
    -60
   ],
   "avail": "UnCmn",
-  "price": 1596
+  "price": 1250,
+  "list": 1596
  },
  {
   "n": "TABAHW Legacy Carbine",
@@ -1422,7 +1499,8 @@
    -45
   ],
   "avail": "UnCmn",
-  "price": 513
+  "price": 1075,
+  "list": 513
  },
  {
   "n": "Shichiro 9mm Semi-Auto Pistol",
@@ -1451,7 +1529,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 330
+  "price": 700,
+  "list": 330
  },
  {
   "n": "Atlas Arms 8mm PDW",
@@ -1480,7 +1559,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 1460
+  "price": 3000,
+  "list": 1460
  },
  {
   "n": "Arif Firearms Division Rifle",
@@ -1509,7 +1589,8 @@
    null
   ],
   "avail": "XRare",
-  "price": 1880
+  "price": 2000,
+  "list": 1880
  },
  {
   "n": "YoshiYuka .38 Revolver Replica",
@@ -1538,7 +1619,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 1040
+  "price": 1000,
+  "list": 1040
  },
  {
   "n": "Nambu 11mm Hvy Revolver",
@@ -1567,7 +1649,8 @@
    null
   ],
   "avail": "XRare",
-  "price": 860
+  "price": 1875,
+  "list": 860
  },
  {
   "n": "Danubia-Peshkov 9mm Carbine",
@@ -1598,7 +1681,8 @@
    -65
   ],
   "avail": "Cmn",
-  "price": 1580
+  "price": 1500,
+  "list": 1580
  },
  {
   "n": "Norden-Fiji 11mm Hvy Revolver",
@@ -1627,7 +1711,8 @@
    null
   ],
   "avail": "Cmn",
-  "price": 184
+  "price": 500,
+  "list": 184
  },
  {
   "n": "Urvashi 9mm PDW",
@@ -1658,7 +1743,8 @@
    null
   ],
   "avail": "XRare",
-  "price": 1045
+  "price": 4600,
+  "list": 1045
  },
  {
   "n": "Sora 9mm Pistol",
@@ -1687,7 +1773,8 @@
    null
   ],
   "avail": "XRare",
-  "price": 375
+  "price": 950,
+  "list": 375
  },
  {
   "n": "Tadashi 12-Gauge Riot Shotgun",
@@ -1717,7 +1804,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 1830
+  "price": 2875,
+  "list": 1830
  },
  {
   "n": "Prithvi 5mm PDW",
@@ -1748,7 +1836,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 1672
+  "price": 3500,
+  "list": 1672
  },
  {
   "n": "MPAD 11mm Service Rifle",
@@ -1778,7 +1867,8 @@
    -55
   ],
   "avail": "Rare",
-  "price": 2095
+  "price": 2625,
+  "list": 2095
  },
  {
   "n": "MPAD 9mm V. Hvy Service Pistol",
@@ -1807,7 +1897,8 @@
    null
   ],
   "avail": "VRare",
-  "price": 1700
+  "price": 1875,
+  "list": 1700
  },
  {
   "n": "MPAD 14mm ACR",
@@ -1836,7 +1927,8 @@
    -60
   ],
   "avail": "VRare",
-  "price": 2861
+  "price": 5000,
+  "list": 2861
  },
  {
   "n": "Shichiro 10mm Revolver Sidearm",
@@ -1867,7 +1959,8 @@
    null
   ],
   "avail": "Rare",
-  "price": 2251
+  "price": 2250,
+  "list": 2251
  },
  {
   "n": "TPSS Legacy Sidearm",
@@ -1897,7 +1990,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 755
+  "price": 875,
+  "list": 755
  },
  {
   "n": "Black Phalanx 6mm PDW",
@@ -1928,7 +2022,8 @@
    null
   ],
   "avail": "XRare",
-  "price": 912
+  "price": 3750,
+  "list": 912
  },
  {
   "n": "Yeong-Ja 13mm ACR",
@@ -1959,7 +2054,8 @@
    -55
   ],
   "avail": "Rare",
-  "price": 563
+  "price": 3125,
+  "list": 563
  },
  {
   "n": "Pravda 14mm ACR",
@@ -1990,7 +2086,8 @@
    -60
   ],
   "avail": "VRare",
-  "price": 2148
+  "price": 4000,
+  "list": 2148
  },
  {
   "n": "MPAD 13mm Squad Automatic Weapon",
@@ -2020,8 +2117,9 @@
    null
   ],
   "avail": "Rare",
-  "price": 3400,
-  "d": "A belt-fed automatic weapon carried on a body-mounted articulating arm that takes its weight off the gunner. Uses the HWFT skill."
+  "price": 10000,
+  "d": "A belt-fed automatic weapon carried on a body-mounted articulating arm that takes its weight off the gunner. Uses the HWFT skill.",
+  "list": 3400
  },
  {
   "n": "Dhaval Tech 15mm Marksman Rifle",
@@ -2050,7 +2148,8 @@
    -25
   ],
   "avail": "Rare",
-  "price": 1550
+  "price": 7100,
+  "list": 1550
  },
  {
   "n": "Meridian 15mm Colonial Large Game Rifle",
@@ -2079,7 +2178,8 @@
    -25
   ],
   "avail": "Rare",
-  "price": 1460
+  "price": 3750,
+  "list": 1460
  },
  {
   "n": "Vickers Transtellar 15mm Sniper Rifle",
@@ -2110,7 +2210,8 @@
    -40
   ],
   "avail": "Rare",
-  "price": 2530
+  "price": 10500,
+  "list": 2530
  },
  {
   "n": "FDM 14mm Straight-Pull Sniper Rifle",
@@ -2141,7 +2242,8 @@
    -35
   ],
   "avail": "Rare",
-  "price": 2300
+  "price": 8700,
+  "list": 2300
  },
  {
   "n": "Mitsuomaryam 14mm Gauss Carbine",
@@ -2170,7 +2272,8 @@
    0
   ],
   "avail": "XRare",
-  "price": 5000
+  "price": 20000,
+  "list": 5000
  },
  {
   "n": "Ichika Straight-Pull Hunting Rifle",
@@ -2199,7 +2302,8 @@
    -40
   ],
   "avail": "VRare",
-  "price": 3530
+  "price": 4500,
+  "list": 3530
  },
  {
   "n": "InSec Legacy Semi-Auto Pistol",
@@ -2229,7 +2333,8 @@
    null
   ],
   "avail": "UnCmn",
-  "price": 972
+  "price": 1250,
+  "list": 972
  },
  {
   "n": "Meridian Arms 14mm Colonial Rifle",
@@ -2258,7 +2363,8 @@
    -20
   ],
   "avail": "VRare",
-  "price": 3028
+  "price": 4000,
+  "list": 3028
  },
  {
   "n": "Ichika 6mm Heavy PDW",
@@ -2287,7 +2393,8 @@
    null
   ],
   "avail": "XRare",
-  "price": 1640
+  "price": 4250,
+  "list": 1640
  },
  {
   "n": "Danubia-Peshkov 13mm Bolt Action Hvy Rifle",
@@ -2316,7 +2423,8 @@
    -40
   ],
   "avail": "VRare",
-  "price": 2520
+  "price": 6500,
+  "list": 2520
  },
  {
   "n": "Norden-Fiji Marine Bolt-Action 29mm Anti-Mech Rifle",
@@ -2345,7 +2453,8 @@
    -5
   ],
   "avail": "XRare",
-  "price": 5685
+  "price": 13500,
+  "list": 5685
  },
  {
   "n": "Penalosa 20mm Bolt-Action Anti-Mech Rifle",
@@ -2374,7 +2483,8 @@
    -10
   ],
   "avail": "XRare",
-  "price": 7750
+  "price": 17100,
+  "list": 7750
  },
  {
   "n": "Xiaoping 25mm Bolt-Action Anti-Mech Rifle",
@@ -2403,7 +2513,8 @@
    -10
   ],
   "avail": "XRare",
-  "price": 6865
+  "price": 15500,
+  "list": 6865
  },
  {
   "n": "Black Phalanx Semi-Auto Anti-Mech Rifle",
@@ -2432,7 +2543,8 @@
    -10
   ],
   "avail": "XRare",
-  "price": 7099
+  "price": 15900,
+  "list": 7099
  },
  {
   "n": "TPSS 29mm Semi-Auto Anti-Mech Rifle",
@@ -2461,7 +2573,8 @@
    -10
   ],
   "avail": "XRare",
-  "price": 8480
+  "price": 18300,
+  "list": 8480
  },
  {
   "n": "Penalosa 17mm Semi-Auto Anti-Mech Rifle",
@@ -2490,7 +2603,8 @@
    -5
   ],
   "avail": "XRare",
-  "price": 6750
+  "price": 15300,
+  "list": 6750
  },
  {
   "n": "Shichiro 19mm Semi-Auto Anti-Mech Rifle",
@@ -2519,7 +2633,8 @@
    -10
   ],
   "avail": "XRare",
-  "price": 6700
+  "price": 15300,
+  "list": 6700
  },
  {
   "n": "NorthStar 84mm RPG",
@@ -2548,7 +2663,8 @@
    -55
   ],
   "avail": "XRare",
-  "price": 10000
+  "price": 25000,
+  "list": 10000
  },
  {
   "n": "Midhat 25mm Bolt-Action Anti-Mech Rifle",
@@ -2577,7 +2693,8 @@
    -10
   ],
   "avail": "XRare",
-  "price": 4970
+  "price": 12300,
+  "list": 4970
  },
  {
   "n": "Gali 29mm Semi-Auto Anti-Mech Rifle",
@@ -2606,7 +2723,8 @@
    -15
   ],
   "avail": "XRare",
-  "price": 8373
+  "price": 18100,
+  "list": 8373
  },
  {
   "n": "ShengCo 84mm RPG",
@@ -2635,7 +2753,8 @@
    -60
   ],
   "avail": "XRare",
-  "price": 9420
+  "price": 22200,
+  "list": 9420
  },
  {
   "n": "Xiaoyan 84mm RPG",
@@ -2664,7 +2783,8 @@
    -55
   ],
   "avail": "XRare",
-  "price": 8590
+  "price": 18200,
+  "list": 8590
  },
  {
   "n": "Tooru-Outer Rim 60mm RPG",
@@ -2693,7 +2813,8 @@
    -60
   ],
   "avail": "XRare",
-  "price": 6060
+  "price": 6000,
+  "list": 6060
  },
  {
   "n": "Northstar 99mm RPG",
@@ -2722,7 +2843,8 @@
    -65
   ],
   "avail": "XRare",
-  "price": 8800
+  "price": 19200,
+  "list": 8800
  },
  {
   "n": "Oor Leutgard 62mm RPG",
@@ -2751,7 +2873,8 @@
    -65
   ],
   "avail": "XRare",
-  "price": 9180
+  "price": 21000,
+  "list": 9180
  },
  {
   "n": "Sino-Swiss 75mm RPG",
@@ -2780,7 +2903,8 @@
    -60
   ],
   "avail": "XRare",
-  "price": 7500
+  "price": 12900,
+  "list": 7500
  },
  {
   "n": "Taurus-Bersa 53mm RPG",
@@ -2809,7 +2933,8 @@
    -55
   ],
   "avail": "XRare",
-  "price": 8000
+  "price": 15300,
+  "list": 8000
  },
  {
   "n": "Kanako 62mm RPG",
@@ -2838,7 +2963,8 @@
    -65
   ],
   "avail": "XRare",
-  "price": 7700
+  "price": 13900,
+  "list": 7700
  },
  {
   "n": "Odessa 95mm RPG",
@@ -2867,7 +2993,8 @@
    -60
   ],
   "avail": "XRare",
-  "price": 7750
+  "price": 14100,
+  "list": 7750
  },
  {
   "n": "Atlas Arms 63mm RPG",
@@ -2896,6 +3023,61 @@
    -55
   ],
   "avail": "XRare",
-  "price": 5563
+  "price": 3575,
+  "list": 5563
+ },
+ {
+  "n": "Kitchen Knife",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "II",
+  "type": "Slash",
+  "dmg": 4,
+  "thr": false,
+  "mass": 0.2,
+  "avail": "UBQ",
+  "price": 150,
+  "d": "A cook's knife with a 20cm blade. Unbalanced for throwing.",
+  "list": 150
+ },
+ {
+  "n": "Steak Knife",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "II",
+  "type": "Slash",
+  "dmg": 3,
+  "thr": false,
+  "mass": 0.08,
+  "avail": "UBQ",
+  "price": 35,
+  "d": "A serrated table knife. Unbalanced for throwing.",
+  "list": 35
+ },
+ {
+  "n": "Butter Knife",
+  "k": "melee",
+  "skill": [
+   "Improvised Weapons",
+   "Knife Fighting"
+  ],
+  "size": "S",
+  "cl": "I",
+  "type": "Blunt",
+  "dmg": 1,
+  "thr": false,
+  "mass": 0.06,
+  "avail": "UBQ",
+  "price": 10,
+  "d": "A table knife with a rounded tip and a dull edge.",
+  "list": 10
  }
 ]

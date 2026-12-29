@@ -100,15 +100,23 @@ export function leftBehind(ch, S, line, ctx) {
   line.push(`Left Behind: you lost touch with your ${x.kind} (${who})`);
 }
 
+/** Years a term ages the character in these careers, whatever the calendar says (Navy and Marines ship out in cryo-sleep). */
+const TERM_AGES = {navy: 2, marines: 2, recon: 1};
+export const agesBy = (id, career) => TERM_AGES[id] || career.termYears;
+
 /**
- * The term is over. Time apart wears on the Bonds: a D6 off each one if the character was away (a war, a ship), or off
- * the strongest one if not. A Bond that falls to nothing is broken. Writes `S.years`.
+ * The term is over. Time apart wears on the Bonds: a D10 off each one if the character was away (a war, a ship), or off
+ * the strongest one if not. RECON is sent further out, so it is 2D10, and a teammate who serves alongside the character
+ * does not drift away. A Bond that falls to nothing is broken. Writes `S.years`.
  * @param {boolean} away
  */
 export function closeTerm(ch, S, line, ctx, away) {
   const {d} = ctx;
-  const bonds = away ? alive(ch.bonds) : alive(ch.bonds).length ? [alive(ch.bonds).reduce((a, b) => b.score > a.score ? b : a)] : [];
-  const falls = rollTogether(d, bonds.map(b => ({sides: 6, label: `Time apart: how far the Bond with ${b.name} falls`})), "The term is over");
+  const far = S.id === "recon";
+  const bonds = away ? alive(ch.bonds).filter(b => !(far && b.team)) : alive(ch.bonds).length ? [alive(ch.bonds).reduce((a, b) => b.score > a.score ? b : a)] : [];
+  const dicePerBond = far ? 2 : 1;
+  const rolled = rollTogether(d, bonds.flatMap(b => Array.from({length: dicePerBond}, () => ({sides: 10, label: `Time apart: how far the Bond with ${b.name} falls`}))), "The term is over");
+  const falls = bonds.map((b, i) => rolled.slice(i * dicePerBond, (i + 1) * dicePerBond).reduce((a, x) => a + x, 0));
   // The effect reader is given only what it needs: this is no longer part of the career's own rules.
   const plain = {d, choose: ctx.choose, resolve: ctx.resolve, stressors: ctx.stressors, talents: ctx.talents};
   for ( const b of bonds ) {
@@ -141,15 +149,18 @@ export function finishTerm(ch, term, o = {}) {
   else advance(ch, ctx, S, line, o);
   if ( ctx.luck ) S.luck = 1;
 
-  const slept = deployment.run === "Interstellar" ? career.termYears - 2 : 0;
+  // The years that pass on the calendar and the years the character ages: the difference is spent in cryo-sleep.
+  const interstellar = deployment.run === "Interstellar";
+  const aged = interstellar ? 2 : agesBy(S.id, career);
+  const slept = career.termYears - aged;
   if ( slept ) {
     ch.asleep = (ch.asleep || 0) + slept;
     S.slept = (S.slept || 0) + slept;
-    line.push(`Interstellar: ${career.termYears} years on the calendar, ${slept} of them in cryo-sleep. Age +2`);
-    entry.age = `${ch.age}-${ch.age + 2}`;
+    line.push(`${interstellar ? "Interstellar" : "Traveling between star systems"}: ${career.termYears} years on the calendar, ${slept} of them in cryo-sleep. Age +${aged}`);
+    entry.age = `${ch.age}-${ch.age + aged}`;
   }
   years(ch, career.termYears - slept, line, ctx);
-  if ( slept ) leftBehind(ch, S, line, ctx);
+  if ( interstellar ) leftBehind(ch, S, line, ctx);
   closeTerm(ch, S, line, ctx, MILITARY.includes(S.id) || S.id === "spacers" || /Beyond the Rim/i.test(deployment.name));
   if ( ctx.outMod ) S.outMod = ctx.outMod;
   entry.rank = `Rank ${S.rank}, ${(career.ranks[S.ladder].rows[S.rank - 1] || {}).title}`;

@@ -898,7 +898,7 @@
    "size": "C",
    "uses": "8",
    "avail": "Rare",
-   "desc": "A hand-launched quadrotor with optical and thermal cameras, flown from a Handheld or Computer.",
+   "desc": "A hand-launched quadrotor with optical and thermal cameras, flown from a Handheld, Bracer, Tablet or Laptop.",
    "mech": "Operated with the Interface skill (Trainee or better). Range 2km from the operator. +10 to Recon checks made using its feed. Each Use is one 40 minute flight. Integrated Standard AI holds position and returns on signal loss."
   }
  ]

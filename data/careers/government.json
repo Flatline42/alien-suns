@@ -78,7 +78,7 @@
     "Accounting"
    ],
    "gear": [
-    "Computer"
+    "Tablet (Bureaucracy)"
    ],
    "adv": [
     "Bureaucracy",
@@ -132,7 +132,7 @@
     "Credibility"
    ],
    "gear": [
-    "Computer"
+    "Laptop"
    ],
    "adv": [
     "Administration",
@@ -159,7 +159,7 @@
     "Power Core"
    ],
    "gear": [
-    "Computer",
+    "Tablet (Cartography)",
     "Exploration Kit"
    ],
    "adv": [
@@ -187,7 +187,7 @@
     "Investigate"
    ],
    "gear": [
-    "Computer, with a legal reference library: +5 to Legal checks made using it"
+    "Laptop, with a legal reference library: +5 to Legal checks made using it"
    ],
    "adv": [
     "Legal",
@@ -298,7 +298,7 @@
     "Authority"
    ],
    "gear": [
-    "Computer",
+    "Laptop",
     "Physical Flash Drive / Local Encrypted Storage"
    ],
    "adv": [
@@ -919,7 +919,7 @@
    {
     "lo": 6,
     "hi": 6,
-    "item": "Computer (Standard, Worn).",
+    "item": "Laptop (Standard, Worn).",
     "cash": "1D10x125cr"
    },
    {
@@ -951,7 +951,7 @@
    {
     "lo": 1,
     "hi": 1,
-    "item": "Computer (Standard, Good).",
+    "item": "Laptop (Standard, Good).",
     "cash": "1D10x100cr"
    },
    {

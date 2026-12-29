@@ -20,6 +20,19 @@ import {addAsset, createGear} from "./starting-gear.mjs";
 
 export {countOf, rollText};
 
+const EARBUD_SIDES = [[1, 2, "Only the left side works"], [3, 4, "Only the right side works"], [5, 6, "Both sides work"], [7, 7, "Both sides cut in and out"],
+  [8, 8, "The left one is missing"], [9, 9, "The right one is missing"], [10, 10, "Both sides work, one louder than the other"]];
+const EARBUD_SHAPE = [[1, 2, "chewed"], [3, 4, "tangled"], [5, 6, "worn"], [7, 9, "in good shape"], [10, 10, "like new"]];
+
+/** The pair of earbuds among the Personal Effects: which sides work, and what shape they are in. */
+function rollEarbuds(d) {
+  const [sides, shape] = rollTogether(d, [
+    {sides: 10, label: "Earbuds: which sides work", info: {table: EARBUD_SIDES}}, {sides: 10, label: "Earbuds: what shape they are in", info: {table: EARBUD_SHAPE}}
+  ], "A pair of earbuds");
+  const at = (table, n) => table.find(x => n >= x[0] && n <= x[1])[2];
+  return `A pair of earbuds, ${at(EARBUD_SHAPE, shape)}. ${at(EARBUD_SIDES, sides)}.`;
+}
+
 /** Attribute names as the pages write them, by their key: "strength", "str", "looks", "education". */
 const ATTRIBUTE_BY_KEY = Object.fromEntries(ATTRIBUTE_ORDER.map(a => [nameKey(a), a]));
 Object.assign(ATTRIBUTE_BY_KEY, {
@@ -87,7 +100,8 @@ export function injury(ch, type, mod, ctx) {
     effect += background >= 76 ? "; regrown, with no scarring" : `; rebuilt with ${background <= 25 ? "Knock-Off" : background <= 50 ? "Cheap" : "Standard"} Quality Cybernetics`;
   } else if ( category >= 2 ) effect += "; scarred";
   const text = `CAT-${category} ${kind} injury, ${location[0]}: ${effect}`;
-  (ch.injuries ??= []).push(text);
+  // A Category 1 injury leaves nothing to remember, so it is not kept on the list.
+  if ( category > 1 ) (ch.injuries ??= []).push(text);
   return text;
 }
 
@@ -482,7 +496,8 @@ export function applyEffect(ch, text, ctx, src = "") {
   eat(/(?:(one|two|1|2) )?(?:additional |free |extra )?rolls? on (?:the |your )?([A-Z][^.,;]*?) Tables?/ig, (all, n, which) => {
     if ( /Personal Effects/i.test(which) ) {
       for ( let i = 0; i < countOf(n, d); i++ ) {
-        const item = ctx.life["roll|item"][0].r[d(100, "Personal Effects", {table: ctx.life["roll|item"][0].r.map((x, i) => [i + 1, i + 1, x[1]])}) - 1][1];
+        let item = ctx.life["roll|item"][0].r[d(100, "Personal Effects", {table: ctx.life["roll|item"][0].r.map((x, i) => [i + 1, i + 1, x[1]])}) - 1][1];
+        if ( /^A pair of earbuds/i.test(item) ) item = rollEarbuds(d);
         (ch.items ??= []).push({
           id: newId(), name: item.replace(/\.$/, ""), qty: 1, q: "Standard",
           c: /New/.test(original) ? "New" : /Pristine/.test(original) ? "Pristine" : "Used", mass: 0, price: 0, d: "Personal effect.", mech: ""

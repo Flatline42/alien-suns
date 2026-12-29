@@ -256,7 +256,7 @@
     "Social Media"
    ],
    "gear": [
-    "Computer, company issue"
+    "Tablet (Administration), company issue"
    ],
    "adv": [
     "Liaison",
@@ -310,7 +310,7 @@
     "Legal"
    ],
    "gear": [
-    "Computer",
+    "Tablet (Logistics)",
     "Universal Data Jack"
    ],
    "adv": [
@@ -865,7 +865,7 @@
    {
     "lo": 2,
     "hi": 2,
-    "item": "Computer (Standard, Used).",
+    "item": "Laptop (Standard, Used).",
     "cash": "1D10x75cr"
    },
    {
@@ -921,7 +921,7 @@
    {
     "lo": 1,
     "hi": 1,
-    "item": "Computer (Standard, New).",
+    "item": "Laptop (Standard, New).",
     "cash": "1D10x125cr"
    },
    {

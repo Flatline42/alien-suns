@@ -5,6 +5,7 @@
  *
  * A character is in the app's file shape. The term is written to `character.history` as it goes.
  */
+import {hardLife, rimJacket, teamLoss} from "./recon.mjs";
 import {gainSkill, bestAttribute} from "./chargen.mjs";
 import {applyEffect} from "./effects.mjs";
 import {careerContext, dm} from "./career.mjs";
@@ -176,11 +177,15 @@ export function runTerm(ch, ctx, o = {}) {
   if ( S.terms === 1 ) firstTermSkills(ch, here, line);
   else laterTermSkills(ch, here, line, o);
 
+  if ( S.id === "recon" ) hardLife(ch, S, line, here);
+
   Object.assign(here, {adv: true, payOn: 1, merits: S.merits, demerits: S.demerits, advMod: S.advMod, findings: S.findings});
 
   const deployment = chooseDeployment(here);
   entry.dep = deployment.name;
   entry.story = deployment.desc || "";
+  if ( S.id === "recon" && /^beyond the rim$/i.test(deployment.name) ) line.push(rimJacket(ch, 1, gear));
+  let critical = false;
   if ( career.oldStyle ) {
     line.push(`Contract Deployment: ${deployment.name}`);
     const rolled = here.d(10, `Term Result: how the ${deployment.name} deployment went`, {table: deployment.res.rows.map(x => [x.lo, x.hi, (x.lines || []).join(" ")])}), row = rowFor(deployment.res.rows, rolled);
@@ -201,6 +206,7 @@ export function runTerm(ch, ctx, o = {}) {
       [Math.max(2, target + 15), Math.min(99, target + 34), rung("af")], [Math.max(2, target + 35), 99, rung("bf")], [100, 100, rung("cf")]].filter(x => x[0] <= x[1]);
     const rolled = here.d(100, `Term Result: how the ${deployment.name} deployment went, using ${skillName(best.skill)}`, {table: ladder, check: {tn: target}});
     const result = career.results.find(x => x.id === rungFor(target, rolled)) || career.results[0];
+    critical = rungFor(target, rolled) === "cf";
     line.push(`Term Result, ${skillName(best.skill)}: Target ${target}, rolled ${rolled}: ${result.name}`);
     if ( target - rolled < 0 && rolled !== 1 ) learn(best.skill, here, line);
     const done = applyResult(ch, here, result.lines, career.name);
@@ -208,6 +214,8 @@ export function runTerm(ch, ctx, o = {}) {
     entry.result = result.name;
     line.push(...done.out);
   }
+
+  if ( critical && S.id === "recon" ) teamLoss(ch, here, line);
 
   // The life event. Pay is worth its usual amount during it.
   const pay = here.pay;

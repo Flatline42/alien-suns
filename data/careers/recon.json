@@ -323,7 +323,7 @@
   },
   {
    "name": "Containment",
-   "desc": "Isolates and destroys what has got loose: an AGI that has stopped taking instruction, an organism, a contaminant. Goes in first and leaves last. Computer; AGI Behavioral Reader; Universal Data Jack",
+   "desc": "Isolates and destroys what has got loose: an AGI that has stopped taking instruction, an organism, a contaminant. Goes in first and leaves last. Bracer; AGI Behavioral Reader; Universal Data Jack",
    "lo": 10,
    "hi": 10,
    "group": "Joint Operations",

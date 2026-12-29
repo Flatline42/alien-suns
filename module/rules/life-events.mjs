@@ -238,6 +238,14 @@ export function lifeEvent(ch, ctx, force) {
       if ( /When a successful roll|Reduces Stress by .* when used/i.test(x) ) continue;
       line.push(...apply(x.replace(/^Gain a Local Contact \/ Friend/i, "Gain one Local Contact").replace("Life Skills Tables", "Life Skills Table")));
     }
+    // A quiet term leaves time for people: one Bond, the character's choice, rises.
+    const bonds = alive(ch.bonds);
+    if ( bonds.length ) {
+      const bond = ctx.choose(bonds, "You had time for people: choose the Bond that rises", x => `${x.name}, ${x.who.toLowerCase()}, ${x.score}`);
+      const rise = d(10, `Time for people: how far the Bond with ${bond.name} rises`);
+      bond.score = Math.max(bond.score, Math.min(ch.attr.Empathy, bond.score + rise));
+      line.push(`You had time for people: Bond with ${bond.name} rises to ${bond.score}`);
+    }
   } else if ( r <= 8 ) romance(ch, line, ctx);
   else {
     const t = rollRow(d, life, "roll|opportunity", "Opportunity").c[0].split("\n");
