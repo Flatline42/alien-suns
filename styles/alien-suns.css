@@ -312,9 +312,14 @@
 .money .ledger-table tr.in td:nth-child(5) input { color: #8fd18f; }
 .money .opening td { font-style: italic; }
 .money .debt { display: inline-flex; gap: 6px; align-items: center; margin: 4px 12px 0 0; }
-.money .new-entry, .money .exchange { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
-.money .new-entry h3, .money .exchange h3 { flex: 1 0 100%; margin: 0; font-size: 12px; text-transform: uppercase; color: #bbb; }
-.money .new-entry input[data-new="what"] { flex: 1 1 100%; }
+.money .new-entry, .money .exchange { display: flex; flex-direction: column; gap: 4px; }
+.money .money-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.money .money-row input, .money .money-row select { width: auto; min-width: 0; }
+.money .money-row .grow { flex: 1 1 12em; }
+.money .money-row .amount { flex: 0 0 6.5em; width: 6.5em; }
+.money .money-row .category { flex: 0 1 11em; }
+.money-columns .actions { max-width: 460px; }
+.money .new-entry h3, .money .exchange h3 { margin: 0; font-size: 12px; text-transform: uppercase; color: #bbb; }
 .people tr.lost td { opacity: .6; }
 .people .status { font-size: 11px; color: #e07a70; }
 .people .name a { cursor: pointer; }
@@ -429,3 +434,4 @@
 .gear-table .cond-box.full { background: var(--as-gold, #c9a227); border-color: var(--as-gold, #c9a227); }
 .gear-table .cond-box:hover { border-color: #fff; }
 .gear-table .cond-label { font: 11px var(--as-mono); margin-left: 6px; color: #ccc; }
+.money .exchange { border-top: 1px solid #444; padding-top: 8px; margin-top: 4px; }

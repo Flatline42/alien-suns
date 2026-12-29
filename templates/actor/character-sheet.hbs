@@ -352,25 +352,35 @@
       <div class="actions">
         <div class="new-entry" data-new-entry>
           <h3>{{localize "ALIENSUN.Money.NewEntry"}}</h3>
-          <input type="text" data-new="what" placeholder="{{localize 'ALIENSUN.Money.What'}}">
-          <select data-new="cat"><option value="">{{localize "ALIENSUN.Money.NoCategory"}}</option>
-            <optgroup label="{{localize 'ALIENSUN.Money.Expense'}}">{{#each money.expenseCategories}}<option>{{this}}</option>{{/each}}</optgroup>
-            <optgroup label="{{localize 'ALIENSUN.Money.Income'}}">{{#each money.incomeCategories}}<option>{{this}}</option>{{/each}}</optgroup>
-          </select>
-          <input type="number" data-new="amount" min="0" step="any" placeholder="{{localize 'ALIENSUN.Money.Amount'}}">
-          <select data-new="cur">{{#each money.choices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
-          <button type="button" data-action="addEntry" data-dir="out"><i class="fa-solid fa-minus"></i> {{localize "ALIENSUN.Money.Expense"}}</button>
-          <button type="button" data-action="addEntry" data-dir="in"><i class="fa-solid fa-plus"></i> {{localize "ALIENSUN.Money.Income"}}</button>
+          <div class="money-row">
+            <input type="text" class="grow" data-new="what" placeholder="{{localize 'ALIENSUN.Money.What'}}">
+            <select class="category" data-new="cat"><option value="">{{localize "ALIENSUN.Money.NoCategory"}}</option>
+              <optgroup label="{{localize 'ALIENSUN.Money.Expense'}}">{{#each money.expenseCategories}}<option>{{this}}</option>{{/each}}</optgroup>
+              <optgroup label="{{localize 'ALIENSUN.Money.Income'}}">{{#each money.incomeCategories}}<option>{{this}}</option>{{/each}}</optgroup>
+            </select>
+          </div>
+          <div class="money-row">
+            <input type="number" class="amount" data-new="amount" min="0" step="any" placeholder="{{localize 'ALIENSUN.Money.Amount'}}">
+            <select class="grow" data-new="cur">{{#each money.choices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+          </div>
+          <div class="money-row">
+            <button type="button" data-action="addEntry" data-dir="out"><i class="fa-solid fa-minus"></i> {{localize "ALIENSUN.Money.Expense"}}</button>
+            <button type="button" data-action="addEntry" data-dir="in"><i class="fa-solid fa-plus"></i> {{localize "ALIENSUN.Money.Income"}}</button>
+          </div>
         </div>
         <div class="exchange" data-exchange>
           <h3>{{localize "ALIENSUN.Money.Exchange"}}</h3>
-          <input type="number" data-exchange-amount min="0" step="any" placeholder="{{localize 'ALIENSUN.Money.Amount'}}">
-          <select data-exchange-from>{{#each money.choices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
-          <i class="fa-solid fa-arrow-right"></i>
-          <select data-exchange-to>{{#each money.choices}}<option value="{{key}}" {{#if (eq key "sol")}}selected{{/if}}>{{label}}</option>{{/each}}</select>
-          <input type="number" data-exchange-fee min="0" max="100" step="any" placeholder="{{localize 'ALIENSUN.Money.Fee'}}" title="{{localize 'ALIENSUN.Money.FeeHint'}}">
-          <button type="button" data-action="rollExchangeFee" title="{{localize 'ALIENSUN.Money.FeeHint'}}"><i class="fa-solid fa-dice-d20"></i></button>
-          <button type="button" data-action="exchangeMoney">{{localize "ALIENSUN.Money.DoExchange"}}</button>
+          <div class="money-row">
+            <input type="number" class="amount" data-exchange-amount min="0" step="any" placeholder="{{localize 'ALIENSUN.Money.Amount'}}">
+            <input type="number" class="amount" data-exchange-fee min="0" max="100" step="any" placeholder="{{localize 'ALIENSUN.Money.Fee'}}" title="{{localize 'ALIENSUN.Money.FeeHint'}}">
+            <button type="button" data-action="rollExchangeFee" title="{{localize 'ALIENSUN.Money.FeeHint'}}"><i class="fa-solid fa-dice-d20"></i></button>
+            <button type="button" data-action="exchangeMoney">{{localize "ALIENSUN.Money.DoExchange"}}</button>
+          </div>
+          <div class="money-row">
+            <select class="grow" data-exchange-from>{{#each money.choices}}<option value="{{key}}">{{label}}</option>{{/each}}</select>
+            <i class="fa-solid fa-arrow-right"></i>
+            <select class="grow" data-exchange-to>{{#each money.choices}}<option value="{{key}}" {{#if (eq key "sol")}}selected{{/if}}>{{label}}</option>{{/each}}</select>
+          </div>
         </div>
       </div>
     </div>
