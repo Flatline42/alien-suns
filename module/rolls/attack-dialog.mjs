@@ -43,7 +43,23 @@ export async function promptAttackDialog(ctx) {
     };
   };
 
+  // A gun held to strike is used within a metre or so. Choosing that puts the range at Melee or closer; choosing a way of
+  // shooting again puts "Strike with the weapon" back to a single shot and the range out of Point Blank (as the app does).
+  let wasClubbed = false;
+  const keepStrikingRange = form => {
+    const pick = read(form);
+    const clubbed = !!ctx.clubbed?.({skill: {name: pick.skill.name, category: pick.skill.category}, mode: pick.mode});
+    const range = form.querySelector("[name=range]"), modeSelect = form.querySelector("[name=mode]");
+    if ( clubbed && Number(range.value) > 1 ) range.value = "1";
+    else if ( !clubbed && wasClubbed ) {
+      if ( pick.mode === "club" && modeSelect ) modeSelect.value = "single";
+      if ( Number(range.value) < 2 ) range.value = "2";
+    }
+    wasClubbed = clubbed;
+  };
+
   const update = form => {
+    if ( ctx.clubbed ) keepStrikingRange(form);
     const c = read(form);
     form.querySelector("[data-skill-attribute]").textContent = `${c.skill.abbr} ${c.skill.active}`;
     form.querySelector("[data-skill-dm]").textContent = signed(c.skill.dm);
@@ -94,7 +110,7 @@ export async function promptAttackDialog(ctx) {
     },
     buttons: [
       {action: "roll", label: "ALIENSUN.Attack.Roll", icon: "fa-solid fa-crosshairs", default: true, callback: (event, button) => read(button.form)},
-      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
+      {action: "cancel", label: "ALIENSUN.Builder.Cancel", icon: "fa-solid fa-xmark", callback: () => false}
     ]
   });
 }

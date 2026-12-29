@@ -101,6 +101,7 @@ export async function performAttack(actor, item = null) {
     classes: CLASS_NAMES, target: targetActor ? {name: targetActor.name} : null,
     stressDice: tier.dice, stressBreakMin: tier.breakMin, stressFails: tier.failsOnBreak,
     stressTierLabel: t(`ALIENSUN.StressTier.${tier.key}`),
+    clubbed: ({skill, mode}) => isClubbed({weapon, skill, mode, closeQuarters}),
     modifiers: ({range, mode, skill}) => attackModifiers({weapon: heldWith(skill, mode), range, mode: modeFor(skill, mode)})
   });
   if ( !choice ) return null;
