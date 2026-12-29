@@ -145,7 +145,8 @@ const perLocation = list => Object.fromEntries(LOCATIONS.map((key, i) => [key, N
  */
 export async function gearItemData(type, entry, {quality = DEFAULT_QUALITY, condition = DEFAULT_CONDITION, quantity = 1} = {}) {
   const system = {
-    quantity, quality, condition, mass: entry.mass ?? 0, price: entry.price ?? 0, size: entry.size ?? "",
+    quantity, quality, condition, mass: entry.mass ?? 0, price: entry.price ?? 0, list: entry.list ?? 0, category: entry.cat ?? "",
+    size: entry.size ?? "",
     availability: entry.avail ?? "", description: paragraph(entry.d), rules: paragraph(entry.mech)
   };
   const uses = await startingUses(entry.uses);

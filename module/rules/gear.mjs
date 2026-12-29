@@ -42,6 +42,16 @@ export function itemModifier(quality, condition) {
 }
 
 /** Whether a piece of gear is on the character's person: worn if it is armor, otherwise not stowed away. */
+/**
+ * The name an item goes by, with its colour in front: "Blue" and "T-Shirt" make "Blue T-Shirt". More colour text after a
+ * comma stays after the name ("Blue, with stripes" makes "Blue T-Shirt, with stripes").
+ */
+export function itemLabel(name, colour = "") {
+  if ( !colour ) return name || "";
+  const [first, ...rest] = String(colour).split(", ");
+  return `${first} ${name}${rest.length ? `, ${rest.join(", ")}` : ""}`;
+}
+
 export const isCarried = item => item.armor ? !!item.worn : !item.stored;
 
 /** Total mass of what is carried. Armor counts only while worn. */

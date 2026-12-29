@@ -23,7 +23,12 @@ export class GearData extends foundry.abstract.TypeDataModel {
       condition: new StringField({required: true, blank: false, choices: CONDITIONS.map(c => c.key), initial: DEFAULT_CONDITION}),
       // Mass of one, in kilograms.
       mass: amount(),
+      // What this one cost, and the catalogue's list price (0 when the catalogue gives none). The Quality and Condition set the price paid.
       price: amount(),
+      list: amount(),
+      category: new StringField(),
+      // What colour it is, as the app writes it: "Blue, with stripes". Shown before the name.
+      colour: new StringField(),
       size: new StringField(),
       availability: new StringField(),
       uses: gauge(),

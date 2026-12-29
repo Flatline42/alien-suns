@@ -172,6 +172,16 @@ describe("importing is tolerant", () => {
     assert.equal(actor.system.conditions[0].form, "Serious");
   });
 
+  test("an item keeps its colour, category and list price", () => {
+    const made = convertItem({name: "T-Shirt / Blouse", qty: 1, q: "Standard", c: "Used", col: "Blue, with stripes", cat: "Clothing & Accessories", list: 40, price: 50});
+    assert.equal(made.system.colour, "Blue, with stripes");
+    assert.equal(made.system.category, "Clothing & Accessories");
+    assert.equal(made.system.list, 40);
+    assert.equal(made.system.price, 50);
+    const plain = convertItem({name: "Rope", qty: 1, q: "Standard", c: "New"});
+    assert.deepEqual([plain.system.colour, plain.system.category, plain.system.list], ["", "", 0]);
+  });
+
   test("a gun comes across with its magazine, ammunition and ranges", () => {
     const made = convertItem({name: "Pistol", qty: 1, q: "Standard", c: "Used", w: {k: "gun", cl: "I", dmg: 12, mag: 15, in: 9, rng: [0, -5, -10, null], ammo: ["9mm FMJ"], load: "9mm FMJ", auto: 0}});
     assert.equal(made.type, "weapon");

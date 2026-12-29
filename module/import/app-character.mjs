@@ -51,6 +51,7 @@ export function convertItem(item) {
   const common = {
     quantity: count(item.qty, 1), quality: qualityKey(item.q), condition: conditionKey(item.c),
     mass: Math.max(0, Number(item.mass) || 0), price: Math.max(0, Number(item.price) || 0), size: text(item.size),
+    list: Math.max(0, Number(item.list) || 0), category: text(item.cat), colour: text(item.col),
     availability: text(item.avail), description: paragraphs(item.d), rules: paragraphs(item.mech),
     stored: !!item.stored
   };

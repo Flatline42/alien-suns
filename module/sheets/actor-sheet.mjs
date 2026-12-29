@@ -1,5 +1,6 @@
 import {ATTRIBUTE_GROUPS, ATTRIBUTE_KEYS, ATTRIBUTES, BLEED_BOXES, CONDITIONS, LOCATIONS, SKILL_MAX} from "../config/rules.mjs";
 import {bleedStage} from "../rules/body.mjs";
+import {itemLabel} from "../rules/gear.mjs";
 import {skillRating} from "../rolls/engine.mjs";
 import {gearItemData, skillItemData} from "../data/library.mjs";
 import {pickSkills} from "./skill-picker.mjs";
@@ -291,7 +292,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       summary = `${game.i18n.localize("ALIENSUN.Gear.Class")} ${s.class}, ${game.i18n.localize("ALIENSUN.Gear.AR")} ${LOCATIONS.map(loc).join("/")}, ${game.i18n.localize("ALIENSUN.Gear.Bulk")} ${s.bulk}`;
     }
     return {
-      id: item.id, name: item.name, quantity: s.quantity, condition: s.condition, ...conditionBoxes(s.condition),
+      id: item.id, name: itemLabel(item.name, s.colour), quantity: s.quantity, condition: s.condition, ...conditionBoxes(s.condition),
       quality: game.i18n.localize(`ALIENSUN.Quality.${s.quality}`),
       carried: item.type === "armor" ? s.worn : !s.stored,
       field: item.type === "armor" ? "system.worn" : "system.stored",

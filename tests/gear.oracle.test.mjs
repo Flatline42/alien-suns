@@ -8,7 +8,7 @@ import {appPath, loadApp} from "./oracle/load-app.mjs";
 import {appCharacter, between, pick, rng} from "./oracle/fixtures.mjs";
 import {AMMO_DAMAGE, ARMOR_CLASS, CONDITIONS, LOCATIONS, QUALITIES} from "../module/config/rules.mjs";
 import {
-  ammoDamage, ammoKey, armorClassLevel, armorState, carriedMass, isCarried, itemModifier, spreadLayerDamage,
+  ammoDamage, ammoKey, armorClassLevel, armorState, carriedMass, isCarried, itemLabel, itemModifier, spreadLayerDamage,
   wearCondition
 } from "../module/rules/gear.mjs";
 import {derivedStats} from "../module/rules/body.mjs";
@@ -141,6 +141,13 @@ describe("armor layers match the app", options, () => {
       const result = spreadLayerDamage(pieces.map(p => ({id: p.ours.id, class: p.ours.class, ar: p.ours.ar[loc], damage: p.ours.damage[loc]})), total);
       app.Play.layer(ch, loc, total);
       for ( const p of pieces ) assert.equal(result[p.ours.id], p.appItem.armor.dmg[loc], `piece ${p.ours.id}, case ${n}`);
+    }
+  });
+
+  test("an item's name with its colour in front", () => {
+    const colours = ["", "Blue", "Blue, with stripes", "Dark green, faded, patched"];
+    for ( const col of colours ) {
+      for ( const name of ["T-Shirt / Blouse", "Jeans", ""] ) assert.equal(itemLabel(name, col), app.Engine.iname({name, col}), `${name} / ${col}`);
     }
   });
 });
