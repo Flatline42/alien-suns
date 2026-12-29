@@ -47,7 +47,7 @@ export async function promptAttackDialog(ctx) {
     const c = read(form);
     form.querySelector("[data-skill-attribute]").textContent = `${c.skill.abbr} ${c.skill.active}`;
     form.querySelector("[data-skill-dm]").textContent = signed(c.skill.dm);
-    const attack = ctx.modifiers({range: c.range, mode: c.mode});
+    const attack = ctx.modifiers({range: c.range, mode: c.mode, skill: {name: c.skill.name, category: c.skill.category}});
     const attackTotal = attack.parts.reduce((t, p) => t + p.value, 0);
     const spent = Object.values(c.spend).reduce((a, b) => a + b, 0);
     const t = targetNumber({

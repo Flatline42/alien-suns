@@ -571,6 +571,8 @@
       "TargetClass": "Armor Class",
       "Mode_single": "Single shot",
       "Mode_semi": "Semi-Auto (-5)",
+      "Mode_club": "Strike with the weapon (+5)",
+      "Struck": "Struck with the weapon. No shot is fired.",
       "Mode_burst": "Burst (5 rounds)",
       "Mode_auto": "Full-Auto (-10, all rounds)",
       "Part": {
@@ -580,6 +582,7 @@
         "burst": "Burst",
         "auto": "Full-Auto",
         "boatTail": "Boat Tail",
+        "pointBlank": "Point Blank",
         "thrown": "Thrown",
         "closeQuarters": "Close quarters",
         "weaponCondition": "Weapon condition"
@@ -589,6 +592,7 @@
         "outOfRange": "This weapon cannot be used at this range.",
         "cannotThrow": "This weapon cannot be thrown.",
         "tooFarToThrow": "Too far to throw.",
+        "tooFarToStrike": "Too far to strike with the weapon.",
         "empty": "Empty. Reload first.",
         "burstShort": "A Burst needs 5 rounds in the magazine."
       },
@@ -626,7 +630,11 @@
       "NoDamage": "No damage.",
       "RoundsLanded": "{hits} round(s) landed at {each} each",
       "DamageLine": "Damage {base} x {mult} = {each}",
-      "NoEffect": "The weapon's Class is too low to hurt this armor.",
+      "LowClass": "Class {weapon} weapon against Class {armor} Armor: {worn}{through}",
+      "CriticalLowersAR": "the Critical Hit lowers AR by {n}",
+      "NoArmorDamage": "no damage to the armor",
+      "BluntThrough": "; {n} gets through as blunt force",
+      "NothingThrough": ", and nothing gets through",
       "ArmorLine": "Armor {ar}: {through} gets through.",
       "ArmorFalls": "AR falls by {n}.",
       "ApplyDamage": "Apply {hp} damage to {name}",

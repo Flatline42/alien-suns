@@ -49,7 +49,7 @@
       </div>
       {{#if attack.damage.hasArmor}}
       <div class="dmg-armor">
-        {{#if attack.damage.noEffect}}{{localize "ALIENSUN.Attack.NoEffect"}}
+        {{#if attack.damage.lowClass}}{{attack.damage.lowClass}}
         {{else}}{{localize "ALIENSUN.Attack.ArmorLine" ar=attack.damage.targetAR through=attack.damage.through}}{{#if attack.damage.armorLoss}} {{localize "ALIENSUN.Attack.ArmorFalls" n=attack.damage.armorLoss}}{{/if}}{{/if}}
       </div>
       {{/if}}

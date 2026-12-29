@@ -12,6 +12,18 @@ const t = key => game.i18n.localize(key);
 const stressDelta = data => data.attack?.stress ?? data.stressOverride ?? data.result.stress;
 
 /** The attack part of a card: what was hit, what it did, and what happened to the weapon. */
+/** What armor of a higher Class than the weapon does: stops the blow, though a Critical Hit still wears it. */
+function lowClassLine(d) {
+  const roman = ["0", "I", "II", "III", "IV", "V", "VI", "VII"];
+  const worn = d.armorLoss
+    ? game.i18n.format("ALIENSUN.Attack.CriticalLowersAR", {n: d.armorLoss})
+    : game.i18n.localize("ALIENSUN.Attack.NoArmorDamage");
+  const through = d.through
+    ? game.i18n.format("ALIENSUN.Attack.BluntThrough", {n: d.through})
+    : game.i18n.localize("ALIENSUN.Attack.NothingThrough");
+  return game.i18n.format("ALIENSUN.Attack.LowClass", {weapon: roman[d.weaponClass] ?? d.weaponClass, armor: d.targetClass, worn, through});
+}
+
 function attackContext(attack, applied) {
   const d = attack.damage;
   return {
@@ -25,7 +37,7 @@ function attackContext(attack, applied) {
       automatic: attack.mode === "burst" || attack.mode === "auto",
       multiplier: d.multiplier,
       hasArmor: d.armored,
-      noEffect: d.noEffect
+      lowClass: d.lowClass ? lowClassLine(d) : null
     } : null,
     applied: !!applied.damage,
     canApply: !!attack.apply

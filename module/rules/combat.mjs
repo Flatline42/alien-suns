@@ -20,6 +20,41 @@ export function attackSkillNames(weapon) {
   return weapon.skills;
 }
 
+/** Skills that stay with ranged weapons: using a gun with any other Weapons skill, or a Melee skill, is striking with it. */
+const RANGED_SKILLS = [...GUN_SKILLS, "Archery", "Weaponsmith"];
+const CLOSE_QUARTERS_SKILL = GUN_SKILLS[2];
+const CLOSE_QUARTERS_CLUB_LEVEL = 50;
+/** Striking with a gun by choice, at Close Quarters Firearms Training 50%, is as easy as Point Blank. */
+const CLUB_POINT_BLANK = 5;
+
+/**
+ * Whether a gun is being used as a club: it is held and swung, not fired. That is so with a Melee skill, or a Weapons skill
+ * that is not a ranged one, and also when a character with Close Quarters Firearms Training 50% or more chooses to strike.
+ * @param {object} p
+ * @param {object|null} p.weapon  The weapon (`kind`).
+ * @param {{name: string, category: string}|null} p.skill  The skill chosen for the attack.
+ * @param {string} [p.mode]
+ * @param {number} [p.closeQuarters]  The character's level in Close Quarters Firearms Training (0 if none).
+ */
+export function isClubbed({weapon, skill, mode = "single", closeQuarters = 0}) {
+  if ( weapon?.kind !== "gun" || !skill ) return false;
+  if ( mode === "club" && skill.name === CLOSE_QUARTERS_SKILL && closeQuarters >= CLOSE_QUARTERS_CLUB_LEVEL ) return true;
+  return skill.category === "Melee" || (skill.category === "Weapons" && !RANGED_SKILLS.includes(skill.name));
+}
+
+/** The damage a gun does as a club: a handgun 4, a rifle 6, anything larger 8. Size L, and anything named a rifle, is a rifle. */
+const clubDamage = (name, size) => /^XL?$/.test(size) ? 8 : size === "L" || /\b(?:rifle|carbine|ACR|shotgun)\b/i.test(name) ? 6 : 4;
+
+/** A gun as it is held when it is swung: a blunt weapon of Class II (a Class I gun stays Class I). */
+export function clubWeapon(weapon) {
+  const size = weapon.size || "M";
+  return {
+    ...weapon, club: true, kind: "melee", damageType: "Blunt", class: weapon.class === "I" ? "I" : "II",
+    damage: clubDamage(weapon.name || "", size), size: /^XL?$/.test(size) ? "XL" : size === "P" ? "S" : size,
+    thrown: false, skills: []
+  };
+}
+
 /**
  * The skill an attack is rolled with: the best one the character has (level plus attribute DM). A heavy weapon uses
  * Heavy Weapons training if there is any.
@@ -57,6 +92,7 @@ export function attackModifiers({weapon, range, mode = "single"}) {
     if ( range > 1 ) error = "tooFarToReach";
     return {parts, error, rounds};
   }
+  if ( weapon.club && mode === "club" ) add("pointBlank", CLUB_POINT_BLANK);
   if ( weapon.kind === "gun" ) {
     const modifier = weapon.ranges[range];
     if ( modifier == null ) error = "outOfRange";
@@ -67,7 +103,8 @@ export function attackModifiers({weapon, range, mode = "single"}) {
     if ( weapon.rounds < 1 ) error ??= "empty";
     else if ( mode === "burst" && weapon.rounds < rounds ) error ??= "burstShort";
   } else if ( range > 1 ) {
-    if ( !weapon.thrown ) error = "cannotThrow";
+    if ( weapon.club ) error = "tooFarToStrike";
+    else if ( !weapon.thrown ) error = "cannotThrow";
     else {
       const table = THROWN_MODIFIERS[weapon.size] ?? {};
       if ( table[range] === undefined ) error = "tooFarToThrow";
@@ -78,6 +115,55 @@ export function attackModifiers({weapon, range, mode = "single"}) {
   }
   add("weaponCondition", conditionRow(weapon.condition).toHit);
   return {parts, error, rounds};
+}
+
+/** Vibro-Edge blades treat armor as one Class lower, which is the same as counting as one Class higher. */
+const VIBRO_EDGE = /Vibro-Edge/i;
+
+/**
+ * What a glancing blow does to armor of a higher Class than the weapon: a Critical Hit still lowers its AR.
+ * One Class apart it takes the whole base damage; each further Class halves it again.
+ */
+const glance = (base, gap) => Math.round(base * (gap === 1 ? 1 : 1 / 2 ** gap));
+
+/**
+ * Armor against one attack's hits.
+ * @param {object} p
+ * @param {""|"hand"|"blunt"|"ap"} p.kind  Unarmed, a blunt weapon, armor-piercing ammunition, or anything else.
+ * @param {number} p.weaponClass  The weapon's Class (0 unarmed).
+ * @param {number} p.targetClass  The armor's Class.
+ * @param {number} p.ar           The armor's Armor Rating.
+ * @param {number} p.damage       Damage of each hit.
+ * @param {number} p.base         Damage before the result's multiplier (for a glancing Critical Hit).
+ * @param {number} p.hits
+ * @param {boolean} p.critical    A natural Critical Hit.
+ * @param {number} p.piercing     How many Classes the ammunition pierces (APFSDS 2, AP 1).
+ * @param {number} p.perVolley    Hits counted as one volley by a glancing Critical Hit.
+ * @returns {{through: number, armorLoss: number, lowClass: boolean, gap: number}}
+ */
+function armorSoak({kind, weaponClass, targetClass, ar, damage, base, hits, critical, piercing, perVolley}) {
+  const gap = targetClass - (kind === "ap" ? piercing || 1 : 0) - weaponClass;
+  const lowClass = kind !== "hand" && gap > 0;
+  const startAR = ar;
+  let through = 0;
+  for ( let i = 0; i < hits; i++ ) {
+    const over = Math.max(0, damage - ar);
+    if ( kind === "hand" || lowClass ) {
+      // Nothing gets past armor of a higher Class, except as blunt force (not for armor-piercing rounds).
+      if ( kind ) through += kind === "ap" ? 0 : over;
+    } else if ( kind === "blunt" ) {
+      through += over;
+      ar = Math.max(0, ar - (critical ? damage : over));
+    } else if ( kind === "ap" ) {
+      if ( targetClass <= weaponClass ) { through += damage; ar = Math.max(0, ar - 1); }
+      else ar = Math.max(0, ar - damage);
+    } else {
+      through += over;
+      ar = Math.max(0, ar - damage);
+    }
+  }
+  if ( lowClass && critical ) ar = Math.max(0, ar - perVolley * glance(base, gap));
+  return {through, armorLoss: startAR - ar, lowClass, gap};
 }
 
 /**
@@ -93,7 +179,7 @@ export function attackModifiers({weapon, range, mode = "single"}) {
  * @param {{burst?: number, auto?: number}} [p.hits]  Rounds that can hit in a Burst / Full-Auto before the multiplier.
  * @returns {object}
  *   `damage`: the whole attack as it is dealt; `each` / `hits`; `armored`; `through`: what gets past the armor (only
- *   when armored); `armorLoss`: AR the armor loses; `noEffect`: the weapon's Class is too low to hurt this armor.
+ *   when armored); `armorLoss`: AR the armor loses; `lowClass`: the armor is a higher Class than the weapon.
  */
 export function attackDamage({weapon, hth, strengthDM, mode, fired, outcome, target, hits: hitLimits = {}}) {
   const unarmed = !weapon;
@@ -106,7 +192,7 @@ export function attackDamage({weapon, hth, strengthDM, mode, fired, outcome, tar
   const blunt = type === "Blunt";
   const multiplier = armored ? (blunt ? outcome.blunt : outcome.armored) : outcome.unarmored;
 
-  let base = unarmed ? hth : weapon.damage + (gun ? AMMO_DAMAGE[ammo] || 0 : strengthDM) + qualityRow(weapon.quality).damage;
+  let base = unarmed ? hth : weapon.damage + (gun ? AMMO_DAMAGE[ammo] || 0 : strengthDM) + (weapon?.club ? 0 : qualityRow(weapon.quality).damage);
   if ( ammo === "SP" && armored ) base -= 1;
   const weaponOwn = base - (unarmed || gun ? 0 : strengthDM);
   const minimumApplied = base < 1;
@@ -119,33 +205,22 @@ export function attackDamage({weapon, hth, strengthDM, mode, fired, outcome, tar
   const each = automatic ? base : Math.round(base * multiplier);
   const result = {
     type, base, weaponOwn, minimumApplied, multiplier, armored, hits, each, damage: each * hits,
-    through: null, armorLoss: 0, noEffect: false
+    through: null, armorLoss: 0, lowClass: false, classGap: 0, weaponClass: 0
   };
 
   if ( armored && result.damage ) {
-    const weaponClass = unarmed ? 0 : armorClassLevel(weapon.class);
+    const weaponClass = unarmed ? 0 : armorClassLevel(weapon.class) + (VIBRO_EDGE.test(weapon.name || "") ? 1 : 0);
     const piercing = ammo === "APFSDS" ? 2 : /^AP/.test(ammo) ? 1 : 0;
-    const effectiveClass = Math.max(0, targetClass - piercing);
-    let through = 0, loss = 0, ar = targetAR;
-    for ( let i = 0; i < hits; i++ ) {
-      if ( unarmed ) through += Math.max(0, each - ar);
-      else if ( blunt ) {
-        const x = Math.max(0, each - ar);
-        through += x; loss += x; ar = Math.max(0, ar - x);
-      } else if ( piercing && effectiveClass <= weaponClass && targetClass <= weaponClass ) {
-        through += each; loss += 1; ar = Math.max(0, ar - 1);
-      } else if ( piercing && effectiveClass <= weaponClass ) {
-        loss += each; ar = Math.max(0, ar - each);
-      } else if ( targetClass > weaponClass ) {
-        // The armor stops it.
-      } else {
-        const x = Math.max(0, each - ar);
-        through += x; loss += x; ar = Math.max(0, ar - x);
-      }
-    }
-    result.through = through;
-    result.armorLoss = Math.min(targetAR, loss);
-    result.noEffect = !unarmed && !blunt && targetClass > weaponClass && effectiveClass > weaponClass;
+    const kind = unarmed ? "hand" : blunt ? "blunt" : piercing ? "ap" : "";
+    const soak = armorSoak({
+      kind, weaponClass, targetClass, ar: targetAR, damage: each, base, hits,
+      critical: outcome.key === "criticalHit", piercing, perVolley: automatic ? Math.max(1, Math.min(hits, hitLimits[mode] || (mode === "auto" ? DEFAULT_AUTO_HITS : DEFAULT_BURST_HITS))) : 1
+    });
+    result.through = soak.through;
+    result.armorLoss = soak.armorLoss;
+    result.lowClass = soak.lowClass;
+    result.classGap = soak.gap;
+    result.weaponClass = weaponClass;
   }
   return result;
 }

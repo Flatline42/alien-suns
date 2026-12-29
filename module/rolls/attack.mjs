@@ -1,11 +1,11 @@
 import {
-  ATTRIBUTES, LOCATIONS, RANGE_BANDS, SKILL_MAX, SPEND_MAX_PER_ROLL, UNTRAINED_SKILL_LEVEL
+  ATTRIBUTES, GUN_SKILLS, LOCATIONS, RANGE_BANDS, SKILL_MAX, SPEND_MAX_PER_ROLL, UNTRAINED_SKILL_LEVEL
 } from "../config/rules.mjs";
 import {automaticHits} from "../config/settings.mjs";
 import {bestAttribute, loadSkills} from "../data/library.mjs";
 import {
-  attackDamage, attackMishap, attackModifiers, attackSkillNames, bestAttackSkill, defaultRange, hitPoints,
-  untrainedAttackSkill
+  attackDamage, attackMishap, attackModifiers, attackSkillNames, bestAttackSkill, clubWeapon, defaultRange, hitPoints,
+  isClubbed, untrainedAttackSkill
 } from "../rules/combat.mjs";
 import {hitLocation} from "../rules/body.mjs";
 import {wearCondition} from "../rules/gear.mjs";
@@ -18,13 +18,15 @@ import {postRollCard} from "./roll-card.mjs";
 
 const t = key => game.i18n.localize(key);
 const f = (key, data) => game.i18n.format(key, data);
+const CLOSE_QUARTERS_SKILL = GUN_SKILLS[2];
+const CLUB_LEVEL = 50;
 const CLASS_NAMES = ["None", "I", "II", "III", "IV", "V", "VI", "VII"];
 
 /** A weapon item in the shape the combat rules read. */
 function weaponInfo(item) {
   const s = item.system;
   return {
-    kind: s.kind, size: s.size, thrown: s.thrown, ranges: [...s.ranges], condition: s.condition, loaded: s.loaded,
+    name: item.name, kind: s.kind, size: s.size, thrown: s.thrown, ranges: [...s.ranges], condition: s.condition, loaded: s.loaded,
     rounds: s.magazine.value, damage: s.damage, class: s.class, quality: s.quality, damageType: s.damageType,
     skills: [...s.skills]
   };
@@ -44,17 +46,22 @@ export async function performAttack(actor, item = null) {
 
   // The skills that fit. With none, the attack is made untrained.
   const names = attackSkillNames(weapon);
-  const owned = actor.items.filter(i => i.type === "skill" && names.includes(i.name));
-  const skillInfo = (id, name, level, attribute, social, untrained = false) => {
+  const closeQuarters = actor.items.find(i => i.type === "skill" && i.name === CLOSE_QUARTERS_SKILL)?.system.level ?? 0;
+  // A gun can also be swung: Melee skills, and Weapons skills that are not ranged ones, then strike with it.
+  const swings = i => gun && i.type === "skill" && isClubbed({weapon, skill: {name: i.name, category: i.system.category}});
+  const owned = actor.items.filter(i => i.type === "skill" && (names.includes(i.name) || swings(i)));
+  const skillInfo = (id, name, level, attribute, social, untrained = false, category = "") => {
     const a = system.attributes[attribute];
-    return {id, name, level, attribute, abbr: ATTRIBUTES[attribute].abbr, active: a.active, dm: a.dm, social, untrained};
+    return {id, name, level, attribute, abbr: ATTRIBUTES[attribute].abbr, active: a.active, dm: a.dm, social, untrained, category};
   };
-  let skills = owned.map(i => skillInfo(i.id, i.name, i.system.level, i.system.attribute, i.system.social));
+  let skills = owned.filter(i => names.includes(i.name))
+    .map(i => skillInfo(i.id, i.name, i.system.level, i.system.attribute, i.system.social, false, i.system.category));
   if ( !skills.length ) {
     const name = untrainedAttackSkill(weapon);
     const entry = (await loadSkills()).find(s => s.n === name);
     skills = [skillInfo("untrained", name, UNTRAINED_SKILL_LEVEL, entry ? bestAttribute(entry, actor) : "dex", false, true)];
   }
+  skills.push(...owned.filter(swings).map(i => skillInfo(i.id, i.name, i.system.level, i.system.attribute, i.system.social, false, i.system.category)));
   const best = bestAttackSkill(skills.map(s => ({name: s.name, level: s.level, dm: s.dm, id: s.id})), weapon);
   const chosenId = best?.id ?? skills[0].id;
   skills.forEach(s => { s.selected = s.id === chosenId; });
@@ -81,8 +88,9 @@ export async function performAttack(actor, item = null) {
     const note = !gun ? "" : modifier == null ? ` \u2014 ${t("ALIENSUN.Attack.OutOfRange")}` : ` (${modifier >= 0 ? "+" : ""}${modifier})`;
     return {i, label: t(`ALIENSUN.Range.${band}`) + note, selected: i === start};
   });
-  const modes = gun ? ["single", ...(item.system.automatic ? ["semi", "burst", "auto"] : [])]
+  const modes = gun ? ["single", ...(item.system.automatic ? ["semi", "burst", "auto"] : []), ...(closeQuarters >= CLUB_LEVEL ? ["club"] : [])]
     .map(key => ({key, label: t(`ALIENSUN.Attack.Mode_${key}`)})) : [];
+  const heldWith = (skill, mode) => isClubbed({weapon, skill, mode, closeQuarters}) ? clubWeapon(weapon) : weapon;
   const targetActor = game.user.targets.first()?.actor ?? null;
 
   const choice = await promptAttackDialog({
@@ -91,11 +99,15 @@ export async function performAttack(actor, item = null) {
     classes: CLASS_NAMES, target: targetActor ? {name: targetActor.name} : null,
     stressDice: tier.dice, stressBreakMin: tier.breakMin, stressFails: tier.failsOnBreak,
     stressTierLabel: t(`ALIENSUN.StressTier.${tier.key}`),
-    modifiers: ({range, mode}) => attackModifiers({weapon, range, mode})
+    modifiers: ({range, mode, skill}) => attackModifiers({weapon: heldWith(skill, mode), range, mode})
   });
   if ( !choice ) return null;
 
-  const mods = attackModifiers({weapon, range: choice.range, mode: choice.mode});
+  // A gun swung with a Melee skill is a club: nothing is fired and it does blunt damage.
+  const clubbed = isClubbed({weapon, skill: choice.skill, mode: choice.mode, closeQuarters});
+  const held = heldWith(choice.skill, choice.mode);
+  const shooting = gun && !clubbed;
+  const mods = attackModifiers({weapon: held, range: choice.range, mode: choice.mode});
   if ( mods.error ) return ui.notifications.warn(t(`ALIENSUN.Attack.Error.${mods.error}`));
   const skill = choice.skill;
   const attackSum = mods.parts.reduce((sum, p) => sum + p.value, 0);
@@ -121,7 +133,8 @@ export async function performAttack(actor, item = null) {
   const breakResult = result.break.count ? await rollBreak(actor, result.break.count, rolls) : null;
 
   // Ammunition.
-  if ( gun ) {
+  if ( clubbed ) lines.push(t("ALIENSUN.Attack.Struck"));
+  if ( shooting ) {
     const left = Math.max(0, weapon.rounds - mods.rounds);
     await item.update({"system.magazine.value": left});
     lines.push(f("ALIENSUN.Attack.Fired", {n: mods.rounds, left, max: item.system.magazine.max}));
@@ -140,7 +153,7 @@ export async function performAttack(actor, item = null) {
     const armor = targetActor
       ? {ar: targetActor.system.armor.ar[location], class: targetActor.system.armor.class[location]}
       : {ar: choice.targetAR, class: choice.targetClass};
-    damage = attackDamage({weapon, hth, strengthDM, mode: choice.mode, fired: mods.rounds, outcome, target: armor, hits: automaticHits()});
+    damage = attackDamage({weapon: held, hth, strengthDM, mode: clubbed ? "single" : choice.mode, fired: mods.rounds, outcome, target: armor, hits: automaticHits()});
     damage.location = t(`ALIENSUN.Location.${key}`);
     damage.locationKey = key;
     damage.targetAR = armor.ar;
@@ -152,7 +165,7 @@ export async function performAttack(actor, item = null) {
   }
 
   // What a bad result does to the weapon.
-  const mishap = attackMishap(outcome, gun ? "gun" : "melee");
+  const mishap = attackMishap(outcome, shooting ? "gun" : "melee");
   if ( item && mishap.levels ) {
     const worn = wearCondition(weapon.condition, mishap.levels);
     if ( worn !== weapon.condition ) {

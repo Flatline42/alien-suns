@@ -8,11 +8,12 @@ import fs from "node:fs";
 import {appPath, loadApp} from "./oracle/load-app.mjs";
 import {appCharacter, between, pick, rng} from "./oracle/fixtures.mjs";
 import {CONDITIONS, QUALITIES, RESULT_TIERS} from "../module/config/rules.mjs";
-import {attackDamage, attackMishap, attackModifiers, attackSkillNames, bestAttackSkill, hitPoints, reload, roundsFired} from "../module/rules/combat.mjs";
+import {attackDamage, attackMishap, clubWeapon, isClubbed, attackModifiers, attackSkillNames, bestAttackSkill, hitPoints, reload, roundsFired} from "../module/rules/combat.mjs";
 import {armorClassLevel, wearCondition} from "../module/rules/gear.mjs";
 import {attributeDM, resolveRoll, stressTier} from "../module/rolls/engine.mjs";
 import {hitLocation} from "../module/rules/body.mjs";
 
+const level0 = (ch, name) => ch.skills.find(k => k.n === name).v;
 const plain = value => JSON.parse(JSON.stringify(value));
 const app = appPath ? loadApp() : null;
 const options = {skip: app ? false : "the web companion app is not on this machine"};
@@ -40,7 +41,7 @@ function randomWeapon(rand) {
   appItem.id = "w1";
   if ( gun ) { appItem.w.load = loaded; appItem.w.in = rounds; appItem.w.auto = automatic ? 1 : 0; }
   const ours = {
-    kind: entry.k, size: entry.size, thrown: !!entry.thr, ranges: entry.rng ?? [], condition, quality, loaded, rounds,
+    name: entry.n, kind: entry.k, size: entry.size, thrown: !!entry.thr, ranges: entry.rng ?? [], condition, quality, loaded, rounds,
     damage: entry.dmg, class: String(entry.cl), damageType: gun ? "" : entry.type, skills: gun ? (appItem.w.sk ? ["HWFT: Heavy Weapons Firearms Training"] : []) : [...entry.skill]
   };
   return {entry, appItem, ours};
@@ -131,9 +132,9 @@ describe("attacks match the app", options, () => {
           armoredHits++;
           assert.equal(out.through, damage.through, `through, case ${n}`);
           // The app says how far the armor's AR falls in its text.
-          const fall = out.lines.map(l => /AR falls by (\d+)/.exec(l)).find(Boolean);
+          const fall = out.lines.map(l => /(?:AR falls|lowers AR) by (\d+)/.exec(l)).find(Boolean);
           assert.equal(fall ? Number(fall[1]) : 0, damage.armorLoss, `AR lost, case ${n}`);
-          assert.equal(out.lines.some(l => /weapon against Class .* Armor: no effect/.test(l)), damage.noEffect, `no effect, case ${n}`);
+          assert.equal(out.lines.some(l => /weapon.* against Class .* Armor: /.test(l)), damage.lowClass, `low class, case ${n}`);
         }
         else assert.equal(out.through, undefined);
       } else {
@@ -150,6 +151,56 @@ describe("attacks match the app", options, () => {
       if ( d100 !== 100 ) assert.equal(ch.stress, Math.max(0, Math.min(100, before.stress + stressChange)), `stress, case ${n}`);
     }
     assert.ok(hit > 500 && armoredHits > 100, `the test must reach damage and armor (hit ${hit}, armored ${armoredHits})`);
+  });
+
+  test("a gun used as a club: when it is one, the target number, the damage and the errors", () => {
+    const rand = rng(77);
+    const skills = [
+      ["Boxing", "Melee"], ["Blade Weapons", "Weapons"], ["Improvised Weapons", "Weapons"], ["Archery", "Weapons"],
+      ["CQFT: Close Quarters Firearms Training", "Weapons"], ["CFT: Civilian Firearms Training", "Weapons"], ["Hand to Hand", "Melee"]
+    ];
+    let clubs = 0, struck = 0;
+    for ( let n = 0; n < 3000; n++ ) {
+      const {entry, appItem, ours} = randomWeapon(rand);
+      if ( entry.k !== "gun" ) continue;
+      const [skillName, category] = pick(rand, skills);
+      const level = between(rand, 5, 95), cq = rand() < 0.5 ? between(rand, 50, 90) : between(rand, 5, 49);
+      const mode = pick(rand, ["single", "semi", "club"]), range = between(rand, 0, 9), tAR = rand() < 0.5 ? 0 : between(rand, 1, 12);
+      const ch = appCharacter({attr: {str: between(rand, 20, 90), dex: 50, agil: 50, sta: 50}});
+      ch.skills = [{n: skillName, v: level, a: "Dexterity", c: category}];
+      if ( skillName !== skills[4][0] ) ch.skills.push({n: skills[4][0], v: cq, a: "Dexterity", c: "Weapons"});
+      else ch.skills[0].v = cq;
+      ch.items.push(appItem);
+      const spec = {
+        type: "attack", skill: skillName, focus: "", weapon: "w1", mode, range, loc: "r", tAR, tCl: between(rand, 0, 7),
+        diff: 0, gear: 0, sit: 0, pts: {}, manual: {d100: between(rand, 1, 45)}, apply: true
+      };
+      giveDice(app.Engine, [[between(rand, 1, 10), 10], [3, 10]]);
+      const appTarget = app.Play.target(ch, spec, {});
+      let out;
+      try { out = app.Play.roll(ch, spec, {}); } finally { app.Engine.seed(); }
+
+      const closeQuarters = ch.skills.find(k => k.n === skills[4][0]).v;
+      const clubbed = isClubbed({weapon: ours, skill: {name: skillName, category}, mode, closeQuarters});
+      assert.equal(clubbed, !!app.Play.clubbed(ch, spec), `clubbed, case ${n}`);
+      if ( !clubbed ) continue;
+      clubs++;
+      const held = clubWeapon({...ours, name: entry.n});
+      const mods = attackModifiers({weapon: held, range, mode});
+      assert.equal(!!mods.error, !!appTarget.error, `error, case ${n}: ${mods.error} / ${appTarget.error}`);
+      if ( appTarget.error ) continue;
+      const attrDM = attributeDM(ch.attr.Dexterity);
+      assert.equal(level0(ch, skillName) + attrDM + mods.parts.reduce((t, p) => t + p.value, 0), appTarget.tn, `target, case ${n}`);
+      if ( !out.dmg ) continue;
+      struck++;
+      const result = resolveRoll(appTarget.tn, spec.manual.d100, {tier: stressTier(0)});
+      const damage = attackDamage({
+        weapon: held, hth: 0, strengthDM: attributeDM(ch.attr.Strength), mode: "single", fired: 0, outcome: result.attack,
+        target: {ar: tAR, class: spec.tCl}
+      });
+      assert.equal(out.dmg, damage.damage, `club damage, case ${n} (${entry.n})`);
+    }
+    assert.ok(clubs > 300 && struck > 100, `the test must reach clubs (${clubs}) and blows (${struck})`);
   });
 
   test("what a bad miss does", () => {
