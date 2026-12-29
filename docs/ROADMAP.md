@@ -151,7 +151,7 @@ Still open:
 ### Phase 8: Later and unwritten
 - Ships and starship combat
 - Vehicles
-- Full equipment catalogs and compendium packs
+- Full equipment catalogs and compendium packs. Planned (2026-12-29): a Gear Catalogue compendium built from `data/reference/{items,weapons,armor}.json` at build time (with list price, category and mechanics note), so a GM can drag gear onto characters. Needs pack build tooling.
 - Corporation table and other lookup tables as rollable tables
 - Conditions table (stress CAT-5 breaking point)
 - GM tools (NPC generator, difficulty presets)
