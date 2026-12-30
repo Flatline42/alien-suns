@@ -131,12 +131,68 @@ async function askKeep(draft) {
 }
 
 /**
+ * The user's most recent character left unfinished in the step-by-step builder: still being built, with a draft to take
+ * up again, and with this user named as its owner (`ownedByCurrentUser` does that for whoever makes it, so a GM does not
+ * get the players' drafts). Null when there is none.
+ */
+export function unfinishedCharacter() {
+  const owner = CONST.DOCUMENT_OWNERSHIP_LEVELS.OWNER;
+  const mine = game.actors.filter(a => a.type === "character" && a.ownership[game.user.id] === owner
+    && a.getFlag("alien-suns", "building") && a.getFlag("alien-suns", "draft"));
+  return mine.sort((a, b) => (b._stats.modifiedTime ?? 0) - (a._stats.modifiedTime ?? 0))[0] ?? null;
+}
+
+/** How far an unfinished character has got, in a few words. */
+function progressOf(actor) {
+  let draft;
+  try { draft = JSON.parse(actor.getFlag("alien-suns", "draft")); } catch(error) { draft = null; }
+  const careers = draft?.careers ?? [];
+  const terms = careers.reduce((sum, c) => sum + (Number(c.terms) || 0), 0);
+  if ( !careers.length ) return t("ALIENSUN.Chargen.ResumeStart");
+  return f("ALIENSUN.Chargen.ResumeProgress", {careers: careers.length, terms});
+}
+
+/**
+ * Offer to carry on with an unfinished character. Resolves "continue", "new" (go on to a new character) or null
+ * (closed or cancelled). Discarding deletes the unfinished character, after asking, and then goes on as "new".
+ */
+async function askResume(actor) {
+  const name = foundry.utils.escapeHTML(actor.name);
+  const answer = await DialogV2.wait({
+    window: {title: t("ALIENSUN.Chargen.ResumeTitle"), icon: "fa-solid fa-user-clock"},
+    classes: ["alien-suns"],
+    content: `<div class="take-hit"><p>${f("ALIENSUN.Chargen.ResumeHint", {name})}</p><p class="muted">${progressOf(actor)}</p></div>`,
+    rejectClose: false,
+    buttons: [
+      {action: "continue", label: "ALIENSUN.Chargen.ResumeContinue", icon: "fa-solid fa-play", default: true, callback: () => "continue"},
+      {action: "new", label: "ALIENSUN.Chargen.ResumeNew", icon: "fa-solid fa-user-plus", callback: () => "new"},
+      {action: "discard", label: "ALIENSUN.Chargen.ResumeDiscard", icon: "fa-solid fa-trash", callback: () => "discard"},
+      {action: "cancel", label: "Cancel", icon: "fa-solid fa-xmark", callback: () => false}
+    ]
+  });
+  if ( answer !== "discard" ) return answer;
+  const sure = await DialogV2.confirm({
+    window: {title: t("ALIENSUN.Chargen.ResumeDiscard"), icon: "fa-solid fa-trash"},
+    content: `<p>${f("ALIENSUN.Chargen.ResumeDiscardSure", {name})}</p>`, rejectClose: false
+  });
+  if ( !sure ) return askResume(actor);
+  await actor.delete();
+  return "new";
+}
+
+/**
  * The new character wizard: pick a name and Origin, roll attributes, height, Personality Traits, home and family, and
  * (if asked) live a life story of University and careers. The character is shown for keeping or rolling again, and made
  * through the same path as an import from the app.
  */
 export async function newCharacterWizard() {
   if ( !canMakeCharacters() ) return null;
+  const unfinished = unfinishedCharacter();
+  if ( unfinished ) {
+    const answer = await askResume(unfinished);
+    if ( answer === "continue" ) return (await import("./builder.mjs")).default.resume(unfinished);
+    if ( !answer ) return null;
+  }
   const careers = await loadCareers();
   const start = await askStart(careers);
   if ( !start ) return null;
