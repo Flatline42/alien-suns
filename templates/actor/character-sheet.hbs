@@ -64,6 +64,8 @@
     </div>
     {{else}}<p class="muted">{{localize "ALIENSUN.Tab.NoHistory"}}</p>{{/each}}
   </section>
+  {{else if (eq tab "shopping")}}
+  {{> "systems/alien-suns/templates/actor/shopping-tab.hbs"}}
   {{else if (eq tab "dossier")}}
   <section class="dossier-tab">
     <div class="dossier-cards">

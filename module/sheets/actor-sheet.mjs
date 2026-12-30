@@ -4,7 +4,7 @@ import {itemLabel} from "../rules/gear.mjs";
 import {skillRating} from "../rolls/engine.mjs";
 import {enhancementItemData, gearItemData, skillItemData} from "../data/library.mjs";
 import {pickSkills} from "./skill-picker.mjs";
-import {pickGear} from "./gear-picker.mjs";
+import {ShopState, newColour, purchase, setRow, shopView} from "./shopping.mjs";
 import {pickEnhancement, rollEmpathyLoss} from "./enhancement-picker.mjs";
 import {loadReference, talentItemData} from "../data/library.mjs";
 import {currencies} from "../config/currency-settings.mjs";
@@ -64,6 +64,11 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       rollRecovery: AlienSunActorSheet.#onRollRecovery,
       rollBleed: AlienSunActorSheet.#onRollBleed,
       addGear: AlienSunActorSheet.#onAddGear,
+      addCustomGear: AlienSunActorSheet.#onAddCustomGear,
+      shopCategory: AlienSunActorSheet.#onShopCategory,
+      shopBuy: AlienSunActorSheet.#onShopBuy,
+      shopColour: AlienSunActorSheet.#onShopColour,
+      shopRoll: AlienSunActorSheet.#onShopRoll,
       addEnhancement: AlienSunActorSheet.#onAddEnhancement,
       editGear: AlienSunActorSheet.#onEditGear,
       deleteGear: AlienSunActorSheet.#onDeleteGear,
@@ -94,8 +99,11 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** Skill categories (columns) currently in delete mode. View state only, not saved. */
   #deleteMode = new Set();
 
-  /** The tab shown: `sheet`, `dossier` or `history`. View state only, not saved. */
+  /** The tab shown: `sheet`, `dossier`, `history` or `shopping`. View state only, not saved. */
   #tab = "sheet";
+
+  /** The Shopping tab's category, currency and what is typed on each line. View state only, not saved. */
+  #shop = new ShopState();
 
   /** @inheritDoc */
   static PARTS = {
@@ -124,8 +132,13 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     const context = await super._prepareContext(options);
     const actor = this.document;
     context.building = !!actor.getFlag("alien-suns", "building");
+    // Shopping is for a character that is finished and can be edited by the person looking at it.
+    const shopping = this.isEditable;
+    if ( this.#tab === "shopping" && !shopping ) this.#tab = "sheet";
     context.tab = this.#tab;
-    context.tabs = [["sheet", "ALIENSUN.Tab.Sheet"], ["dossier", "ALIENSUN.Tab.Dossier"], ["history", "ALIENSUN.Tab.History"]].map(([key, label]) => ({key, label, active: key === this.#tab}));
+    context.tabs = [["sheet", "ALIENSUN.Tab.Sheet"], ["dossier", "ALIENSUN.Tab.Dossier"], ["history", "ALIENSUN.Tab.History"], ...(shopping ? [["shopping", "ALIENSUN.Tab.Shopping"]] : [])]
+      .map(([key, label]) => ({key, label, active: key === this.#tab}));
+    if ( this.#tab === "shopping" ) context.shop = await shopView(actor, this.#shop);
     const system = actor.system;
     context.lifepath = system.lifepath.map(e => ({title: e.title, age: e.age, rank: e.rank, story: e.story, lines: e.lines}));
     const skills = actor.items.filter(i => i.type === "skill").sort((a, b) => a.name.localeCompare(b.name));
@@ -321,6 +334,21 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /** @inheritDoc */
   async _onRender(context, options) {
     await super._onRender(context, options);
+    // The Shopping tab keeps what is typed in the sheet, not in the character.
+    this.element.querySelectorAll("[data-shop-field]").forEach(input => {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        setRow(this.#shop, input.closest("[data-shop-line]").dataset.shopLine, input.dataset.shopField, input.value);
+        this.render();
+      });
+    });
+    this.element.querySelectorAll("[data-shop-setting]").forEach(input => {
+      input.addEventListener("change", event => {
+        event.stopPropagation();
+        this.#shop[input.dataset.shopSetting] = input.type === "checkbox" ? input.checked : input.value;
+        this.render();
+      });
+    });
     // Skill level and the improvement mark are embedded Item data, so they are saved individually.
     this.element.querySelectorAll("input[data-skill-level]").forEach(input => {
       input.addEventListener("change", async event => {
@@ -515,22 +543,43 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
   /*  Gear                                        */
   /* -------------------------------------------- */
 
-  /** Choose gear from the catalogue to add, or add a blank item. */
-  static async #onAddGear() {
-    const choice = await pickGear();
-    if ( !choice ) return;
-    if ( choice === "blank" ) {
-      const [item] = await this.document.createEmbeddedDocuments("Item", [{
-        name: game.i18n.localize("ALIENSUN.Gear.New"), type: "gear", img: "icons/svg/item-bag.svg"
-      }]);
-      return item?.sheet.render({force: true});
-    }
-    const data = await Promise.all(choice.map(({type, entry}) => gearItemData(type, entry)));
-    if ( data.length ) await this.document.createEmbeddedDocuments("Item", data);
-    // A gun comes with two spare magazines.
-    for ( const d of data.filter(x => x.type === "weapon" && x.system.kind === "gun") ) {
-      await this.document.setAmmoReserve(d.system.loaded, this.document.ammoReserve(d.system.loaded) + d.system.magazine.max * 2);
-    }
+  /** Adding gear is shopping: show the Shopping tab. */
+  static #onAddGear() {
+    this.#tab = "shopping";
+    return this.render();
+  }
+
+  /** Add a blank item to fill in by hand. */
+  static async #onAddCustomGear() {
+    const [item] = await this.document.createEmbeddedDocuments("Item", [{
+      name: game.i18n.localize("ALIENSUN.Gear.New"), type: "gear", img: "icons/svg/item-bag.svg"
+    }]);
+    return item?.sheet.render({force: true});
+  }
+
+  /** Show another category of the shop. */
+  static #onShopCategory(event, target) {
+    this.#shop.category = target.dataset.category;
+    return this.render();
+  }
+
+  /** Buy the line: take the money, add the gear. */
+  static async #onShopBuy(event, target) {
+    if ( await purchase(this.document, this.#shop, target.dataset.name) ) this.render();
+  }
+
+  /** Another colour or pattern for a garment. */
+  static #onShopColour(event, target) {
+    newColour(this.document, this.#shop, target.dataset.name);
+    return this.render();
+  }
+
+  /** Roll the seller's price for Kludged or Ad-Hoc gear with Foundry's dice, and show it on the chat. */
+  static async #onShopRoll(event, target) {
+    const roll = await new Roll(`1d${Number(target.dataset.die)}`).evaluate();
+    await roll.toMessage({speaker: ChatMessage.getSpeaker({actor: this.document}), flavor: `${target.dataset.name}: ${game.i18n.localize("ALIENSUN.Shop.SellersPrice")}`});
+    setRow(this.#shop, target.dataset.name, "roll", roll.total);
+    return this.render();
   }
 
   /** Fit an Enhancement from the list, and (if asked) take the Empathy it costs. */

@@ -55,7 +55,8 @@ Hooks.once("init", () => {
 
   foundry.applications.handlebars.loadTemplates([
     "systems/alien-suns/templates/chat/roll-card.hbs",
-    "systems/alien-suns/templates/dialog/roll-dialog.hbs"
+    "systems/alien-suns/templates/dialog/roll-dialog.hbs",
+    "systems/alien-suns/templates/actor/shopping-tab.hbs"
   ]);
 });
 
