@@ -33,7 +33,7 @@ function wireCareerRows(element, careers) {
       pick("sub").innerHTML = optionList((career.subs ?? []).map(x => x.name));
       row.querySelector(".sub-field").hidden = !career.subs;
       // The fourth table is open to Intellect 70+ only, which is not known until the Attributes are rolled.
-      pick("col").innerHTML = optionList(career.personal.map((x, n) => n >= 3 ? `${x.name} (Intellect 70+)` : x.name));
+      pick("col").innerHTML = optionList(career.personal.map((x, n) => n >= 3 && !/70\+/.test(x.name) ? `${x.name} (Intellect 70+)` : x.name));
     };
     pick("career").addEventListener("change", update);
     update();

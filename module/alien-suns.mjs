@@ -66,6 +66,21 @@ Hooks.once("ready", () => {
   for ( const actor of game.actors ) actor.prepareData();
 });
 
+/**
+ * Keep the system's dialogs on the screen. A dialog that grows (a picker opens more fields) is moved up so its buttons
+ * stay reachable; its content scrolls when it is taller than the screen (see the `.alien-suns.dialog` styles).
+ */
+Hooks.on("renderDialogV2", dialog => {
+  const element = dialog.element;
+  if ( !element?.classList.contains("alien-suns") || element.dataset.keepOnScreen ) return;
+  element.dataset.keepOnScreen = "true";
+  // Watch for the content changing (fields shown or hidden, options added), which is what makes a dialog taller.
+  new MutationObserver(() => {
+    const {top, bottom, height} = element.getBoundingClientRect();
+    if ( bottom > window.innerHeight - 8 ) dialog.setPosition({top: Math.max(8, Math.min(top, window.innerHeight - 8 - height))});
+  }).observe(element, {subtree: true, childList: true, attributes: true, attributeFilter: ["hidden", "style", "class"]});
+});
+
 Hooks.on("renderChatMessageHTML", activateCardListeners);
 Hooks.on("renderActorDirectory", addImportButton);
 Hooks.on("getSceneControlButtons", addBugReportTool);

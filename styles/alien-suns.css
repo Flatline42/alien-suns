@@ -86,6 +86,9 @@
 .alien-suns.item-sheet .hint { font-size: 11px; opacity: .7; margin: 2px 0 0; }
 
 /* ---------- Roll dialog ---------- */
+/* A dialog never grows past the screen: its content scrolls instead, so the buttons stay reachable. */
+.alien-suns.dialog { max-height: 95vh; }
+.alien-suns.dialog .window-content { overflow-y: auto; }
 .alien-suns.roll-dialog .roll-title { text-align: center; margin: 0 0 8px; font-size: 16px; border: 0; }
 .alien-suns .roll-form .rows { display: flex; flex-direction: column; gap: 2px; }
 .alien-suns .roll-form .row { display: flex; justify-content: space-between; align-items: center; padding: 3px 8px; background: rgba(110, 31, 26, .25); }
