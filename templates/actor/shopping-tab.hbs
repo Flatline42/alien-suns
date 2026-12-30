@@ -48,10 +48,10 @@
       </span>
       <button type="button" data-action="shopBuy" data-name="{{name}}" {{#unless canBuy}}disabled{{/unless}}>{{localize "ALIENSUN.Shop.Purchase"}}</button>
     </div>
-    <div class="shop-details">
+    <details class="shop-details" data-shop-details="{{name}}" {{#if open}}open{{/if}}>
+      <summary>{{#if facts}}{{facts}}{{else}}{{localize "ALIENSUN.Shop.Details"}}{{/if}}</summary>
       {{#if description}}<p>{{description}}</p>{{/if}}
       {{#if mechanics}}<p><b>{{localize "ALIENSUN.Shop.Mechanics"}}:</b> {{mechanics}}</p>{{/if}}
-      {{#if facts}}<p class="muted">{{facts}}</p>{{/if}}
       {{#if notes}}<p class="muted"><b>{{localize "ALIENSUN.Gear.Quality"}}:</b> {{notes.[0]}}</p><p class="muted"><b>{{localize "ALIENSUN.Gear.Condition"}}:</b> {{notes.[1]}}</p>{{/if}}
       {{#if wearable}}
       <div class="shop-colour">
@@ -59,14 +59,14 @@
         <button type="button" data-action="shopColour" data-name="{{name}}">{{localize "ALIENSUN.Shop.Another"}}</button>
       </div>
       {{/if}}
-      {{#if die}}
-      <div class="shop-seller">
-        <label>{{localize "ALIENSUN.Shop.SellerRoll" die=die}} <input type="number" min="1" max="{{die}}" value="{{roll}}" data-shop-field="roll"></label>
-        <button type="button" data-action="shopRoll" data-name="{{name}}" data-die="{{die}}">{{localize "ALIENSUN.Shop.RollForMe" die=die}}</button>
-        <span class="muted">{{localize "ALIENSUN.Shop.SellerNote" price=listPrice}}</span>
-      </div>
-      {{/if}}
+    </details>
+    {{#if die}}
+    <div class="shop-seller">
+      <label>{{localize "ALIENSUN.Shop.SellerRoll" die=die}} <input type="number" min="1" max="{{die}}" value="{{roll}}" data-shop-field="roll"></label>
+      <button type="button" data-action="shopRoll" data-name="{{name}}" data-die="{{die}}">{{localize "ALIENSUN.Shop.RollForMe" die=die}}</button>
+      <span class="muted">{{localize "ALIENSUN.Shop.SellerNote" price=listPrice}}</span>
     </div>
+    {{/if}}
   </div>
   {{/each}}
   {{/each}}

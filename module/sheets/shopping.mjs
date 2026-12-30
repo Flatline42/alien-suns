@@ -38,6 +38,8 @@ export class ShopState {
   kind = "";
   /** What is typed in the search box. It narrows the lines of the category shown. */
   search = "";
+  /** The lines whose details are open, by name. */
+  open = new Set();
   currency = "cr";
   free = false;
   rows = {};
@@ -88,7 +90,7 @@ export async function shopView(actor, state) {
     const dieSize = !plain && ["Kludged", "Ad-Hoc"].includes(row.q) ? QUALITY[row.q][0] : 0;
     const each = count > 1 && cost.credits !== null ? convert(currencyList, price(entry, {...row, qty: 1}), "cr", state.currency) : 0;
     return {
-      name: x.n, searchText: `${x.n} ${x.d ?? ""} ${x.mech ?? ""}`.toLowerCase(), plain, qty: row.qty, description: x.d ?? "", mechanics: x.mech ?? "", facts: facts(entry),
+      name: x.n, open: state.open.has(x.n), searchText: `${x.n} ${x.d ?? ""} ${x.mech ?? ""}`.toLowerCase(), plain, qty: row.qty, description: x.d ?? "", mechanics: x.mech ?? "", facts: facts(entry),
       qualities: APP_QUALITIES.filter(q => q in QUALITY).map(q => ({value: q, selected: q === row.q, label: q === "Standard" ? t("ALIENSUN.Shop.StandardMPAD") : q})),
       conditions: APP_CONDITIONS.map(c => ({value: c, selected: c === row.c, label: t(`ALIENSUN.Condition.${CONDITIONS[APP_CONDITIONS.indexOf(c)].key}`)})),
       notes: plain ? null : notes(entry, row.q, row.c), wearable: isWearable(entry), colour: row.col,

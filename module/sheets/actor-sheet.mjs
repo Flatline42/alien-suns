@@ -343,6 +343,9 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
         this.render();
       });
     });
+    this.element.querySelectorAll("details[data-shop-details]").forEach(details => {
+      details.addEventListener("toggle", () => this.#shop.open[details.open ? "add" : "delete"](details.dataset.shopDetails));
+    });
     this.element.querySelector("[data-shop-search]")?.addEventListener("input", event => {
       this.#shop.search = event.target.value;
       this.#applyShopSearch();

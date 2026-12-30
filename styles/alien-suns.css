@@ -470,6 +470,10 @@
 .shop-price small { font-size: 10px; color: #aaa; }
 .shop-price.short b, .shop-price.short small { color: #e5776b; }
 .shop-details { margin: 2px 0 4px 62px; font-size: 12px; }
-.shop-details p { margin: 2px 0; }
+.shop-details summary { cursor: pointer; color: #bdb8a6; list-style-position: inside; }
+.shop-details summary:hover { color: #fff; }
+.shop-details p { margin: 2px 0 2px 14px; }
+.shop-colour, .shop-seller { margin-left: 62px; }
+.shop-colour { margin-left: 14px; }
 .shop-colour, .shop-seller { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 4px; }
 .shop-seller input { width: 60px; }
