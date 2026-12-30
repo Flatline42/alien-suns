@@ -20,6 +20,19 @@ export default class AlienSunActor extends Actor {
     return this.system.pain ?? 0;
   }
 
+  /**
+   * A player character's token is linked to the actor, so damage, armor wear and the rest show on the sheet. An
+   * unlinked token is a copy, and the sheet would not change. NPCs stay unlinked so each token is its own.
+   * @inheritDoc
+   */
+  async _preCreate(data, options, user) {
+    const allowed = await super._preCreate(data, options, user);
+    if ( allowed === false ) return false;
+    if ( this.type === "character" && foundry.utils.getProperty(data, "prototypeToken.actorLink") === undefined ) {
+      this.updateSource({"prototypeToken.actorLink": true});
+    }
+  }
+
   /** @inheritDoc */
   async _onCreate(data, options, userId) {
     await super._onCreate(data, options, userId);
