@@ -39,7 +39,19 @@ async function rollDice(count, sides, {min = 1, flavor = "", speaker = null} = {
   const roll = new Roll(`${count}d${sides}`);
   await roll.evaluate();
   const values = roll.dice[0].results.map(r => r.result);
-  if ( flavor ) await ChatMessage.create(ChatMessage.applyMode(await roll.toMessage({flavor, speaker}, {create: false}), chatMode()));
+  if ( flavor ) {
+    const mode = chatMode();
+    const data = await roll.toMessage({flavor, speaker}, {create: false});
+    // A whispered message that carries the roll is still shown to everyone as "privately rolled some dice ???". So a
+    // roll that is not for everyone goes out as a plain whispered card, which only the people it is for ever see.
+    if ( mode !== "public" ) {
+      data.content = await roll.render();
+      delete data.rolls;
+      const users = mode === "gm" ? game.users.filter(u => u.isGM || u.isSelf).map(u => u.id) : [game.user.id];
+      try { game.dice3d?.showForRoll(roll, game.user, true, users, false); } catch(error) { /* No 3D dice: nothing to show. */ }
+    }
+    await ChatMessage.create(ChatMessage.applyMode(data, mode));
+  }
   for ( let i = 0; i < values.length; i++ ) {
     while ( values[i] < min ) {
       const again = new Roll(`1d${sides}`);
@@ -55,9 +67,9 @@ async function rollDice(count, sides, {min = 1, flavor = "", speaker = null} = {
  * everyone, and a GM's go to the GMs only, so the players never see the dice behind a character the GM is building.
  */
 function chatMode() {
-  const modes = CONST.MESSAGE_MODES;
-  if ( !postBuilderRolls() ) return modes.SELF;
-  return game.user.isGM ? modes.GM : modes.PUBLIC;
+  // The keys of CONFIG.ChatMessage.modes: "self", "gm" and "public".
+  if ( !postBuilderRolls() ) return "self";
+  return game.user.isGM ? "gm" : "public";
 }
 
 /** The rows of a prompt: the dice of a group that share a label are one row (the three dice of an Attribute). */
