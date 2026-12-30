@@ -20,11 +20,20 @@
     {{#each shop.categories}}<a class="{{#if active}}active{{/if}}" data-action="shopCategory" data-category="{{key}}">{{label}}</a>{{/each}}
   </nav>
 
+  <input type="search" class="shop-search" data-shop-search value="{{shop.search}}" placeholder="{{localize 'ALIENSUN.Shop.Search'}}" autocomplete="off">
+
+  {{#if shop.kinds.length}}
+  <nav class="shop-kinds">
+    {{#each shop.kinds}}<a class="{{#if active}}active{{/if}}" data-action="shopKind" data-kind="{{key}}">{{label}} <span class="count">{{count}}</span></a>{{/each}}
+  </nav>
+  {{/if}}
+
   {{#if shop.empty}}<p class="muted">{{localize "ALIENSUN.Shop.Empty"}}</p>{{/if}}
+  <p class="muted" data-shop-nomatch hidden>{{localize "ALIENSUN.Shop.NoMatch"}}</p>
   {{#each shop.groups}}
   {{#if title}}<h3 class="shop-group">{{title}}</h3>{{/if}}
   {{#each lines}}
-  <div class="shop-line" data-shop-line="{{name}}">
+  <div class="shop-line" data-shop-line="{{name}}" data-search="{{searchText}}">
     <div class="shop-main">
       <input type="number" class="shop-qty" min="1" step="1" value="{{qty}}" data-shop-field="qty" aria-label="{{localize 'ALIENSUN.Shop.Quantity'}}">
       <b class="shop-name">{{name}}</b>

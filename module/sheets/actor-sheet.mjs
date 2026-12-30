@@ -66,6 +66,7 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
       addGear: AlienSunActorSheet.#onAddGear,
       addCustomGear: AlienSunActorSheet.#onAddCustomGear,
       shopCategory: AlienSunActorSheet.#onShopCategory,
+      shopKind: AlienSunActorSheet.#onShopKind,
       shopBuy: AlienSunActorSheet.#onShopBuy,
       shopColour: AlienSunActorSheet.#onShopColour,
       shopRoll: AlienSunActorSheet.#onShopRoll,
@@ -342,6 +343,12 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
         this.render();
       });
     });
+    this.element.querySelector("[data-shop-search]")?.addEventListener("input", event => {
+      this.#shop.search = event.target.value;
+      this.#applyShopSearch();
+    });
+    this.element.querySelector("[data-shop-search]")?.addEventListener("change", event => event.stopPropagation());
+    this.#applyShopSearch();
     this.element.querySelectorAll("[data-shop-setting]").forEach(input => {
       input.addEventListener("change", event => {
         event.stopPropagation();
@@ -557,9 +564,31 @@ export default class AlienSunActorSheet extends HandlebarsApplicationMixin(Actor
     return item?.sheet.render({force: true});
   }
 
+  /** Show only the shop lines that have every word of the search in their name, description or mechanics. */
+  #applyShopSearch() {
+    const words = this.#shop.search.toLowerCase().split(/\s+/).filter(Boolean);
+    const lines = [...this.element.querySelectorAll("[data-shop-line]")];
+    for ( const line of lines ) line.hidden = !words.every(word => line.dataset.search.includes(word));
+    for ( const heading of this.element.querySelectorAll(".shop-group") ) {
+      let next = heading.nextElementSibling, any = false;
+      while ( next?.matches("[data-shop-line]") ) { any ||= !next.hidden; next = next.nextElementSibling; }
+      heading.hidden = !any;
+    }
+    const none = this.element.querySelector("[data-shop-nomatch]");
+    if ( none ) none.hidden = !lines.length || lines.some(line => !line.hidden);
+  }
+
   /** Show another category of the shop. */
   static #onShopCategory(event, target) {
     this.#shop.category = target.dataset.category;
+    this.#shop.kind = "";
+    this.#shop.search = "";
+    return this.render();
+  }
+
+  /** Narrow the shown category to one kind of gear in it (pistols, blades...), or back to all. */
+  static #onShopKind(event, target) {
+    this.#shop.kind = target.dataset.kind;
     return this.render();
   }
 

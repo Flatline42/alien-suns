@@ -9,12 +9,19 @@
 import {APP_CONDITIONS, APP_QUALITIES, CONDITIONS, QUALITIES} from "../config/rules.mjs";
 import {currencies} from "../config/currency-settings.mjs";
 import {gearItemData, loadGear} from "../data/library.mjs";
+import {categoryOf} from "../rules/catalogue.mjs";
 import {balance, convert, money} from "../rules/ledger.mjs";
 import {createFashion} from "../rules/fashion.mjs";
 import {QUALITY, SHOP_CATEGORIES, TAB_NAMES, facts, isWearable, list, notes, price} from "../rules/shop.mjs";
 
 const t = key => game.i18n.localize(key);
 const f = (key, data) => game.i18n.format(key, data);
+
+/** The categories with a second filter, for the long lists that split into kinds (pistols and rifles, blades and batons, Armor Classes). */
+const FILTERED = ["Firearms", "Melee Weapons", "Clothing & Accessories", "Armor", "Frames & Mechs"];
+
+/** The kind of a line within its category, from the catalogue's groups (see rules/catalogue.mjs). */
+const kindOf = entry => categoryOf(entry.t === "item" ? "gear" : entry.t, entry.x);
 
 /** Groups of the lists that are sorted into headings: by Class for guns and armor, by what you own for ammunition. */
 const BY_CLASS = ["Firearms", "Armor", "Frames & Mechs"];
@@ -27,6 +34,10 @@ export const mayGiveFree = () => game.user.role >= CONST.USER_ROLES.ASSISTANT;
 /** What the tab remembers while the sheet is open: the category, the currency and what is typed in each line. */
 export class ShopState {
   category = SHOP_CATEGORIES[0];
+  /** The kind chosen within the category, or "" for all of it. */
+  kind = "";
+  /** What is typed in the search box. It narrows the lines of the category shown. */
+  search = "";
   currency = "cr";
   free = false;
   rows = {};
@@ -64,7 +75,10 @@ export async function shopView(actor, state) {
   const catalogue = await loadGear(), currencyList = currencies(), book = actor.system.money;
   const make = colourFor(actor);
   const plain = ["Ammunition", "Refills"].includes(state.category);
-  const entries = list(catalogue, state.category, owned(actor));
+  const all = list(catalogue, state.category, owned(actor));
+  const kinds = FILTERED.includes(state.category) ? [...new Set(all.map(kindOf))] : [];
+  const kind = kinds.includes(state.kind) ? state.kind : "";
+  const entries = kind ? all.filter(e => kindOf(e) === kind) : all;
   const free = state.free && mayGiveFree();
   const paying = {...state, free};
 
@@ -74,7 +88,7 @@ export async function shopView(actor, state) {
     const dieSize = !plain && ["Kludged", "Ad-Hoc"].includes(row.q) ? QUALITY[row.q][0] : 0;
     const each = count > 1 && cost.credits !== null ? convert(currencyList, price(entry, {...row, qty: 1}), "cr", state.currency) : 0;
     return {
-      name: x.n, plain, qty: row.qty, description: x.d ?? "", mechanics: x.mech ?? "", facts: facts(entry),
+      name: x.n, searchText: `${x.n} ${x.d ?? ""} ${x.mech ?? ""}`.toLowerCase(), plain, qty: row.qty, description: x.d ?? "", mechanics: x.mech ?? "", facts: facts(entry),
       qualities: APP_QUALITIES.filter(q => q in QUALITY).map(q => ({value: q, selected: q === row.q, label: q === "Standard" ? t("ALIENSUN.Shop.StandardMPAD") : q})),
       conditions: APP_CONDITIONS.map(c => ({value: c, selected: c === row.c, label: t(`ALIENSUN.Condition.${CONDITIONS[APP_CONDITIONS.indexOf(c)].key}`)})),
       notes: plain ? null : notes(entry, row.q, row.c), wearable: isWearable(entry), colour: row.col,
@@ -94,7 +108,9 @@ export async function shopView(actor, state) {
   }
   return {
     categories: SHOP_CATEGORIES.map(c => ({key: c, label: TAB_NAMES[c] ?? c, active: c === state.category})),
-    category: state.category, plain, groups, empty: !lines.length,
+    category: state.category, search: state.search, plain, groups, empty: !lines.length,
+    kinds: kinds.length > 1 ? [{key: "", label: t("ALIENSUN.Shop.AllKinds"), count: all.length, active: !kind},
+      ...kinds.map(k => ({key: k, label: t(`ALIENSUN.Gear.Category.${k}`), count: all.filter(e => kindOf(e) === k).length, active: k === kind}))] : [],
     currencies: currencyList.map(c => ({key: c.key, label: `${c.name} (${c.symbol})`, selected: c.key === state.currency})),
     balance: money(currencyList, balance(book, state.currency), state.currency),
     mayGiveFree: mayGiveFree(), free
