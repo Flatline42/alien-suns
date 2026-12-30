@@ -2,10 +2,10 @@
   "id": "alien-suns",
   "title": "Alien Suns",
   "description": "Alien Suns: a custom sci-fi RPG system. Percentile skill checks, attribute DMs, stress and injuries.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "url": "https://github.com/Flatline42/alien-suns",
   "manifest": "https://github.com/Flatline42/alien-suns/releases/latest/download/system.json",
-  "download": "https://github.com/Flatline42/alien-suns/releases/download/v0.2.0/alien-suns.zip",
+  "download": "https://github.com/Flatline42/alien-suns/releases/download/v0.2.1/alien-suns.zip",
   "compatibility": {
     "minimum": "14",
     "verified": "14"
